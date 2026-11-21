@@ -101,6 +101,14 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
 
 ## Binding fixes
 
+- `OpenGL.GLES3` exported ES 3.0 and 3.1 only. ES 3.2's 44 entry points and 213
+  enums were bound in `OpenGL.GLES2.ES.VERSION_3_2`, so
+  `from OpenGL.GLES3 import glDrawElementsBaseVertex` (or `glEnablei`,
+  `glTexBuffer`, `glDebugMessageCallback`, `GL_GEOMETRY_SHADER`) raised
+  `ImportError`. `OpenGL.GLES3` now exports all of ES 3.2, and
+  `OpenGL.GLES2.ES.VERSION_3_2` keeps its path. A test reads the Khronos
+  registry and requires every name that ES 3.0, 3.1 and 3.2 declare to be in the
+  namespace.
 - With the C dispatch layer, `glColorPointerf(array)` and every other typed
   client-array setter in `OpenGL.GL.pointers` converted its array with the
   converter of the first setter built from the same entry point. That was

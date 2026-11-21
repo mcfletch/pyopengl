@@ -9,6 +9,7 @@ _define(globals(), 'OpenGL.raw.GLES3._types')
 from OpenGL.GLES2.VERSION.GLES2_2_0 import *
 from OpenGL.GLES3.VERSION.GLES3_3_0 import *
 from OpenGL.GLES3.VERSION.GLES3_3_1 import *
+from OpenGL.GLES2.ES.VERSION_3_2 import *
 
 glGetString.restype = _ctypes.c_char_p  # string return, cf. GL/glget.py
 glGetStringi.restype = _ctypes.c_char_p
