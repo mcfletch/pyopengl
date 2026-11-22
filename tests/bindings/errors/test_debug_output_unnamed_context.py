@@ -49,7 +49,7 @@ def ctypes_armed(monkeypatch):
     # the arming, so record the offer rather than making it.
     offers = []
     monkeypatch.setattr(dispatch, 'offer_debug_output',
-                        lambda: offers.append(dispatch._context_key()))
+                        lambda api='GL': offers.append(dispatch._context_key()))
     monkeypatch.setattr(dispatch, '_end_suspended_block', lambda: None)
     return stops, offers
 
@@ -101,7 +101,7 @@ class TestTheCompiledLayerKeepsItsOwn:
                             lambda: stops.append(0))
         monkeypatch.setattr(dispatch, '_end_suspended_block', lambda: None)
         monkeypatch.setattr(dispatch, '_context_key', lambda: 0x1234)
-        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda: None)
+        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda api='GL': None)
         dispatch.forget_context(0x5678)
         assert stops == []
         assert 0 in dispatch._installed_callbacks

@@ -92,7 +92,7 @@ class TestTheDispatchLayerTakesAHandleInAnyOfThoseShapes:
         """Leave the debug-output offer out of it, and put back what was
         current: these cases name contexts that do not exist."""
         was = dispatch._context_key()
-        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda: None)
+        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda api='GL': None)
         yield
         dispatch.make_current(was)
 

@@ -42,7 +42,8 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
 
 ## Error checking: `GL_KHR_debug`, and one query per API
 
-- Where the context offers `GL_KHR_debug`, PyOpenGL uses it for error checking.
+- Where the context offers `GL_KHR_debug`, desktop GL or OpenGL ES, PyOpenGL
+  uses it for error checking.
   A check costs 0.8 ns, compared with 11 ns for a `glGetError` round trip, and
   the `GLError` carries the driver's own `description` of the error. It is on
   by default and can be turned off per process or per context.
@@ -121,10 +122,16 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   `tests/gles/test_no_desktop_gl.py` refuses those imports in a child process.
 - With the C dispatch layer, the first entry point an ES program resolved
   offered the context `GL_KHR_debug` error checking through `OpenGL.GL`, which
-  imported the desktop tables and, on Linux, loaded `libGL`. The offer is made
-  at a desktop GL entry point, and `dispatch.make_current(handle, api='GL')`
-  makes it for a desktop context only: pass `api='GLES2'` or `'GLES3'` for an
-  ES context, which checks errors with `glGetError`.
+  imported the desktop tables and, on Linux, loaded `libGL`. The offer now goes
+  through the entry points of the context's API. An ES 3.2 context uses the
+  core `glDebugMessageCallback` family, an earlier ES context that lists
+  `GL_KHR_debug` uses the `KHR`-suffixed ones, and a context with neither
+  checks errors with `glGetError`. `dispatch.make_current(handle, api='GLES2')`
+  or `'GLES3'` names an ES context; one that was not named is recorded as ES
+  at its first ES entry point. Under ctypes the `OpenGL.raw.GLES2` and
+  `GLES3` error checkers run the offer at their first check.
+  `dispatch.error_checking_mode()` reports `'debug-output'` for such a context.
+  `tests/gles/test_es_debug_output.py` runs it with desktop imports refused.
 - With the C dispatch layer, an image upload or read through an ES entry point
   (`glTexImage2D`, `glTexImage3D`, `glReadPixels`) sent the desktop pixel-store
   state first: `GL_PACK_SWAP_BYTES`, `GL_PACK_LSB_FIRST` and the packing of the

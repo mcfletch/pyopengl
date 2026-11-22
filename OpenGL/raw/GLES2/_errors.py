@@ -7,6 +7,10 @@ from OpenGL.error import _ErrorChecker
 _get_error = getattr( _p.GLES2, 'glGetError', None )
 if _get_error and _ErrorChecker:
     _error_checker = _ErrorChecker( _p, _get_error )
+    # OpenGL ES 2 and 3 contexts are offered GL_KHR_debug through the ES entry
+    # points, at this checker's first check.
+    from OpenGL import dispatch as _dispatch
+    _dispatch.offer_on_first_check( _error_checker, 'GLES2' )
 else:
     _error_checker = None
 

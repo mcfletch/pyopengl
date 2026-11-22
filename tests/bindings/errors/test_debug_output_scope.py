@@ -230,7 +230,7 @@ class TestTheFlagIsOnlyReadWhereSomethingSetsIt:
                             lambda: pointed.append(True))
         monkeypatch.setattr(dispatch, '_stop_reading_debug_output',
                             lambda: pointed.append(False))
-        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda: None)
+        monkeypatch.setattr(dispatch, 'offer_debug_output', lambda api='GL': None)
         return pointed
 
     def test_making_an_unarmed_context_current_goes_back_to_the_round_trip(

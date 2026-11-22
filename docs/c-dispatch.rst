@@ -110,7 +110,7 @@ By default, PyOpenGL re-reads the current context whenever an entry point needs 
 A program that switches between contexts of different capability, such as a discrete-GPU context and a software one, has two exact options:
 
 -  ``PYOPENGL_CONTEXT_TRACKING=verify`` queries the driver on every call. The program needs no change. The cost is the 97 ns: about 177 ns per call instead of 58, compared with 383 for ctypes.
--  Call ``OpenGL.dispatch.make_current(handle)`` after each switch, with the handle that ``OpenGL.platform.PLATFORM.GetCurrentContext()`` returns. This is exact and costs nothing, and the program must make the call itself. ``make_current(handle, api='GLES3')`` names an OpenGL ES context, which is not offered ``GL_KHR_debug`` error checking.
+-  Call ``OpenGL.dispatch.make_current(handle)`` after each switch, with the handle that ``OpenGL.platform.PLATFORM.GetCurrentContext()`` returns. This is exact and costs nothing, and the program must make the call itself. ``make_current(handle, api='GLES3')`` names an OpenGL ES context, so that its ``GL_KHR_debug`` error checking and its version and extension queries go through the ES library.
 
 The handle takes whatever form names a context on the platform: an ``int`` from WGL or CGL, a ``c_void_p``, or a ctypes pointer such as GLX's ``GLXContext``. A toolkit can pass the object its own API returned. ``None`` or a null pointer means no context.
 
@@ -219,7 +219,7 @@ Each API states this once, in ``OpenGL/raw/<api>/_errors.py``, and both implemen
 Checking through GL_KHR_debug
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The driver round trip is the cost of error checking. When the context offers ``GL_KHR_debug``, the driver reports errors through a callback during the call. The check afterwards reads the flag that the callback set. PyOpenGL enables this on every desktop GL context that offers the extension, under either implementation, without the program asking. An OpenGL ES context is checked with ``glGetError``:
+The driver round trip is the cost of error checking. When the context offers ``GL_KHR_debug``, the driver reports errors through a callback during the call. The check afterwards reads the flag that the callback set. PyOpenGL enables this on every desktop GL and OpenGL ES context that offers it, under either implementation, without the program asking. An ES context uses the core entry points from ES 3.2 and the ``KHR``-suffixed ones where an earlier version lists ``GL_KHR_debug``; the offer calls ES entry points only. An ES context with neither is checked with ``glGetError``:
 
 ::
 

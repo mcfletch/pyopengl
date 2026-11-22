@@ -55,7 +55,7 @@ An ES entry point is told apart from a desktop one by its API:
 -  With the C dispatch layer, an image transfer through an ES entry point sets no pixel-store state. ES has no byte-order state, and its image wrappers set the alignment themselves.
 -  A ``glGet`` whose output length is another query's answer (``GL_COMPRESSED_TEXTURE_FORMATS``) sizes its array with ``glGetIntegerv`` of the same ES namespace.
 -  ``OpenGL.extensions.hasGLExtension`` and the ``glInit...`` functions of the ES extension modules read the version and the extension list through the ES library when ``make_current`` named the context as ES.
--  ``GL_KHR_debug`` error checking is offered to desktop GL contexts. An ES context is checked with ``glGetError``. A program that tells PyOpenGL when it switches context passes the API with it, ``dispatch.make_current(handle, api='GLES3')``; ``api`` is ``'GL'`` unless the program says otherwise.
+-  ``GL_KHR_debug`` error checking is offered to ES 2 and ES 3 contexts through the ES entry points: the core ones on ES 3.2, the ``KHR``-suffixed ones on an earlier version that lists the extension. A context with neither is checked with ``glGetError``. A program that tells PyOpenGL when it switches context passes the API with it, ``dispatch.make_current(handle, api='GLES3')``; ``api`` is ``'GL'`` unless the program says otherwise, and a context that was not named is recorded as ES at its first ES entry point.
 
 ``tests/gles/test_no_desktop_gl.py`` runs each of these in a process that refuses every import of the desktop modules.
 

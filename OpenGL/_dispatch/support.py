@@ -76,13 +76,10 @@ def resolve(name, extension, alternates, api_index):
 
     api = _API_NAMES[api_index]
     # The first resolution is the first point at which a context exists.  It
-    # installs the current-context getter.  The offer of debug-output error
-    # checking is made at a desktop GL resolution only: it calls desktop GL
-    # entry points, which an OpenGL ES program does not have, and the ES
-    # error checker reads glGetError.
+    # installs the current-context getter and offers the context debug-output
+    # error checking, through the entry points of the API being resolved.
     _dispatch.install_context_getter()
-    if api == 'GL':
-        _dispatch_api.offer_debug_output()
+    _dispatch_api.offer_debug_output(api)
     platform_ = platform.PLATFORM
     is_core = (not extension) or 'VERSION' in extension.split('_')
     if not is_core and not _extension_gate_passes(platform_, extension, alternates):

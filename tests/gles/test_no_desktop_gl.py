@@ -136,10 +136,13 @@ REPORT = textwrap.dedent('''
 ''')
 
 
-def es_run(implementation, block):
-    """What ``block`` found in a child with an ES context, or a skip where there is none."""
+def es_run(implementation, block, before=''):
+    """What ``block`` found in a child with an ES context, or a skip where there is none.
+
+    ``before`` runs ahead of the context, for what the context's first calls read.
+    """
     source = (
-        GUARD + CHILD_PREAMBLE
+        GUARD + CHILD_PREAMBLE + before + '\n'
         + "context = context_or_exit(api='gles', gl_version=(3, 0))\n"
         + block + REPORT
     )

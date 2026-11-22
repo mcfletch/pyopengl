@@ -369,12 +369,13 @@ code that means success and the exception to raise.  The ctypes bindings call
 the checker after each call.  ``OpenGL._dispatch.register_error_source`` hands
 the same three values to the C dispatch layer, which makes the check itself.
 
-The GL checker starts on ``glGetError``.  On the first check in each context,
+The GL, GLES2 and GLES3 checkers start on ``glGetError``.  On the first check in each context,
 ``OpenGL.dispatch`` offers debug output: where the context offers
 ``GL_KHR_debug`` and has no callback of its own, it installs a debug callback
 and calls the checker's ``setErrorReader`` with a function that reads the flag
-the callback sets.  ``setErrorReader()`` with no argument goes
-back to ``glGetError``.  :doc:`using` lists when a context stays on
+the callback sets.  Each checker gets a reader bound to its own ``glGetError``,
+and an ES context reaches ``GL_KHR_debug`` through ``OpenGL.GLES2``.
+``setErrorReader()`` with no argument goes back to ``glGetError``.  :doc:`using` lists when a context stays on
 ``glGetError``.
 
 ``glBegin`` calls the checker's ``onBegin`` and ``glEnd`` its ``onEnd``.

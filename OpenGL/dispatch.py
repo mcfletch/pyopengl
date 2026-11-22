@@ -39,7 +39,9 @@ import ctypes
 import os
 import sys
 import threading
-from typing import NamedTuple, Optional
+from typing import Callable, NamedTuple, Optional
+
+from OpenGL._bytes import as_8_bit
 
 __all__ = [
     'Status',
@@ -237,9 +239,10 @@ def make_current(handle, api='GL'):
 
     ``api`` names the API the context belongs to: ``'GL'`` for desktop OpenGL,
     ``'GLES2'`` or ``'GLES3'`` for OpenGL ES.  The context is offered
-    ``GL_KHR_debug`` error checking when it is a desktop one, because the offer
-    calls desktop entry points, which an OpenGL ES program does not have.  An
-    ES context checks errors with ``glGetError``.
+    ``GL_KHR_debug`` error checking through that API's own entry points, so an
+    OpenGL ES program calls no desktop function.  An ES context uses the core
+    entry points from ES 3.2, the ``KHR`` ones where an earlier version lists
+    ``GL_KHR_debug``, and ``glGetError`` where it has neither.
     """
     global _ctypes_current_context
 
@@ -257,8 +260,7 @@ def make_current(handle, api='GL'):
     _follow_debug_output()
     if address:
         _context_apis[address] = api
-    if api == 'GL':
-        offer_debug_output()
+    offer_debug_output(api)
 
 
 #: The API each context was made current as, by address: what ``make_current``
@@ -520,6 +522,17 @@ _DEBUG_SEVERITY_NOTIFICATION = 0x826B
 _DEBUG_CALLBACK_FUNCTION = 0x8244
 _DONT_CARE = 0x1100
 
+#: The APIs whose contexts are offered ``GL_KHR_debug`` error checking.  OpenGL
+#: ES 1 has the extension through its own tables and is not offered it.
+_DEBUG_APIS = ('GL', 'GLES2', 'GLES3')
+
+#: The first OpenGL ES version with ``GL_KHR_debug`` in the core API.
+_ES_CORE_DEBUG_VERSION = (3, 2)
+
+#: Which entry points an ES context's debug output is reached through, as
+#: :func:`_es_debug_variant` names them.
+ES_CORE, ES_KHR = 'core', 'KHR'
+
 #: The error checking modes, as :func:`error_checking_mode` names them.
 DEBUG_OUTPUT, GET_ERROR, NOT_CHECKED = 'debug-output', 'get-error', 'off'
 
@@ -555,17 +568,47 @@ def _ctypes_checking_mode():
     checker = _ctypes_error_checker()
     if checker is None or not checker:
         return NOT_CHECKED
-    return DEBUG_OUTPUT if getattr(checker, 'readsDebugOutput', False) else GET_ERROR
+    # The flag, not the checker's reader: an API's checker that has not made
+    # its first check still holds the reader that runs the offer.
+    return DEBUG_OUTPUT if _reading_debug_output else GET_ERROR
+
+
+#: The modules holding each API's ctypes error checker.
+_CHECKER_MODULES = {
+    'GL': 'OpenGL.raw.GL._errors',
+    'GLES2': 'OpenGL.raw.GLES2._errors',
+    'GLES3': 'OpenGL.raw.GLES3._errors',
+}
+
+
+def _loaded_checker(api):
+    """Return ``api``'s error checker if its module is loaded, else None.
+
+    Read from ``sys.modules`` instead of imported.  A process that has never
+    imported an API has no checker for it, and importing one would load that
+    API's driver library.
+    """
+    module = sys.modules.get(_CHECKER_MODULES[api])
+    return getattr(module, '_error_checker', None) if module else None
 
 
 def _ctypes_error_checker():
-    """Return the desktop GL error checker, or None if none has been built.
+    """Return the error checker of the current context's API, or None.
 
-    Read from ``sys.modules`` instead of imported.  A process that has never
-    imported desktop GL has no checker, and importing one would load a driver.
+    A desktop context is checked by the GL checker.  An ES context is checked
+    by the checker of the API ``make_current`` named for it, or by the other ES
+    checker when that one has not been built.
     """
-    module = sys.modules.get('OpenGL.raw.GL._errors')
-    return getattr(module, '_error_checker', None) if module else None
+    api = context_api()
+    if api == 'GL':
+        return _loaded_checker('GL')
+    return _loaded_checker(api) or _loaded_checker('GLES2') or _loaded_checker('GLES3')
+
+
+def _ctypes_error_checkers():
+    """Return every error checker built so far for an API offered debug output."""
+    found = (_loaded_checker(api) for api in _CHECKER_MODULES)
+    return [checker for checker in found if checker is not None]
 
 
 def _has_current_context():
@@ -619,13 +662,24 @@ def _debug_output_wanted():
     return bool(_configflags.ERROR_CHECKING and _configflags.ERROR_DEBUG_OUTPUT)
 
 
-def offer_debug_output():
+def _known_context_api(address):
+    """Return the API ``make_current`` named for the context at ``address``, or None."""
+    return _context_apis.get(address) if address else None
+
+
+def offer_debug_output(api='GL'):
     """Switch the current context to debug-output error checking, once.
 
     Called from entry-point resolution, the first point at which a context
     exists.  Later calls for the same context do nothing.  The context is
     recorded as offered whether or not it accepted, so a context without
     ``GL_KHR_debug`` is only tried once.
+
+    ``api`` is the API of the entry point being resolved.  It decides which
+    entry points make the offer for a context that :func:`make_current` has not
+    named, and the context is recorded as that API from then on.  A context
+    that was named keeps the API it was named with.  OpenGL ES 1 contexts are
+    not offered debug output.
 
     This must not run inside a ``glBegin`` block.  No GL query is legal there,
     ``glEnable`` included, and immediate-mode entry points are first resolved
@@ -639,6 +693,10 @@ def offer_debug_output():
         return
     if error.inside_begin_block():
         return
+    address = _current_context()
+    api = _known_context_api(address) or api
+    if api not in _DEBUG_APIS:
+        return
     handle = _context_key()
     if handle in _offered:
         return
@@ -650,6 +708,10 @@ def offer_debug_output():
         # handle does not prove a context exists: it is the value make_current
         # last received, and that context may have been destroyed.
         return
+    if api != 'GL' and address:
+        # The querier that reads the version and the extension list asks the
+        # tables of the context's API, and a desktop one would load libGL.
+        _context_apis.setdefault(address, api)
     _offering = True
     try:
         _offered.add(handle)
@@ -666,6 +728,9 @@ _installed_callbacks = {}
 
 def debug_output_available():
     """Return whether the current context can report errors via GL_KHR_debug."""
+    if context_api() != 'GL':
+        calls = _es_debug_calls()
+        return calls is not None and bool(calls.callback)
     layer = _layer()
     if layer is None:
         from OpenGL.GL import glDebugMessageCallback
@@ -675,6 +740,94 @@ def debug_output_available():
 
     proc = entry_points.get(('GL', 'glDebugMessageCallback'))
     return bool(proc) if proc is not None else False
+
+
+class _DebugCalls(NamedTuple):
+    """The entry points one API reaches ``GL_KHR_debug`` through."""
+
+    enable: Callable
+    disable: Callable
+    callback: Callable
+    control: Callable
+    get_pointer: Callable
+
+
+def _desktop_debug_calls():
+    """Return the desktop GL entry points for debug output."""
+    from OpenGL.GL import (
+        glDebugMessageCallback,
+        glDebugMessageControl,
+        glDisable,
+        glEnable,
+        glGetPointerv,
+    )
+
+    return _DebugCalls(
+        glEnable, glDisable, glDebugMessageCallback, glDebugMessageControl,
+        lambda name: glGetPointerv(name),
+    )
+
+
+def _es_debug_variant(version, extensions):
+    """Return how an OpenGL ES context reaches debug output: ``ES_CORE``, ``ES_KHR`` or None.
+
+    ``version`` is the context's ``[major, minor]`` list, False when it is not
+    known.  ``extensions`` is its extension names, as ``str`` or ``bytes``.
+    ES 3.2 has the entry points in the core API.  An earlier version has them
+    with a ``KHR`` suffix where it lists ``GL_KHR_debug``.  A context with
+    neither has no debug output.
+    """
+    if version and tuple(version[:2]) >= _ES_CORE_DEBUG_VERSION:
+        return ES_CORE
+    if any(as_8_bit(name) == as_8_bit('GL_KHR_debug') for name in extensions or ()):
+        return ES_KHR
+    return None
+
+
+def _es_debug_calls():
+    """Return the ES entry points for the current context's debug output, or None."""
+    from OpenGL import extensions
+
+    variant = _es_debug_variant(
+        extensions.GLQuerier.getVersion(), extensions.GLQuerier.getExtensions()
+    )
+    if variant is None:
+        return None
+    from OpenGL.GLES2 import glDisable, glEnable
+
+    if variant == ES_CORE:
+        from OpenGL.GLES2.ES.VERSION_3_2 import (
+            glDebugMessageCallback,
+            glDebugMessageControl,
+            glGetPointerv,
+        )
+
+        return _DebugCalls(
+            glEnable, glDisable, glDebugMessageCallback, glDebugMessageControl,
+            lambda name: glGetPointerv(name),
+        )
+    from OpenGL.GLES2.KHR.debug import (
+        glDebugMessageCallbackKHR,
+        glDebugMessageControlKHR,
+        glGetPointervKHR,
+    )
+
+    def get_pointer(name):
+        pointer = (ctypes.c_void_p * 1)()
+        glGetPointervKHR(name, pointer)
+        return pointer
+
+    return _DebugCalls(
+        glEnable, glDisable, glDebugMessageCallbackKHR, glDebugMessageControlKHR,
+        get_pointer,
+    )
+
+
+def _debug_calls():
+    """Return the entry points of the current context's API, or None if it has none."""
+    if context_api() == 'GL':
+        return _desktop_debug_calls()
+    return _es_debug_calls()
 
 
 def use_debug_output(enable=True):
@@ -698,14 +851,13 @@ def use_debug_output(enable=True):
     Returns True when the change took effect.  Turning it on needs a context
     that supports ``GL_KHR_debug`` and has no other callback installed.
     Otherwise checking stays on ``glGetError``.
-    """
-    from OpenGL.GL import (
-        glDebugMessageCallback,
-        glDebugMessageControl,
-        glDisable,
-        glEnable,
-    )
 
+    The entry points are those of the current context's API, which
+    :func:`make_current` names.  An OpenGL ES context reaches ``GL_KHR_debug``
+    through ``OpenGL.GLES2``, so a program that uses only ES loads no desktop
+    library.
+    """
+    calls = _debug_calls()
     key = _context_key()
     # On or off, the program has now chosen for this context.  The automatic
     # offer applies only to contexts with no explicit choice, and must not
@@ -713,32 +865,32 @@ def use_debug_output(enable=True):
     # until the next entry point is resolved.
     _offered.add(key)
     if not enable:
-        if _release_debug_callback(key):
-            glDisable(_DEBUG_OUTPUT_SYNCHRONOUS)
-            glDisable(_DEBUG_OUTPUT)
+        if _release_debug_callback(key) and calls is not None:
+            calls.disable(_DEBUG_OUTPUT_SYNCHRONOUS)
+            calls.disable(_DEBUG_OUTPUT)
             # A null GLDEBUGPROC instead of None.  The ctypes binding is
             # declared to take one and refuses anything else, and the C
             # implementation passes the driver a null pointer for None.
-            glDebugMessageCallback(_debug_callback_type()(), None)
+            calls.callback(_debug_callback_type()(), None)
         return True
-    if not debug_output_available():
+    if calls is None or not debug_output_available():
         return False
 
     callback = _our_callback()
-    if _foreign_callback_installed(key, _callback_address(callback)):
+    if _foreign_callback_installed(calls, key, _callback_address(callback)):
         # The application uses GL_KHR_debug itself.  Installing our callback
         # would remove its debug output, and its next glDebugMessageCallback
         # would remove our error checking, with neither side detecting the
         # change.  So the context keeps glGetError.
         return False
-    glEnable(_DEBUG_OUTPUT)
+    calls.enable(_DEBUG_OUTPUT)
     # Synchronous, because the callback has to run during the call it belongs
     # to for the error to be attributed to the right entry point.
-    glEnable(_DEBUG_OUTPUT_SYNCHRONOUS)
-    glDebugMessageCallback(callback, None)
+    calls.enable(_DEBUG_OUTPUT_SYNCHRONOUS)
+    calls.callback(callback, None)
     # The callback handles only errors.  Disabling notifications saves the
     # driver formatting them.
-    glDebugMessageControl(
+    calls.control(
         _DONT_CARE, _DONT_CARE, _DEBUG_SEVERITY_NOTIFICATION, 0, None, False
     )
     # Holds the reference the driver calls through, for as long as that
@@ -865,13 +1017,14 @@ AUDIT_INTERVAL = 64
 _audit_countdown = AUDIT_INTERVAL
 
 
-def _read_debug_error():
-    """Return the error code for the call just made, using the callback flag.
+def _debug_error_reader(checker):
+    """Return the function that reads ``checker``'s API's errors from the callback flag.
 
     Installed as the ctypes error checker's error reader while debug output
     is in use.  ``glGetError`` is called when the callback has set the flag,
     where an exception is about to be raised, and once every
-    :data:`AUDIT_INTERVAL` calls.
+    :data:`AUDIT_INTERVAL` calls.  Each API has its own checker and its own
+    ``glGetError``, so each gets a reader.
 
     The periodic audit catches a context that no longer sets the flag.  An
     unset flag looks the same as a context with no errors.  A program can
@@ -880,22 +1033,23 @@ def _read_debug_error():
     every :data:`AUDIT_INTERVAL` calls.  If that check finds an error, the
     context goes back to a ``glGetError`` per call.
     """
-    global _audit_countdown
 
-    checker = _ctypes_error_checker()
-    if checker is None:  # pragma: no cover - no desktop GL in this process
-        return 0
-    if getattr(_ctypes_pending, 'pending', False):
-        _ctypes_pending.pending = False
-        return int(checker.baseGetErrors())
-    _audit_countdown -= 1
-    if _audit_countdown > 0:
-        return 0
-    _audit_countdown = AUDIT_INTERVAL
-    code = int(checker.baseGetErrors())
-    if code:
-        _stop_reading_debug_output()
-    return code
+    def read_debug_error():
+        global _audit_countdown
+
+        if getattr(_ctypes_pending, 'pending', False):
+            _ctypes_pending.pending = False
+            return int(checker.baseGetErrors())
+        _audit_countdown -= 1
+        if _audit_countdown > 0:
+            return 0
+        _audit_countdown = AUDIT_INTERVAL
+        code = int(checker.baseGetErrors())
+        if code:
+            _stop_reading_debug_output()
+        return code
+
+    return read_debug_error
 
 
 def _start_reading_debug_output():
@@ -907,12 +1061,11 @@ def _start_reading_debug_output():
     if layer is not None:
         layer.set_error_mode(1)
         return
-    checker = _ctypes_error_checker()
-    if checker is not None:
-        checker.setErrorReader(_read_debug_error)
+    for checker in _ctypes_error_checkers():
+        checker.setErrorReader(_debug_error_reader(checker))
 
 
-def offer_on_first_check(checker):
+def offer_on_first_check(checker, api='GL'):
     """Make the ctypes error checker run the offer on its first check.
 
     The ctypes implementation has no resolution hook for the offer, and at
@@ -927,7 +1080,10 @@ def offer_on_first_check(checker):
 
     def bootstrap():
         checker.setErrorReader(None)
-        offer_debug_output()
+        offer_debug_output(api)
+        if _reading_debug_output:
+            # An API built after its context was armed reads the flag too.
+            checker.setErrorReader(_debug_error_reader(checker))
         return checker._getErrors()
 
     checker.setErrorReader(bootstrap)
@@ -942,8 +1098,7 @@ def _stop_reading_debug_output():
     if layer is not None:
         layer.set_error_mode(0)
         return
-    checker = _ctypes_error_checker()
-    if checker is not None:
+    for checker in _ctypes_error_checkers():
         checker.setErrorReader(None)
 
 
@@ -972,7 +1127,7 @@ def _debug_callback_type():
     return GLDEBUGPROC
 
 
-def _foreign_callback_installed(key, ours):
+def _foreign_callback_installed(calls, key, ours):
     """Return whether this context already has another debug callback.
 
     Checked before installing, because ``glDebugMessageCallback`` holds one
@@ -981,10 +1136,8 @@ def _foreign_callback_installed(key, ours):
     itself.  Replacing it would silence the program's diagnostics, and the
     program's next call would silence our error checking.
     """
-    from OpenGL.GL import glGetPointerv
-
     try:
-        address = _as_address(glGetPointerv(_DEBUG_CALLBACK_FUNCTION))
+        address = _as_address(calls.get_pointer(_DEBUG_CALLBACK_FUNCTION))
     except Exception:  # noqa: BLE001 a context that will not answer fails in its own way  # pragma: no cover
         # Without an answer there is no reason to decline.  Declining on
         # every failure would mean no context ever got debug-output checking.
