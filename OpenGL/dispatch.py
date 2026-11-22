@@ -221,7 +221,7 @@ def _end_suspended_block():
     error.end_abandoned_block()
 
 
-def make_current(handle):
+def make_current(handle, api='GL'):
     """Dispatch this thread through the table for ``handle``.
 
     Call this wherever the application makes a context current, so that each
@@ -234,6 +234,12 @@ def make_current(handle):
     through the named context's table from then on.  The ctypes implementation
     has no per-context tables, but uses this call to check errors in the new
     context.
+
+    ``api`` names the API the context belongs to: ``'GL'`` for desktop OpenGL,
+    ``'GLES2'`` or ``'GLES3'`` for OpenGL ES.  The context is offered
+    ``GL_KHR_debug`` error checking when it is a desktop one, because the offer
+    calls desktop entry points, which an OpenGL ES program does not have.  An
+    ES context checks errors with ``glGetError``.
     """
     global _ctypes_current_context
 
@@ -249,7 +255,31 @@ def make_current(handle):
     # reading the flag itself; this call handles a context that arrives
     # unarmed.
     _follow_debug_output()
-    offer_debug_output()
+    if address:
+        _context_apis[address] = api
+    if api == 'GL':
+        offer_debug_output()
+
+
+#: The API each context was made current as, by address: what ``make_current``
+#: was told.  A context it has not been told about is a desktop GL one.
+_context_apis = {}
+
+
+def context_api(handle=None):
+    """Return the API ``make_current`` named for a context: ``'GL'``, ``'GLES2'`` or ``'GLES3'``.
+
+    ``handle`` defaults to the current context.  A context PyOpenGL has not
+    been told about is ``'GL'``, and so is the answer with no context.
+    """
+    if handle is None:
+        from OpenGL import platform
+
+        try:
+            handle = platform.PLATFORM.GetCurrentContext()
+        except Exception:  # noqa: BLE001 each platform plugin fails in its own way where it cannot say
+            return 'GL'
+    return _context_apis.get(_as_address(handle), 'GL')
 
 
 def forget_context(handle):
@@ -279,6 +309,7 @@ def forget_context(handle):
         # since this context was destroyed, so the record still names it.
         use_debug_output(False)
     _offered.discard(handle)
+    _context_apis.pop(handle, None)
     _installed_callbacks.pop(handle, None)
     with _identities_lock:
         # Keyed by address, which is what `context_identity` files it under.

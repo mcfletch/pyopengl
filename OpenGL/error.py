@@ -114,14 +114,29 @@ class GLError( Error ):
                 self.format_baseOperation( 'baseOperation', self.baseOperation ) or '',
             ] if x])
         )
+    #: The seven error codes ``glGetError`` answers, named as GLU names them.
+    #: They are read here so that a program with no GLU library (an OpenGL ES
+    #: program) still reads what an error is.
+    ERROR_NAMES = {
+        0x500: b'invalid enumerant',
+        0x501: b'invalid value',
+        0x502: b'invalid operation',
+        0x503: b'stack overflow',
+        0x504: b'stack underflow',
+        0x505: b'out of memory',
+        0x506: b'invalid framebuffer operation',
+    }
     def format_description( self, property, value ):
-        """Format description using GLU's gluErrorString"""
+        """Format description from the error code: the table above, then GLU's gluErrorString"""
         if value is None and self.err is not None:
-            try:
-                from OpenGL.GLU import gluErrorString
-                self.description = value = gluErrorString( self.err )
-            except Exception as err:  # noqa: BLE001 formats an error already being raised, and must not replace it
-                return None
+            value = self.ERROR_NAMES.get( self.err )
+            if value is None:
+                try:
+                    from OpenGL.GLU import gluErrorString
+                    value = gluErrorString( self.err )
+                except Exception as err:  # noqa: BLE001 formats an error already being raised, and must not replace it
+                    return None
+            self.description = value
         if value is None:
             return None
         return '%s = %s'%(

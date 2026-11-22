@@ -45,6 +45,20 @@ This platform's ``GL`` library is therefore ``None``, which is how PyOpenGL mark
 
 ES 1, ES 2 and ES 3 come from one library. ``libGLESv2.dll`` contains ``glCreateShader`` and ``glDrawArraysInstanced``, and also ``glAlphaFunc`` and ``glMatrixMode``, because ANGLE's ES 1 emulation is in the same file. ``GLES1``, ``GLES2`` and ``GLES3`` all load from it.
 
+A program that uses only OpenGL ES
+----------------------------------
+
+A program that imports ``OpenGL.GLES2``, ``OpenGL.GLES3`` and ``OpenGL.EGL`` and nothing from ``OpenGL.GL``, ``OpenGL.GLU`` or ``OpenGL.GLUT`` imports no desktop function or constant table and maps no desktop library, so it needs no desktop GL at all. The array and image support the ES namespaces share takes its constants from ``OpenGL.arrays`` and imports the desktop entry points only where a desktop call uses them.
+
+An ES entry point is told apart from a desktop one by its API:
+
+-  With the C dispatch layer, an image transfer through an ES entry point sets no pixel-store state. ES has no byte-order state, and its image wrappers set the alignment themselves.
+-  A ``glGet`` whose output length is another query's answer (``GL_COMPRESSED_TEXTURE_FORMATS``) sizes its array with ``glGetIntegerv`` of the same ES namespace.
+-  ``OpenGL.extensions.hasGLExtension`` and the ``glInit...`` functions of the ES extension modules read the version and the extension list through the ES library when ``make_current`` named the context as ES.
+-  ``GL_KHR_debug`` error checking is offered to desktop GL contexts. An ES context is checked with ``glGetError``. A program that tells PyOpenGL when it switches context passes the API with it, ``dispatch.make_current(handle, api='GLES3')``; ``api`` is ``'GL'`` unless the program says otherwise.
+
+``tests/gles/test_no_desktop_gl.py`` runs each of these in a process that refuses every import of the desktop modules.
+
 Where the DLLs come from
 ------------------------
 

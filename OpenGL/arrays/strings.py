@@ -1,7 +1,7 @@
 """String-array-handling code for PyOpenGL"""
 
 from OpenGL.raw.GL import _types
-from OpenGL.raw.GL.VERSION import GL_1_1
+from OpenGL.arrays import _arrayconstants
 from OpenGL.arrays import formathandler
 import ctypes
 from OpenGL import _bytes
@@ -99,12 +99,12 @@ class UnicodeHandler(StringHandler):
 
 
 BYTE_SIZES = {
-    GL_1_1.GL_DOUBLE: ctypes.sizeof(_types.GLdouble),
-    GL_1_1.GL_FLOAT: ctypes.sizeof(_types.GLfloat),
-    GL_1_1.GL_INT: ctypes.sizeof(_types.GLint),
-    GL_1_1.GL_SHORT: ctypes.sizeof(_types.GLshort),
-    GL_1_1.GL_UNSIGNED_BYTE: ctypes.sizeof(_types.GLubyte),
-    GL_1_1.GL_UNSIGNED_SHORT: ctypes.sizeof(_types.GLshort),
-    GL_1_1.GL_BYTE: ctypes.sizeof(_types.GLbyte),
-    GL_1_1.GL_UNSIGNED_INT: ctypes.sizeof(_types.GLuint),
+    _arrayconstants.GL_DOUBLE: ctypes.sizeof(_types.GLdouble),
+    _arrayconstants.GL_FLOAT: ctypes.sizeof(_types.GLfloat),
+    _arrayconstants.GL_INT: ctypes.sizeof(_types.GLint),
+    _arrayconstants.GL_SHORT: ctypes.sizeof(_types.GLshort),
+    _arrayconstants.GL_UNSIGNED_BYTE: ctypes.sizeof(_types.GLubyte),
+    _arrayconstants.GL_UNSIGNED_SHORT: ctypes.sizeof(_types.GLshort),
+    _arrayconstants.GL_BYTE: ctypes.sizeof(_types.GLbyte),
+    _arrayconstants.GL_UNSIGNED_INT: ctypes.sizeof(_types.GLuint),
 }

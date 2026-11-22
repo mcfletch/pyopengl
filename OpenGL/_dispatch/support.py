@@ -74,12 +74,15 @@ def resolve(name, extension, alternates, api_index):
     """
     from OpenGL import _dispatch, dispatch as _dispatch_api
 
-    # The first resolution is the first point at which a context exists.  It
-    # installs the current-context getter and offers the context debug-output
-    # error checking.
-    _dispatch.install_context_getter()
-    _dispatch_api.offer_debug_output()
     api = _API_NAMES[api_index]
+    # The first resolution is the first point at which a context exists.  It
+    # installs the current-context getter.  The offer of debug-output error
+    # checking is made at a desktop GL resolution only: it calls desktop GL
+    # entry points, which an OpenGL ES program does not have, and the ES
+    # error checker reads glGetError.
+    _dispatch.install_context_getter()
+    if api == 'GL':
+        _dispatch_api.offer_debug_output()
     platform_ = platform.PLATFORM
     is_core = (not extension) or 'VERSION' in extension.split('_')
     if not is_core and not _extension_gate_passes(platform_, extension, alternates):
@@ -470,17 +473,18 @@ def restype_matches(kind, value):
     return value in _RESTYPE_EQUIVALENTS.get(kind, ())
 
 
-def lookup_int(pname):
+def lookup_int(pname, api='GL'):
     """Return the element count for an output whose size is a GL query.
 
     ``_glgets`` records a few pnames, such as GL_COMPRESSED_TEXTURE_FORMATS
     and the pixel-map sizes, whose output length is the result of
-    ``glGetIntegerv`` on another pname.
+    ``glGetIntegerv`` on another pname.  The query goes to ``api``'s own
+    ``glGetIntegerv``, so an OpenGL ES program never imports ``OpenGL.GL``.
     """
-    from OpenGL.GL import glGetIntegerv
+    from OpenGL.raw.GL._lookupint import getter_for
 
     output = ctypes.c_int()
-    glGetIntegerv(pname, output)
+    getter_for(api)(pname, output)
     return int(output.value)
 
 
@@ -634,7 +638,23 @@ def _image_dims(rank, d0, d1, d2):
     return (d0, d1, d2)[:rank]
 
 
-def image_input(name, format, type, rank, d0, d1, d2, value):
+#: The APIs whose image transfers are set up by ``OpenGL.images``: the pixel-store
+#: state it sends (byte order, the ranks' packing) is desktop OpenGL's.  An
+#: OpenGL ES entry point sends none of it, since ES has no byte-order state and
+#: its image wrappers set the alignment themselves.
+_IMAGE_SETUP_APIS = ('GL',)
+
+
+def _set_transfer_mode(api, rank):
+    """Send the pixel-store state for an image of ``rank`` + 1 dimensions, to the APIs that have it."""
+    if api in _IMAGE_SETUP_APIS:
+        from OpenGL import images
+
+        images.setupDefaultTransferMode()
+        images.rankPacking(rank + 1)
+
+
+def image_input(name, format, type, rank, d0, d1, d2, value, api='GL'):
     """Return the array for a pixels argument, after setting the transfer mode.
 
     ``None`` stays ``None``.  An upload with no pixels allocates storage
@@ -643,27 +663,28 @@ def image_input(name, format, type, rank, d0, d1, d2, value):
     from OpenGL import images
     from OpenGL.arrays import GL_CONSTANT_TO_ARRAY_TYPE
 
-    images.setupDefaultTransferMode()
-    images.rankPacking(rank + 1)
+    _set_transfer_mode(api, rank)
     if value is None:
         return None
     array_type = GL_CONSTANT_TO_ARRAY_TYPE[images.TYPE_TO_ARRAYTYPE.get(type, type)]
     return array_type.asArray(value)
 
 
-def image_output(name, format, type, rank, d0, d1, d2, value):
+def image_output(name, format, type, rank, d0, d1, d2, value, api='GL'):
     """Return the array a read writes into: the caller's, or a new one."""
     from OpenGL import images
     from OpenGL.arrays import GL_CONSTANT_TO_ARRAY_TYPE
 
     if value is not None:
-        images.setupDefaultTransferMode()
-        images.rankPacking(rank + 1)
+        _set_transfer_mode(api, rank)
         array_type = GL_CONSTANT_TO_ARRAY_TYPE[
             images.TYPE_TO_ARRAYTYPE.get(type, type)
         ]
         return array_type.asArray(value)
-    return images.SetupPixelRead(format, _image_dims(rank, d0, d1, d2), type)
+    dims = _image_dims(rank, d0, d1, d2)
+    if api in _IMAGE_SETUP_APIS:
+        return images.SetupPixelRead(format, dims, type)
+    return images.createTargetArray(format, dims, type)
 
 
 def image_pointer(array):

@@ -46,6 +46,9 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   A check costs 0.8 ns, compared with 11 ns for a `glGetError` round trip, and
   the `GLError` carries the driver's own `description` of the error. It is on
   by default and can be turned off per process or per context.
+- A `GLError` from `glGetError` names its code (`invalid enumerant`, `invalid operation` and the
+  other five) from a table, so an OpenGL ES program with no GLU library reads the same
+  description a desktop program does.
 - GL, GLES, EGL and the window-system APIs each report errors through their own
   query. In 3.x a single `glGetError` checked all of them. It missed every EGL
   error, and could attribute a stale GL error to an EGL call.
@@ -109,6 +112,41 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   `OpenGL.GLES2.ES.VERSION_3_2` keeps its path. A test reads the Khronos
   registry and requires every name that ES 3.0, 3.1 and 3.2 declare to be in the
   namespace.
+- Importing `OpenGL.GLES2` or `OpenGL.GLES3` imported the desktop function and
+  constant tables, `OpenGL.raw.GL.VERSION.GL_1_0` and `GL_1_1`, through
+  `OpenGL.arrays` and `OpenGL.images`. The array handlers take their type
+  constants from `OpenGL.arrays._arrayconstants`, and
+  `OpenGL.images.setupDefaultTransferMode` imports the desktop entry points
+  when it runs. A program that uses only ES imports no `OpenGL.GL` table.
+  `tests/gles/test_no_desktop_gl.py` refuses those imports in a child process.
+- With the C dispatch layer, the first entry point an ES program resolved
+  offered the context `GL_KHR_debug` error checking through `OpenGL.GL`, which
+  imported the desktop tables and, on Linux, loaded `libGL`. The offer is made
+  at a desktop GL entry point, and `dispatch.make_current(handle, api='GL')`
+  makes it for a desktop context only: pass `api='GLES2'` or `'GLES3'` for an
+  ES context, which checks errors with `glGetError`.
+- With the C dispatch layer, an image upload or read through an ES entry point
+  (`glTexImage2D`, `glTexImage3D`, `glReadPixels`) sent the desktop pixel-store
+  state first: `GL_PACK_SWAP_BYTES`, `GL_PACK_LSB_FIRST` and the packing of the
+  image's rank. ES answers those with `GL_INVALID_ENUM`, and a program reading
+  `GL_KHR_debug` output or `glGetError` saw it at a later call. The C layer
+  passes the entry point's API to `OpenGL._dispatch.support.image_input` and
+  `image_output`, and the state is sent for desktop GL only. This needs
+  `PyOpenGL_accelerate` rebuilt from the same source.
+- An ES `glGetIntegerv(GL_COMPRESSED_TEXTURE_FORMATS)` and the other queries
+  whose output length is the answer to another query sized the array through
+  `OpenGL.GL.glGetIntegerv`, which imported the desktop namespace and fails
+  where there is no desktop library. The size comes from the entry point's own
+  API: `LookupInt` takes an `api`, the generated `OpenGL.raw.GLES1`, `GLES2` and
+  `GLES3` tables give it theirs, and the C layer passes the API to
+  `OpenGL._dispatch.support.lookup_int`.
+- `OpenGL.extensions.hasGLExtension` and the `glInit...` functions of the ES
+  extension modules read the version and the extension list through the desktop
+  `glGetString`, so an ES program imported the desktop tables and, where there
+  is no desktop library, got `False` for every extension. The query goes to the
+  API of the current context: `dispatch.make_current(handle, api='GLES3')` names
+  it, and `dispatch.context_api()` reports it. A context PyOpenGL has not been
+  told about is a desktop GL context.
 - With the C dispatch layer, `glColorPointerf(array)` and every other typed
   client-array setter in `OpenGL.GL.pointers` converted its array with the
   converter of the first setter built from the same entry point. That was

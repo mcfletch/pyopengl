@@ -1231,8 +1231,9 @@ int pygl_array_out_glget(GLProc *self, PyObject *object, const PyGLElement *elem
          * desktop table do this, so a Python call is the right cost.  dim0 is
          * how many values there are per unit the query counts:
          * MULTISAMPLE_COVERAGE_MODES_NV answers with a *pair* per mode. */
-        PyObject *size = PyObject_CallMethod(pygl_support, "lookup_int", "I",
-                                             entry->lookup);
+        PyObject *size = PyObject_CallMethod(pygl_support, "lookup_int", "Is",
+                                             entry->lookup,
+                                             pygl_api_name(self->info->api));
         if (size == NULL) {
             return -1;
         }
@@ -1283,7 +1284,8 @@ int pygl_array_out_glget(GLProc *self, PyObject *object, const PyGLElement *elem
 }
 
 /* Hand the sizing to OpenGL.images, which owns the tables and the
- * glPixelStorei setup, and keep whatever it answers with alive for the call. */
+ * glPixelStorei setup, and keep whatever it answers with alive for the call.
+ * The API's name goes with it, because the setup is desktop OpenGL's. */
 static int pygl_image(GLProc *self, const char *method, PyObject *object,
                       unsigned int format, unsigned int type, int rank, int d0,
                       int d1, int d2, PyGLBuf *out)
@@ -1293,9 +1295,10 @@ static int pygl_image(GLProc *self, const char *method, PyObject *object,
 
     pygl_buf_reset(out);
 
-    converted = PyObject_CallMethod(pygl_support, method, "sIIiiiiO",
+    converted = PyObject_CallMethod(pygl_support, method, "sIIiiiiOs",
                                     self->info->name, format, type, rank, d0, d1,
-                                    d2, object ? object : Py_None);
+                                    d2, object ? object : Py_None,
+                                    pygl_api_name(self->info->api));
     if (converted == NULL) {
         return -1;
     }

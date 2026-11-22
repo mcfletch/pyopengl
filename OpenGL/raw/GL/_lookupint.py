@@ -5,25 +5,35 @@
 """Integer values looked up via glGetIntegerv( constant )"""
 
 import ctypes
+import importlib
 
-_get = None
-_get_float = None
+#: The module each API's own ``glGetIntegerv`` is read from, so that an
+#: OpenGL ES program asks its own library and never imports ``OpenGL.GL``.
+GETTER_MODULES = {
+    'GL': 'OpenGL.GL',
+    'GLES1': 'OpenGL.GLES1',
+    'GLES2': 'OpenGL.GLES2',
+    'GLES3': 'OpenGL.GLES3',
+}
+
+
+def getter_for(api):
+    """The ``glGetIntegerv`` of ``api``; desktop GL's for an API that has none."""
+    return importlib.import_module(GETTER_MODULES.get(api, 'OpenGL.GL')).glGetIntegerv
 
 
 class LookupInt(object):
-    def __init__(self, lookup, format=ctypes.c_int, calculation=None):
+    """A size that is the answer to ``glGetIntegerv(lookup)`` in ``api``."""
+
+    def __init__(self, lookup, format=ctypes.c_int, calculation=None, api='GL'):
         self.lookup = lookup
         self.format = format
         self.calculation = calculation
+        self.api = api
 
     def __int__(self):
-        global _get
-        if _get is None:
-            from OpenGL.GL import glGetIntegerv
-
-            _get = glGetIntegerv
         output = self.format()
-        _get(self.lookup, output)
+        getter_for(self.api)(self.lookup, output)
         if self.calculation:
             return self.calculation(output.value)
         return output.value

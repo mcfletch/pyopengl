@@ -3,7 +3,7 @@
 
 REGISTRY_NAME = 'numbers'
 from OpenGL.raw.GL import _types
-from OpenGL.raw.GL.VERSION import GL_1_1
+from OpenGL.arrays import _arrayconstants
 from OpenGL.arrays import formathandler
 import ctypes
 from OpenGL._bytes import long, integer_types
@@ -94,9 +94,9 @@ class NumberHandler(formathandler.FormatHandler):
 
 
 DEFAULT_TYPES = {
-    float: (_types.GLdouble, GL_1_1.GL_DOUBLE),
-    int: (_types.GLint, GL_1_1.GL_INT),
-    long: (_types.GLint, GL_1_1.GL_INT),
+    float: (_types.GLdouble, _arrayconstants.GL_DOUBLE),
+    int: (_types.GLint, _arrayconstants.GL_INT),
+    long: (_types.GLint, _arrayconstants.GL_INT),
 }
 TARGET_TYPES = dict(
     [(getattr(_types, n), c) for (n, c) in _types.ARRAY_TYPE_TO_CONSTANT]

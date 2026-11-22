@@ -59,6 +59,31 @@ HEADER = (
     '_m = _glget_size_mapping\n'
 )
 
+#: The OpenGL ES tables read a size from their own API's glGetIntegerv, so a
+#: program that uses only ES never imports OpenGL.GL.
+ES_APIS = ('GLES1', 'GLES2', 'GLES3')
+
+ES_LOOKUP = (
+    '#: Reads a size out of another glGet of this API at call time.\n'
+    'try:\n'
+    '    from OpenGL.raw.GL._lookupint import LookupInt\n'
+    '\n'
+    '    def _L(pname: int, *args: Any, **named: Any) -> Any:\n'
+    '        return LookupInt(pname, *args, api=%r, **named)\n'
+    'except ImportError:\n'
+    '    _L = _lookupint_unavailable\n'
+)
+
+
+def header(api):
+    """The top of ``OpenGL/raw/<api>/_glgets.py``."""
+    if api not in ES_APIS:
+        return HEADER
+    start = HEADER.index('#: Reads a size out of another glGet at call time.')
+    end = HEADER.index('#: pname -> the shape')
+    return HEADER[:start] + ES_LOOKUP % (api,) + '\n' + HEADER[end:]
+
+
 #: matches a generated line, capturing value, size-expression and trailing NAME.
 _LINE = re.compile(r'^_m\[([^\]]+)\]\s*=\s*(.*?)\s*#\s*([A-Za-z0-9_]+)\s*$')
 
@@ -133,7 +158,7 @@ def name_to_value(api='GL'):
     return mapping
 
 
-def render(csv_rows, n2v):
+def render(csv_rows, n2v, api='GL'):
     """Render the full ``_glgets.py`` body for the given name->value mapping."""
     lines = []
     missing = []
@@ -143,7 +168,7 @@ def render(csv_rows, n2v):
             missing.append(name)
             continue
         lines.append('_m[%s] = %s # %s' % (value, size, name))
-    return HEADER + '\n'.join(lines) + '\n', missing
+    return header(api) + '\n'.join(lines) + '\n', missing
 
 
 def api_dirs():
@@ -159,7 +184,7 @@ def main(argv):
     stale = []
     for d in api_dirs():
         api = os.path.basename(d)
-        body, missing = render(csv_rows, name_to_value(api))
+        body, missing = render(csv_rows, name_to_value(api), api)
         target = os.path.join(d, '_glgets.py')
         current = open(target).read()
         if current == body:

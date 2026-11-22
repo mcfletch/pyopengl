@@ -1,0 +1,33 @@
+"""A GLError names the error its code stands for without a GLU library."""
+import sys
+
+import pytest
+
+from OpenGL import error
+
+NAMES = {
+    0x500: b'invalid enumerant',
+    0x501: b'invalid value',
+    0x502: b'invalid operation',
+    0x503: b'stack overflow',
+    0x504: b'stack underflow',
+    0x505: b'out of memory',
+    0x506: b'invalid framebuffer operation',
+}
+
+
+@pytest.fixture
+def no_glu(monkeypatch):
+    """Importing OpenGL.GLU raises, as it does where no desktop library exists."""
+    monkeypatch.setitem(sys.modules, 'OpenGL.GLU', None)
+
+
+@pytest.mark.parametrize('code', sorted(NAMES))
+def test_the_description_of_a_code_needs_no_glu(no_glu, code):
+    problem = error.GLError(err=code)
+    assert problem.format_description('description', None) == 'description = %r' % (NAMES[code],)
+    assert problem.description == NAMES[code]
+
+
+def test_a_code_with_no_name_has_no_description(no_glu):
+    assert error.GLError(err=0x7777).format_description('description', None) is None

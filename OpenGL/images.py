@@ -40,8 +40,8 @@ the tables described above!
     XXX Should be an API to handle that instead of direct modification.
 
 """
-from OpenGL.raw.GL.VERSION import GL_1_1 as _simple
 from OpenGL import arrays
+from OpenGL.arrays import _arrayconstants
 from OpenGL import error
 from OpenGL import _configflags
 import ctypes
@@ -66,7 +66,11 @@ def setupDefaultTransferMode( ):
     non-byte-swapped order, with big-endian ordering of bytes (though that 
     seldom matters in image data).  These assumptions are normally correct 
     when dealing with Python libraries which expose byte-arrays.
+
+    The state is desktop OpenGL's, so the desktop entry points are imported
+    here, and a program that uses only OpenGL ES never loads them.
     """
+    from OpenGL.raw.GL.VERSION import GL_1_1 as _simple
     try:
         _simple.glPixelStorei(_simple.GL_PACK_SWAP_BYTES, 0)
         _simple.glPixelStorei(_simple.GL_PACK_LSB_FIRST, 0)
@@ -137,7 +141,7 @@ def returnFormat( data, type ):
     conversions.
     """
     if _configflags.UNSIGNED_BYTE_IMAGES_AS_STRING:
-        if type == _simple.GL_UNSIGNED_BYTE:
+        if type == _arrayconstants.GL_UNSIGNED_BYTE:
             if hasattr( data, 'tobytes' ):
                 return data.tobytes()
             elif hasattr( data, 'tostring' ):

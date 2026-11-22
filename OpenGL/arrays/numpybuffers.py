@@ -15,7 +15,6 @@ except ImportError as err:
 from OpenGL.arrays import buffers
 from OpenGL.arrays import _arrayconstants
 from OpenGL.raw.GL import _types 
-from OpenGL.raw.GL.VERSION import GL_1_1
 from OpenGL import constant, error
 class NumpyHandler( buffers.BufferHandler ):
     @classmethod
@@ -84,31 +83,31 @@ def lookupDtype( char ):
     return numpy.zeros( (1,), dtype=char ).dtype
 
 ARRAY_TO_GL_TYPE_MAPPING = {
-    lookupDtype('d'): GL_1_1.GL_DOUBLE,
-    lookupDtype('f'): GL_1_1.GL_FLOAT,
-    lookupDtype('i'): GL_1_1.GL_INT,
-    lookupDtype(SHORT_TYPE): GL_1_1.GL_SHORT,
-    lookupDtype(USHORT_TYPE): GL_1_1.GL_UNSIGNED_SHORT,
-    lookupDtype('B'): GL_1_1.GL_UNSIGNED_BYTE,
-    lookupDtype('c'): GL_1_1.GL_UNSIGNED_BYTE,
-    lookupDtype('b'): GL_1_1.GL_BYTE,
-    lookupDtype('I'): GL_1_1.GL_UNSIGNED_INT,
-    lookupDtype('Q'): GL_1_1.GL_UNSIGNED_INT64,
-    lookupDtype('q'): GL_1_1.GL_INT64,
-    #lookupDtype('P'), GL_1_1.GL_VOID_P, # normally duplicates another type (e.g. 'I')
+    lookupDtype('d'): _arrayconstants.GL_DOUBLE,
+    lookupDtype('f'): _arrayconstants.GL_FLOAT,
+    lookupDtype('i'): _arrayconstants.GL_INT,
+    lookupDtype(SHORT_TYPE): _arrayconstants.GL_SHORT,
+    lookupDtype(USHORT_TYPE): _arrayconstants.GL_UNSIGNED_SHORT,
+    lookupDtype('B'): _arrayconstants.GL_UNSIGNED_BYTE,
+    lookupDtype('c'): _arrayconstants.GL_UNSIGNED_BYTE,
+    lookupDtype('b'): _arrayconstants.GL_BYTE,
+    lookupDtype('I'): _arrayconstants.GL_UNSIGNED_INT,
+    lookupDtype('Q'): _arrayconstants.GL_UNSIGNED_INT64,
+    lookupDtype('q'): _arrayconstants.GL_INT64,
+    #lookupDtype('P'), _arrayconstants.GL_VOID_P, # normally duplicates another type (e.g. 'I')
     None: None,
 }
 GL_TYPE_TO_ARRAY_MAPPING = {
-    GL_1_1.GL_DOUBLE: lookupDtype('d'),
-    GL_1_1.GL_FLOAT:lookupDtype('f'),
-    GL_1_1.GL_INT: lookupDtype('i'),
-    GL_1_1.GL_BYTE: lookupDtype('b'),
-    GL_1_1.GL_SHORT: lookupDtype(SHORT_TYPE),
-    GL_1_1.GL_UNSIGNED_INT: lookupDtype('I'),
-    GL_1_1.GL_UNSIGNED_INT64: lookupDtype('Q'),
-    GL_1_1.GL_INT64: lookupDtype('q'),
-    GL_1_1.GL_UNSIGNED_BYTE: lookupDtype('B'),
-    GL_1_1.GL_UNSIGNED_SHORT: lookupDtype(USHORT_TYPE),
+    _arrayconstants.GL_DOUBLE: lookupDtype('d'),
+    _arrayconstants.GL_FLOAT:lookupDtype('f'),
+    _arrayconstants.GL_INT: lookupDtype('i'),
+    _arrayconstants.GL_BYTE: lookupDtype('b'),
+    _arrayconstants.GL_SHORT: lookupDtype(SHORT_TYPE),
+    _arrayconstants.GL_UNSIGNED_INT: lookupDtype('I'),
+    _arrayconstants.GL_UNSIGNED_INT64: lookupDtype('Q'),
+    _arrayconstants.GL_INT64: lookupDtype('q'),
+    _arrayconstants.GL_UNSIGNED_BYTE: lookupDtype('B'),
+    _arrayconstants.GL_UNSIGNED_SHORT: lookupDtype(USHORT_TYPE),
     _types.GL_VOID_P: lookupDtype('P'),
     # GLintptr is as wide as a pointer, and numpy's 'p' is that dtype.  The
     # mapping is one-way, as for GL_VOID_P.  On a 64-bit build 'p' equals

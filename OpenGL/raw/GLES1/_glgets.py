@@ -7,11 +7,12 @@ def _lookupint_unavailable(*args: Any) -> Any:
     raise RuntimeError( "Need to define a lookupint for this api" )
 
 
-#: Reads a size out of another glGet at call time.  Only the GL namespace
-#: ships one; a table entry elsewhere that needs a lookup raises when used.
+#: Reads a size out of another glGet of this API at call time.
 try:
     from OpenGL.raw.GL._lookupint import LookupInt
-    _L: Any = LookupInt
+
+    def _L(pname: int, *args: Any, **named: Any) -> Any:
+        return LookupInt(pname, *args, api='GLES1', **named)
 except ImportError:
     _L = _lookupint_unavailable
 

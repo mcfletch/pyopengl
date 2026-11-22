@@ -210,6 +210,25 @@ class _GLQuerier(ExtensionQuerier):
     )
     is_opengl_es = False
 
+    def _entry_points(self):
+        """The raw queries of the current context's API: GL's, or OpenGL ES's.
+
+        An OpenGL ES context is asked through the ES tables, so that a program
+        that uses only ES imports no desktop table and needs no desktop
+        library.  Which API a context belongs to is what ``dispatch.make_current``
+        was told; one it was not told about is a desktop GL context.
+        """
+        from OpenGL import dispatch
+
+        if dispatch.context_api() == 'GL':
+            from OpenGL.raw.GL.VERSION import GL_1_1, GL_3_0
+
+            return GL_1_1, GL_3_0
+        from OpenGL.raw.GLES2.VERSION import GLES2_2_0
+        from OpenGL.raw.GLES3.VERSION import GLES3_3_0
+
+        return GLES2_2_0, GLES3_3_0
+
     def pullVersion(self):
         """Retrieve 2-int declaration of major/minor GL version
 
@@ -220,8 +239,8 @@ class _GLQuerier(ExtensionQuerier):
         if not platform.PLATFORM.CurrentContextIsValid():
             return False
         import ctypes
-        from OpenGL.raw.GL.VERSION.GL_1_1 import glGetString
-        from OpenGL.raw.GL.VERSION.GL_1_1 import GL_VERSION
+        base, _ = self._entry_points()
+        glGetString, GL_VERSION = base.glGetString, base.GL_VERSION
 
         # The raw entry point's declared restype is an array type.  The C
         # dispatch layer converts the result to a string, but under ctypes the
@@ -242,9 +261,12 @@ class _GLQuerier(ExtensionQuerier):
             api_marker = match.group('api_marker')
             if api_marker:
                 if api_marker == 'OpenGL ES':
-                    _log.warning(
-                        "Importing OpenGL in an OpenGL ES context is not advisable, generally"
-                    )
+                    from OpenGL import dispatch
+
+                    if dispatch.context_api() == 'GL':
+                        _log.warning(
+                            "Importing OpenGL in an OpenGL ES context is not advisable, generally"
+                        )
                     self.is_opengl_es = True
         if new:
             return [int(x) for x in self.version_string.split('.')]
@@ -258,9 +280,11 @@ class _GLQuerier(ExtensionQuerier):
             return False
         import ctypes
         from OpenGL.raw.GL._types import GLint
-        from OpenGL.raw.GL.VERSION.GL_1_1 import glGetString, glGetError
-        from OpenGL.raw.GL.VERSION.GL_1_1 import GL_EXTENSIONS
         from OpenGL import error
+
+        base, indexed = self._entry_points()
+        glGetString, glGetError = base.glGetString, base.glGetError
+        GL_EXTENSIONS = base.GL_EXTENSIONS
 
         # The raw glGetString defaults to an ArrayDatatype restype that raises a
         # TypeError when called (see OpenGL/GL/glget.py); force the string restype
@@ -276,12 +300,10 @@ class _GLQuerier(ExtensionQuerier):
                 return False
         except (AttributeError, TypeError, error.GLError):
             # OpenGL 3.0 deprecates glGetString( GL_EXTENSIONS )
-            from OpenGL.raw.GL.VERSION.GL_3_0 import GL_NUM_EXTENSIONS, glGetStringi
-            from OpenGL.raw.GL.VERSION.GL_1_1 import glGetIntegerv
-
+            glGetStringi = indexed.glGetStringi
             glGetStringi.restype = ctypes.c_char_p
             count = GLint()
-            glGetIntegerv(GL_NUM_EXTENSIONS, count)
+            base.glGetIntegerv(indexed.GL_NUM_EXTENSIONS, count)
             extensions = []
             for i in range(count.value):
                 extension = glGetStringi(GL_EXTENSIONS, i)
