@@ -21,7 +21,7 @@ import textwrap
 import pytest
 
 from OpenGL import dispatch
-from test_no_desktop_gl import assert_no_desktop, es_run
+from escontext import assert_no_desktop, es_run
 
 IMPLEMENTATIONS = ['c', 'ctypes']
 

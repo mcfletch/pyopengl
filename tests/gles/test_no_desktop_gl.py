@@ -22,32 +22,7 @@ import textwrap
 import pytest
 
 from childenv import run_in_child
-from glcontext import CHILD_PREAMBLE, NOTHING_TO_TEST_WITH
-
-GUARD = textwrap.dedent('''
-    import importlib.abc, sys
-
-    ROOTS = ('OpenGL.GL', 'OpenGL.GLU', 'OpenGL.GLUT',
-             'OpenGL.raw.GL', 'OpenGL.raw.GLU', 'OpenGL.raw.GLUT')
-    SHARED = ('OpenGL.raw.GL', 'OpenGL.raw.GL._types', 'OpenGL.raw.GL._lookupint')
-    refused = []
-
-    class Guard(importlib.abc.MetaPathFinder):
-        def find_spec(self, name, path=None, target=None):
-            if name in SHARED:
-                return None
-            if any(name == root or name.startswith(root + '.') for root in ROOTS):
-                frame = sys._getframe(1)
-                while frame is not None and frame.f_globals.get('__name__', '').startswith(
-                        ('importlib.', '_frozen_importlib')):
-                    frame = frame.f_back
-                where = '%s:%d' % (frame.f_globals.get('__file__'), frame.f_lineno) if frame else '?'
-                refused.append('%s from %s' % (name, where))
-                raise ImportError('desktop OpenGL: ' + name)
-            return None
-
-    sys.meta_path.insert(0, Guard())
-''')
+from escontext import GUARD, assert_no_desktop, es_run
 
 IMPORTS = textwrap.dedent('''
     from OpenGL import GLES2, GLES3, EGL
@@ -119,49 +94,6 @@ EXTENSIONS = textwrap.dedent('''
              'agree': [bool(extensions.hasGLExtension(name)) == (name in listed) for name in asked[:4]],
              'listed': len(listed)}
 ''')
-
-REPORT = textwrap.dedent('''
-    import json
-    errors = []
-    while True:
-        code = ES.glGetError()
-        if code == ES.GL_NO_ERROR:
-            break
-        errors.append(int(code))
-    loaded = sorted(name for name in sys.modules
-                    if any(name == root or name.startswith(root + '.') for root in ROOTS)
-                    and name not in SHARED)
-    found.update(refused=refused, loaded=loaded, errors=errors)
-    print(json.dumps(found))
-''')
-
-
-def es_run(implementation, block, before=''):
-    """What ``block`` found in a child with an ES context, or a skip where there is none.
-
-    ``before`` runs ahead of the context, for what the context's first calls read.
-    """
-    source = (
-        GUARD + CHILD_PREAMBLE + before + '\n'
-        + "context = context_or_exit(api='gles', gl_version=(3, 0))\n"
-        + block + REPORT
-    )
-    completed = run_in_child(
-        source, check=False,
-        PYOPENGL_DISPATCH=implementation, PYOPENGL_DISPATCH_STRICT='0',
-        PYOPENGL_PLATFORM='egl', TEST_WINDOWING='egl',
-    )
-    if completed.returncode == NOTHING_TO_TEST_WITH:
-        pytest.skip('no ES context on this machine')
-    assert completed.returncode == 0, completed.stderr[-3000:]
-    return json.loads(completed.stdout.strip().splitlines()[-1])
-
-
-def assert_no_desktop(found):
-    assert found['refused'] == []
-    assert found['loaded'] == []
-    assert found['errors'] == []
-
 
 @pytest.mark.parametrize('implementation', ['c', 'ctypes'])
 def test_an_es_context_clears_without_desktop_opengl(implementation):
