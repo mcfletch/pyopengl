@@ -129,7 +129,8 @@ lists the ``GL_KHR_debug`` extension, whose entry points carry a ``KHR`` suffix
 (``glDebugMessageCallbackKHR``).  An ES context with neither uses
 ``glGetError``.  Name the context's API with
 ``OpenGL.dispatch.make_current(handle, api='GLES3')``; a context that was not
-named is recorded as ES when its first ES entry point is called.  OpenGL ES 1
+named is recorded as ES when its first ES entry point is called, and a later
+``make_current(handle)`` keeps that record.  OpenGL ES 1
 contexts use ``glGetError``.
 
 Both methods raise the same ``GLError`` from the same call.

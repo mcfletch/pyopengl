@@ -152,8 +152,11 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   `glGetString`, so an ES program imported the desktop tables and, where there
   is no desktop library, got `False` for every extension. The query goes to the
   API of the current context: `dispatch.make_current(handle, api='GLES3')` names
-  it, and `dispatch.context_api()` reports it. A context PyOpenGL has not been
-  told about is a desktop GL context.
+  it, and `dispatch.context_api()` reports it. `make_current(handle)` with no
+  `api` keeps the API the context has, `api` must be one of
+  `dispatch.CONTEXT_APIS` or `ValueError` is raised, and a context PyOpenGL has
+  not been told about is a desktop GL context unless the process has loaded
+  `OpenGL.GLES2` or `OpenGL.GLES3` and not `OpenGL.GL`.
 - With the C dispatch layer, `glColorPointerf(array)` and every other typed
   client-array setter in `OpenGL.GL.pointers` converted its array with the
   converter of the first setter built from the same entry point. That was

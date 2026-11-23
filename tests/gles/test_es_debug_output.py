@@ -122,6 +122,89 @@ def test_a_program_can_decline_it(implementation):
     assert_invalid_call_raised(found)
 
 
+#: A context the entry points recorded as ES is switched to with ``make_current(handle)`` and no API.
+SWITCH_BACK = textwrap.dedent('''
+    from OpenGL import GLES3 as ES, dispatch, platform
+
+    ES.glEnable(ES.GL_DEPTH_TEST)
+    handle = platform.PLATFORM.GetCurrentContext()
+    found = {'before': dispatch.context_api()}
+    dispatch.make_current(handle)
+    found['after'] = dispatch.context_api()
+    found['mode'] = dispatch.error_checking_mode()
+''')
+
+#: A program that has loaded only ES bindings makes its context current without naming the API.
+UNNAMED_SWITCH = textwrap.dedent('''
+    from OpenGL import GLES3 as ES, dispatch, platform
+
+    dispatch.make_current(platform.PLATFORM.GetCurrentContext())
+    ES.glEnable(ES.GL_DEPTH_TEST)
+    found = {'api': dispatch.context_api(), 'mode': dispatch.error_checking_mode()}
+''')
+
+
+@pytest.mark.parametrize('implementation', IMPLEMENTATIONS)
+def test_make_current_without_an_api_keeps_the_es_record(implementation):
+    found = es_run(implementation, SWITCH_BACK)
+    assert found['before'] in ('GLES2', 'GLES3')
+    assert found['after'] == found['before']
+    assert found['mode'] == dispatch.DEBUG_OUTPUT
+    assert_no_desktop(found)
+
+
+@pytest.mark.parametrize('implementation', IMPLEMENTATIONS)
+def test_make_current_without_an_api_in_a_program_that_loaded_only_es(implementation):
+    found = es_run(implementation, UNNAMED_SWITCH)
+    assert found['api'] in ('GLES2', 'GLES3')
+    assert found['mode'] == dispatch.DEBUG_OUTPUT
+    assert_no_desktop(found)
+
+
+#: Counts the times the entry points are looked up; ``looked_up.clear()`` restarts the count.
+COUNT_LOOKUPS = textwrap.dedent('''
+    from OpenGL import dispatch
+    looked_up = []
+    real = dispatch._es_debug_calls
+
+    def counting():
+        looked_up.append(1)
+        return real()
+
+    dispatch._es_debug_calls = counting
+''')
+
+LOOKUPS_PER_CHANGE = textwrap.dedent('''
+    from OpenGL import GLES3 as ES, dispatch, platform
+
+    dispatch.make_current(platform.PLATFORM.GetCurrentContext(), api='GLES3')
+    ES.glEnable(ES.GL_DEPTH_TEST)
+    found = {'mode': dispatch.error_checking_mode()}
+    counts = {}
+
+    def counted(name, call):
+        looked_up.clear()
+        counts[name] = (call(), len(looked_up))[1]
+
+    counted('release', lambda: dispatch.use_debug_output(False))
+    counted('release_again', lambda: dispatch.use_debug_output(False))
+    counted('enable', lambda: dispatch.use_debug_output(True))
+    found.update(counts)
+    found['mode_again'] = dispatch.error_checking_mode()
+''')
+
+
+@pytest.mark.parametrize('implementation', IMPLEMENTATIONS)
+def test_the_entry_points_are_looked_up_once_per_change(implementation):
+    found = es_run(implementation, LOOKUPS_PER_CHANGE, before=COUNT_LOOKUPS)
+    assert found['mode'] == dispatch.DEBUG_OUTPUT
+    assert found['mode_again'] == dispatch.DEBUG_OUTPUT
+    assert found['enable'] == 1
+    assert found['release'] == 1
+    assert found['release_again'] == 0
+    assert_no_desktop(found)
+
+
 class TestWhichEntryPointsAnEsContextUses:
     """The selection from a context's version and extension list."""
 

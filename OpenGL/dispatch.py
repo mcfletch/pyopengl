@@ -50,7 +50,9 @@ __all__ = [
     'available',
     'settle',
     'status',
+    'CONTEXT_APIS',
     'make_current',
+    'context_api',
     'forget_context',
     'context_identity',
     'share_context',
@@ -223,7 +225,11 @@ def _end_suspended_block():
     error.end_abandoned_block()
 
 
-def make_current(handle, api='GL'):
+#: The names ``make_current`` takes for the API a context belongs to.
+CONTEXT_APIS = ('GL', 'GLES1', 'GLES2', 'GLES3', 'GLSC2')
+
+
+def make_current(handle, api=None):
     """Dispatch this thread through the table for ``handle``.
 
     Call this wherever the application makes a context current, so that each
@@ -237,15 +243,27 @@ def make_current(handle, api='GL'):
     has no per-context tables, but uses this call to check errors in the new
     context.
 
-    ``api`` names the API the context belongs to: ``'GL'`` for desktop OpenGL,
-    ``'GLES2'`` or ``'GLES3'`` for OpenGL ES.  The context is offered
-    ``GL_KHR_debug`` error checking through that API's own entry points, so an
-    OpenGL ES program calls no desktop function.  An ES context uses the core
-    entry points from ES 3.2, the ``KHR`` ones where an earlier version lists
-    ``GL_KHR_debug``, and ``glGetError`` where it has neither.
+    ``api`` names the API the context belongs to, one of :data:`CONTEXT_APIS`:
+    ``'GL'`` for desktop OpenGL, ``'GLES2'`` or ``'GLES3'`` for OpenGL ES.
+    Any other name raises ``ValueError`` before anything changes.  The
+    context is offered ``GL_KHR_debug`` error checking through that API's own
+    entry points, so an OpenGL ES program calls no desktop function.  An ES
+    context uses the core entry points from ES 3.2, the ``KHR`` ones where an
+    earlier version lists ``GL_KHR_debug``, and ``glGetError`` where it has
+    neither.
+
+    Without ``api`` the context keeps the API it was last named with, or the
+    one PyOpenGL recorded when an ES entry point first resolved in it.  A
+    context with no record is a desktop one, unless the process has loaded
+    ``OpenGL.GLES2`` or ``OpenGL.GLES3`` and not ``OpenGL.GL``, which makes it
+    an ES one.  The record is filed under the context's address.  A program
+    that destroys a context without calling :func:`forget_context` leaves the
+    record to whichever context the driver next gives that address.
     """
     global _ctypes_current_context
 
+    if api is not None and api not in CONTEXT_APIS:
+        raise ValueError(f'api must be one of {CONTEXT_APIS}, not {api!r}')
     _end_suspended_block()
     address = _as_address(handle)
     layer = _layer()
@@ -258,9 +276,21 @@ def make_current(handle, api='GL'):
     # reading the flag itself; this call handles a context that arrives
     # unarmed.
     _follow_debug_output()
-    if address:
+    if api is None:
+        api = _known_context_api(address) or _loaded_api()
+    elif address:
         _context_apis[address] = api
     offer_debug_output(api)
+
+
+def _loaded_api():
+    """Return the API of the bindings this process has loaded: ``'GL'``, or an ES API where it has loaded no desktop one."""
+    if 'OpenGL.GL' in sys.modules:
+        return 'GL'
+    for api in ('GLES3', 'GLES2'):
+        if f'OpenGL.{api}' in sys.modules:
+            return api
+    return 'GL'
 
 
 #: The API each context was made current as, by address: what ``make_current``
@@ -269,10 +299,13 @@ _context_apis = {}
 
 
 def context_api(handle=None):
-    """Return the API ``make_current`` named for a context: ``'GL'``, ``'GLES2'`` or ``'GLES3'``.
+    """Return the API ``make_current`` named for a context: one of :data:`CONTEXT_APIS`.
 
     ``handle`` defaults to the current context.  A context PyOpenGL has not
-    been told about is ``'GL'``, and so is the answer with no context.
+    been told about is ``'GL'``, and so is the answer with no context.  The
+    record is filed under the context's address and ends at
+    :func:`forget_context`: a context destroyed without that call leaves its
+    record to whichever context the driver next gives the address.
     """
     if handle is None:
         from OpenGL import platform
@@ -540,9 +573,10 @@ DEBUG_OUTPUT, GET_ERROR, NOT_CHECKED = 'debug-output', 'get-error', 'off'
 #: is made once per context rather than at every entry point resolved in it.
 _offered = set()
 
-#: Set while the offer runs.  Arming calls entry points, each of those
-#: resolves, and resolving an entry point makes the offer.
-_offering = False
+#: ``offering`` is set on a thread while its offer runs.  Arming calls entry
+#: points, each of those resolves, and resolving an entry point makes the
+#: offer.  Another thread resolving an entry point meanwhile makes its own.
+_offering = threading.local()
 
 
 def error_checking_mode():
@@ -584,11 +618,14 @@ _CHECKER_MODULES = {
 def _loaded_checker(api):
     """Return ``api``'s error checker if its module is loaded, else None.
 
+    ``api`` is any of :data:`CONTEXT_APIS`, the ones offered debug output and
+    the ones that are not.
+
     Read from ``sys.modules`` instead of imported.  A process that has never
     imported an API has no checker for it, and importing one would load that
     API's driver library.
     """
-    module = sys.modules.get(_CHECKER_MODULES[api])
+    module = sys.modules.get(f'OpenGL.raw.{api}._errors')
     return getattr(module, '_error_checker', None) if module else None
 
 
@@ -685,20 +722,21 @@ def offer_debug_output(api='GL'):
     ``glEnable`` included, and immediate-mode entry points are first resolved
     inside one.
     """
-    global _offering
-
     from OpenGL import error
 
-    if _offering or not _debug_output_wanted():
+    if getattr(_offering, 'active', False) or not _debug_output_wanted():
         return
     if error.inside_begin_block():
+        return
+    handle = _context_key()
+    if handle in _offered:
+        # Every entry point resolved and every context switch comes through
+        # here, so a context already offered costs the key read and nothing
+        # more.
         return
     address = _current_context()
     api = _known_context_api(address) or api
     if api not in _DEBUG_APIS:
-        return
-    handle = _context_key()
-    if handle in _offered:
         return
     if not _has_current_context():
         # No context to offer to.  Entry points can be resolved with no
@@ -712,12 +750,12 @@ def offer_debug_output(api='GL'):
         # The querier that reads the version and the extension list asks the
         # tables of the context's API, and a desktop one would load libGL.
         _context_apis.setdefault(address, api)
-    _offering = True
+    _offering.active = True
     try:
         _offered.add(handle)
         use_debug_output(True)
     finally:
-        _offering = False
+        _offering.active = False
 
 #: The live callback per context handle.  A dict instead of a list, because
 #: each reference must last until its context releases the callback and no
@@ -729,7 +767,18 @@ _installed_callbacks = {}
 def debug_output_available():
     """Return whether the current context can report errors via GL_KHR_debug."""
     if context_api() != 'GL':
-        calls = _es_debug_calls()
+        return _debug_output_reachable(_es_debug_calls())
+    return _debug_output_reachable(None)
+
+
+def _debug_output_reachable(calls):
+    """Return whether the current context has the entry points for debug output.
+
+    ``calls`` is what :func:`_debug_calls` returned for an ES context, passed
+    in so that a caller that has it does not query the context again.  A
+    desktop context ignores it.
+    """
+    if context_api() != 'GL':
         return calls is not None and bool(calls.callback)
     layer = _layer()
     if layer is None:
@@ -857,7 +906,6 @@ def use_debug_output(enable=True):
     through ``OpenGL.GLES2``, so a program that uses only ES loads no desktop
     library.
     """
-    calls = _debug_calls()
     key = _context_key()
     # On or off, the program has now chosen for this context.  The automatic
     # offer applies only to contexts with no explicit choice, and must not
@@ -865,15 +913,21 @@ def use_debug_output(enable=True):
     # until the next entry point is resolved.
     _offered.add(key)
     if not enable:
-        if _release_debug_callback(key) and calls is not None:
-            calls.disable(_DEBUG_OUTPUT_SYNCHRONOUS)
-            calls.disable(_DEBUG_OUTPUT)
-            # A null GLDEBUGPROC instead of None.  The ctypes binding is
-            # declared to take one and refuses anything else, and the C
-            # implementation passes the driver a null pointer for None.
-            calls.callback(_debug_callback_type()(), None)
+        # The entry points are looked up only for a context that has a
+        # callback to remove.  Looking them up reads the context's version
+        # and extension list.
+        if _release_debug_callback(key):
+            calls = _debug_calls()
+            if calls is not None:
+                calls.disable(_DEBUG_OUTPUT_SYNCHRONOUS)
+                calls.disable(_DEBUG_OUTPUT)
+                # A null GLDEBUGPROC instead of None.  The ctypes binding is
+                # declared to take one and refuses anything else, and the C
+                # implementation passes the driver a null pointer for None.
+                calls.callback(_debug_callback_type()(), None)
         return True
-    if calls is None or not debug_output_available():
+    calls = _debug_calls()
+    if calls is None or not _debug_output_reachable(calls):
         return False
 
     callback = _our_callback()

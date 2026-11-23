@@ -110,7 +110,7 @@ By default, PyOpenGL re-reads the current context whenever an entry point needs 
 A program that switches between contexts of different capability, such as a discrete-GPU context and a software one, has two exact options:
 
 -  ``PYOPENGL_CONTEXT_TRACKING=verify`` queries the driver on every call. The program needs no change. The cost is the 97 ns: about 177 ns per call instead of 58, compared with 383 for ctypes.
--  Call ``OpenGL.dispatch.make_current(handle)`` after each switch, with the handle that ``OpenGL.platform.PLATFORM.GetCurrentContext()`` returns. This is exact and costs nothing, and the program must make the call itself. ``make_current(handle, api='GLES3')`` names an OpenGL ES context, so that its ``GL_KHR_debug`` error checking and its version and extension queries go through the ES library.
+-  Call ``OpenGL.dispatch.make_current(handle)`` after each switch, with the handle that ``OpenGL.platform.PLATFORM.GetCurrentContext()`` returns. This is exact and costs nothing, and the program must make the call itself. ``make_current(handle, api='GLES3')`` names an OpenGL ES context, so that its ``GL_KHR_debug`` error checking and its version and extension queries go through the ES library. Without ``api``, a context keeps the API it was last named with. The record is filed under the context's address, so call ``forget_context`` when a context is destroyed.
 
 The handle takes whatever form names a context on the platform: an ``int`` from WGL or CGL, a ``c_void_p``, or a ctypes pointer such as GLX's ``GLXContext``. A toolkit can pass the object its own API returned. ``None`` or a null pointer means no context.
 
