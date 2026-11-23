@@ -87,8 +87,11 @@ class TestEveryContextApiHasAnErrorChecker:
 def test_the_context_apis_are_the_ones_the_dispatch_tables_name():
     """The names are written in several tables; this keeps them one set."""
     from OpenGL._dispatch import _GL_FAMILY, support
+    from OpenGL.raw.GL import _lookupint
 
     assert set(dispatch.CONTEXT_APIS) == set(_GL_FAMILY)
     assert set(dispatch.CONTEXT_APIS) <= set(support._API_NAMES)
     assert set(dispatch._DEBUG_APIS) <= set(dispatch.CONTEXT_APIS)
     assert set(dispatch._CHECKER_MODULES) == set(dispatch._DEBUG_APIS)
+    assert set(support._IMAGE_SETUP_APIS) <= set(dispatch.CONTEXT_APIS)
+    assert set(_lookupint.GETTER_MODULES) <= set(dispatch.CONTEXT_APIS)
