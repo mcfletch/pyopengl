@@ -7,6 +7,7 @@ worth doing: ``glGenTextures(n) -> UIntArray`` is the useful form, and it comes
 out of the size and direction annotations.
 """
 
+import ast
 import importlib
 import keyword
 import re
@@ -14,7 +15,7 @@ import os
 from pathlib import Path
 
 from . import ctypes_model as cm
-from . import emit_c, exceptional, lazy_wrappers, model
+from . import emit_c, exceptional, extract, lazy_wrappers, model
 
 #: The package this generator writes for: the ``OpenGL/`` beside the checkout
 #: this module is in.  What :func:`emit_module` reads the ``@lazy`` wrappers
@@ -109,6 +110,8 @@ import ctypes
 import sys
 from collections.abc import Sequence
 from typing import Any, TypeAlias%(overload)s
+
+from OpenGL.arrays.vbo import VBO, VBOOffset
 
 if sys.version_info >= (3, 12):
     from collections.abc import Buffer
@@ -494,6 +497,31 @@ def _wrapped_lines(command, wrapper, shorter, doc):
     return None
 
 
+def foreign_star_imports(package_root, api):
+    """The modules of other APIs that ``OpenGL/<api>/__init__.py`` star-imports.
+
+    ``OpenGL.GLES3`` fills its namespace with ES 2.0 and ES 3.2, which the
+    registry files under the ``gles2`` API, so its own commands are only what
+    ES 3.0 and 3.1 add.  The module's imports say what else a program finds in
+    it, and the stub repeats them.  The API's own modules are the registry's
+    commands, so only another API's modules count.
+    """
+    path = os.path.join(package_root, api, '__init__.py')
+    try:
+        with open(path, encoding='utf-8') as handle:
+            tree = ast.parse(handle.read())
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return []
+    others = {'OpenGL.%s' % (name,) for name in extract.APIS if name != api}
+    found = []
+    for node in tree.body:
+        if (isinstance(node, ast.ImportFrom) and node.level == 0 and node.module
+                and '.'.join(node.module.split('.')[:2]) in others
+                and any(alias.name == '*' for alias in node.names)):
+            found.append(node.module)
+    return found
+
+
 def emit_module(api, commands, constants=(), package_root=None):
     """One API's stub file.
 
@@ -521,6 +549,17 @@ def emit_module(api, commands, constants=(), package_root=None):
             'overload': ', overload' if wrapped else '',
         }
     ]
+    reexports = foreign_star_imports(package_root or PACKAGE_ROOT, api)
+    if reexports:
+        parts.append(
+            '# What the namespace re-exports from the other APIs it is built on.'
+        )
+        parts.extend('from %s import *' % (module,) for module in reexports)
+        parts.append('')
+    # An enum the re-exported modules declare is not declared again: a stub
+    # that declares a name its own star import provides is a redefinition.
+    provided = _star_exports(reexports)
+    constants = [name for name in constants if name not in provided]
     if constants:
         parts.append(
             '# The enums.  They are Constant instances, which subclass int.'

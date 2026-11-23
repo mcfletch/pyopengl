@@ -293,6 +293,46 @@ class TestModule:
         text = emit_pyi.emit_module('GL', [])
         assert text.count('is `Any` to a type checker') == 1
 
+    def test_every_name_the_aliases_use_is_imported(self):
+        import ast
+        import builtins
+
+        tree = ast.parse(emit_pyi.emit_module('GL', []))
+        defined = set(dir(builtins))
+        used = set()
+        for node in tree.body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                defined |= {(a.asname or a.name).split('.')[0] for a in node.names}
+            elif isinstance(node, ast.If):
+                defined |= {(a.asname or a.name).split('.')[0]
+                            for branch in (node.body, node.orelse)
+                            for inner in branch if isinstance(inner, ast.ImportFrom)
+                            for a in inner.names}
+            elif isinstance(node, ast.AnnAssign):
+                defined.add(node.target.id)
+                used |= {n.id for n in ast.walk(node.annotation) if isinstance(n, ast.Name)}
+                used |= {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)}
+        assert used - defined == set()
+
+
+class TestReexports:
+    """``OpenGL.GLES3`` star-imports ES 2.0 and ES 3.2 from the ``GLES2`` modules."""
+
+    def test_the_stub_repeats_the_imports_of_another_api(self):
+        text = emit_pyi.emit_module('GLES3', [])
+        assert 'from OpenGL.GLES2.VERSION.GLES2_2_0 import *' in text
+        assert 'from OpenGL.GLES2.ES.VERSION_3_2 import *' in text
+
+    def test_a_namespace_with_only_its_own_modules_repeats_none(self):
+        text = emit_pyi.emit_module('GLES2', [])
+        assert 'import *' not in text
+
+    def test_an_enum_the_imported_modules_declare_is_not_declared_again(self):
+        """A second declaration of a name the star import provides is a redefinition to a checker."""
+        text = emit_pyi.emit_module('GLES3', [], constants=['GL_STENCIL_INDEX', 'GL_ES_3_ONLY'])
+        assert '\nGL_ES_3_ONLY: int\n' in text
+        assert 'GL_STENCIL_INDEX: int' not in text
+
 
 class TestValidPython:
     """A stub file that does not parse is worse than no stub file."""

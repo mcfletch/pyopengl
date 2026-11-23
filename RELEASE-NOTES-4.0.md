@@ -112,7 +112,10 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   `ImportError`. `OpenGL.GLES3` now exports all of ES 3.2, and
   `OpenGL.GLES2.ES.VERSION_3_2` keeps its path. A test reads the Khronos
   registry and requires every name that ES 3.0, 3.1 and 3.2 declare to be in the
-  namespace.
+  namespace. The `OpenGL/GLES3/__init__.pyi` stub repeats the namespace's
+  imports from `OpenGL.GLES2`, so a type checker resolves the ES 2.0 and ES 3.2
+  names through `OpenGL.GLES3`; the generator reads those imports from
+  `OpenGL/GLES3/__init__.py`.
 - Importing `OpenGL.GLES2` or `OpenGL.GLES3` imported the desktop function and
   constant tables, `OpenGL.raw.GL.VERSION.GL_1_0` and `GL_1_1`, through
   `OpenGL.arrays` and `OpenGL.images`. The array handlers take their type

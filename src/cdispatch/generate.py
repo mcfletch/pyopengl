@@ -436,7 +436,9 @@ def generate(package_root, output_root, report=None, tables_path=None,
                 continue
             _write(
                 os.path.join(directory, '__init__.pyi'),
-                emit_pyi.emit_module(api, selected, constants.get(api, ())),
+                emit_pyi.emit_module(
+                    api, selected, constants.get(api, ()), package_root=package_root
+                ),
             )
         _write(
             os.path.join(stubs_root, '_typing.pyi'), emit_pyi.emit_typing_stub()

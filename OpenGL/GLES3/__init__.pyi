@@ -8,6 +8,8 @@ import sys
 from collections.abc import Sequence
 from typing import Any, TypeAlias, overload
 
+from OpenGL.arrays.vbo import VBO, VBOOffset
+
 if sys.version_info >= (3, 12):
     from collections.abc import Buffer
 else:  # PEP 688 arrived in 3.12; before it there is no way to say "buffer".
@@ -19,18 +21,19 @@ else:  # PEP 688 arrived in 3.12; before it there is no way to say "buffer".
 # is what admits a numpy array, which is neither a Sequence nor a
 # memoryview to a checker.  A bald number is an array of one, as
 # OpenGL.arrays.numbers makes it.  None is a null pointer where one is
-# meaningful.
-ByteArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-DoubleArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-FloatArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-Int64Array: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-IntArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-ShortArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-UByteArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-UInt64Array: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-UIntArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-UShortArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
-AnyArray: TypeAlias = Sequence[Any] | Buffer | ctypes._CData | int | float | None
+# meaningful.  A VBO, or an offset into one, stands for the buffer's
+# data wherever an array is accepted.
+ByteArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+DoubleArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+FloatArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+Int64Array: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+IntArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+ShortArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+UByteArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+UInt64Array: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+UIntArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+UShortArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
+AnyArray: TypeAlias = Sequence[Any] | VBO | VBOOffset | Buffer | ctypes._CData | int | float | None
 
 # What is *returned*.  Any, because the shape of the result
 # follows the *value* of an argument rather than its type:
@@ -50,6 +53,10 @@ UInt64ArrayResult: TypeAlias = Any
 UIntArrayResult: TypeAlias = Any
 UShortArrayResult: TypeAlias = Any
 AnyArrayResult: TypeAlias = Any
+
+# What the namespace re-exports from the other APIs it is built on.
+from OpenGL.GLES2.VERSION.GLES2_2_0 import *
+from OpenGL.GLES2.ES.VERSION_3_2 import *
 
 # The enums.  They are Constant instances, which subclass int.
 GL_ACTIVE_ATOMIC_COUNTER_BUFFERS: int
@@ -195,7 +202,6 @@ GL_FRAMEBUFFER_DEFAULT_WIDTH: int
 GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE: int
 GL_FRAMEBUFFER_UNDEFINED: int
 GL_GREEN: int
-GL_HALF_FLOAT: int
 GL_IMAGE_2D: int
 GL_IMAGE_2D_ARRAY: int
 GL_IMAGE_3D: int
@@ -418,7 +424,6 @@ GL_SRGB8_ALPHA8: int
 GL_STATIC_COPY: int
 GL_STATIC_READ: int
 GL_STENCIL: int
-GL_STENCIL_INDEX: int
 GL_STREAM_COPY: int
 GL_STREAM_READ: int
 GL_SYNC_CONDITION: int
