@@ -121,14 +121,19 @@ def glReadPixels(x, y, width, height, format, type, array=None, outputType=bytes
 
     Mirrors ``OpenGL.GL.glReadPixels`` for ES: returns a numpy array (or bytes,
     per ``OpenGL.UNSIGNED_BYTE_IMAGES_AS_STRING``) when ``array`` is omitted.
+    ``GL_PACK_ALIGNMENT`` is set to 1, so a supplied array holds tightly packed
+    rows.
     """
     x, y, width, height = int(x), int(y), int(width), int(height)
+    # ES lacks most GL_PACK_* state; alignment is the one that matters here.
+    # The rows of a supplied array are as tight as an allocated one's, and a
+    # context's alignment of 4 would write past the end of one whose rows are
+    # not a multiple of 4 bytes.
+    try:
+        _simple.glPixelStorei(_simple.GL_PACK_ALIGNMENT, 1)
+    except error.GLError:
+        pass
     if array is None:
-        # ES lacks most GL_PACK_* state; alignment is the one that matters here.
-        try:
-            _simple.glPixelStorei(_simple.GL_PACK_ALIGNMENT, 1)
-        except error.GLError:
-            pass
         array = images.createTargetArray(format, (width, height), type)
         imageData = array
         owned = True

@@ -135,6 +135,11 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
   `GLES3` error checkers run the offer at their first check.
   `dispatch.error_checking_mode()` reports `'debug-output'` for such a context.
   `tests/gles/test_es_debug_output.py` runs it with desktop imports refused.
+- `OpenGL.GLES2.glReadPixels` (and so `OpenGL.GLES3`'s) set `GL_PACK_ALIGNMENT`
+  to 1 only where it allocated the array. A read into a supplied array at the
+  context's alignment of 4 wrote past the end of an array whose rows are not a
+  multiple of 4 bytes, such as 3 one-byte pixels. The alignment is now set for a
+  supplied array too.
 - With the C dispatch layer, an image upload or read through an ES entry point
   (`glTexImage2D`, `glTexImage3D`, `glReadPixels`) sent the desktop pixel-store
   state first: `GL_PACK_SWAP_BYTES`, `GL_PACK_LSB_FIRST` and the packing of the
