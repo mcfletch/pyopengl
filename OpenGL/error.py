@@ -8,6 +8,7 @@ where those fit.
 and raises the API's error class when the code is not the success value.
 """
 import logging
+from typing import Any
 _log = logging.getLogger( 'OpenGL.error' )
 from OpenGL import platform, _configflags
 from ctypes import ArgumentError
@@ -58,6 +59,18 @@ class GLError( Error ):
             often raw integers for pointers and the like
         description - OpenGL description of the error (textual)
     """
+    #: The seven error codes ``glGetError`` answers, named as GLU names them.
+    #: They are read here so that a program with no GLU library (an OpenGL ES
+    #: program) still reads what an error is.
+    ERROR_NAMES = {
+        0x500: b'invalid enumerant',
+        0x501: b'invalid value',
+        0x502: b'invalid operation',
+        0x503: b'stack overflow',
+        0x504: b'stack underflow',
+        0x505: b'out of memory',
+        0x506: b'invalid framebuffer operation',
+    }
     def __init__( 
         self, 
         err=None, 
@@ -114,28 +127,16 @@ class GLError( Error ):
                 self.format_baseOperation( 'baseOperation', self.baseOperation ) or '',
             ] if x])
         )
-    #: The seven error codes ``glGetError`` answers, named as GLU names them.
-    #: They are read here so that a program with no GLU library (an OpenGL ES
-    #: program) still reads what an error is.
-    ERROR_NAMES = {
-        0x500: b'invalid enumerant',
-        0x501: b'invalid value',
-        0x502: b'invalid operation',
-        0x503: b'stack overflow',
-        0x504: b'stack underflow',
-        0x505: b'out of memory',
-        0x506: b'invalid framebuffer operation',
-    }
     def format_description( self, property, value ):
         """Format description from the error code: the table above, then GLU's gluErrorString"""
         if value is None and self.err is not None:
-            value = self.ERROR_NAMES.get( self.err )
-            if value is None:
-                try:
+            try:
+                value = self.ERROR_NAMES.get( self.err )
+                if value is None:
                     from OpenGL.GLU import gluErrorString
                     value = gluErrorString( self.err )
-                except Exception as err:  # noqa: BLE001 formats an error already being raised, and must not replace it
-                    return None
+            except Exception:  # noqa: BLE001 formats an error already being raised, and must not replace it
+                return None
             self.description = value
         if value is None:
             return None
@@ -307,16 +308,26 @@ def take_lookup_inside_block( ):
     return dirtied
 
 
-if _configflags.ERROR_CHECKING:
+def _accelerated_error_checker():
+    """Return the C implementation's checker class, or None where it is not in use."""
     from OpenGL import acceleratesupport
-    _ErrorChecker = None
-    if acceleratesupport.ACCELERATE_AVAILABLE:
-        try:
-            from OpenGL_accelerate.errorchecker import _ErrorChecker
-        except ImportError as err:
-            _log.warning( """OpenGL_accelerate seems to be installed, but unable to import error checking entry point!""" )
+    if not acceleratesupport.ACCELERATE_AVAILABLE:
+        return None
+    try:
+        from OpenGL_accelerate.errorchecker import _ErrorChecker
+    except ImportError:
+        _log.warning( """OpenGL_accelerate seems to be installed, but unable to import error checking entry point!""" )
+        return None
+    return _ErrorChecker
+
+
+#: The class each API's checker is built from: the C implementation's where it
+#: is installed, otherwise the Python one below.  None with error checking off.
+_ErrorChecker: Any = None
+if _configflags.ERROR_CHECKING:
+    _ErrorChecker = _accelerated_error_checker()
     if _ErrorChecker is None:
-        class _ErrorChecker( object ):
+        class _PythonErrorChecker( object ):
             """Per-API error-checking object
             
             Attributes:
@@ -436,8 +447,7 @@ if _configflags.ERROR_CHECKING:
                 """Called by glEnd to record the fact that glGetError will work"""
                 self._currentChecker = self._registeredChecker
                 self.suspended = False
-else:
-    _ErrorChecker = None
+        _ErrorChecker = _PythonErrorChecker
 # Compatibility with PyOpenGL 2.x series
 GLUerror = GLUError
 GLerror = GLError 
