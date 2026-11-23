@@ -49,6 +49,27 @@ PROGRAM = textwrap.dedent('''
     ES.glEnable(ES.GL_BLEND)
     ES.glBindTexture(ES.GL_TEXTURE_2D, 0)
     found['pointer'] = int(ES.glGetPointerv(ES.GL_DEBUG_CALLBACK_FUNCTION))
+    import builtins
+    found['entry_points'] = builtins.es_debug_entry_points
+''')
+
+#: Records which entry point each lookup of an ES context's debug output handed back, as
+#: ``found['entry_points']``: ``None`` for a context that has none.
+RECORD = textwrap.dedent('''
+    import builtins
+    from OpenGL import dispatch
+
+    builtins.es_debug_entry_points = []
+    _real_es_debug_calls = dispatch._es_debug_calls
+
+    def _recording_es_debug_calls():
+        calls = _real_es_debug_calls()
+        builtins.es_debug_entry_points.append(
+            None if calls is None else getattr(calls.callback, '__name__', repr(calls.callback))
+        )
+        return calls
+
+    dispatch._es_debug_calls = _recording_es_debug_calls
 ''')
 
 NAMED = "dispatch.make_current(platform.PLATFORM.GetCurrentContext(), api='GLES3')"
@@ -58,7 +79,7 @@ FORCE_NONE = "from OpenGL import dispatch\ndispatch._es_debug_variant = lambda v
 
 def run(implementation, patch='', context=NAMED):
     """What the program found.  ``patch`` runs before the context's first call."""
-    found = es_run(implementation, PROGRAM % {'context': context}, before=patch)
+    found = es_run(implementation, PROGRAM % {'context': context}, before=RECORD + patch)
     if implementation == 'c' and found['layer'] != 'c':
         pytest.skip('the C dispatch layer is not installed')
     return found
@@ -74,14 +95,17 @@ def test_an_es_context_is_checked_through_debug_output(implementation):
     found = run(implementation)
     assert found['mode'] == dispatch.DEBUG_OUTPUT
     assert found['pointer'] != 0
+    assert set(found['entry_points']) == {'glDebugMessageCallback'}
     assert_invalid_call_raised(found)
     assert_no_desktop(found)
 
 
 def test_the_c_layer_raises_the_drivers_own_message():
+    """The message is the driver's, so only what any driver's message for this call names is asserted."""
     found = run('c')
     assert 'glBindTexture' in found['operation']
-    assert 'INVALID_ENUM in glBindTexture' in found['description']
+    assert isinstance(found['description'], str)
+    assert 'INVALID_ENUM' in found['description'] or 'nvalid enum' in found['description']
 
 
 @pytest.mark.parametrize('implementation', IMPLEMENTATIONS)
@@ -89,6 +113,7 @@ def test_the_khr_entry_points_check_a_context_that_lists_the_extension(implement
     found = run(implementation, patch=FORCE_KHR)
     assert found['mode'] == dispatch.DEBUG_OUTPUT
     assert found['pointer'] != 0
+    assert set(found['entry_points']) == {'glDebugMessageCallbackKHR'}
     assert_invalid_call_raised(found)
     assert_no_desktop(found)
 
@@ -98,6 +123,7 @@ def test_a_context_with_neither_is_checked_with_glGetError(implementation):
     found = run(implementation, patch=FORCE_NONE)
     assert found['mode'] == dispatch.GET_ERROR
     assert found['pointer'] == 0
+    assert set(found['entry_points']) == {None}
     assert_invalid_call_raised(found)
     assert_no_desktop(found)
 

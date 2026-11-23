@@ -79,7 +79,8 @@ IMAGES = textwrap.dedent('''
 LOOKUPS = textwrap.dedent('''
     from OpenGL import GLES3 as ES
 
-    found = {'formats': len(ES.glGetIntegerv(ES.GL_COMPRESSED_TEXTURE_FORMATS))}
+    formats = ES.glGetIntegerv(ES.GL_COMPRESSED_TEXTURE_FORMATS)
+    found = {'formats': len(formats), 'advertised': int(ES.glGetIntegerv(ES.GL_NUM_COMPRESSED_TEXTURE_FORMATS))}
 ''')
 
 EXTENSIONS = textwrap.dedent('''
@@ -88,10 +89,10 @@ EXTENSIONS = textwrap.dedent('''
     dispatch.make_current(platform.PLATFORM.GetCurrentContext(), api='GLES3')
     count = ES.glGetIntegerv(ES.GL_NUM_EXTENSIONS)
     listed = {ES.glGetStringi(ES.GL_EXTENSIONS, i).decode() for i in range(int(count))}
-    asked = ['GL_EXT_texture_rg', 'GL_KHR_debug', 'GL_OES_EGL_image', 'GL_EXT_no_such_extension',
-             'GL_VERSION_ES_CM_1_0']
+    asked = ['GL_EXT_texture_rg', 'GL_KHR_debug', 'GL_OES_EGL_image', 'GL_EXT_no_such_extension']
     found = {'api': dispatch.context_api(),
-             'agree': [bool(extensions.hasGLExtension(name)) == (name in listed) for name in asked[:4]],
+             'agree': [bool(extensions.hasGLExtension(name)) == (name in listed) for name in asked],
+             'listed_asked': [name in listed for name in asked],
              'listed': len(listed)}
 ''')
 
@@ -114,7 +115,7 @@ def test_an_es_texture_upload_sends_no_desktop_pixel_store_state(implementation)
 def test_an_es_glget_sized_by_another_query_asks_its_own_library(implementation):
     found = es_run(implementation, LOOKUPS)
     assert_no_desktop(found)
-    assert found['formats'] >= 0
+    assert found['formats'] == found['advertised'] > 0
 
 
 @pytest.mark.parametrize('implementation', ['c', 'ctypes'])
@@ -124,3 +125,7 @@ def test_an_es_extension_query_asks_the_es_library(implementation):
     assert found['api'] == 'GLES3'
     assert found['listed'] > 0
     assert found['agree'] == [True] * 4
+    # The names are chosen so that the answer is not the same for each: an
+    # extension the context lists and one it does not.
+    assert True in found['listed_asked']
+    assert False in found['listed_asked']
