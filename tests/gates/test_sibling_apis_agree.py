@@ -47,14 +47,25 @@ RECORDED = {
         (
             ('GL',),
             '99d076724a81',
-            'GL_KHR_debug is GL\'s alone, so GL\'s checker is the only one '
-            'offered to the debug-output path that replaces the round trip',
+            'desktop GL has GL_KHR_debug in core, so its checker is offered '
+            'to the debug-output path that replaces the round trip, with no '
+            'API named',
         ),
         (
-            ('GLES1', 'GLES2', 'GLES3', 'GLSC2'),
+            ('GLES1', 'GLSC2'),
             '7d31d7b775a5',
             'the plain form: ask this API\'s own glGetError, build a checker '
-            'where there is one, and register it as this API\'s error source',
+            'where there is one, and register it as this API\'s error source.  '
+            'ES 1.x and SC 2 have no GL_KHR_debug, so nothing is offered to '
+            'the debug-output path',
+        ),
+        (
+            ('GLES2', 'GLES3'),
+            '370f5f245e2b',
+            'ES 2.0 and 3.x have GL_KHR_debug through the extension, so the '
+            'checker is offered to the debug-output path at its first check, '
+            'naming the ES API whose entry points the callback is installed '
+            'through',
         ),
         (
             ('GLU',),
@@ -80,10 +91,18 @@ RECORDED = {
     ],
     '_glgets.py': [
         (
-            ('EGL', 'GL', 'GLES1', 'GLES2', 'GLES3', 'GLSC2', 'GLX', 'WGL'),
+            ('EGL', 'GL', 'GLSC2', 'GLX', 'WGL'),
             'c72b08ba9726',
-            'one shape for all eight: the size table, and the live query for '
-            'the handful of pnames whose size is itself a glGetIntegerv',
+            'the size table, and the live query for the handful of pnames '
+            'whose size is itself a glGetIntegerv, asked of desktop GL\'s '
+            'glGetIntegerv: these APIs have no getter of their own',
+        ),
+        (
+            ('GLES1', 'GLES2', 'GLES3'),
+            'e67847c4bcdd',
+            'the same table, with the live query bound to the ES API\'s own '
+            'glGetIntegerv, so an ES program asks its own library and never '
+            'imports OpenGL.GL',
         ),
     ],
     'annotations.py': [

@@ -163,7 +163,6 @@ dispatch.py::_forget_context_data::KeyError::0  # not reached by any case
 dispatch.py::_has_current_context::Exception::0  # not reached by any case
 dispatch.py::available::ImportError,ValueError::0  # not reached by any case
 dispatch.py::settle::ImportError::0  # not reached by any case
-error.py::<module>::ImportError::0  # not reached by any case
 error.py::GLError.format_description::Exception::0  # not reached by any case
 error.py::_close_block_in_gl::Exception::0  # not reached by any case
 extensions.py::ExtensionQuerier._context_cached::Exception::0  # not reached by any case
