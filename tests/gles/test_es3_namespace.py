@@ -1,6 +1,7 @@
 #! /usr/bin/env python3
 """GLES3.2 through ``OpenGL.GLES3`` alone, on a live ES 3.2 context."""
 
+from arraycompat import one
 from egltestcase import ESTestCase
 
 from OpenGL.GLES3 import (
@@ -30,8 +31,8 @@ class TestES3NamespaceHasES32(ESTestCase):
     gl_version = (3, 2)
 
     def test_per_draw_buffer_enable_round_trips(self):
-        framebuffer = glGenFramebuffers(1)
-        texture = glGenTextures(1)
+        framebuffer = one(glGenFramebuffers(1))
+        texture = one(glGenTextures(1))
         glBindTexture(GL_TEXTURE_2D, texture)
         glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 4, 4)
         glBindFramebuffer(GL_FRAMEBUFFER, framebuffer)

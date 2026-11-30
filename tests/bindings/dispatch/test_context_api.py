@@ -95,3 +95,14 @@ def test_the_context_apis_are_the_ones_the_dispatch_tables_name():
     assert set(dispatch._CHECKER_MODULES) == set(dispatch._DEBUG_APIS)
     assert set(support._IMAGE_SETUP_APIS) <= set(dispatch.CONTEXT_APIS)
     assert set(_lookupint.GETTER_MODULES) <= set(dispatch.CONTEXT_APIS)
+
+
+class TestNoCurrentContext:
+    def test_a_platform_that_cannot_say_which_context_is_current_answers_desktop(self, monkeypatch):
+        from OpenGL import platform
+
+        def unable():
+            raise OSError('no library to ask')
+
+        monkeypatch.setattr(platform.PLATFORM, 'GetCurrentContext', unable)
+        assert dispatch.context_api() == 'GL'

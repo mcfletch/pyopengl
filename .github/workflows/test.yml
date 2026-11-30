@@ -434,7 +434,7 @@ jobs:
       fail-fast: false
       matrix:
         # One each of intel and apple silicon
-        os: [macos-15, macos15-intel]
+        os: [macos-15, macos-15-intel]
         toxenv:
           - py312-num1-accel0-dispctypes
           - py312-num1-accel1-dispc

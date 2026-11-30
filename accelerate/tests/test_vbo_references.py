@@ -2,8 +2,9 @@
 import gc
 import sys
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip('numpy', reason='the VBOs are built from numpy arrays')
 
 from OpenGL import acceleratesupport
 from OpenGL.arrays import vbo

@@ -21,7 +21,6 @@ import textwrap
 
 import pytest
 
-import backends
 from childenv import run_in_child
 from escontext import GUARD, assert_no_desktop, es_run
 
@@ -38,13 +37,14 @@ IMPORTS = textwrap.dedent('''
 
 @pytest.mark.parametrize('implementation', ['c', 'ctypes'])
 def test_importing_the_es_namespaces_loads_no_desktop_tables(implementation):
-    if backends.egl_refusal() is not None:
-        pytest.skip('no EGL library here')
     completed = run_in_child(
         GUARD + IMPORTS, check=False,
         PYOPENGL_DISPATCH=implementation, PYOPENGL_DISPATCH_STRICT='0',
         PYOPENGL_PLATFORM='egl',
     )
+    # The child forces the EGL platform, so the parent's own platform cannot say whether it loads.
+    if 'found no EGL library' in completed.stderr:
+        pytest.skip('this machine has no EGL library')
     assert completed.returncode == 0, completed.stderr[-3000:]
     found = json.loads(completed.stdout.strip().splitlines()[-1])
     assert found['refused'] == []
@@ -65,9 +65,10 @@ STATE = textwrap.dedent('''
 
 IMAGES = textwrap.dedent('''
     from OpenGL import GLES3 as ES
+    from OpenGL._scalar import as_int
 
     ES.glPixelStorei(ES.GL_UNPACK_ALIGNMENT, 1)
-    texture = ES.glGenTextures(1)
+    texture = as_int(ES.glGenTextures(1))
     ES.glBindTexture(ES.GL_TEXTURE_2D, texture)
     ES.glTexImage2D(ES.GL_TEXTURE_2D, 0, ES.GL_RGBA8, 2, 2, 0, ES.GL_RGBA,
                     ES.GL_UNSIGNED_BYTE, bytes(range(16)))
@@ -81,17 +82,19 @@ IMAGES = textwrap.dedent('''
 
 LOOKUPS = textwrap.dedent('''
     from OpenGL import GLES3 as ES
+    from OpenGL._scalar import as_int
 
     formats = ES.glGetIntegerv(ES.GL_COMPRESSED_TEXTURE_FORMATS)
-    found = {'formats': len(formats), 'advertised': int(ES.glGetIntegerv(ES.GL_NUM_COMPRESSED_TEXTURE_FORMATS))}
+    found = {'formats': len(formats), 'advertised': as_int(ES.glGetIntegerv(ES.GL_NUM_COMPRESSED_TEXTURE_FORMATS))}
 ''')
 
 EXTENSIONS = textwrap.dedent('''
     from OpenGL import GLES3 as ES, dispatch, extensions, platform
+    from OpenGL._scalar import as_int
 
     dispatch.make_current(platform.PLATFORM.GetCurrentContext(), api='GLES3')
     count = ES.glGetIntegerv(ES.GL_NUM_EXTENSIONS)
-    listed = {ES.glGetStringi(ES.GL_EXTENSIONS, i).decode() for i in range(int(count))}
+    listed = {ES.glGetStringi(ES.GL_EXTENSIONS, i).decode() for i in range(as_int(count))}
     asked = ['GL_EXT_texture_rg', 'GL_KHR_debug', 'GL_OES_EGL_image', 'GL_EXT_no_such_extension']
     found = {'api': dispatch.context_api(),
              'agree': [bool(extensions.hasGLExtension(name)) == (name in listed) for name in asked],

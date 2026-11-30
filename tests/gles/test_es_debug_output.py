@@ -29,6 +29,7 @@ IMPLEMENTATIONS = ['c', 'ctypes']
 #: the call that names the context.
 PROGRAM = textwrap.dedent('''
     from OpenGL import GLES3 as ES, dispatch, platform
+    from OpenGL._scalar import as_int
     from OpenGL.error import GLError
 
     %(context)s
@@ -48,7 +49,8 @@ PROGRAM = textwrap.dedent('''
         found['err'] = None
     ES.glEnable(ES.GL_BLEND)
     ES.glBindTexture(ES.GL_TEXTURE_2D, 0)
-    found['pointer'] = int(ES.glGetPointerv(ES.GL_DEBUG_CALLBACK_FUNCTION))
+    # Without numpy a null pointer reads back as None, as ctypes gives it.
+    found['pointer'] = as_int(ES.glGetPointerv(ES.GL_DEBUG_CALLBACK_FUNCTION) or 0)
     import builtins
     found['entry_points'] = builtins.es_debug_entry_points
 ''')

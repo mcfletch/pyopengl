@@ -25,7 +25,7 @@ from OpenGL import dispatch, platform
 from OpenGL.arrays import vbo
 from OpenGL.GL import GL_ARRAY_BUFFER, glBindBuffer, glGenBuffers, glIsBuffer
 
-from arraycompat import np
+from arraycompat import np, one
 from glcontext import Context
 
 POINTS = [[0, 0, 0], [0, 1, 0], [1, 0.5, 0]]
@@ -189,7 +189,7 @@ class TestAPairThatDoesNotShare:
         first.make_current()
         buffer = a_buffer()
         second.make_current()
-        theirs = glGenBuffers(1)
+        theirs = one(glGenBuffers(1))
         glBindBuffer(GL_ARRAY_BUFFER, theirs)
         glBindBuffer(GL_ARRAY_BUFFER, 0)
         assert theirs == int(buffer)
