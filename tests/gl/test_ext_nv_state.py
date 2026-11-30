@@ -206,16 +206,24 @@ class TestNVState(GLTestCase):
         self.require_extension('GL_NV_sample_locations')
         from OpenGL.GL.NV.sample_locations import (
             glFramebufferSampleLocationsfvNV, glNamedFramebufferSampleLocationsfvNV,
-            glResolveDepthValuesNV,
         )
 
         fbo, _ = self._color_fbo()
         locations = np.array([0.5, 0.5], 'f')
         glFramebufferSampleLocationsfvNV(GL_FRAMEBUFFER, 0, 1, locations)
         glNamedFramebufferSampleLocationsfvNV(fbo, 0, 1, locations)
-        glResolveDepthValuesNV()
         glBindFramebuffer(GL_FRAMEBUFFER, 0)
         self.check_error('nv sample locations')
+
+    def test_nv_resolve_depth_values(self):
+        self.require_extension('GL_NV_sample_locations')
+        from OpenGL.GL.NV.sample_locations import glResolveDepthValuesNV
+
+        self.assertTrue(glResolveDepthValuesNV, 'the entry point is not bound')
+        self.skip_on_mesa_software(
+            'glResolveDepthValuesNV', 'GL_NV_sample_locations is listed with nothing behind this call')
+        glResolveDepthValuesNV()
+        self.check_error('nv resolve depth values')
 
     # --- GL_NV_scissor_exclusive -----------------------------------------
     def test_nv_scissor_exclusive(self):

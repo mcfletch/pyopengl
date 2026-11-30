@@ -244,7 +244,6 @@ class TestARBExtra(GLTestCase):
         from OpenGL.GL.ARB.sample_locations import (
             glFramebufferSampleLocationsfvARB,
             glNamedFramebufferSampleLocationsfvARB,
-            glEvaluateDepthValuesARB,
         )
 
         fbo = one(glGenFramebuffers(1))
@@ -252,9 +251,18 @@ class TestARBExtra(GLTestCase):
         locations = np.array([0.5, 0.5], 'f')
         glFramebufferSampleLocationsfvARB(GL_FRAMEBUFFER, 0, 1, locations)
         glNamedFramebufferSampleLocationsfvARB(fbo, 0, 1, locations)
-        glEvaluateDepthValuesARB()
         glBindFramebuffer(GL_FRAMEBUFFER, 0)
         self.check_error('arb sample locations')
+
+    def test_arb_evaluate_depth_values(self):
+        self.require_extension('GL_ARB_sample_locations')
+        from OpenGL.GL.ARB.sample_locations import glEvaluateDepthValuesARB
+
+        self.assertTrue(glEvaluateDepthValuesARB, 'the entry point is not bound')
+        self.skip_on_mesa_software(
+            'glEvaluateDepthValuesARB', 'GL_ARB_sample_locations is listed with nothing behind this call')
+        glEvaluateDepthValuesARB()
+        self.check_error('arb evaluate depth values')
 
     # --- GL_ARB_sparse_buffer --------------------------------------------
     def test_arb_sparse_buffer(self):

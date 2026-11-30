@@ -109,7 +109,10 @@ jobs:
           # refuses `--python-version=3.9` outright and numpy's own stubs need
           # 3.12 to parse.  A floor nothing runs is a floor that is true until
           # the first person on it finds otherwise.
-          - {python: '3.9', toxenv: py39-num1-accel0-dispctypes}
+          #
+          # ubuntu-24.04, because the python-versions manifest carries no 3.9
+          # build for the 26.04 image `ubuntu-latest` now is.
+          - {python: '3.9', toxenv: py39-num1-accel0-dispctypes, runner: ubuntu-24.04}
           - {python: '3.10', toxenv: py310-num1-accel0-dispctypes}
           - {python: '3.12', toxenv: py312-num1-accel0-dispctypes}
           - {python: '3.13', toxenv: py313-num1-accel0-dispctypes}
@@ -181,6 +184,11 @@ jobs:
       - name: Install Mesa
         # libegl-mesa0 is the one that matters: it provides the EGL device
         # platform, and with it the software device the suite renders on.
+        # libgles2 is libGLESv2, the OpenGL ES entry points.  Nothing else here
+        # pulls it in, and without it the OpenGL ES suites skip and the ES
+        # namespaces fall back to the desktop library.
+        # libxml2-dev and libxslt1-dev are for lxml, which has no wheel for an
+        # interpreter this new and is built from source until it has.
         # libglu1-mesa and freeglut3-dev are separate libraries and not pulled
         # in by any of the others; without them the GLU suites, the legacy
         # fixture's own perspective, and the GLUT check scripts have nothing to
@@ -201,9 +209,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libegl1 libegl-mesa0 libgl1 libglx-mesa0 libgl1-mesa-dri \
+            libegl1 libegl-mesa0 libgl1 libgles2 libglx-mesa0 libgl1-mesa-dri \
             libglu1-mesa libosmesa6 freeglut3-dev xvfb clang \
-            libx11-6 libxrandr2 libxinerama1 libxcursor1 libxi6
+            libx11-6 libxrandr2 libxinerama1 libxcursor1 libxi6 \
+            libxml2-dev libxslt1-dev
 
       - name: Install tox
         run: python -m pip install --upgrade pip "tox" "tox-uv>=1"

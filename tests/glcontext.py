@@ -252,6 +252,9 @@ class Context(object):
         self.release()
 
 
+#: The ``GL_RENDERER`` names of Mesa's software rasterizers.
+MESA_SOFTWARE_RENDERERS = ('llvmpipe', 'softpipe')
+
 #: What a child process exits with to say there is nothing here to test with.
 NOTHING_TO_TEST_WITH = 77
 
@@ -271,6 +274,25 @@ CHILD_PREAMBLE = (
 ) % (os.path.dirname(os.path.abspath(__file__)),)
 
 
+def es_refusal():
+    """Why this process cannot serve an OpenGL ES context, or None.
+
+    ES contexts come through EGL, and the entry points through an ES library:
+    Windows and macOS have neither unless ANGLE is installed, and a Linux
+    machine may lack libGLESv2.  Without the library the ES namespaces fall
+    back to the desktop one, which answers a different API.
+    """
+    if backends.requested() == 'egl':
+        refusal = backends.egl_refusal()
+        if refusal is not None:
+            return 'no EGL here: %s' % (refusal,)
+    from OpenGL.platform import PLATFORM
+
+    if PLATFORM.GLES2 is None:
+        return 'this platform has no OpenGL-ES library'
+    return None
+
+
 def context_or_exit(**requirements):
     """A :class:`Context` for a child process, or exit saying there is none.
 
@@ -279,6 +301,11 @@ def context_or_exit(**requirements):
     :data:`NOTHING_TO_TEST_WITH` and the reason on stderr, which the parents
     here turn into a skip.
     """
+    if requirements.get('api', 'gl').lower() in ('gles', 'es'):
+        missing = es_refusal()
+        if missing:
+            print(missing, file=sys.stderr)
+            raise SystemExit(NOTHING_TO_TEST_WITH)
     try:
         return Context(**requirements)
     except unittest.SkipTest as reason:
@@ -583,6 +610,18 @@ class ContextTestCase(unittest.TestCase):
     def require_extension(self, name):
         if name not in self.extensions():
             self.skipTest('extension %s not available' % (name,))
+
+    def skip_on_mesa_software(self, entry_point, reason):
+        """Skip where Mesa's software rasterizer is the renderer.
+
+        For an entry point that llvmpipe and softpipe list the extension of
+        and leave with no implementation behind it: the call jumps to address
+        0 and ends the process, from C as from Python.  ``reason`` says what
+        the driver does not have.
+        """
+        renderer = self.getString(self.gl.GL_RENDERER) or ''
+        if any(name in renderer for name in MESA_SOFTWARE_RENDERERS):
+            self.skipTest('%s: %s (%s)' % (entry_point, reason, renderer))
 
     def require_feature(self, name, core, extension):
         """Skip unless this context implements `name`, by version or extension.

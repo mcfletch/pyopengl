@@ -48,6 +48,8 @@ def test_the_names_are_the_ones_glu_gives(code):
         text = gluErrorString(code)
     except Exception as unavailable:  # noqa: BLE001 - GLU is absent on an ES-only platform
         pytest.skip('no GLU library here: %s' % (unavailable,))
+    if text is None and code == 0x506:
+        pytest.skip('this GLU predates GL_INVALID_FRAMEBUFFER_OPERATION, as Windows glu32 does')
     assert text == NAMES[code]
 
 

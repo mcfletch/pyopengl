@@ -352,7 +352,7 @@ class TestAContextMadeToShare:
         return made
 
     def a_buffer(self):
-        import numpy as np
+        np = pytest.importorskip('numpy', reason='a VBO is built from a numpy array')
         from OpenGL.arrays import vbo
         from OpenGL.GL import glIsBuffer
 

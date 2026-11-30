@@ -21,6 +21,7 @@ import textwrap
 
 import pytest
 
+import backends
 from childenv import run_in_child
 from escontext import GUARD, assert_no_desktop, es_run
 
@@ -37,6 +38,8 @@ IMPORTS = textwrap.dedent('''
 
 @pytest.mark.parametrize('implementation', ['c', 'ctypes'])
 def test_importing_the_es_namespaces_loads_no_desktop_tables(implementation):
+    if backends.egl_refusal() is not None:
+        pytest.skip('no EGL library here')
     completed = run_in_child(
         GUARD + IMPORTS, check=False,
         PYOPENGL_DISPATCH=implementation, PYOPENGL_DISPATCH_STRICT='0',
