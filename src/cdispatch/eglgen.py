@@ -24,7 +24,7 @@ from . import extract, modules, upstream
 
 __all__ = [
     'read', 'ctypes_for', 'missing_commands', 'missing_constants',
-    'by_extension', 'undefined_types', 'undefined_sentinels', 'declare',
+    'missing_modules', 'by_extension', 'undefined_types', 'undefined_sentinels', 'declare',
     'emit_friendly', 'module_path', 'write_missing',
 ]
 
@@ -48,6 +48,8 @@ class Registry:
     owner: dict = field(default_factory=dict)
     #: ``{extension: {constant: value}}``
     constants: dict = field(default_factory=dict)
+    #: ``{extension: {name}}``, every command and enum it requires
+    requires: dict = field(default_factory=dict)
     #: ``{constant: handle type}`` for the sentinels that are null handles
     sentinels: dict = field(default_factory=dict)
 
@@ -141,6 +143,11 @@ def read(path):
         label = group.get('name')
         for command in group.findall('.//command'):
             registry.owner.setdefault(command.get('name'), label)
+        required = registry.requires.setdefault(label, set())
+        required.update(
+            item.get('name') for item in group.findall('require/*')
+            if item.tag in ('command', 'enum')
+        )
         holder = registry.constants.setdefault(label, {})
         for enum in group.findall('.//enum'):
             name = enum.get('name')
@@ -279,6 +286,21 @@ def missing_constants(registry, package_root):
     return sorted(required - upstream.shipped_enums(package_root))
 
 
+def missing_modules(registry, package_root):
+    """Extensions that require something and have no friendly module."""
+    return sorted(
+        extension
+        for extension, required in registry.requires.items()
+        if required
+        and not os.path.exists(_friendly_path(package_root, extension))
+    )
+
+
+def _friendly_path(package_root, extension):
+    vendor, short = module_path(extension)
+    return os.path.join(package_root, 'EGL', vendor, short + '.py')
+
+
 def undefined_sentinels(registry, package_root):
     """Handle sentinels ``EGL/_types.py`` does not define."""
     return sorted(set(registry.sentinels) - upstream.shipped_enums(package_root))
@@ -296,10 +318,12 @@ def module_path(extension):
     """``EGL_WL_bind_wayland_display`` -> ``('WL', 'bind_wayland_display')``.
 
     A core version keeps the API prefix in the module name:
-    ``EGL_VERSION_1_5`` -> ``('VERSION', 'EGL_1_5')``.
+    ``EGL_VERSION_1_5`` -> ``('VERSION', 'EGL_1_5')``.  So does a name that
+    starts with a digit, which Python could not import without it:
+    ``EGL_NV_3dvision_surface`` -> ``('NV', 'EGL_3dvision_surface')``.
     """
     api, vendor, short = extension.split('_', 2)
-    if vendor == 'VERSION':
+    if vendor == 'VERSION' or short[0].isdigit():
         short = '%s_%s' % (api, short)
     return vendor, short
 
@@ -403,14 +427,14 @@ def write_missing(registry, package_root, dry_run=False):
 
     The declarations go into the EGL table, or onto the end of the source file
     where a module still has one.  An extension with no friendly module gets
-    one.
+    one, declaring all the constants it requires.
     """
     commands = by_extension(registry, missing_commands(registry, package_root))
     absent = set(missing_constants(registry, package_root))
+    new = set(missing_modules(registry, package_root))
     constants = {
-        extension: sorted(absent.intersection(group))
+        extension: sorted(group if extension in new else absent.intersection(group))
         for extension, group in registry.constants.items()
-        if absent.intersection(group)
     }
     tables = {
         module.name: module
@@ -418,7 +442,9 @@ def write_missing(registry, package_root, dry_run=False):
     }
     written = []
     tabled = False
-    for extension in sorted(set(commands) | set(constants)):
+    wanted = new | set(commands)
+    wanted.update(extension for extension, names in constants.items() if names)
+    for extension in sorted(wanted):
         added = declare(
             registry,
             extension,
@@ -427,7 +453,7 @@ def write_missing(registry, package_root, dry_run=False):
         )
         vendor, short = module_path(extension)
         raw = os.path.join(package_root, 'raw', 'EGL', vendor, short + '.py')
-        friendly = os.path.join(package_root, 'EGL', vendor, short + '.py')
+        friendly = _friendly_path(package_root, extension)
         if os.path.exists(raw):
             if not dry_run:
                 with open(raw, 'r', encoding='utf-8') as handle:

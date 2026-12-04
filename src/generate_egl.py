@@ -58,7 +58,9 @@ def main(argv=None):
 
     commands = eglgen.missing_commands(registry, options.package)
     constants = eglgen.missing_constants(registry, options.package)
-    if not commands and not constants:
+    if not commands and not constants and not eglgen.missing_modules(
+        registry, options.package
+    ):
         print('nothing missing from %s' % (options.registry,))
         return 0
 

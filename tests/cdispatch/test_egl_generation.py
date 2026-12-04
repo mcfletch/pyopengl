@@ -37,6 +37,12 @@ SMALL_REGISTRY = """<registry>
     <extension name="EGL_EXT_enums_only" supported="egl">
       <require><enum name="EGL_NEW_EXT"/><enum name="EGL_NO_THING_EXT"/></require>
     </extension>
+    <extension name="EGL_KHR_null_only" supported="egl">
+      <require><enum name="EGL_NO_THING_EXT"/></require>
+    </extension>
+    <extension name="EGL_EXT_shares" supported="egl">
+      <require><enum name="EGL_HELD_EXT"/></require>
+    </extension>
     <extension name="EGL_EXT_partial" supported="egl">
       <require><enum name="EGL_HELD_EXT"/><enum name="EGL_ADDED_EXT"/></require>
     </extension>
@@ -177,6 +183,9 @@ class TestTheTreeCoversTheRegistry:
             'python src/generate_egl.py' % (len(missing),)
         )
 
+    def test_every_extension_that_requires_something_has_a_module(self, registry):
+        assert eglgen.missing_modules(registry, PACKAGE) == []
+
     def test_a_command_the_tree_lacks_would_be_reported(self, registry):
         """The guard has to be able to fail, so check it against a tree that
         genuinely lacks something."""
@@ -223,6 +232,11 @@ class TestEmission:
             'ANDROID', 'get_frame_timestamps'
         )
 
+    def test_a_name_starting_with_a_digit_keeps_the_prefix(self):
+        assert eglgen.module_path('EGL_NV_3dvision_surface') == (
+            'NV', 'EGL_3dvision_surface'
+        )
+
     def test_a_core_version_is_named_as_the_tree_names_it(self):
         assert eglgen.module_path('EGL_VERSION_1_5') == ('VERSION', 'EGL_1_5')
 
@@ -265,6 +279,14 @@ class TestWriting:
     def test_a_handle_sentinel_is_left_to_the_types_module(self, tree):
         small, package = tree
         assert eglgen.undefined_sentinels(small, package) == ['EGL_NO_THING_EXT']
+
+    def test_an_extension_of_a_null_handle_alone_gets_a_module(self, tree):
+        _small, package = tree
+        assert self.declared(tree, 'KHR.null_only').constants == {}
+        assert os.path.exists(os.path.join(package, 'EGL', 'KHR', 'null_only.py'))
+
+    def test_a_new_module_declares_what_another_also_defines(self, tree):
+        assert self.declared(tree, 'EXT.shares').constants == {'EGL_HELD_EXT': 1}
 
     def test_it_gets_a_friendly_module(self, tree):
         _registry, package = tree
