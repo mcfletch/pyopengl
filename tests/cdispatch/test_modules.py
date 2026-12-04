@@ -51,6 +51,40 @@ class TestReading:
         assert 'OpenGL.raw.GLU.constants' not in described
 
 
+class TestFilesBesideTheTables:
+    """A module that still has a file is read over the tables, not instead."""
+
+    def test_one_file_leaves_the_other_modules_in_place(self, tmp_path):
+        package = _tables_with(
+            tmp_path, modules.RawModule(name='OpenGL.raw.EGL.EXT.tabled')
+        )
+        _raw_file(package, 'EXT', 'filed', "_EXTENSION_NAME = 'EGL_EXT_filed'\n")
+        names = {module.name for module in modules.read_modules(package, ['EGL'])}
+        assert names == {'OpenGL.raw.EGL.EXT.tabled', 'OpenGL.raw.EGL.EXT.filed'}
+
+    def test_a_file_replaces_the_table_entry_of_the_same_name(self, tmp_path):
+        package = _tables_with(
+            tmp_path,
+            modules.RawModule(name='OpenGL.raw.EGL.EXT.both', extension='old'),
+        )
+        _raw_file(package, 'EXT', 'both', "_EXTENSION_NAME = 'new'\n")
+        (module,) = modules.read_modules(package, ['EGL'])
+        assert module.extension == 'new'
+
+
+def _tables_with(tmp_path, *entries):
+    package = str(tmp_path / 'OpenGL')
+    modules.write_declarations(package, entries)
+    return package
+
+
+def _raw_file(package, vendor, name, text):
+    directory = os.path.join(package, 'raw', 'EGL', vendor)
+    os.makedirs(directory, exist_ok=True)
+    with open(os.path.join(directory, name + '.py'), 'w', encoding='utf-8') as handle:
+        handle.write(text)
+
+
 class TestConstantValues:
     """A constant's value has to survive the round trip through C.
 

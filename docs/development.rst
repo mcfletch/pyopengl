@@ -139,8 +139,9 @@ What the generators write
 
 .. code-block:: console
 
-   $ python src/regenerate_c.py      # the compiled entry points
-   $ python src/xml_generate.py      # the Python-level API
+   $ python src/generate_egl.py      # EGL definitions the tree lacks
+   $ python src/xml_generate.py      # GL, GLX and WGL modules
+   $ python src/regenerate_c.py      # the tables, stubs and compiled layer
 
 ``regenerate_c.py`` writes the C dispatch layer into
 ``accelerate/src/c/generated``, which is compiled into
@@ -148,10 +149,19 @@ What the generators write
 ``src/cdispatch/README.md`` is the guide to the generator, including how to
 add an entry point that needs hand-written C.
 
-``xml_generate.py`` writes the Python-level API: the declaration tables in
-``OpenGL/raw/_declarations/*.dat``, and the friendly modules beside them.  At
-import time a finder turns the tables into the ``OpenGL.raw`` namespaces.
-There are no ``OpenGL.raw`` source files; the tables are the only source.
+The constants and entry points of the ``OpenGL.raw`` modules are held in the
+declaration tables, ``OpenGL/raw/_declarations/*.dat``, which a finder turns
+into modules at import time.  ``generate_egl.py`` adds to the EGL table every
+command and constant that a feature or extension in ``egl.xml`` requires and
+PyOpenGL does not define, and writes a friendly module for each new extension.
+A null handle such as ``EGL_NO_IMAGE`` is a typed object, so the generator
+names any that ``OpenGL/raw/EGL/_types.py`` lacks and stops.
+
+``xml_generate.py`` writes ``OpenGL.raw`` source modules and the friendly
+modules for GL, GLX and WGL.  ``regenerate_c.py`` reads a source module over
+the table entry of the same name.  Review its changes to the friendly modules
+before keeping them: they include modules beyond the ones the registry update
+touched.
 
 The generator also registers each ``glGet`` constant against the size of the
 array it returns, so a ``glGet*`` call returns an array of the right length.
@@ -176,16 +186,13 @@ reason.  Known differences are recorded in
 ``--new-only``, the command exits non-zero for any difference not recorded
 there.
 
-``.github/workflows/registry-update.yml`` runs this check weekly.  It fetches
-the registries, regenerates, checks for unrecorded drift, and opens a pull
-request when the regeneration produced a diff.  The pull request body holds
-the report, so the change can be reviewed without a checkout.  Khronos adds
-entry points to the registry continuously.  Without this job, a missing
-binding would only be found when someone tried to call it.
-
-Regenerating by hand is therefore only needed when working on a generator.  In
-the weekly pull request, only an entry point whose generated body is not a
-plain macro expansion needs review by a person; the rest is table data.
+``.github/workflows/registry-update.yml`` runs weekly against ``develop``.  It
+fetches the registries, runs ``generate_egl.py`` and ``regenerate_c.py``, and
+opens a pull request when that produced a diff, with the report in its body.
+It then runs the check with ``--new-only``, so the run fails for a new GL, GLX
+or WGL name, which is added by hand.  In the pull request, an entry point whose
+generated body is not a plain macro expansion needs review by a person; the
+rest is table data.
 
 Customising a generated module
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

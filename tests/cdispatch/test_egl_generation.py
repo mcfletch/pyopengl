@@ -15,7 +15,7 @@ import os
 import paths
 import pytest
 
-from cdispatch import eglgen
+from cdispatch import eglgen, modules
 
 PACKAGE = paths.PACKAGE
 EGL_XML = os.path.join(paths.ROOT, 'src', 'eglapi', 'api', 'egl.xml')
@@ -24,6 +24,25 @@ pytestmark = pytest.mark.skipif(
     not os.path.exists(EGL_XML),
     reason='no EGL registry checked out; run python src/fetch_registries.py',
 )
+
+
+SMALL_REGISTRY = """<registry>
+  <enums>
+    <enum value="1" name="EGL_HELD_EXT"/>
+    <enum value="2" name="EGL_NEW_EXT"/>
+    <enum value="3" name="EGL_ADDED_EXT"/>
+    <enum value="EGL_CAST(EGLImage,0)" name="EGL_NO_THING_EXT"/>
+  </enums>
+  <extensions>
+    <extension name="EGL_EXT_enums_only" supported="egl">
+      <require><enum name="EGL_NEW_EXT"/><enum name="EGL_NO_THING_EXT"/></require>
+    </extension>
+    <extension name="EGL_EXT_partial" supported="egl">
+      <require><enum name="EGL_HELD_EXT"/><enum name="EGL_ADDED_EXT"/></require>
+    </extension>
+  </extensions>
+</registry>
+"""
 
 
 @pytest.fixture(scope='module')
@@ -46,6 +65,39 @@ class TestReadingTheRegistry:
     def test_an_extension_carries_its_constants(self, registry):
         constants = registry.constants['EGL_WL_bind_wayland_display']
         assert 'EGL_WAYLAND_BUFFER_WL' in constants
+
+
+class TestHandleSentinels:
+    """``EGL_CAST(EGLImage,0)`` is a null handle, and has to compare as one."""
+
+    def test_the_registry_reading_keeps_the_type(self, registry):
+        assert registry.sentinels['EGL_NO_IMAGE'] == 'EGLImage'
+
+    def test_an_integer_cast_is_a_constant(self, registry):
+        assert 'EGL_NO_FILE_DESCRIPTOR_KHR' not in registry.sentinels
+
+    def test_each_one_is_a_null_handle_of_its_type(self, registry):
+        from OpenGL.raw.EGL import _types
+
+        for name, kind in registry.sentinels.items():
+            assert getattr(_types, name) == getattr(_types, kind)(), name
+
+
+class TestAModuleWithASourceFile:
+    def test_what_it_lacks_is_added_to_the_file(self, tmp_path):
+        registry_path = tmp_path / 'egl.xml'
+        registry_path.write_text(SMALL_REGISTRY, encoding='utf-8')
+        package = tmp_path / 'OpenGL'
+        source = package / 'raw' / 'EGL' / 'EXT' / 'partial.py'
+        source.parent.mkdir(parents=True)
+        source.write_text(
+            "_EXTENSION_NAME = 'EGL_EXT_partial'\n"
+            "EGL_HELD_EXT=_C('EGL_HELD_EXT',1)\n",
+            encoding='utf-8',
+        )
+        eglgen.write_missing(eglgen.read(str(registry_path)), str(package))
+        module = modules.read_module(str(package), str(source))
+        assert module.constants == {'EGL_HELD_EXT': 1, 'EGL_ADDED_EXT': 3}
 
 
 class TestTypeMapping:
@@ -118,6 +170,13 @@ class TestTheTreeCoversTheRegistry:
         nothing should be left for it to report."""
         assert eglgen.undefined_types(registry, PACKAGE) == set()
 
+    def test_no_constant_the_registry_requires_is_missing(self, registry):
+        missing = eglgen.missing_constants(registry, PACKAGE)
+        assert missing == [], (
+            '%d EGL constants are not defined; regenerate with '
+            'python src/generate_egl.py' % (len(missing),)
+        )
+
     def test_a_command_the_tree_lacks_would_be_reported(self, registry):
         """The guard has to be able to fail, so check it against a tree that
         genuinely lacks something."""
@@ -129,15 +188,23 @@ class TestTheTreeCoversTheRegistry:
 
 
 class TestEmission:
-    def test_a_raw_module_declares_its_commands(self, registry):
-        text = eglgen.emit_raw(registry, 'EGL_WL_bind_wayland_display')
-        assert "_EXTENSION_NAME = 'EGL_WL_bind_wayland_display'" in text
-        assert 'def eglBindWaylandDisplayWL(dpy,display):pass' in text
-        assert '@_p.types(_cs.EGLBoolean,_cs.EGLDisplay,ctypes.c_void_p)' in text
+    def test_a_module_declares_its_commands(self, registry):
+        module = eglgen.declare(
+            registry, 'EGL_WL_bind_wayland_display', ['eglBindWaylandDisplayWL']
+        )
+        assert module.name == 'OpenGL.raw.EGL.WL.bind_wayland_display'
+        assert module.extension == 'EGL_WL_bind_wayland_display'
+        (command,) = module.commands
+        assert command.argument_names == ('dpy', 'display')
+        assert command.types == ('_cs.EGLBoolean', '_cs.EGLDisplay', 'ctypes.c_void_p')
 
-    def test_a_raw_module_declares_its_constants(self, registry):
-        text = eglgen.emit_raw(registry, 'EGL_WL_bind_wayland_display')
-        assert "EGL_WAYLAND_BUFFER_WL=_C('EGL_WAYLAND_BUFFER_WL'," in text
+    def test_a_module_declares_its_constants(self, registry):
+        module = eglgen.declare(
+            registry,
+            'EGL_WL_bind_wayland_display',
+            constants=['EGL_WAYLAND_BUFFER_WL'],
+        )
+        assert module.constants == {'EGL_WAYLAND_BUFFER_WL': 0x31D5}
 
     def test_a_friendly_module_takes_the_definitions(self, registry):
         text = eglgen.emit_friendly(registry, 'EGL_WL_bind_wayland_display')
@@ -156,9 +223,64 @@ class TestEmission:
             'ANDROID', 'get_frame_timestamps'
         )
 
-    def test_every_missing_extension_emits_without_raising(self, registry):
-        """The point: none of them needs a person to write it."""
-        groups = eglgen.by_extension(registry, eglgen.missing_commands(registry, PACKAGE))
-        for extension in groups:
-            assert eglgen.emit_raw(registry, extension)
-            assert eglgen.emit_friendly(registry, extension)
+    def test_a_core_version_is_named_as_the_tree_names_it(self):
+        assert eglgen.module_path('EGL_VERSION_1_5') == ('VERSION', 'EGL_1_5')
+
+
+@pytest.fixture(scope='module')
+def tree(tmp_path_factory):
+    """A small registry and a tree holding part of it, after one run."""
+    registry_path = tmp_path_factory.mktemp('registry') / 'egl.xml'
+    registry_path.write_text(SMALL_REGISTRY, encoding='utf-8')
+    package = str(tmp_path_factory.mktemp('tree') / 'OpenGL')
+    modules.write_declarations(
+        package,
+        [
+            modules.RawModule(
+                name='OpenGL.raw.EGL.EXT.partial',
+                extension='EGL_EXT_partial',
+                constants={'EGL_HELD_EXT': 1},
+            )
+        ],
+    )
+    small = eglgen.read(str(registry_path))
+    eglgen.write_missing(small, package)
+    return small, package
+
+
+class TestWriting:
+    """What a run adds to a tree that lacks it."""
+
+    def declared(self, tree, name):
+        _registry, package = tree
+        found = {m.name: m for m in modules.read_modules(package, ['EGL'])}
+        return found['OpenGL.raw.EGL.' + name]
+
+    def test_an_extension_of_constants_alone_is_declared(self, tree):
+        module = self.declared(tree, 'EXT.enums_only')
+        assert module.extension == 'EGL_EXT_enums_only'
+        assert module.constants == {'EGL_NEW_EXT': 2}
+        assert module.reexports == ['OpenGL.raw.EGL._types']
+
+    def test_a_handle_sentinel_is_left_to_the_types_module(self, tree):
+        small, package = tree
+        assert eglgen.undefined_sentinels(small, package) == ['EGL_NO_THING_EXT']
+
+    def test_it_gets_a_friendly_module(self, tree):
+        _registry, package = tree
+        assert os.path.exists(os.path.join(package, 'EGL', 'EXT', 'enums_only.py'))
+        assert os.path.exists(os.path.join(package, 'raw', 'EGL', 'EXT', '__init__.py'))
+
+    def test_a_declared_extension_gains_what_it_lacks(self, tree):
+        module = self.declared(tree, 'EXT.partial')
+        assert module.constants == {'EGL_HELD_EXT': 1, 'EGL_ADDED_EXT': 3}
+
+    def test_no_raw_source_file_is_written(self, tree):
+        _registry, package = tree
+        assert not os.path.exists(
+            os.path.join(package, 'raw', 'EGL', 'EXT', 'enums_only.py')
+        )
+
+    def test_a_second_run_writes_nothing(self, tree):
+        registry, package = tree
+        assert eglgen.write_missing(registry, package) == []

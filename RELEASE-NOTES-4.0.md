@@ -105,6 +105,11 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
 
 ## Binding fixes
 
+- EGL defines every constant that a feature or extension in the EGL registry
+  requires, including those of extensions that add no entry points, such as
+  `EGL_MESA_platform_surfaceless` and `EGL_EXT_present_opaque`. The null
+  handles (`EGL_NO_IMAGE`, `EGL_NO_SYNC`, `EGL_NO_CONFIG_KHR` and the others)
+  are typed objects that compare equal to a null handle from the driver.
 - `OpenGL.GLES3` exported ES 3.0 and 3.1 only. ES 3.2's 44 entry points and 213
   enums were bound in `OpenGL.GLES2.ES.VERSION_3_2`, so
   `from OpenGL.GLES3 import glDrawElementsBaseVertex` (or `glEnablei`,

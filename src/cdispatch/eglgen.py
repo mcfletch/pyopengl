@@ -1,17 +1,14 @@
 """Generate the EGL bindings from the EGL registry.
 
-Khronos publishes EGL as its own repository, and nothing in PyOpenGL was
-reading it: the shipped tree carried 116 of the 158 commands the registry
-declares.  The 41 that were absent were not absent for a reason -- there was
-simply nothing looking.  ``src/fetch_registries.py`` now fetches
-``EGL-Registry`` beside the OpenGL one, and this turns it into bindings.
+Khronos publishes EGL as its own repository, ``EGL-Registry``, which
+``src/fetch_registries.py`` fetches beside the OpenGL one.
 
-What is emitted is what the existing generated EGL modules look like, because
-the point is that a reader cannot tell which of them came from here:
+What is written is what the rest of the EGL bindings are made of:
 
-* ``OpenGL/raw/EGL/<VENDOR>/<name>.py`` -- the declarations and constants;
-* ``OpenGL/EGL/<VENDOR>/<name>.py`` -- the friendly module, which under the
-  table-driven layer is a ``define()`` call and an availability check.
+* ``OpenGL/raw/_declarations/EGL.dat`` -- the constants and entry points of
+  each ``OpenGL.raw.EGL`` module;
+* ``OpenGL/EGL/<VENDOR>/<name>.py`` -- the friendly module, a ``define()``
+  call and an availability check.
 
 Where the registry names a type ``OpenGL/raw/EGL/_types.py`` does not define,
 :func:`undefined_types` reports it rather than the emitter guessing: a wrong
@@ -23,9 +20,12 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
+from . import extract, modules, upstream
+
 __all__ = [
-    'read', 'ctypes_for', 'missing_commands', 'by_extension', 'undefined_types',
-    'emit_raw', 'emit_friendly', 'module_path', 'write_missing',
+    'read', 'ctypes_for', 'missing_commands', 'missing_constants',
+    'by_extension', 'undefined_types', 'undefined_sentinels', 'declare',
+    'emit_friendly', 'module_path', 'write_missing',
 ]
 
 
@@ -48,6 +48,8 @@ class Registry:
     owner: dict = field(default_factory=dict)
     #: ``{extension: {constant: value}}``
     constants: dict = field(default_factory=dict)
+    #: ``{constant: handle type}`` for the sentinels that are null handles
+    sentinels: dict = field(default_factory=dict)
 
 
 def _text_of(node):
@@ -68,29 +70,37 @@ def _type_of(node):
 
 
 #: ``EGL_CAST(EGLnsecsANDROID,-1)`` -- the registry's way of writing a value
-#: that carries a type.  The older generator could not express these and
-#: emitted them commented out, so they defined nothing at all.
-_CAST = re.compile(r'^\s*EGL_CAST\s*\(\s*[^,]+,\s*(-?\w+)\s*\)\s*$')
+#: that carries a type.
+_CAST = re.compile(r'^\s*EGL_CAST\s*\(\s*([^,]+?)\s*,\s*(-?\w+)\s*\)\s*$')
+
+#: The types a cast may name and still be an integer constant.  A cast to any
+#: other type is a handle, which compares equal only to a handle of its type.
+_INTEGER_TYPES = frozenset(['EGLint', 'EGLnsecsANDROID', 'EGLNativeFileDescriptorKHR'])
 
 
 def _value_of(text):
-    """The integer an enum value denotes, or None where it is not one.
-
-    A cast is written for its value: what a caller compares against is the
-    number, and every one of these is a sentinel -- zero for "no object",
-    -1 for "don't care".
-    """
+    """The integer an enum value denotes, or None where it is not one."""
     if text is None:
         return None
     match = _CAST.match(text)
     if match:
-        text = match.group(1)
+        kind, text = match.groups()
+        if kind not in _INTEGER_TYPES:
+            return None
     text = text.strip()
     try:
         int(text, 0)
     except ValueError:
         return None
     return text
+
+
+def _handle_type(text):
+    """The handle type an enum value is cast to, or None."""
+    match = _CAST.match(text or '')
+    if match and match.group(1) not in _INTEGER_TYPES:
+        return match.group(1)
+    return None
 
 
 def read(path):
@@ -116,11 +126,15 @@ def read(path):
             ),
         )
 
-    values = {
-        enum.get('name'): _value_of(enum.get('value'))
-        for enum in root.findall('enums/enum')
-        if enum.get('name')
-    }
+    values = {}
+    for enum in root.findall('enums/enum'):
+        name = enum.get('name')
+        if not name:
+            continue
+        values[name] = _value_of(enum.get('value'))
+        kind = _handle_type(enum.get('value'))
+        if kind:
+            registry.sentinels[name] = kind
     for group in list(root.findall('extensions/extension')) + list(
         root.findall('feature')
     ):
@@ -237,8 +251,6 @@ def _shipped(package_root):
 
     From the declaration table, and from any module still shipped beside it.
     """
-    from . import extract
-
     names = {
         command.name
         for _module, declared in extract.read_declarations(package_root, 'EGL')
@@ -261,6 +273,17 @@ def missing_commands(registry, package_root):
     return sorted(set(registry.commands) - _shipped(package_root))
 
 
+def missing_constants(registry, package_root):
+    """Constants a feature or extension requires that nothing defines."""
+    required = {name for group in registry.constants.values() for name in group}
+    return sorted(required - upstream.shipped_enums(package_root))
+
+
+def undefined_sentinels(registry, package_root):
+    """Handle sentinels ``EGL/_types.py`` does not define."""
+    return sorted(set(registry.sentinels) - upstream.shipped_enums(package_root))
+
+
 def by_extension(registry, names):
     """``{extension: [command, ...]}`` for the commands given."""
     groups = {}
@@ -270,52 +293,69 @@ def by_extension(registry, names):
 
 
 def module_path(extension):
-    """``EGL_WL_bind_wayland_display`` -> ``('WL', 'bind_wayland_display')``."""
-    parts = extension.split('_', 2)
-    return (parts[1], parts[2]) if len(parts) > 2 else ('VERSION', extension)
+    """``EGL_WL_bind_wayland_display`` -> ``('WL', 'bind_wayland_display')``.
+
+    A core version keeps the API prefix in the module name:
+    ``EGL_VERSION_1_5`` -> ``('VERSION', 'EGL_1_5')``.
+    """
+    api, vendor, short = extension.split('_', 2)
+    if vendor == 'VERSION':
+        short = '%s_%s' % (api, short)
+    return vendor, short
 
 
 # ------------------------------------------------------------------ emission
 
-_RAW_HEADER = """'''Autogenerated by xml_generate script, do not edit!'''
-from OpenGL import platform as _p, arrays
-# Code generation uses this
-from OpenGL.raw.EGL import _types as _cs
-# End users want this...
-from OpenGL.raw.EGL._types import *
-from OpenGL.raw.EGL import _errors
-from OpenGL.constant import Constant as _C
 
-import ctypes
-_EXTENSION_NAME = '%(extension)s'
-def _f( function ):
-    return _p.createFunction( function,_p.PLATFORM.EGL,'%(extension)s',error_checker=_errors._error_checker)
-"""
+def declare(registry, extension, commands=(), constants=()):
+    """The ``RawModule`` declaring the named commands and constants."""
+    return modules.RawModule(
+        name='OpenGL.raw.EGL.%s.%s' % module_path(extension),
+        extension=extension,
+        constants={
+            name: int(registry.constants[extension][name], 0) for name in constants
+        },
+        commands=[_command(registry.commands[name]) for name in commands],
+        reexports=['OpenGL.raw.EGL._types'],
+    )
 
 
-def emit_raw(registry, extension, names=None):
-    """The declarations module for one extension."""
-    lines = [_RAW_HEADER % {'extension': extension}]
-    for name, value in sorted(registry.constants.get(extension, {}).items()):
-        lines.append("%s=_C('%s',%s)" % (name, name, value))
-    if names is None:
-        names = sorted(
-            name for name, owner in registry.owner.items() if owner == extension
-        )
-    for name in names:
-        command = registry.commands[name]
-        types = [ctypes_for(command.result)] + [
-            ctypes_for(text) for text in command.argument_types
-        ]
+def _command(command):
+    return modules.RawCommand(
+        name=command.name,
+        argument_names=command.argument_names,
+        types=tuple(
+            ctypes_for(text) for text in (command.result,) + command.argument_types
+        ),
+    )
+
+
+def _source_of(module):
+    """The declarations of a ``RawModule`` as a module's source states them."""
+    lines = [
+        "%s=_C('%s',%d)" % (name, name, value)
+        for name, value in sorted(module.constants.items())
+    ]
+    for command in module.commands:
         lines.append('@_f')
-        lines.append('@_p.types(%s)' % (','.join(types),))
+        lines.append('@_p.types(%s)' % (','.join(command.types),))
         lines.append(
-            'def %s(%s):pass' % (name, ','.join(command.argument_names))
+            'def %s(%s):pass' % (command.name, ','.join(command.argument_names))
         )
     return '\n'.join(lines) + '\n'
 
 
-_FRIENDLY = '''\'\'\'OpenGL extension %(vendor)s.%(short)s
+#: What a generated module starts with: a checker reads the ``.pyi`` stub
+#: beside the package, not the source.  The text ``mark_generated_untyped``
+#: writes.
+_UNTYPED = (
+    '# mypy: ignore-errors\n'
+    '# The names in this module arrive from the declaration tables at import\n'
+    '# time, so a checker reading this file sees calls to things it cannot\n'
+    '# find.  The typed surface is the .pyi stub beside the package.\n'
+)
+
+_FRIENDLY = '''%(untyped)s\'\'\'OpenGL extension %(vendor)s.%(short)s
 
 This module customises the behaviour of the
 OpenGL.raw.EGL.%(vendor)s.%(short)s to provide a more
@@ -350,6 +390,7 @@ def emit_friendly(registry, extension):
     """The friendly module for one extension."""
     vendor, short = module_path(extension)
     return _FRIENDLY % {
+        'untyped': _UNTYPED,
         'vendor': vendor,
         'short': short,
         'extension': extension,
@@ -358,48 +399,69 @@ def emit_friendly(registry, extension):
 
 
 def write_missing(registry, package_root, dry_run=False):
-    """Write a module for every extension whose commands are absent.
+    """Declare every command and constant the tree lacks; returns paths written.
 
-    Returns the paths written.  An extension that already has a raw module --
-    because the tree carries its constants but not its entry points -- has the
-    declarations appended rather than the file replaced, so nothing
-    hand-written is lost.
+    The declarations go into the EGL table, or onto the end of the source file
+    where a module still has one.  An extension with no friendly module gets
+    one.
     """
+    commands = by_extension(registry, missing_commands(registry, package_root))
+    absent = set(missing_constants(registry, package_root))
+    constants = {
+        extension: sorted(absent.intersection(group))
+        for extension, group in registry.constants.items()
+        if absent.intersection(group)
+    }
+    tables = {
+        module.name: module
+        for module in modules.read_declaration_tables(package_root, ['EGL'])
+    }
     written = []
-    groups = by_extension(registry, missing_commands(registry, package_root))
-    for extension, names in sorted(groups.items()):
+    tabled = False
+    for extension in sorted(set(commands) | set(constants)):
+        added = declare(
+            registry,
+            extension,
+            commands.get(extension, ()),
+            constants.get(extension, ()),
+        )
         vendor, short = module_path(extension)
         raw = os.path.join(package_root, 'raw', 'EGL', vendor, short + '.py')
         friendly = os.path.join(package_root, 'EGL', vendor, short + '.py')
-
         if os.path.exists(raw):
-            # Keep what is there; add only the declarations it lacks.
-            with open(raw, 'r', encoding='utf-8') as handle:
-                existing = handle.read()
-            addition = emit_raw(registry, extension, names)
-            body = addition.split("error_checker=_errors._error_checker)\n", 1)[-1]
-            text = existing.rstrip('\n') + '\n' + body
+            if not dry_run:
+                with open(raw, 'r', encoding='utf-8') as handle:
+                    existing = handle.read()
+                _write(raw, existing.rstrip('\n') + '\n' + _source_of(added))
+            written.append(raw)
         else:
-            text = emit_raw(registry, extension, names)
-        if not dry_run:
-            _write(raw, text)
-        written.append(raw)
-
+            held = tables.setdefault(added.name, added)
+            if held is not added:
+                held.constants.update(added.constants)
+                held.commands.extend(added.commands)
+            tabled = True
         if not os.path.exists(friendly):
             if not dry_run:
+                _package(os.path.dirname(raw), _UNTYPED)
+                _package(os.path.dirname(friendly))
                 _write(friendly, emit_friendly(registry, extension))
             written.append(friendly)
+    if tabled:
+        if not dry_run:
+            modules.write_declarations(package_root, tables.values())
+        written.append(os.path.join(package_root, modules.DECLARATIONS, 'EGL.dat'))
     return written
 
 
-def _write(path, text):
-    directory = os.path.dirname(path)
+def _package(directory, text=''):
+    """Make ``directory`` a package, its ``__init__.py`` holding ``text``."""
     os.makedirs(directory, exist_ok=True)
-    package = os.path.join(directory, '__init__.py')
-    if not os.path.exists(package):
-        with open(package + '.partial', 'w', encoding='utf-8') as handle:
-            handle.write('')
-        os.replace(package + '.partial', package)
+    path = os.path.join(directory, '__init__.py')
+    if not os.path.exists(path):
+        _write(path, text)
+
+
+def _write(path, text):
     with open(path + '.partial', 'w', encoding='utf-8') as handle:
         handle.write(text)
     os.replace(path + '.partial', path)

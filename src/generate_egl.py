@@ -1,15 +1,15 @@
 #! /usr/bin/env python
 """Generate the EGL bindings the registry declares and the tree lacks.
 
-Khronos publishes EGL separately from OpenGL, and nothing here read it until
-now, so the tree carried 117 of the 158 commands.  This writes the rest::
+Khronos publishes EGL separately from OpenGL.  This declares the commands and
+constants of ``egl.xml`` that PyOpenGL does not define::
 
     python src/fetch_registries.py      # get egl.xml
     python src/generate_egl.py          # write what is missing
     python src/regenerate_c.py          # and rebuild the tables from it
 
 It writes only what is absent, so running it again after a registry update
-adds the new entry points and touches nothing else.  ``--dry-run`` says what
+adds the new definitions and touches nothing else.  ``--dry-run`` says what
 it would write.
 """
 
@@ -48,14 +48,21 @@ def main(argv=None):
             print('   ', name)
         return 1
 
-    missing = eglgen.missing_commands(registry, options.package)
-    if not missing:
-        print('nothing missing: all %d commands have bindings'
-              % (len(registry.commands),))
+    sentinels = eglgen.undefined_sentinels(registry, options.package)
+    if sentinels:
+        # A null handle is a typed object, written beside the type it is of.
+        print('these handle sentinels are not defined in raw/EGL/_types.py:')
+        for name in sentinels:
+            print('    %s = %s()' % (name, registry.sentinels[name]))
+        return 1
+
+    commands = eglgen.missing_commands(registry, options.package)
+    constants = eglgen.missing_constants(registry, options.package)
+    if not commands and not constants:
+        print('nothing missing from %s' % (options.registry,))
         return 0
 
-    groups = eglgen.by_extension(registry, missing)
-    print('%d commands across %d extensions' % (len(missing), len(groups)))
+    print('missing: %d commands, %d constants' % (len(commands), len(constants)))
     written = eglgen.write_missing(registry, options.package, dry_run=options.dry_run)
     for path in written:
         print('  %s %s' % ('would write' if options.dry_run else 'wrote',

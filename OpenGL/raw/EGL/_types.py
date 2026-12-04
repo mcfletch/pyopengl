@@ -114,10 +114,19 @@ CALLBACK_TYPE = _p.PLATFORM.functionTypeFor( _p.PLATFORM.EGL )
 EGLSetBlobFuncANDROID = CALLBACK_TYPE( ctypes.c_voidp, EGLsizeiANDROID, ctypes.c_voidp, EGLsizeiANDROID )
 EGLGetBlobFuncANDROID = CALLBACK_TYPE( ctypes.c_voidp, EGLsizeiANDROID, ctypes.c_voidp, EGLsizeiANDROID )
 
+# The null handles.  A handle compares equal only to a handle of its own type,
+# so each sentinel is an instance of the type it stands for.
 EGL_DEFAULT_DISPLAY = EGLNativeDisplayType()
+EGL_NO_CONFIG_KHR = EGLConfig()
 EGL_NO_CONTEXT = EGLContext()
+EGL_NO_DEVICE_EXT = EGLDeviceEXT()
 EGL_NO_DISPLAY = EGLDisplay()
+EGL_NO_IMAGE = EGL_NO_IMAGE_KHR = EGLImage()
+EGL_NO_OUTPUT_LAYER_EXT = EGLOutputLayerEXT()
+EGL_NO_OUTPUT_PORT_EXT = EGLOutputPortEXT()
+EGL_NO_STREAM_KHR = EGLStreamKHR()
 EGL_NO_SURFACE = EGLSurface()
+EGL_NO_SYNC = EGL_NO_SYNC_KHR = EGL_NO_SYNC_NV = EGLSync()
 EGL_DONT_CARE = -1
 
 if _p.PLATFORM.EGL is not None:
