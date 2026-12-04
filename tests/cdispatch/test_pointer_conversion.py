@@ -21,7 +21,11 @@ run holds the Windows path to the same contract.
 """
 
 import ctypes
+import glob
+import os
+import re
 
+import paths
 import pytest
 
 from OpenGL._dispatch import support
@@ -97,6 +101,13 @@ class TestAHandleComesBackAsWhatCtypesGives:
         through_ctypes = declared(NARROW).__ctypes_from_outparam__()
         assert support.opaque(NARROW, name) == through_ctypes
 
+    @pytest.mark.parametrize('name', WGL_HANDLES)
+    def test_a_null_wgl_handle_comes_back_as_none(self, name):
+        """ctypes converts a null pointer-sized scalar to None, not to 0."""
+        declared = getattr(wgl_types(), name)
+        assert declared(0).__ctypes_from_outparam__() is None
+        assert support.opaque(0, name) is None
+
     def test_a_handle_that_comes_back_can_be_passed_again(self):
         """The round trip is the point: what a call answers with is what the
         next call is given."""
@@ -116,6 +127,36 @@ class TestAHandleComesBackAsWhatCtypesGives:
 
         result = support.opaque(NARROW, 'GLsync')
         assert isinstance(result, _types.GLsync)
+
+
+def returned_types():
+    """Every type name the compiled layer returns through ``support.opaque``."""
+    sources = glob.glob(os.path.join(paths.ROOT, 'accelerate', 'src', 'c', '**', '*.c'),
+                        recursive=True)
+    found = set()
+    for source in sources:
+        with open(source, encoding='utf-8') as handle:
+            found.update(re.findall(r'pygl_opaque\([^;]*"(\w+)"\)', handle.read()))
+    return sorted(found)
+
+
+class TestEveryReturnedType:
+    """Handles are pointer classes, pointer-sized scalars or, for the X11
+    identifiers GLX returns, integers; each comes back as ctypes returns it."""
+
+    def test_the_generated_sources_name_some(self):
+        assert {'EGLDisplay', 'GLXDrawable', 'HDC'} <= set(returned_types())
+
+    @pytest.mark.parametrize('name', returned_types())
+    @pytest.mark.parametrize('address', [0, NARROW])
+    def test_it_matches_the_ctypes_restype(self, name, address):
+        declared = support._declared_class(name)
+        returned = support.opaque(address, name)
+        if issubclass(declared, ctypes._SimpleCData):
+            assert returned == declared(address).__ctypes_from_outparam__()
+        else:
+            assert isinstance(returned, declared)
+            assert bool(returned) is bool(address)
 
 
 class TestTheDeclarationsThisRestsOn:
