@@ -83,6 +83,13 @@ RECORDED = {
             'the ones a program makes to *get* a context',
         ),
         (
+            ('vk',),
+            '9e1b6413aa60',
+            'Vulkan returns a VkResult from each command, so there is nothing '
+            'to poll and no error source to register: the module is the '
+            'exception hierarchy the commands raise',
+        ),
+        (
             ('WGL',),
             'ca015e67e5a2',
             'WGL has nothing to poll at all, so the error source it registers '

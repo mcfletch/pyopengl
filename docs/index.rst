@@ -54,6 +54,8 @@ PyOpenGL includes bindings for these APIs:
      - Windows GL interfaces
    * - :doc:`OpenGL.GLX <reference/glx/index>`
      - Tranditional Linux X Window System GL interfaces
+   * - :doc:`OpenGL.vk <vulkan>`
+     - Vulkan 1.0 through 1.4 and every extension
    * - :py:mod:`OpenGL.CGL`
      - macOS GL interfaces, with or without a window
    * - :py:mod:`OpenGL.Tk`
@@ -121,6 +123,7 @@ Documentation
 
    installation
    using
+   vulkan
    opengl-programmers
    tk-widget
    reading

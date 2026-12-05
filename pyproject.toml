@@ -123,7 +123,7 @@ version = {attr = "OpenGL.version.__version__"}
 # A stub per generated module as well as per API package: a friendly module
 # fills its namespace from the tables at import, so the stub beside it is
 # what an editor and a type checker have to read.
-OpenGL = ["py.typed", "_typing.pyi", "**/*.pyi", "raw/_declarations/*.dat"]
+OpenGL = ["py.typed", "_typing.pyi", "**/*.pyi", "raw/_declarations/*.dat", "raw/vk/_data/*.dat"]
 
 [tool.setuptools.packages.find]
 namespaces=false
@@ -147,7 +147,7 @@ testpaths = ["tests", "accelerate/tests"]
 # through the current directory and a bare `pytest` does not.  Without it,
 # `import directdocs` under a bare `pytest` finds only tests/directdocs, the
 # directory of that package's tests, and there is nothing in it to import.
-pythonpath = [".", "tests", "tests/gl", "tests/gles", "tests/glu", "tests/gates", "src"]
+pythonpath = [".", "tests", "tests/gl", "tests/gles", "tests/glu", "tests/gates", "tests/vk", "src"]
 
 # importlib import mode gives each test module a name derived from its path, so
 # two suites may hold the same basename: tests/gl and tests/gles cover the same
@@ -254,7 +254,7 @@ skip-string-normalization=true
 select = ["OGC121", "OGC131", "OGC141"]
 # Upstream checkouts the code generators and the documentation build fetch:
 # not this project's code, and not in version control here.
-exclude = ["src/khronosapi", "src/eglapi", "directdocs/OpenGL-Refpages", "directdocs/EGL-Registry"]
+exclude = ["src/khronosapi", "src/eglapi", "src/vulkanapi", "directdocs/OpenGL-Refpages", "directdocs/EGL-Registry"]
 
 [tool.ruff.lint]
 # Named explicitly. With `select` unset ruff applies its own default, and that
