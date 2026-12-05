@@ -50,12 +50,16 @@ tracing.
 - Compute, dynamic rendering and ray tracing pipelines under the validation
   layer, both implementations, on lavapipe (Mesa 25.2.8) and RADV (Radeon
   8060S).
+- An instance, device, buffer and submission script on lavapipe: the C
+  implementation on CPython 3.9 and free-threaded 3.14, the ctypes one on PyPy
+  3.11.
 
 ## Open
 
 - `.pyi` stubs, as `src/cdispatch/emit_pyi.py` writes for GL.
-- Windows, macOS (MoltenVK), 32-bit and PyPy not run.
-- Free-threaded CPython: the module declares `Py_MOD_GIL_NOT_USED`; not run.
+- Windows, macOS (MoltenVK) and 32-bit not run.
+- Free-threaded CPython: the module declares `Py_MOD_GIL_NOT_USED`; no
+  concurrent stress has run on it, nor `tests/vk` on any interpreter but 3.12.
 - The weekly registry workflow does not regenerate Vulkan.
 - Preflight and CI have no job for `tests/vk` on a Vulkan driver.
 - Partial failure of multi-object creation loses the created handles.

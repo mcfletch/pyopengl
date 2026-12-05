@@ -46,6 +46,11 @@ static inline int pyvk_publish(void **target, void *value)
 #define PYVK_BUMP(p) __atomic_add_fetch((p), 1, __ATOMIC_ACQ_REL)
 #endif
 
+/* Before 3.10 a type with no tp_new is already not made from Python. */
+#ifndef Py_TPFLAGS_DISALLOW_INSTANTIATION
+#define Py_TPFLAGS_DISALLOW_INSTANTIATION 0
+#endif
+
 #define VK_RESULT_INCOMPLETE 5
 
 /* ------------------------------------------------------------------ *
