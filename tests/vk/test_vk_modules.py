@@ -108,6 +108,25 @@ class TestStructures:
         with pytest.raises(ValueError, match='queueCount is 3'):
             vk.VkDeviceQueueCreateInfo(queueCount=3, pQueuePriorities=[1.0])
 
+    def test_an_array_assigned_later_sets_its_count(self):
+        info = vk.VkSubmitInfo()
+        info.pSignalSemaphores = [1, 2]
+        assert info.signalSemaphoreCount == 2
+        info.pSignalSemaphores = [3]
+        assert info.signalSemaphoreCount == 1
+        module = vk.VkShaderModuleCreateInfo()
+        module.pCode = bytes(12)
+        assert module.codeSize == 12
+
+    def test_a_count_given_to_the_constructor_is_kept(self):
+        info = vk.VkSubmitInfo(signalSemaphoreCount=1, pSignalSemaphores=[1, 2, 3])
+        assert info.signalSemaphoreCount == 1
+
+    def test_none_assigned_to_an_array_leaves_its_count(self):
+        binding = vk.VkDescriptorSetLayoutBinding(descriptorCount=4)
+        binding.pImmutableSamplers = None
+        assert binding.descriptorCount == 4
+
     def test_arrays_sharing_a_count_must_agree(self):
         with pytest.raises(ValueError, match='differ in length'):
             vk.VkSubmitInfo(pWaitSemaphores=[1, 2], pWaitDstStageMask=[1])

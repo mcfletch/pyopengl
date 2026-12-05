@@ -95,8 +95,10 @@ Structures are ``ctypes`` structures laid out as the C compiler lays them out.
   numbers, a string, a list of strings, ``bytes``, a numpy array.  The structure
   keeps what it points at alive.  A writable buffer is pointed at; a list is
   copied.
-* A count member is filled from the arrays given to the constructor.
-  ``codeSize`` is filled in bytes from ``pCode``.
+* A count member is filled from the arrays given to the constructor, unless it
+  is given too.  Assigning an array to a structure sets its count to the
+  array's length; assigning ``None`` leaves it.  ``codeSize`` is filled in
+  bytes from ``pCode``.
 * A keyword that names no member raises ``TypeError``.
 * ``vk.chain(a, b, c)`` links ``pNext`` and returns ``a``.
 

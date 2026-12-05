@@ -175,6 +175,7 @@ class _StructureBase:
             self._vk_fill_counts(named)
 
     def _vk_fill_counts(self, named):
+        """Check the counts of the constructor's arrays; a count it was given stands."""
         for count, kind, arrays in self._vk_counts_:
             lengths = {}
             for name in arrays:
@@ -193,6 +194,8 @@ class _StructureBase:
                             raise ValueError(
                                 '%s: %s is %d and %s holds %d' % (self._vk_name_, count, named[count], name, length)
                             )
+                # Assigning the arrays set the count to their length.
+                setattr(self, count, named[count])
                 continue
             if len(set(lengths.values())) > 1:
                 raise ValueError(
@@ -238,6 +241,29 @@ def _length_of(value, kind):
             return nbytes // kind
         return getattr(value, 'size', None)
     return None
+
+
+class _CountedMember:
+    """An array member a count member measures: assigning an array sets the count to its length.
+
+    ``None`` leaves the count, which for some structures says how many of
+    another thing there are.
+    """
+
+    def __init__(self, member, count, kind):
+        self.member = member
+        self.count = count
+        self.kind = kind
+
+    def __get__(self, instance, owner=None):
+        return self.member.__get__(instance, owner)
+
+    def __set__(self, instance, value):
+        self.member.__set__(instance, value)
+        if value is not None:
+            length = _length_of(value, self.kind)
+            if length is not None:
+                setattr(instance, self.count, length)
 
 
 class _Member:
@@ -471,6 +497,9 @@ def _complete(name):
     cls._fields_ = fields
     for member_name, convert in converters.items():
         setattr(cls, member_name, _Member(cls.__dict__[member_name], convert))
+    for count, kind, arrays in cls._vk_counts_:
+        for member_name in arrays:
+            setattr(cls, member_name, _CountedMember(cls.__dict__[member_name], count, kind))
     _structs[name] = cls
     del _incomplete[name]
     return cls
