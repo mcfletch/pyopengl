@@ -1,3 +1,3 @@
 """Declares the current version for use in setuptools and the like"""
 
-__version__ = "4.0.0b2"
+__version__ = "4.0.0b3"
