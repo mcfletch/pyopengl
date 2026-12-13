@@ -2,7 +2,6 @@
 
 from __future__ import absolute_import
 import logging, types, inspect
-from six.moves import zip
 
 log = logging.getLogger('directdocs.model')
 
