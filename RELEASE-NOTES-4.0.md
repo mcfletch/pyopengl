@@ -64,6 +64,11 @@ Changes since the 3.x series.
   `GL_PATCH_DEFAULT_INNER_LEVEL`, `GL_PATCH_DEFAULT_OUTER_LEVEL`, the NV
   coverage modes and a bounding-box query are corrected. Every test run now
   checks the whole shipped size table against the live driver.
+- `glGetVertexAttribIiv`, `glGetVertexAttribIuiv`, their `EXT` forms, the three
+  NV vertex-attribute queries and the OpenGL ES 3 forms size their result from
+  `pname`. `GL_CURRENT_VERTEX_ATTRIB` answers four values, and a one-element
+  result array let the driver write twelve bytes past its end. Windows reported
+  that as a heap corruption when the process exited.
 - Fixed: segfaults on exit under GLFW; VBO deletion attempted with no current
   context; and `OpenGL.GL.ARB.vertex_array_object` wrapping the output of
   `glGenVertexArrays` twice, once from the generator and once by hand.

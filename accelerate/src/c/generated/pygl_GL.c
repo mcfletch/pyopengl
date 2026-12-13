@@ -43787,10 +43787,10 @@ pygl_GL_glGetVertexAttribIiv(PyObject *_self, PyObject *const *_a, size_t _nargs
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLint, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLint, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -43828,10 +43828,10 @@ pygl_GL_glGetVertexAttribIivEXT(PyObject *_self, PyObject *const *_a, size_t _na
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLint, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLint, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -43869,10 +43869,10 @@ pygl_GL_glGetVertexAttribIuiv(PyObject *_self, PyObject *const *_a, size_t _narg
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLuint, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLuint, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLuint, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLuint, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -43910,10 +43910,10 @@ pygl_GL_glGetVertexAttribIuivEXT(PyObject *_self, PyObject *const *_a, size_t _n
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLuint, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLuint, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLuint, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLuint, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -44360,10 +44360,10 @@ pygl_GL_glGetVertexAttribdvNV(PyObject *_self, PyObject *const *_a, size_t _narg
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLdouble, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLdouble, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLdouble, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLdouble, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -44483,10 +44483,10 @@ pygl_GL_glGetVertexAttribfvNV(PyObject *_self, PyObject *const *_a, size_t _narg
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLfloat, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLfloat, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLfloat, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLfloat, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
@@ -44606,10 +44606,10 @@ pygl_GL_glGetVertexAttribivNV(PyObject *_self, PyObject *const *_a, size_t _narg
     PYGL_U(0, index);
     PYGL_U(1, pname);
     PYGL_CONV_OK();
-    PYGL_ARRAY_OUT_N(2, params, &pygl_elem_GLint, 1, 0);
+    PYGL_ARRAY_OUT_GLGET(2, params, &pygl_elem_GLint, pname, pygl_glget_GL);
     PYGL_CALL_V((unsigned int, unsigned int, void *), (index, pname, params));
     PYGL_CHECK();
-    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, 1);
+    PyObject *_value = pygl_output_value(&_bufs[params_slot], &pygl_elem_GLint, params_count);
     PYGL_CLEANUP();
     return _value;
 _argfail:
