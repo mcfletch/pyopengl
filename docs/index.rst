@@ -12,13 +12,13 @@ under a BSD-style licence.
 
 .. code-block:: console
 
-   $ uv run --pre --with 'pyopengl>=4.0.0a8'
+   $ uv run --with 'pyopengl>=4.0.0'
 
 if you are on Windows and need GLUT or GLE:
 
 .. code-block:: console
 
-   $ uv run --pre --with 'pyopengl[glut]>=4.0.0a8'
+   $ uv run --with 'pyopengl[glut]>=4.0.0'
 
 :doc:`installation` covers other details
 

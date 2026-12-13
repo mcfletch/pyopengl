@@ -1,6 +1,6 @@
 # PyOpenGL 4.0 release notes
 
-Changes since the 3.x series. The current development version is `4.0.0a5`.
+Changes since the 3.x series.
 
 ## Python 3.9+ Only
 
