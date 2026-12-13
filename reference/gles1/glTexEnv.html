@@ -1,0 +1,1211 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="glTexImage2D" href="glTexImage2D.html"><link rel="prev" title="glTexCoordPointer" href="glTexCoordPointer.html">
+        <link rel="prefetch" href="../../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>glTexEnv - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gl/index.html">OpenGL</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">OpenGL ES 1.1</a><input aria-label="Toggle navigation of OpenGL ES 1.1" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="glActiveTexture.html">glActiveTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glAlphaFunc.html">glAlphaFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBuffer.html">glBindBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindTexture.html">glBindTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendFunc.html">glBlendFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBufferData.html">glBufferData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBufferSubData.html">glBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClear.html">glClear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearColor.html">glClearColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearDepth.html">glClearDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearStencil.html">glClearStencil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClientActiveTexture.html">glClientActiveTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClipPlane.html">glClipPlane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColor.html">glColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorMask.html">glColorMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorPointer.html">glColorPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexImage2D.html">glCompressedTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexSubImage2D.html">glCompressedTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexImage2D.html">glCopyTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexSubImage2D.html">glCopyTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCullFace.html">glCullFace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCurrentPaletteMatrix.html">glCurrentPaletteMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteBuffers.html">glDeleteBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteTextures.html">glDeleteTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthFunc.html">glDepthFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthMask.html">glDepthMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthRange.html">glDepthRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawArrays.html">glDrawArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElements.html">glDrawElements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawTex.html">glDrawTex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEnable.html">glEnable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEnableClientState.html">glEnableClientState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFinish.html">glFinish</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFlush.html">glFlush</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFog.html">glFog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFrontFace.html">glFrontFace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFrustum.html">glFrustum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenBuffers.html">glGenBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenTextures.html">glGenTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGet.html">glGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetBufferParameteriv.html">glGetBufferParameteriv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetClipPlane.html">glGetClipPlane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetError.html">glGetError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetLight.html">glGetLight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMaterial.html">glGetMaterial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetPointerv.html">glGetPointerv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetString.html">glGetString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexEnv.html">glGetTexEnv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexParameter.html">glGetTexParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glHint.html">glHint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIntro.html">glIntro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsBuffer.html">glIsBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsEnabled.html">glIsEnabled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsTexture.html">glIsTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLight.html">glLight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLightModel.html">glLightModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLineWidth.html">glLineWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadIdentity.html">glLoadIdentity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadMatrix.html">glLoadMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadPaletteFromModelViewMatrix.html">glLoadPaletteFromModelViewMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLogicOp.html">glLogicOp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMaterial.html">glMaterial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMatrixIndexPointer.html">glMatrixIndexPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMatrixMode.html">glMatrixMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiTexCoord.html">glMultiTexCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultMatrix.html">glMultMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glNormal.html">glNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glNormalPointer.html">glNormalPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glOrtho.html">glOrtho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPixelStorei.html">glPixelStorei</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPointParameter.html">glPointParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPointSize.html">glPointSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPointSizePointerOES.html">glPointSizePointerOES</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPolygonOffset.html">glPolygonOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushMatrix.html">glPushMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glQueryMatrix.html">glQueryMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glReadPixels.html">glReadPixels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRotate.html">glRotate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSampleCoverage.html">glSampleCoverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScale.html">glScale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScissor.html">glScissor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glShadeModel.html">glShadeModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilFunc.html">glStencilFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilMask.html">glStencilMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilOp.html">glStencilOp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexCoordPointer.html">glTexCoordPointer</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">glTexEnv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage2D.html">glTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexParameter.html">glTexParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexSubImage2D.html">glTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTranslate.html">glTranslate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexPointer.html">glVertexPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glViewport.html">glViewport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glWeightPointer.html">glWeightPointer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gles2/index.html">OpenGL ES 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles3/index.html">OpenGL ES 3.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glu/index.html">GLU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glut/index.html">GLUT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gle/index.html">GLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../egl/index.html">EGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glx/index.html">GLX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wgl/index.html">WGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="gltexenv">
+<span id="ref-gles1-gltexenv"></span><h1>glTexEnv<a class="headerlink" href="#gltexenv" title="Link to this heading">¶</a></h1>
+<p>set texture environment parameters</p>
+<section id="signature">
+<h2>Signature<a class="headerlink" href="#signature" title="Link to this heading">¶</a></h2>
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnvf(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">GLfloat</span> <span class="pre">param)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnvf">
+<span class="sig-name descname"><span class="pre">glTexEnvf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">param</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnvf" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnvf(target: GLenum, pname: GLenum, param: GLfloat) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnvfv(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">const</span> <span class="pre">GLfloat</span> <span class="pre">*</span> <span class="pre">params)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnvfv">
+<span class="sig-name descname"><span class="pre">glTexEnvfv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">FloatArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnvfv" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnvfv(target: GLenum, pname: GLenum, params: GLfloat[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnvi(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">GLint</span> <span class="pre">param)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnvi">
+<span class="sig-name descname"><span class="pre">glTexEnvi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">param</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnvi" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnvi(target: GLenum, pname: GLenum, param: GLint) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnviv(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">const</span> <span class="pre">GLint</span> <span class="pre">*</span> <span class="pre">params)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnviv">
+<span class="sig-name descname"><span class="pre">glTexEnviv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnviv" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnviv(target: GLenum, pname: GLenum, params: GLint[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnvx(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">GLfixed</span> <span class="pre">param)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnvx">
+<span class="sig-name descname"><span class="pre">glTexEnvx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">param</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnvx" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnvx(target: GLenum, pname: GLenum, param: GLfixed) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glTexEnvxv(GLenum</span> <span class="pre">target,</span> <span class="pre">GLenum</span> <span class="pre">pname,</span> <span class="pre">const</span> <span class="pre">GLfixed</span> <span class="pre">*</span> <span class="pre">params)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES1.glTexEnvxv">
+<span class="sig-name descname"><span class="pre">glTexEnvxv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES1.glTexEnvxv" title="Link to this definition">¶</a></dt>
+<dd><p>glTexEnvxv(target: GLenum, pname: GLenum, params: GLfixed[]) -&gt; None</p>
+</dd></dl>
+
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">¶</a></h2>
+<dl class="simple" id="ref-gles1-gltexenv-param-target">
+<dt><em>target</em></dt><dd><p>Specifies a texture environment. May be <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV</span></code> or
+<code class="docutils literal notranslate"><span class="pre">GL_POINT_SPRITE_OES</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-gles1-gltexenv-param-pname">
+<dt><em>pname</em></dt><dd><p>Specifies the symbolic name of a single-valued texture environment parameter.
+May be either <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_COMBINE_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC2_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC0_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC2_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>, or <code class="docutils literal notranslate"><span class="pre">GL_COORD_REPLACE_OES</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-gles1-gltexenv-param-param">
+<dt><em>param</em></dt><dd><p>Specifies a single symbolic constant, one of <code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGBA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_DECAL</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_BLEND</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_TEXTURE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_CONSTANT</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_PRIMARY_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_PREVIOUS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code>, a single boolean value for the point sprite texture
+coordinate replacement, or 1.0, 2.0, or 4.0 when specifying the
+<code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code> or <code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>.</p>
+</dd>
+<dt><em>target</em></dt><dd><p>Specifies a texture environment. May be <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV</span></code> or
+<code class="docutils literal notranslate"><span class="pre">GL_POINT_SPRITE_OES</span></code>.</p>
+</dd>
+<dt><em>pname</em></dt><dd><p>Specifies the symbolic name of a single-valued texture environment parameter.
+May be either <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_COLOR</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_COMBINE_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC2_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC2_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>, or <code class="docutils literal notranslate"><span class="pre">GL_COORD_REPLACE_OES</span></code>.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-gles1-gltexenv-param-params">
+<dt><em>params</em></dt><dd><p>Specifies a pointer to a parameter array that contains either an RGBA color, a
+single symbolic constant, one of <code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGBA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_DECAL</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_BLEND</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_TEXTURE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_CONSTANT</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_PRIMARY_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_PREVIOUS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code>, a single boolean value for the point sprite texture
+coordinate replacement, or 1.0, 2.0, or 4.0 when specifying the
+<code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code> or <code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p>A texture environment specifies how texture values are interpreted when a
+fragment is textured. When <a class="reference internal" href="#ref-gles1-gltexenv-param-target"><span class="std std-ref">target</span></a> is
+<code class="docutils literal notranslate"><span class="pre">GL_POINT_SPRITE_OES</span></code>, <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> must be
+<code class="docutils literal notranslate"><span class="pre">GL_COORD_REPLACE_OES</span></code>. When <a class="reference internal" href="#ref-gles1-gltexenv-param-target"><span class="std std-ref">target</span></a>
+is <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV</span></code>, <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> can be
+<code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_COMBINE_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_RGB</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_OPERAND0_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND1_ALPHA</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_OPERAND2_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC2_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC1_ALPHA</span></code>, or <code class="docutils literal notranslate"><span class="pre">GL_SRC2_ALPHA</span></code>.</p>
+<p>If <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code>,
+then <a class="reference internal" href="#ref-gles1-gltexenv-param-params"><span class="std std-ref">params</span></a> is (or points to) the
+symbolic name of a texture function. Six texture functions may be specified:
+<code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_DECAL</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_BLEND</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">GL_COMBINE</span></code>.</p>
+<p>The following table shows the correspondence of filtered texture values
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">R</mi> <mi mathvariant="italic">t</mi></msub></math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">G</mi> <mi mathvariant="italic">t</mi></msub></math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">B</mi> <mi mathvariant="italic">t</mi></msub></math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">t</mi></msub></math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span> to
+texture source components. <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi></msub></math></span> and
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi></msub></math></span> are
+used by the texture functions described below.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Texture Base Internal Format</p></th>
+<th class="head"><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold-italic">C</mi> <mi mathvariant="italic">s</mi></msub></math></span></p></th>
+<th class="head"><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold-italic">A</mi> <mi mathvariant="italic">s</mi></msub></math></span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ALPHA</span></code></p></td>
+<td><p>(0, 0, 0)</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">t</mi></msub></math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_LUMINANCE</span></code></p></td>
+<td><p>( <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span> )</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_LUMINANCE_ALPHA</span></code></p></td>
+<td><p>( <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">L</mi> <mi mathvariant="italic">t</mi></msub></math></span> )</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">t</mi></msub></math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_RGB</span></code></p></td>
+<td><p>( <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">R</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">G</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">B</mi> <mi mathvariant="italic">t</mi></msub></math></span> )</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_RGBA</span></code></p></td>
+<td><p>( <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">R</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">G</mi> <mi mathvariant="italic">t</mi></msub></math></span>, <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">B</mi> <mi mathvariant="italic">t</mi></msub></math></span> )</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">t</mi></msub></math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A texture function acts on the fragment to be textured using the texture image
+value that applies to the fragment (see <a class="reference internal" href="glTexParameter.html"><span class="doc">glTexParameter</span></a>) and produces an RGBA color for that
+fragment. The following table shows how the RGBA color is produced for each of
+the first five texture functions that can be chosen. <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">C</mi></math></span> is a triple of color values (RGB) and
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">A</mi></math></span> is the associated alpha value. RGBA values
+extracted from a texture image are in the range [0,1]. The subscript
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">p</mi></math></span> refers to the color computed from the
+previous texture stage (or the incoming fragment if processing texture stage
+0), the subscript <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">s</mi></math></span> to the texture source color, the subscript
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">c</mi></math></span> to the texture environment color, and the
+subscript <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">v</mi></math></span> indicates a value produced by the texture
+function.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Texture Base Internal Format</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">Value</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code> Function</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code> Function</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GL_DECAL</span></code> Function</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GL_BLEND</span></code> Function</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code> Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p>undefined</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_LUMINANCE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p>undefined</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mfenced> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p>(or 1)</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_LUMINANCE_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p>undefined</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mfenced> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p>(or 2)</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_RGB</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mfenced> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p>(or 3)</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_RGBA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mfenced> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mfenced> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> <mo>+</mo> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p>(or 4)</p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">v</mi> </msub> <mo>=</mo> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> <mo>⁢</mo> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mrow> </mrow> </math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code>,
+and <a class="reference internal" href="#ref-gles1-gltexenv-param-params"><span class="std std-ref">params</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_COMBINE</span></code>, the form
+of the texture function depends on the values of <code class="docutils literal notranslate"><span class="pre">GL_COMBINE_RGB</span></code> and
+<code class="docutils literal notranslate"><span class="pre">GL_COMBINE_ALPHA</span></code>.</p>
+<p>The following describes how the texture sources, as specified by
+<code class="docutils literal notranslate"><span class="pre">GL_SRC0_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC2_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_ALPHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_SRC1_ALPHA</span></code>, and <code class="docutils literal notranslate"><span class="pre">GL_SRC2_ALPHA</span></code>, are combined to produce a final
+texture color. In the following tables, <code class="docutils literal notranslate"><span class="pre">GL_SRC0_c</span></code> is represented by
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg0</mi></math></span>, <code class="docutils literal notranslate"><span class="pre">GL_SRC1_c</span></code> is represented by
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg1</mi></math></span>, and <code class="docutils literal notranslate"><span class="pre">GL_SRC2_c</span></code> is represented by
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg2</mi></math></span>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_COMBINE_RGB</span></code> accepts any of <code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGB</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGBA</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><em>``GL_COMBINE_RGB``</em></p></th>
+<th class="head"><p><em>Texture Function</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="italic">Arg0</mi></math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>×</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>+</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>+</mo> <mi mathvariant="italic">Arg1</mi> <mo>-</mo> <mn>0.5</mn> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>×</mo> <mi mathvariant="italic">Arg2</mi> </mrow> <mo>+</mo> <mrow> <mi mathvariant="italic">Arg1</mi> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <mi mathvariant="italic">Arg2</mi> </mrow> </mfenced> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>-</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGB</span></code> or <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGBA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>4</mn> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="(" close=")"> <mrow> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg0</mi> <mi mathvariant="italic">r</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg1</mi> <mi mathvariant="italic">r</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> </mrow> </mfenced> <mo>+</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg0</mi> <mi mathvariant="italic">g</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg1</mi> <mi mathvariant="italic">g</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> </mrow> </mfenced> <mo>+</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg0</mi> <mi mathvariant="italic">b</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mfenced open="" close=""> <msub><mi mathvariant="italic">Arg1</mi> <mi mathvariant="italic">b</mi> </msub> </mfenced> <mo>-</mo> <mn>0.5</mn> </mrow> </mfenced> </mrow> </mfenced> </mrow> </mfenced> </mrow> </math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The scalar results for <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGB</span></code> and <code class="docutils literal notranslate"><span class="pre">GL_DOT3_RGBA</span></code> are placed into
+each of the 3 (RGB) or 4 (RGBA) components on output.</p>
+<p>Likewise, <code class="docutils literal notranslate"><span class="pre">GL_COMBINE_ALPHA</span></code> accepts any of <code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code>, or <code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code>. The
+following table describes how alpha values are combined:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><em>``GL_COMBINE_ALPHA``</em></p></th>
+<th class="head"><p><em>Texture Function</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_REPLACE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="italic">Arg0</mi></math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>×</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ADD</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>+</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_ADD_SIGNED</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>+</mo> <mi mathvariant="italic">Arg1</mi> <mo>-</mo> <mn>0.5</mn> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_INTERPOLATE</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>×</mo> <mi mathvariant="italic">Arg2</mi> </mrow> <mo>+</mo> <mrow> <mi mathvariant="italic">Arg1</mi> <mo>×</mo> <mfenced open="(" close=")"> <mrow> <mn>1</mn> <mo>-</mo> <mi mathvariant="italic">Arg2</mi> </mrow> </mfenced> </mrow> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GL_SUBTRACT</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mi mathvariant="italic">Arg0</mi> <mo>-</mo> <mi mathvariant="italic">Arg1</mi> </mrow> </math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the following tables, the value <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </math></span>
+represents the color sampled from the currently bound texture, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> </math></span>
+represents the constant texture-environment color, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">f</mi> </msub> </math></span>
+represents the primary color of the incoming fragment, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </math></span>
+represents the color computed from the previous texture stage or
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">f</mi> </msub> </math></span> if
+processing texture stage 0. Likewise, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">c</mi> </msub> </math></span>,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">f</mi> </msub> </math></span>,
+and <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </math></span>
+represent the respective alpha values.</p>
+<p>The following table describes the values assigned to <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg0</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg1</mi></math></span>, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg2</mi></math></span> based upon the RGB sources and operands:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><em>``GL_SRCn_RGB``</em></p></th>
+<th class="head"><p><em>``GL_OPERANDn_RGB``</em></p></th>
+<th class="head"><p><em>Argument Value</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_TEXTURE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_TEXTUREn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_CONSTANT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_PRIMARY_COLOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_PREVIOUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_COLOR</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">C</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">GL_TEXTUREn</span></code> sources, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">s</mi> </msub> </math></span>
+and <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </math></span>
+represent the color and alpha, respectively, produced from texture stage
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">n</mi></math></span>.</p>
+<p>The follow table describes the values assigned to <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg0</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg1</mi></math></span>, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">Arg2</mi></math></span> based upon the alpha sources and
+operands:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><em>``GL_SRCn_ALPHA``</em></p></th>
+<th class="head"><p><em>``GL_OPERANDn_ALPHA``</em></p></th>
+<th class="head"><p><em>Argument Value</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_TEXTURE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_TEXTUREn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">s</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_CONSTANT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">c</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_PRIMARY_COLOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">f</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GL_PREVIOUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </math></span></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_ONE_MINUS_SRC_ALPHA</span></code></p></td>
+<td><p><span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mrow> <mn>1</mn> <mo>-</mo> <mfenced open="" close=""> <msub><mi mathvariant="italic">A</mi> <mi mathvariant="italic">p</mi> </msub> </mfenced> </mrow> </math></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The RGB and alpha results of the texture function are multiplied by the values
+of <code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code> and <code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code>, respectively, and clamped to the
+range <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"> <mfenced
+open="[" close="]"> <mn>0</mn> <mn>1</mn> </mfenced> </math></span>.</p>
+<p>If <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_COLOR</span></code>,
+<a class="reference internal" href="#ref-gles1-gltexenv-param-params"><span class="std std-ref">params</span></a> is a pointer to an array that
+holds an RGBA color consisting of four values. Integer color components are
+interpreted linearly such that the most positive integer maps to 1.0, and the
+most negative integer maps to -1.0. The values are clamped to the range [0,1]
+when they are specified. <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"> <msub><mi
+mathvariant="italic">C</mi> <mi mathvariant="italic">c</mi> </msub> </math></span>
+takes these four values.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_MODE</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">GL_MODULATE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_ENV_COLOR</span></code> defaults to (0, 0, 0, 0).</p>
+<p>If <a class="reference internal" href="#ref-gles1-gltexenv-param-target"><span class="std std-ref">target</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_POINT_SPRITE_OES</span></code>
+and <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> is <code class="docutils literal notranslate"><span class="pre">GL_COORD_REPLACE_OES</span></code>,
+the boolean value specified is used to either enable or disable point sprite
+texture coordinate replacement. The default value is <code class="docutils literal notranslate"><span class="pre">GL_FALSE</span></code>.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">glTexEnv</span></code> controls the texture environment for the current active texture
+unit, selected by <a class="reference internal" href="glActiveTexture.html"><span class="doc">glActiveTexture</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_POINT_SPRITE_OES</span></code> and <code class="docutils literal notranslate"><span class="pre">GL_COORD_REPLACE_OES</span></code> are available only if the
+OpenGL ES version is 1.1 or greater.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GL_INVALID_ENUM</span></code> is generated when <a class="reference internal" href="#ref-gles1-gltexenv-param-target"><span class="std std-ref">target</span></a> or <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a> is not one of the accepted defined values, or
+when <a class="reference internal" href="#ref-gles1-gltexenv-param-params"><span class="std std-ref">params</span></a> should have a defined
+constant value (based on the value of <a class="reference internal" href="#ref-gles1-gltexenv-param-pname"><span class="std std-ref">pname</span></a>) and does not.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_INVALID_VALUE</span></code> is generated if the <a class="reference internal" href="#ref-gles1-gltexenv-param-params"><span class="std std-ref">params</span></a> value for <code class="docutils literal notranslate"><span class="pre">GL_RGB_SCALE</span></code> or
+<code class="docutils literal notranslate"><span class="pre">GL_ALPHA_SCALE</span></code> are not one of 1.0, 2.0, or 4.0.</p>
+</section>
+<section id="associated-gets">
+<h2>Associated Gets<a class="headerlink" href="#associated-gets" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="glGetTexEnv.html"><span class="doc">glGetTexEnv</span></a></p>
+</section>
+<section id="copyright">
+<h2>Copyright<a class="headerlink" href="#copyright" title="Link to this heading">¶</a></h2>
+<p>Copyright © 2003-2004 Silicon Graphics, Inc. This document is licensed under
+the SGI Free Software B License. For details, see
+<a class="reference external" href="https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt">https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt</a>.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="glActiveTexture.html"><span class="doc">glActiveTexture</span></a>,
+<a class="reference internal" href="glCompressedTexImage2D.html"><span class="doc">glCompressedTexImage2D</span></a>,
+<a class="reference internal" href="glCompressedTexSubImage2D.html"><span class="doc">glCompressedTexSubImage2D</span></a>,
+<a class="reference internal" href="glCopyTexImage2D.html"><span class="doc">glCopyTexImage2D</span></a>,
+<a class="reference internal" href="glCopyTexSubImage2D.html"><span class="doc">glCopyTexSubImage2D</span></a>,
+<a class="reference internal" href="glTexImage2D.html"><span class="doc">glTexImage2D</span></a>, <a class="reference internal" href="glTexParameter.html"><span class="doc">glTexParameter</span></a>, <a class="reference internal" href="glTexSubImage2D.html"><span class="doc">glTexSubImage2D</span></a></p>
+</section>
+<section id="sample-code-references">
+<h2>Sample code references<a class="headerlink" href="#sample-code-references" title="Link to this heading">¶</a></h2>
+<p>These code samples appear to reference the entry points described here.  They
+are other people’s projects, gathered by scanning source, so a sample may be
+old or may not use PyOpenGL at all.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">glTexEnvf</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6.py#L87">tests/nehe6.py</a> – lines 87</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_multi.py#L99">tests/nehe6_multi.py</a> – lines 99, 109</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_compressed.py#L62">tests/nehe6_compressed.py</a> – lines 62</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_convolve.py#L164">tests/nehe6_convolve.py</a> – lines 164</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/dek_texturesurf.py#L51">tests/dek_texturesurf.py</a> – lines 51</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/multitexture_1.py#L42">tests/multitexture_1.py</a> – lines 42, 50</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_timer.py#L107">tests/nehe6_timer.py</a> – lines 107</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/tile.py#L68">OpenGL_Demo/dek/tile.py</a> – lines 68</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/texturesurf.py#L80">OpenGL_Demo/dek/texturesurf.py</a> – lines 80</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson16.py#L46">OpenGL_Demo/NeHe/lesson16.py</a> – lines 46</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6.py#L82">OpenGL_Demo/NeHe/lesson6.py</a> – lines 82</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6-multi.py#L83">OpenGL_Demo/NeHe/lesson6-multi.py</a> – lines 83</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson23.py#L49">OpenGL_Demo/NeHe/lesson23.py</a> – lines 49</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson26.py#L50">OpenGL_Demo/NeHe/lesson26.py</a> – lines 50</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson18.py#L85">OpenGL_Demo/NeHe/lesson18.py</a> – lines 85</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson19.py#L88">OpenGL_Demo/NeHe/lesson19.py</a> – lines 88</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/renderers/openglGlut.py#L217">renderers/openglGlut.py</a> – lines 217</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/renderers/openglPygame.py#L163">renderers/openglPygame.py</a> – lines 163, 282</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/system/openglgraphics.py#L228">system/openglgraphics.py</a> – lines 228, 334</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/examples/apps/particles/particles.py#L184">examples/apps/particles/particles.py</a> – lines 184</div>
+<div class="line">{LGPL} pygl2d <a class="reference external" href="https://github.com/RyanHope/PyGL2D/blob/master/pygl2d/image.py#L86">pygl2d/image.py</a> – lines 86</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Button.py#L82">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Button.py</a> – lines 82, 171</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py#L60">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 60, 93</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L292">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 292, 871</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Label.py#L69">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Label.py</a> – lines 69, 146</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py#L96">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 96, 190</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py#L170">Code/Python/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py</a> – lines 170, 519, 583, 629</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MH/OpenGL/3dFolding.py#L133">Sketches/MH/OpenGL/3dFolding.py</a> – lines 133</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Display3D.py#L482">Sketches/THF/3D/Display3D.py</a> – lines 482</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/TexPlane.py#L144">Sketches/THF/3D/TexPlane.py</a> – lines 144</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/PygameWrapperPlane.py#L156">Sketches/THF/3D/PygameWrapperPlane.py</a> – lines 156</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Button3D.py#L215">Sketches/THF/3D/Button3D.py</a> – lines 215</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/Display3D.py#L533">Sketches/THF/3D/playground/Display3D.py</a> – lines 533</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/Button.py#L103">Sketches/THF/3D/playground/Button.py</a> – lines 103</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/TexPlane.py#L57">Sketches/THF/3D/playground/TexPlane.py</a> – lines 57</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/PygameWrapperPlane.py#L77">Sketches/THF/3D/playground/PygameWrapperPlane.py</a> – lines 77</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Button.py#L171">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Button.py</a> – lines 171</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/TexPlane.py#L97">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 97</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L843">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 843</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Label.py#L146">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Label.py</a> – lines 146</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/PygameWrapper.py#L190">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 190</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Button.py#L171">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Button.py</a> – lines 171</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py#L97">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 97</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L866">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 866</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Label.py#L146">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Label.py</a> – lines 146</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py#L190">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 190</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py#L517">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py</a> – lines 517, 581, 627</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/Utils/Particles3D.py#L253">Sketches/CL/Topology3D/Utils/Particles3D.py</a> – lines 253, 316, 357</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Button.py#L175">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Button.py</a> – lines 175</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/TexPlane.py#L97">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 97</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L844">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 844</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Label.py#L146">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Label.py</a> – lines 146</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/PygameWrapper.py#L190">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 190</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Display3D.py#L482">Sketches/CL/Topology3D/THF/Sketches/Display3D.py</a> – lines 482</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/TexPlane.py#L144">Sketches/CL/Topology3D/THF/Sketches/TexPlane.py</a> – lines 144</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/PygameWrapperPlane.py#L156">Sketches/CL/Topology3D/THF/Sketches/PygameWrapperPlane.py</a> – lines 156</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Button3D.py#L215">Sketches/CL/Topology3D/THF/Sketches/Button3D.py</a> – lines 215</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/Display3D.py#L533">Sketches/CL/Topology3D/THF/Sketches/playground/Display3D.py</a> – lines 533</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/Button.py#L103">Sketches/CL/Topology3D/THF/Sketches/playground/Button.py</a> – lines 103</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/TexPlane.py#L57">Sketches/CL/Topology3D/THF/Sketches/playground/TexPlane.py</a> – lines 57</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/PygameWrapperPlane.py#L77">Sketches/CL/Topology3D/THF/Sketches/playground/PygameWrapperPlane.py</a> – lines 77</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/Experiments/Spheres.py#L108">Sketches/CL/Topology3D/Experiments/Spheres.py</a> – lines 108</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/core/line.py#L118">visvis/core/line.py</a> – lines 118</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/textbox/textgrid.py#L17">psychopy/visual/textbox/textgrid.py</a> – lines 17, 204</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glTexEnvfv</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6-multi.py#L171">OpenGL_Demo/NeHe/lesson6-multi.py</a> – lines 171</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Gratings.py#L350">VisionEgg/Gratings.py</a> – lines 350, 656</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glTexEnvi</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/texture3d.py#L171">OpenGLContext/scenegraph/texture3d.py</a> – lines 171</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/cubemaptexture.py#L155">OpenGLContext/scenegraph/cubemaptexture.py</a> – lines 155</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/pointset.py#L134">OpenGLContext/scenegraph/pointset.py</a> – lines 134</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/appearance.py#L9">OpenGLContext/scenegraph/appearance.py</a> – lines 9, 118</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/renderedtexture.py#L61">OpenGLContext/scenegraph/renderedtexture.py</a> – lines 61</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/multitexture.py#L90">OpenGLContext/scenegraph/multitexture.py</a> – lines 90, 96, 107</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/pillowfont.py#L27">OpenGLContext/scenegraph/text/pillowfont.py</a> – lines 27, 238, 254</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/shaderfont.py#L210">OpenGLContext/scenegraph/text/shaderfont.py</a> – lines 210</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/passes/fixedprojectors.py#L184">OpenGLContext/passes/fixedprojectors.py</a> – lines 184</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/unit/test_texture_luminance.py#L34">tests/unit/test_texture_luminance.py</a> – lines 34, 84</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6-multi.py#L121">OpenGL_Demo/NeHe/lesson6-multi.py</a> – lines 121</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Textures.py#L1280">VisionEgg/Textures.py</a> – lines 1280, 1467, 1602</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Gratings.py#L349">VisionEgg/Gratings.py</a> – lines 349, 353, 655, 659</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/graphx/paint.py#L17">pymt/graphx/paint.py</a> – lines 17, 103</div>
+<div class="line">{LGPL} Pyggel <a class="reference external" href="https://github.com/philippTheCat/pyggel/blob/master/pyggel/view.py#L185">pyggel/view.py</a> – lines 185</div>
+<div class="line">{LGPL} pygl2d <a class="reference external" href="https://github.com/RyanHope/PyGL2D/blob/master/pygl2d/display.py#L36">pygl2d/display.py</a> – lines 36</div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="glTexImage2D.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">glTexImage2D</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="glTexCoordPointer.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">glTexCoordPointer</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">glTexEnv</a><ul>
+<li><a class="reference internal" href="#signature">Signature</a><ul>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnvf"><code class="docutils literal notranslate"><span class="pre">glTexEnvf()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnvfv"><code class="docutils literal notranslate"><span class="pre">glTexEnvfv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnvi"><code class="docutils literal notranslate"><span class="pre">glTexEnvi()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnviv"><code class="docutils literal notranslate"><span class="pre">glTexEnviv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnvx"><code class="docutils literal notranslate"><span class="pre">glTexEnvx()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES1.glTexEnvxv"><code class="docutils literal notranslate"><span class="pre">glTexEnvxv()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#parameters">Parameters</a></li>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#notes">Notes</a></li>
+<li><a class="reference internal" href="#errors">Errors</a></li>
+<li><a class="reference internal" href="#associated-gets">Associated Gets</a></li>
+<li><a class="reference internal" href="#copyright">Copyright</a></li>
+<li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#sample-code-references">Sample code references</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

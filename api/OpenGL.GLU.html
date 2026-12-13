@@ -1,0 +1,1466 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.GLU.EXT" href="OpenGL.GLU.EXT.html"><link rel="prev" title="OpenGL.GLSC2.SC.VERSION_2_0" href="OpenGL.GLSC2.SC.VERSION_2_0.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.GLU - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3 current has-children current-page"><a class="current reference internal" href="#">OpenGL.GLU</a><input aria-label="Toggle navigation of OpenGL.GLU" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.EXT.html">OpenGL.GLU.EXT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.glunurbs.html">OpenGL.GLU.glunurbs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.glustruct.html">OpenGL.GLU.glustruct</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.projection.html">OpenGL.GLU.projection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.quadrics.html">OpenGL.GLU.quadrics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLU.tess.html">OpenGL.GLU.tess</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-glu">
+<span id="module-OpenGL.GLU"></span><h1>OpenGL.GLU<a class="headerlink" href="#opengl-glu" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <strong>GLU</strong></p>
+<p>The GLU library implementation via ctypes</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+</div>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Summary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GLU.EXT.html"><span class="doc">OpenGL.GLU.EXT</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GLU.glunurbs.html"><span class="doc">OpenGL.GLU.glunurbs</span></a></p></td>
+<td><p>Implementation of GLU Nurbs structure and callback methods</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GLU.glustruct.html"><span class="doc">OpenGL.GLU.glustruct</span></a></p></td>
+<td><p>Base class for GLU callback-caching structures</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GLU.projection.html"><span class="doc">OpenGL.GLU.projection</span></a></p></td>
+<td><p>glu[Un]Project[4] convenience wrappers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GLU.quadrics.html"><span class="doc">OpenGL.GLU.quadrics</span></a></p></td>
+<td><p>Wrapper/Implementation of the GLU quadrics object for PyOpenGL</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GLU.tess.html"><span class="doc">OpenGL.GLU.tess</span></a></p></td>
+<td><p>Wrapper/Implementation of the GLU tessellator objects for PyOpenGL</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<p>These entry points wrap an OpenGL command and are described on its reference
+page: <a class="reference internal" href="../reference/glu/gluBeginCurve.html"><span class="doc">gluBeginCurve</span></a>,
+<a class="reference internal" href="../reference/glu/gluBeginPolygon.html"><span class="doc">gluBeginPolygon</span></a>, <a class="reference internal" href="../reference/glu/gluBeginSurface.html"><span class="doc">gluBeginSurface</span></a>, <a class="reference internal" href="../reference/glu/gluBeginTrim.html"><span class="doc">gluBeginTrim</span></a>, <a class="reference internal" href="../reference/glu/gluBuild1DMipmapLevels.html"><span class="doc">gluBuild1DMipmapLevels</span></a>, <a class="reference internal" href="../reference/glu/gluBuild1DMipmaps.html"><span class="doc">gluBuild1DMipmaps</span></a>, <a class="reference internal" href="../reference/glu/gluBuild2DMipmapLevels.html"><span class="doc">gluBuild2DMipmapLevels</span></a>, <a class="reference internal" href="../reference/glu/gluBuild2DMipmaps.html"><span class="doc">gluBuild2DMipmaps</span></a>, <a class="reference internal" href="../reference/glu/gluBuild3DMipmapLevels.html"><span class="doc">gluBuild3DMipmapLevels</span></a>, <a class="reference internal" href="../reference/glu/gluBuild3DMipmaps.html"><span class="doc">gluBuild3DMipmaps</span></a>, <a class="reference internal" href="../reference/glu/gluCheckExtension.html"><span class="doc">gluCheckExtension</span></a>, <a class="reference internal" href="../reference/glu/gluCylinder.html"><span class="doc">gluCylinder</span></a>, <a class="reference internal" href="../reference/glu/gluDeleteNurbsRenderer.html"><span class="doc">gluDeleteNurbsRenderer</span></a>, <a class="reference internal" href="../reference/glu/gluDeleteQuadric.html"><span class="doc">gluDeleteQuadric</span></a>, <a class="reference internal" href="../reference/glu/gluDeleteTess.html"><span class="doc">gluDeleteTess</span></a>, <a class="reference internal" href="../reference/glu/gluDisk.html"><span class="doc">gluDisk</span></a>,
+<a class="reference internal" href="../reference/glu/gluBeginCurve.html"><span class="doc">gluEndCurve</span></a>, <a class="reference internal" href="../reference/glu/gluBeginPolygon.html"><span class="doc">gluEndPolygon</span></a>, <a class="reference internal" href="../reference/glu/gluBeginSurface.html"><span class="doc">gluEndSurface</span></a>, <a class="reference internal" href="../reference/glu/gluBeginTrim.html"><span class="doc">gluEndTrim</span></a>, <a class="reference internal" href="../reference/glu/gluErrorString.html"><span class="doc">gluErrorString</span></a>, <a class="reference internal" href="../reference/glu/gluGetNurbsProperty.html"><span class="doc">gluGetNurbsProperty</span></a>, <a class="reference internal" href="../reference/glu/gluGetString.html"><span class="doc">gluGetString</span></a>, <a class="reference internal" href="../reference/glu/gluGetTessProperty.html"><span class="doc">gluGetTessProperty</span></a>, <a class="reference internal" href="../reference/glu/gluLoadSamplingMatrices.html"><span class="doc">gluLoadSamplingMatrices</span></a>, <a class="reference internal" href="../reference/glu/gluLookAt.html"><span class="doc">gluLookAt</span></a>, <a class="reference internal" href="../reference/glu/gluNewNurbsRenderer.html"><span class="doc">gluNewNurbsRenderer</span></a>, <a class="reference internal" href="../reference/glu/gluNextContour.html"><span class="doc">gluNextContour</span></a>, <a class="reference internal" href="../reference/glu/gluNurbsCallbackData.html"><span class="doc">gluNurbsCallbackData</span></a>, <a class="reference internal" href="../reference/glu/gluNurbsCallbackDataEXT.html"><span class="doc">gluNurbsCallbackDataEXT</span></a>, <a class="reference internal" href="../reference/glu/gluNurbsCurve.html"><span class="doc">gluNurbsCurve</span></a>, <a class="reference internal" href="../reference/glu/gluNurbsProperty.html"><span class="doc">gluNurbsProperty</span></a>, <a class="reference internal" href="../reference/glu/gluNurbsSurface.html"><span class="doc">gluNurbsSurface</span></a>, <a class="reference internal" href="../reference/glu/gluOrtho2D.html"><span class="doc">gluOrtho2D</span></a>, <a class="reference internal" href="../reference/glu/gluPartialDisk.html"><span class="doc">gluPartialDisk</span></a>, <a class="reference internal" href="../reference/glu/gluPerspective.html"><span class="doc">gluPerspective</span></a>, <a class="reference internal" href="../reference/glu/gluPickMatrix.html"><span class="doc">gluPickMatrix</span></a>, <a class="reference internal" href="../reference/glu/gluProject.html"><span class="doc">gluProject</span></a>,
+<a class="reference internal" href="../reference/glu/gluPwlCurve.html"><span class="doc">gluPwlCurve</span></a>, <a class="reference internal" href="../reference/glu/gluQuadricDrawStyle.html"><span class="doc">gluQuadricDrawStyle</span></a>, <a class="reference internal" href="../reference/glu/gluQuadricNormals.html"><span class="doc">gluQuadricNormals</span></a>, <a class="reference internal" href="../reference/glu/gluQuadricOrientation.html"><span class="doc">gluQuadricOrientation</span></a>, <a class="reference internal" href="../reference/glu/gluQuadricTexture.html"><span class="doc">gluQuadricTexture</span></a>, <a class="reference internal" href="../reference/glu/gluScaleImage.html"><span class="doc">gluScaleImage</span></a>, <a class="reference internal" href="../reference/glu/gluSphere.html"><span class="doc">gluSphere</span></a>,
+<a class="reference internal" href="../reference/glu/gluTessBeginContour.html"><span class="doc">gluTessBeginContour</span></a>,
+<a class="reference internal" href="../reference/glu/gluTessBeginContour.html"><span class="doc">gluTessEndContour</span></a>,
+<a class="reference internal" href="../reference/glu/gluTessEndPolygon.html"><span class="doc">gluTessEndPolygon</span></a>,
+<a class="reference internal" href="../reference/glu/gluTessNormal.html"><span class="doc">gluTessNormal</span></a>, <a class="reference internal" href="../reference/glu/gluTessProperty.html"><span class="doc">gluTessProperty</span></a>, <a class="reference internal" href="../reference/glu/gluUnProject.html"><span class="doc">gluUnProject</span></a>, <a class="reference internal" href="../reference/glu/gluUnProject.html"><span class="doc">gluUnProject4</span></a>.</p>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLdouble">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLdouble</span></span><a class="headerlink" href="#OpenGL.GLU.GLdouble" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_double" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_double</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLenum">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLenum</span></span><a class="headerlink" href="#OpenGL.GLU.GLenum" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_uint" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_uint</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLfloat">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLfloat</span></span><a class="headerlink" href="#OpenGL.GLU.GLfloat" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_float</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLUnurbsObj">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLUnurbsObj</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Structure</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GLU.GLUnurbsObj" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLUquadric">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLUquadric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Structure</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GLU.GLUquadric" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLUtesselator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLUtesselator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Structure</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GLU.GLUtesselator" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_AUTO_LOAD_MATRIX">
+<span class="sig-name descname"><span class="pre">GLU_AUTO_LOAD_MATRIX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18768</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_AUTO_LOAD_MATRIX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_BEGIN">
+<span class="sig-name descname"><span class="pre">GLU_BEGIN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18704</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_BEGIN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_CCW">
+<span class="sig-name descname"><span class="pre">GLU_CCW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18719</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_CCW" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_CULLING">
+<span class="sig-name descname"><span class="pre">GLU_CULLING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18769</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_CULLING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_CW">
+<span class="sig-name descname"><span class="pre">GLU_CW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18718</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_CW" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_DISPLAY_MODE">
+<span class="sig-name descname"><span class="pre">GLU_DISPLAY_MODE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_DISPLAY_MODE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_DOMAIN_DISTANCE">
+<span class="sig-name descname"><span class="pre">GLU_DOMAIN_DISTANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18779</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_DOMAIN_DISTANCE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_EDGE_FLAG">
+<span class="sig-name descname"><span class="pre">GLU_EDGE_FLAG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18708</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_EDGE_FLAG" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_END">
+<span class="sig-name descname"><span class="pre">GLU_END</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18706</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_END" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_ERROR">
+<span class="sig-name descname"><span class="pre">GLU_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18707</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_EXTENSIONS">
+<span class="sig-name descname"><span class="pre">GLU_EXTENSIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x189C1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_EXTENSIONS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_EXTERIOR">
+<span class="sig-name descname"><span class="pre">GLU_EXTERIOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1871B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_EXTERIOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_FALSE">
+<span class="sig-name descname"><span class="pre">GLU_FALSE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x0</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_FALSE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_FILL">
+<span class="sig-name descname"><span class="pre">GLU_FILL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186AC</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_FILL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_FLAT">
+<span class="sig-name descname"><span class="pre">GLU_FLAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186A1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_FLAT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INCOMPATIBLE_GL_VERSION">
+<span class="sig-name descname"><span class="pre">GLU_INCOMPATIBLE_GL_VERSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18A27</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INCOMPATIBLE_GL_VERSION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INSIDE">
+<span class="sig-name descname"><span class="pre">GLU_INSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186B5</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INSIDE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INTERIOR">
+<span class="sig-name descname"><span class="pre">GLU_INTERIOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1871A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INTERIOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INVALID_ENUM">
+<span class="sig-name descname"><span class="pre">GLU_INVALID_ENUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18A24</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INVALID_ENUM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INVALID_OPERATION">
+<span class="sig-name descname"><span class="pre">GLU_INVALID_OPERATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18A28</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INVALID_OPERATION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_INVALID_VALUE">
+<span class="sig-name descname"><span class="pre">GLU_INVALID_VALUE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18A25</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_INVALID_VALUE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_LINE">
+<span class="sig-name descname"><span class="pre">GLU_LINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186AB</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_LINE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_MAP1_TRIM_2">
+<span class="sig-name descname"><span class="pre">GLU_MAP1_TRIM_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18772</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_MAP1_TRIM_2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_MAP1_TRIM_3">
+<span class="sig-name descname"><span class="pre">GLU_MAP1_TRIM_3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18773</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_MAP1_TRIM_3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NONE">
+<span class="sig-name descname"><span class="pre">GLU_NONE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186A2</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NONE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_BEGIN">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_BEGIN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18744</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_BEGIN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_BEGIN_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_BEGIN_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_BEGIN_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_BEGIN_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_BEGIN_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_BEGIN_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_BEGIN_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_BEGIN_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18744</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_BEGIN_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_COLOR">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_COLOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18747</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_COLOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_COLOR_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_COLOR_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_COLOR_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_COLOR_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_COLOR_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_COLOR_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_COLOR_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_COLOR_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18747</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_COLOR_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_END">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_END</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18749</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_END" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_END_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_END_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874F</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_END_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_END_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_END_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874F</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_END_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_END_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_END_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18749</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_END_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18707</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR1">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1879B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR1" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR10">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A4</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR10" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR11">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR11</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A5</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR11" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR12">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR12</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A6</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR12" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR13">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR13</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A7</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR13" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR14">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR14</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A8</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR14" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR15">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR15</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A9</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR15" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR16">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR16</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AA</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR16" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR17">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR17</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AB</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR17" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR18">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR18</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AC</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR18" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR19">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR19</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AD</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR19" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR2">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1879C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR20">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR20</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AE</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR20" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR21">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR21</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187AF</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR21" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR22">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR22</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B0</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR22" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR23">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR23</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR23" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR24">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR24</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B2</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR24" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR25">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR25</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B3</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR25" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR26">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR26</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B4</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR26" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR27">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR27</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B5</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR27" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR28">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR28</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B6</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR28" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR29">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR29</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B7</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR29" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR3">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1879D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR30">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR30</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B8</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR30" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR31">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR31</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187B9</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR31" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR32">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR32</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BA</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR32" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR33">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR33</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BB</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR33" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR34">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR34</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BC</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR34" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR35">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR35</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BD</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR35" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR36">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR36</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BE</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR36" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR37">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR37</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187BF</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR37" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR4">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1879E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR5">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1879F</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR5" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR6">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR6</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A0</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR6" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR7">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR7</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR7" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR8">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A2</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_ERROR9">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_ERROR9</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x187A3</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_ERROR9" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_MODE">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_MODE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18740</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_MODE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_MODE_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_MODE_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18740</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_MODE_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_NORMAL">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_NORMAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18746</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_NORMAL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_NORMAL_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_NORMAL_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_NORMAL_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_NORMAL_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_NORMAL_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_NORMAL_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_NORMAL_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_NORMAL_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18746</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_NORMAL_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_RENDERER">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_RENDERER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18742</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_RENDERER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_RENDERER_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_RENDERER_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18742</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_RENDERER_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TESSELLATOR">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TESSELLATOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18741</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TESSELLATOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TESSELLATOR_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TESSELLATOR_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18741</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TESSELLATOR_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TEX_COORD_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TEX_COORD_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TEX_COORD_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TEX_COORD_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TEX_COORD_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18748</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TEX_COORD_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TEXTURE_COORD">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TEXTURE_COORD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18748</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TEXTURE_COORD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_TEXTURE_COORD_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_TEXTURE_COORD_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_TEXTURE_COORD_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_VERTEX">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_VERTEX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18745</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_VERTEX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_VERTEX_DATA">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_VERTEX_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_VERTEX_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_VERTEX_DATA_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_VERTEX_DATA_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1874B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_VERTEX_DATA_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_NURBS_VERTEX_EXT">
+<span class="sig-name descname"><span class="pre">GLU_NURBS_VERTEX_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18745</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_NURBS_VERTEX_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR">
+<span class="sig-name descname"><span class="pre">GLU_OBJECT_PARAMETRIC_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18770</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR_EXT">
+<span class="sig-name descname"><span class="pre">GLU_OBJECT_PARAMETRIC_ERROR_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18770</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OBJECT_PATH_LENGTH">
+<span class="sig-name descname"><span class="pre">GLU_OBJECT_PATH_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18771</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OBJECT_PATH_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OBJECT_PATH_LENGTH_EXT">
+<span class="sig-name descname"><span class="pre">GLU_OBJECT_PATH_LENGTH_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18771</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OBJECT_PATH_LENGTH_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OUT_OF_MEMORY">
+<span class="sig-name descname"><span class="pre">GLU_OUT_OF_MEMORY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18A26</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OUT_OF_MEMORY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OUTLINE_PATCH">
+<span class="sig-name descname"><span class="pre">GLU_OUTLINE_PATCH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18791</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OUTLINE_PATCH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OUTLINE_POLYGON">
+<span class="sig-name descname"><span class="pre">GLU_OUTLINE_POLYGON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18790</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OUTLINE_POLYGON" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_OUTSIDE">
+<span class="sig-name descname"><span class="pre">GLU_OUTSIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186B4</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_OUTSIDE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_PARAMETRIC_ERROR">
+<span class="sig-name descname"><span class="pre">GLU_PARAMETRIC_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18778</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_PARAMETRIC_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_PARAMETRIC_TOLERANCE">
+<span class="sig-name descname"><span class="pre">GLU_PARAMETRIC_TOLERANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_PARAMETRIC_TOLERANCE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_PATH_LENGTH">
+<span class="sig-name descname"><span class="pre">GLU_PATH_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18777</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_PATH_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_POINT">
+<span class="sig-name descname"><span class="pre">GLU_POINT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186AA</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_POINT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_SAMPLING_METHOD">
+<span class="sig-name descname"><span class="pre">GLU_SAMPLING_METHOD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_SAMPLING_METHOD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_SAMPLING_TOLERANCE">
+<span class="sig-name descname"><span class="pre">GLU_SAMPLING_TOLERANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_SAMPLING_TOLERANCE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_SILHOUETTE">
+<span class="sig-name descname"><span class="pre">GLU_SILHOUETTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186AD</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_SILHOUETTE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_SMOOTH">
+<span class="sig-name descname"><span class="pre">GLU_SMOOTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x186A0</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_SMOOTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_BEGIN">
+<span class="sig-name descname"><span class="pre">GLU_TESS_BEGIN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18704</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_BEGIN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_BEGIN_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_BEGIN_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_BEGIN_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_BOUNDARY_ONLY">
+<span class="sig-name descname"><span class="pre">GLU_TESS_BOUNDARY_ONLY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1872D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_BOUNDARY_ONLY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_COMBINE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_COMBINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18709</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_COMBINE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_COMBINE_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_COMBINE_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870F</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_COMBINE_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_COORD_TOO_LARGE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_COORD_TOO_LARGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_COORD_TOO_LARGE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_EDGE_FLAG">
+<span class="sig-name descname"><span class="pre">GLU_TESS_EDGE_FLAG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18708</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_EDGE_FLAG" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_EDGE_FLAG_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_EDGE_FLAG_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_EDGE_FLAG_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_END">
+<span class="sig-name descname"><span class="pre">GLU_TESS_END</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18706</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_END" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_END_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_END_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_END_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18707</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR1">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18737</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR1" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR2">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18738</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR3">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18739</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR4">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR5">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR5" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR6">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR6</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR6" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR7">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR7</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR7" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR8">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_ERROR_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_ERROR_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870D</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_ERROR_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_MAX_COORD">
+<span class="sig-name descname"><span class="pre">GLU_TESS_MAX_COORD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e+150</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_MAX_COORD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_MISSING_BEGIN_CONTOUR">
+<span class="sig-name descname"><span class="pre">GLU_TESS_MISSING_BEGIN_CONTOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18738</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_MISSING_BEGIN_CONTOUR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_MISSING_BEGIN_POLYGON">
+<span class="sig-name descname"><span class="pre">GLU_TESS_MISSING_BEGIN_POLYGON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18737</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_MISSING_BEGIN_POLYGON" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_MISSING_END_CONTOUR">
+<span class="sig-name descname"><span class="pre">GLU_TESS_MISSING_END_CONTOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873A</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_MISSING_END_CONTOUR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_MISSING_END_POLYGON">
+<span class="sig-name descname"><span class="pre">GLU_TESS_MISSING_END_POLYGON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18739</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_MISSING_END_POLYGON" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_NEED_COMBINE_CALLBACK">
+<span class="sig-name descname"><span class="pre">GLU_TESS_NEED_COMBINE_CALLBACK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1873C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_NEED_COMBINE_CALLBACK" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_TOLERANCE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_TOLERANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1872E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_TOLERANCE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_VERTEX">
+<span class="sig-name descname"><span class="pre">GLU_TESS_VERTEX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18705</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_VERTEX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_VERTEX_DATA">
+<span class="sig-name descname"><span class="pre">GLU_TESS_VERTEX_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1870B</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_VERTEX_DATA" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_ABS_GEQ_TWO">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_ABS_GEQ_TWO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18726</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_ABS_GEQ_TWO" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_NEGATIVE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_NEGATIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18725</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_NEGATIVE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_NONZERO">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_NONZERO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18723</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_NONZERO" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_ODD">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_ODD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18722</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_ODD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_POSITIVE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_POSITIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18724</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_POSITIVE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TESS_WINDING_RULE">
+<span class="sig-name descname"><span class="pre">GLU_TESS_WINDING_RULE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1872C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TESS_WINDING_RULE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_TRUE">
+<span class="sig-name descname"><span class="pre">GLU_TRUE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_TRUE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_U_STEP">
+<span class="sig-name descname"><span class="pre">GLU_U_STEP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876E</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_U_STEP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_UNKNOWN">
+<span class="sig-name descname"><span class="pre">GLU_UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1871C</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_UNKNOWN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_V_STEP">
+<span class="sig-name descname"><span class="pre">GLU_V_STEP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1876F</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_V_STEP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_VERSION">
+<span class="sig-name descname"><span class="pre">GLU_VERSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x189C0</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_VERSION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_VERSION_1_1">
+<span class="sig-name descname"><span class="pre">GLU_VERSION_1_1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_VERSION_1_1" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_VERSION_1_2">
+<span class="sig-name descname"><span class="pre">GLU_VERSION_1_2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_VERSION_1_2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_VERSION_1_3">
+<span class="sig-name descname"><span class="pre">GLU_VERSION_1_3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_VERSION_1_3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLU.GLU_VERTEX">
+<span class="sig-name descname"><span class="pre">GLU_VERTEX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x18705</span></span><a class="headerlink" href="#OpenGL.GLU.GLU_VERTEX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.CGL.html#module-OpenGL.CGL" title="OpenGL.CGL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.CGL</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.html#module-OpenGL.GL" title="OpenGL.GL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GLU.glunurbs.html#module-OpenGL.GLU.glunurbs" title="OpenGL.GLU.glunurbs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.glunurbs</span></code></a> (2 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GLU.quadrics.html#module-OpenGL.GLU.quadrics" title="OpenGL.GLU.quadrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.quadrics</span></code></a> (3 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GLU.tess.html#module-OpenGL.GLU.tess" title="OpenGL.GLU.tess"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.tess</span></code></a> (4 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a> (4 names)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.GLU.EXT.html#module-OpenGL.GLU.EXT" title="OpenGL.GLU.EXT"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.EXT</span></code></a>, <a class="reference internal" href="OpenGL.GLU.glunurbs.html#module-OpenGL.GLU.glunurbs" title="OpenGL.GLU.glunurbs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.glunurbs</span></code></a>,
+<a class="reference internal" href="OpenGL.GLU.glustruct.html#module-OpenGL.GLU.glustruct" title="OpenGL.GLU.glustruct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.glustruct</span></code></a>, <a class="reference internal" href="OpenGL.GLU.projection.html#module-OpenGL.GLU.projection" title="OpenGL.GLU.projection"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.projection</span></code></a>,
+<a class="reference internal" href="OpenGL.GLU.quadrics.html#module-OpenGL.GLU.quadrics" title="OpenGL.GLU.quadrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.quadrics</span></code></a>, <a class="reference internal" href="OpenGL.GLU.tess.html#module-OpenGL.GLU.tess" title="OpenGL.GLU.tess"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU.tess</span></code></a>,
+<a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.GLU.EXT.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.GLU.EXT</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.GLSC2.SC.VERSION_2_0.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.GLSC2.SC.VERSION_2_0</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.GLU</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#functions">Functions</a></li>
+<li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#OpenGL.GLU.GLdouble"><code class="docutils literal notranslate"><span class="pre">GLdouble</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLenum"><code class="docutils literal notranslate"><span class="pre">GLenum</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLfloat"><code class="docutils literal notranslate"><span class="pre">GLfloat</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLUnurbsObj"><code class="docutils literal notranslate"><span class="pre">GLUnurbsObj</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLUquadric"><code class="docutils literal notranslate"><span class="pre">GLUquadric</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLUtesselator"><code class="docutils literal notranslate"><span class="pre">GLUtesselator</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a><ul>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_AUTO_LOAD_MATRIX"><code class="docutils literal notranslate"><span class="pre">GLU_AUTO_LOAD_MATRIX</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_BEGIN"><code class="docutils literal notranslate"><span class="pre">GLU_BEGIN</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_CCW"><code class="docutils literal notranslate"><span class="pre">GLU_CCW</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_CULLING"><code class="docutils literal notranslate"><span class="pre">GLU_CULLING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_CW"><code class="docutils literal notranslate"><span class="pre">GLU_CW</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_DISPLAY_MODE"><code class="docutils literal notranslate"><span class="pre">GLU_DISPLAY_MODE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_DOMAIN_DISTANCE"><code class="docutils literal notranslate"><span class="pre">GLU_DOMAIN_DISTANCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_EDGE_FLAG"><code class="docutils literal notranslate"><span class="pre">GLU_EDGE_FLAG</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_END"><code class="docutils literal notranslate"><span class="pre">GLU_END</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_ERROR"><code class="docutils literal notranslate"><span class="pre">GLU_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_EXTENSIONS"><code class="docutils literal notranslate"><span class="pre">GLU_EXTENSIONS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_EXTERIOR"><code class="docutils literal notranslate"><span class="pre">GLU_EXTERIOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_FALSE"><code class="docutils literal notranslate"><span class="pre">GLU_FALSE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_FILL"><code class="docutils literal notranslate"><span class="pre">GLU_FILL</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_FLAT"><code class="docutils literal notranslate"><span class="pre">GLU_FLAT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INCOMPATIBLE_GL_VERSION"><code class="docutils literal notranslate"><span class="pre">GLU_INCOMPATIBLE_GL_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INSIDE"><code class="docutils literal notranslate"><span class="pre">GLU_INSIDE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INTERIOR"><code class="docutils literal notranslate"><span class="pre">GLU_INTERIOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INVALID_ENUM"><code class="docutils literal notranslate"><span class="pre">GLU_INVALID_ENUM</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INVALID_OPERATION"><code class="docutils literal notranslate"><span class="pre">GLU_INVALID_OPERATION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_INVALID_VALUE"><code class="docutils literal notranslate"><span class="pre">GLU_INVALID_VALUE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_LINE"><code class="docutils literal notranslate"><span class="pre">GLU_LINE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_MAP1_TRIM_2"><code class="docutils literal notranslate"><span class="pre">GLU_MAP1_TRIM_2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_MAP1_TRIM_3"><code class="docutils literal notranslate"><span class="pre">GLU_MAP1_TRIM_3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NONE"><code class="docutils literal notranslate"><span class="pre">GLU_NONE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_BEGIN"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_BEGIN</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_BEGIN_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_BEGIN_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_BEGIN_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_BEGIN_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_BEGIN_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_BEGIN_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_COLOR"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_COLOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_COLOR_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_COLOR_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_COLOR_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_COLOR_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_COLOR_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_COLOR_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_END"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_END</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_END_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_END_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_END_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_END_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_END_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_END_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR1"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR1</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR10"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR10</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR11"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR11</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR12"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR12</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR13"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR13</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR14"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR14</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR15"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR15</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR16"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR16</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR17"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR17</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR18"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR18</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR19"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR19</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR2"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR20"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR20</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR21"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR21</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR22"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR22</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR23"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR23</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR24"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR24</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR25"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR25</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR26"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR26</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR27"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR27</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR28"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR28</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR29"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR29</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR3"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR30"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR30</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR31"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR31</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR32"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR32</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR33"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR33</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR34"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR34</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR35"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR35</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR36"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR36</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR37"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR37</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR4"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR5"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR5</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR6"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR6</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR7"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR7</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR8"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_ERROR9"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_ERROR9</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_MODE"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_MODE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_MODE_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_MODE_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_NORMAL"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_NORMAL</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_NORMAL_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_NORMAL_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_NORMAL_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_NORMAL_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_NORMAL_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_NORMAL_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_RENDERER"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_RENDERER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_RENDERER_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_RENDERER_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TESSELLATOR"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TESSELLATOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TESSELLATOR_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TESSELLATOR_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TEX_COORD_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TEX_COORD_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TEX_COORD_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TEX_COORD_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TEXTURE_COORD"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TEXTURE_COORD</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_TEXTURE_COORD_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_TEXTURE_COORD_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_VERTEX"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_VERTEX</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_VERTEX_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_VERTEX_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_VERTEX_DATA_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_VERTEX_DATA_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_NURBS_VERTEX_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_NURBS_VERTEX_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR"><code class="docutils literal notranslate"><span class="pre">GLU_OBJECT_PARAMETRIC_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OBJECT_PARAMETRIC_ERROR_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_OBJECT_PARAMETRIC_ERROR_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OBJECT_PATH_LENGTH"><code class="docutils literal notranslate"><span class="pre">GLU_OBJECT_PATH_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OBJECT_PATH_LENGTH_EXT"><code class="docutils literal notranslate"><span class="pre">GLU_OBJECT_PATH_LENGTH_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OUT_OF_MEMORY"><code class="docutils literal notranslate"><span class="pre">GLU_OUT_OF_MEMORY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OUTLINE_PATCH"><code class="docutils literal notranslate"><span class="pre">GLU_OUTLINE_PATCH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OUTLINE_POLYGON"><code class="docutils literal notranslate"><span class="pre">GLU_OUTLINE_POLYGON</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_OUTSIDE"><code class="docutils literal notranslate"><span class="pre">GLU_OUTSIDE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_PARAMETRIC_ERROR"><code class="docutils literal notranslate"><span class="pre">GLU_PARAMETRIC_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_PARAMETRIC_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">GLU_PARAMETRIC_TOLERANCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_PATH_LENGTH"><code class="docutils literal notranslate"><span class="pre">GLU_PATH_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_POINT"><code class="docutils literal notranslate"><span class="pre">GLU_POINT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_SAMPLING_METHOD"><code class="docutils literal notranslate"><span class="pre">GLU_SAMPLING_METHOD</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_SAMPLING_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">GLU_SAMPLING_TOLERANCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_SILHOUETTE"><code class="docutils literal notranslate"><span class="pre">GLU_SILHOUETTE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_SMOOTH"><code class="docutils literal notranslate"><span class="pre">GLU_SMOOTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_BEGIN"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_BEGIN</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_BEGIN_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_BEGIN_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_BOUNDARY_ONLY"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_BOUNDARY_ONLY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_COMBINE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_COMBINE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_COMBINE_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_COMBINE_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_COORD_TOO_LARGE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_COORD_TOO_LARGE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_EDGE_FLAG"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_EDGE_FLAG</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_EDGE_FLAG_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_EDGE_FLAG_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_END"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_END</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_END_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_END_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR1"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR1</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR2"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR3"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR4"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR5"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR5</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR6"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR6</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR7"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR7</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR8"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_ERROR_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_ERROR_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_MAX_COORD"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_MAX_COORD</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_MISSING_BEGIN_CONTOUR"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_MISSING_BEGIN_CONTOUR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_MISSING_BEGIN_POLYGON"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_MISSING_BEGIN_POLYGON</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_MISSING_END_CONTOUR"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_MISSING_END_CONTOUR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_MISSING_END_POLYGON"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_MISSING_END_POLYGON</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_NEED_COMBINE_CALLBACK"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_NEED_COMBINE_CALLBACK</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_TOLERANCE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_TOLERANCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_VERTEX"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_VERTEX</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_VERTEX_DATA"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_VERTEX_DATA</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_ABS_GEQ_TWO"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_ABS_GEQ_TWO</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_NEGATIVE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_NEGATIVE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_NONZERO"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_NONZERO</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_ODD"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_ODD</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_POSITIVE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_POSITIVE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TESS_WINDING_RULE"><code class="docutils literal notranslate"><span class="pre">GLU_TESS_WINDING_RULE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_TRUE"><code class="docutils literal notranslate"><span class="pre">GLU_TRUE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_U_STEP"><code class="docutils literal notranslate"><span class="pre">GLU_U_STEP</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_UNKNOWN"><code class="docutils literal notranslate"><span class="pre">GLU_UNKNOWN</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_V_STEP"><code class="docutils literal notranslate"><span class="pre">GLU_V_STEP</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_VERSION"><code class="docutils literal notranslate"><span class="pre">GLU_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_VERSION_1_1"><code class="docutils literal notranslate"><span class="pre">GLU_VERSION_1_1</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_VERSION_1_2"><code class="docutils literal notranslate"><span class="pre">GLU_VERSION_1_2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_VERSION_1_3"><code class="docutils literal notranslate"><span class="pre">GLU_VERSION_1_3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLU.GLU_VERTEX"><code class="docutils literal notranslate"><span class="pre">GLU_VERTEX</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

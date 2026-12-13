@@ -1,0 +1,1223 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.GLES2.KHR.no_error" href="OpenGL.GLES2.KHR.no_error.html"><link rel="prev" title="OpenGL.GLES2.KHR.context_flush_control" href="OpenGL.GLES2.KHR.context_flush_control.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.GLES2.KHR.debug - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a><input aria-label="Toggle navigation of OpenGL.GLES2" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.AMD.html">OpenGL.GLES2.AMD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.ANDROID.html">OpenGL.GLES2.ANDROID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.ANGLE.html">OpenGL.GLES2.ANGLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.APPLE.html">OpenGL.GLES2.APPLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.ARM.html">OpenGL.GLES2.ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.DMP.html">OpenGL.GLES2.DMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.ES.html">OpenGL.GLES2.ES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.EXT.html">OpenGL.GLES2.EXT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.FJ.html">OpenGL.GLES2.FJ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.IMG.html">OpenGL.GLES2.IMG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.INTEL.html">OpenGL.GLES2.INTEL</a></li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="OpenGL.GLES2.KHR.html">OpenGL.GLES2.KHR</a><input aria-label="Toggle navigation of OpenGL.GLES2.KHR" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.blend_equation_advanced.html">OpenGL.GLES2.KHR.blend_equation_advanced</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.blend_equation_advanced_coherent.html">OpenGL.GLES2.KHR.blend_equation_advanced_coherent</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.context_flush_control.html">OpenGL.GLES2.KHR.context_flush_control</a></li>
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">OpenGL.GLES2.KHR.debug</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.no_error.html">OpenGL.GLES2.KHR.no_error</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.parallel_shader_compile.html">OpenGL.GLES2.KHR.parallel_shader_compile</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.robust_buffer_access_behavior.html">OpenGL.GLES2.KHR.robust_buffer_access_behavior</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.robustness.html">OpenGL.GLES2.KHR.robustness</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.shader_subgroup.html">OpenGL.GLES2.KHR.shader_subgroup</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.texture_compression_astc_hdr.html">OpenGL.GLES2.KHR.texture_compression_astc_hdr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.texture_compression_astc_ldr.html">OpenGL.GLES2.KHR.texture_compression_astc_ldr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GLES2.KHR.texture_compression_astc_sliced_3d.html">OpenGL.GLES2.KHR.texture_compression_astc_sliced_3d</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.MESA.html">OpenGL.GLES2.MESA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.NV.html">OpenGL.GLES2.NV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.NVX.html">OpenGL.GLES2.NVX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.OES.html">OpenGL.GLES2.OES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.OVR.html">OpenGL.GLES2.OVR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.QCOM.html">OpenGL.GLES2.QCOM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.VERSION.html">OpenGL.GLES2.VERSION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.VIV.html">OpenGL.GLES2.VIV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.images.html">OpenGL.GLES2.images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.shaders.html">OpenGL.GLES2.shaders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GLES2.vboimplementation.html">OpenGL.GLES2.vboimplementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-gles2-khr-debug">
+<span id="module-OpenGL.GLES2.KHR.debug"></span><h1>OpenGL.GLES2.KHR.debug<a class="headerlink" href="#opengl-gles2-khr-debug" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <a class="reference internal" href="OpenGL.GLES2.html"><span class="doc">OpenGL.GLES2</span></a> /
+<a class="reference internal" href="OpenGL.GLES2.KHR.html"><span class="doc">OpenGL.GLES2.KHR</span></a> / <strong>debug</strong></p>
+<p>OpenGL extension KHR.debug</p>
+<p>This module customises the behaviour of the OpenGL.raw.GLES2.KHR.debug to
+provide a more Python-friendly API</p>
+<p>Overview (from the spec)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>This extension allows the GL to notify applications when various events
+occur that may be useful during application development, debugging and
+profiling.
+
+These events are represented in the form of enumerable messages with a
+human-readable string representation. Examples of debug events include
+incorrect use of the GL, warnings of undefined behavior, and performance
+warnings.
+
+A message is uniquely identified by a source, a type and an
+implementation-dependent ID within the source and type pair.
+
+A message's source identifies the origin of the message and can either
+describe components of the GL, the window system, third-party external
+sources such as external debuggers, or even the application itself.
+
+The type of the message roughly identifies the nature of the event that
+caused the message. Examples include errors, performance warnings,
+warnings about undefined behavior or notifications identifying that the
+application is within a specific section of the application code.
+
+A message's ID for a given source and type further distinguishes messages
+within namespaces. For example, an error caused by a negative parameter
+value or an invalid internal texture format are both errors generated by
+the API, but would likely have different message IDs.
+
+Each message is also assigned to a severity level that denotes roughly how
+"important" that message is in comparison to other messages across all
+sources and types. For example, notification of a GL error would likely
+have a higher severity than a performance warning due to redundant state
+changes.
+
+Furthermore, every message contains an implementation-dependent string
+representation that provides a useful description of the event.
+
+Messages are communicated to the application through an application-
+defined callback function that is called by the GL implementation on each
+debug message. The motivation for the callback routine is to free
+application developers from actively having to query whether a GL error,
+or any other debuggable event has happened after each call to a GL
+function. With a callback, developers can keep their code free of debug
+checks, set breakpoints in the callback function, and only have to react
+to messages as they occur. In situations where using a callback is not
+possible, a message log is also provided that stores only copies of recent
+messages until they are actively queried.
+
+To control the volume of debug output, messages can be disabled either
+individually by ID, or entire sets of messages can be turned off based on
+combination of source and type, through the entire application code or
+only section of the code encapsulated in debug groups. A debug group may
+also be used to annotate the command stream using descriptive texts.
+
+This extension also defines debug markers, a mechanism for the OpenGL
+application to annotate the command stream with markers for discrete
+events.
+
+When profiling or debugging an OpenGL application with a built-in or an
+external debugger or profiler, it is difficult to relate the commands
+within the command stream to the elements of the scene or parts of the
+program code to which they correspond. Debug markers and debug groups help
+obviate this by allowing applications to specify this link. For example, a
+debug marker can be used to identify the beginning of a frame in the
+command stream and a debug group can encapsulate a specific command stream
+to identify a rendering pass. Debug groups also allow control of the debug
+outputs volume per section of an application code providing an effective
+way to handle the massive amount of debug outputs that drivers can
+generate.
+
+Some existing implementations of ARB_debug_output only expose the
+ARB_debug_output extension string if the context was created with the
+debug flag {GLX|WGL}_CONTEXT_DEBUG_BIT_ARB as specified in
+{GLX|WGL}_ARB_create_context. The behavior is not obvious when the
+functionality is brought into the OpenGL core specification because the
+extension string and function entry points must always exist.
+
+This extension modifies the existing ARB_debug_output extension to allow
+implementations to always have an empty message log. The specific messages
+written to the message log or callback routines are already implementation
+defined, so this specification simply makes it explicit that it's fine for
+there to be zero messages generated, even when a GL error occurs, which is
+useful if the context is non-debug.
+
+Debug output can be enabled and disabled by changing the DEBUG_OUTPUT
+state. It is implementation defined how much debug output is generated if
+the context was created without the CONTEXT_DEBUG_BIT set. This is a new
+query bit added to the existing GL_CONTEXT_FLAGS state to specify whether
+the context was created with debug enabled.
+
+Finally, this extension defines a mechanism for OpenGL applications to
+label their objects (textures, buffers, shaders, etc.) with a descriptive
+string.
+
+When profiling or debugging an OpenGL application within an external or
+built-in (debut output API) debugger or profiler it is difficult to
+identify objects from their object names (integers).
+
+Even when the object itself is viewed it can be problematic to
+differentiate between similar objects. Attaching a descriptive string, a
+label, to an object obviates this difficulty.
+
+The intended purpose of this extension is purely to improve the user
+experience within OpenGL development tools and application built-in
+profilers and debuggers. This extension typically improves OpenGL
+programmers efficiency by allowing them to instantly detect issues and the
+reason for these issues giving him more time to focus on adding new
+features to an OpenGL application.
+</pre></div>
+</div>
+<p>The official definition of this extension is available here:
+<a class="reference external" href="http://www.opengl.org/registry/specs/KHR/debug.txt">http://www.opengl.org/registry/specs/KHR/debug.txt</a></p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageCallback">
+<span class="sig-name descname"><span class="pre">glDebugMessageCallback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">userParam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageCallback" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageCallbackKHR">
+<span class="sig-name descname"><span class="pre">glDebugMessageCallbackKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">userParam</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageCallbackKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageControl">
+<span class="sig-name descname"><span class="pre">glDebugMessageControl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageControl" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageControlKHR">
+<span class="sig-name descname"><span class="pre">glDebugMessageControlKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageControlKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageInsert">
+<span class="sig-name descname"><span class="pre">glDebugMessageInsert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">buf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageInsert" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glDebugMessageInsertKHR">
+<span class="sig-name descname"><span class="pre">glDebugMessageInsertKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">severity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">buf</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glDebugMessageInsertKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetDebugMessageLog">
+<span class="sig-name descname"><span class="pre">glGetDebugMessageLog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lengths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageLog</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><span class="pre">UIntArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">IntArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ByteArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">UIntArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">UIntArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">UIntArrayResult</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetDebugMessageLog" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetDebugMessageLogKHR">
+<span class="sig-name descname"><span class="pre">glGetDebugMessageLogKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">severities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">UIntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lengths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageLog</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetDebugMessageLogKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetObjectLabel">
+<span class="sig-name descname"><span class="pre">glGetObjectLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ByteArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">IntArrayResult</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetObjectLabel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetObjectLabelKHR">
+<span class="sig-name descname"><span class="pre">glGetObjectLabelKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetObjectLabelKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetObjectPtrLabel">
+<span class="sig-name descname"><span class="pre">glGetObjectPtrLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ByteArrayResult</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">IntArrayResult</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetObjectPtrLabel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetObjectPtrLabelKHR">
+<span class="sig-name descname"><span class="pre">glGetObjectPtrLabelKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bufSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetObjectPtrLabelKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetPointerv">
+<span class="sig-name descname"><span class="pre">glGetPointerv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">AnyArrayResult</span></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetPointerv" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glGetPointervKHR">
+<span class="sig-name descname"><span class="pre">glGetPointervKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glGetPointervKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glInitDebugKHR">
+<span class="sig-name descname"><span class="pre">glInitDebugKHR</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glInitDebugKHR" title="Link to this definition">¶</a></dt>
+<dd><p>Return boolean indicating whether this extension is available</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glObjectLabel">
+<span class="sig-name descname"><span class="pre">glObjectLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glObjectLabel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glObjectLabelKHR">
+<span class="sig-name descname"><span class="pre">glObjectLabelKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glObjectLabelKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glObjectPtrLabel">
+<span class="sig-name descname"><span class="pre">glObjectPtrLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glObjectPtrLabel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glObjectPtrLabelKHR">
+<span class="sig-name descname"><span class="pre">glObjectPtrLabelKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glObjectPtrLabelKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glPopDebugGroup">
+<span class="sig-name descname"><span class="pre">glPopDebugGroup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glPopDebugGroup" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glPopDebugGroupKHR">
+<span class="sig-name descname"><span class="pre">glPopDebugGroupKHR</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glPopDebugGroupKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glPushDebugGroup">
+<span class="sig-name descname"><span class="pre">glPushDebugGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glPushDebugGroup" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.glPushDebugGroupKHR">
+<span class="sig-name descname"><span class="pre">glPushDebugGroupKHR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ByteArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.glPushDebugGroupKHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_BUFFER">
+<span class="sig-name descname"><span class="pre">GL_BUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E0</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_BUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_BUFFER_KHR">
+<span class="sig-name descname"><span class="pre">GL_BUFFER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E0</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_BUFFER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT">
+<span class="sig-name descname"><span class="pre">GL_CONTEXT_FLAG_DEBUG_BIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x2</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT_KHR">
+<span class="sig-name descname"><span class="pre">GL_CONTEXT_FLAG_DEBUG_BIT_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x2</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_CALLBACK_FUNCTION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8244</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_CALLBACK_FUNCTION_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8244</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_CALLBACK_USER_PARAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8245</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_CALLBACK_USER_PARAM_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8245</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_GROUP_STACK_DEPTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826D</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_GROUP_STACK_DEPTH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826D</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_LOGGED_MESSAGES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9145</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_LOGGED_MESSAGES_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9145</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8243</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8243</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_OUTPUT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x92E0</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_OUTPUT_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x92E0</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_OUTPUT_SYNCHRONOUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8242</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8242</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_HIGH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9146</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_HIGH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9146</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_LOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9148</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_LOW_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9148</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_MEDIUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9147</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_MEDIUM_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9147</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_NOTIFICATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826B</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SEVERITY_NOTIFICATION_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826B</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_API</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8246</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_API_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8246</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_APPLICATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824A</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_APPLICATION_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824A</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_OTHER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824B</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_OTHER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824B</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_SHADER_COMPILER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8248</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_SHADER_COMPILER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8248</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_THIRD_PARTY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8249</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_THIRD_PARTY_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8249</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_WINDOW_SYSTEM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8247</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8247</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824D</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824D</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_ERROR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824C</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_ERROR_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824C</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_MARKER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8268</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_MARKER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8268</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_OTHER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8251</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_OTHER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8251</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PERFORMANCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8250</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PERFORMANCE_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8250</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_POP_GROUP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826A</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_POP_GROUP_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826A</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PORTABILITY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824F</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PORTABILITY_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824F</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PUSH_GROUP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8269</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_PUSH_GROUP_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8269</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824E</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR">
+<span class="sig-name descname"><span class="pre">GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x824E</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_DISPLAY_LIST">
+<span class="sig-name descname"><span class="pre">GL_DISPLAY_LIST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E7</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_DISPLAY_LIST" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_GROUP_STACK_DEPTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826C</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x826C</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_LOGGED_MESSAGES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9144</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES_KHR">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_LOGGED_MESSAGES_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9144</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_MESSAGE_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9143</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH_KHR">
+<span class="sig-name descname"><span class="pre">GL_MAX_DEBUG_MESSAGE_LENGTH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x9143</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH">
+<span class="sig-name descname"><span class="pre">GL_MAX_LABEL_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E8</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH_KHR">
+<span class="sig-name descname"><span class="pre">GL_MAX_LABEL_LENGTH_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E8</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_PROGRAM">
+<span class="sig-name descname"><span class="pre">GL_PROGRAM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E2</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_PROGRAM_KHR">
+<span class="sig-name descname"><span class="pre">GL_PROGRAM_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E2</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE">
+<span class="sig-name descname"><span class="pre">GL_PROGRAM_PIPELINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E4</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE_KHR">
+<span class="sig-name descname"><span class="pre">GL_PROGRAM_PIPELINE_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E4</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_QUERY">
+<span class="sig-name descname"><span class="pre">GL_QUERY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E3</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_QUERY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_QUERY_KHR">
+<span class="sig-name descname"><span class="pre">GL_QUERY_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E3</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_QUERY_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_SAMPLER">
+<span class="sig-name descname"><span class="pre">GL_SAMPLER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E6</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_SAMPLER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_SAMPLER_KHR">
+<span class="sig-name descname"><span class="pre">GL_SAMPLER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E6</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_SAMPLER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_SHADER">
+<span class="sig-name descname"><span class="pre">GL_SHADER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E1</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_SHADER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_SHADER_KHR">
+<span class="sig-name descname"><span class="pre">GL_SHADER_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x82E1</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_SHADER_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW">
+<span class="sig-name descname"><span class="pre">GL_STACK_OVERFLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x503</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW_KHR">
+<span class="sig-name descname"><span class="pre">GL_STACK_OVERFLOW_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x503</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW">
+<span class="sig-name descname"><span class="pre">GL_STACK_UNDERFLOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x504</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW_KHR">
+<span class="sig-name descname"><span class="pre">GL_STACK_UNDERFLOW_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x504</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY">
+<span class="sig-name descname"><span class="pre">GL_VERTEX_ARRAY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8074</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY_KHR">
+<span class="sig-name descname"><span class="pre">GL_VERTEX_ARRAY_KHR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8074</span></span><a class="headerlink" href="#OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY_KHR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.GL.html#module-OpenGL.GL" title="OpenGL.GL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL</span></code></a> (41 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>, <a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a>,
+<a class="reference internal" href="OpenGL.extensions.html#module-OpenGL.extensions" title="OpenGL.extensions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.extensions</span></code></a>, <a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>,
+<a class="reference internal" href="OpenGL.wrapper.html#module-OpenGL.wrapper" title="OpenGL.wrapper"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.wrapper</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.GLES2.KHR.no_error.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.GLES2.KHR.no_error</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.GLES2.KHR.context_flush_control.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.GLES2.KHR.context_flush_control</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.GLES2.KHR.debug</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageCallback"><code class="docutils literal notranslate"><span class="pre">glDebugMessageCallback()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageCallbackKHR"><code class="docutils literal notranslate"><span class="pre">glDebugMessageCallbackKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageControl"><code class="docutils literal notranslate"><span class="pre">glDebugMessageControl()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageControlKHR"><code class="docutils literal notranslate"><span class="pre">glDebugMessageControlKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageInsert"><code class="docutils literal notranslate"><span class="pre">glDebugMessageInsert()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glDebugMessageInsertKHR"><code class="docutils literal notranslate"><span class="pre">glDebugMessageInsertKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetDebugMessageLog"><code class="docutils literal notranslate"><span class="pre">glGetDebugMessageLog()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetDebugMessageLogKHR"><code class="docutils literal notranslate"><span class="pre">glGetDebugMessageLogKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetObjectLabel"><code class="docutils literal notranslate"><span class="pre">glGetObjectLabel()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetObjectLabelKHR"><code class="docutils literal notranslate"><span class="pre">glGetObjectLabelKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetObjectPtrLabel"><code class="docutils literal notranslate"><span class="pre">glGetObjectPtrLabel()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetObjectPtrLabelKHR"><code class="docutils literal notranslate"><span class="pre">glGetObjectPtrLabelKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetPointerv"><code class="docutils literal notranslate"><span class="pre">glGetPointerv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glGetPointervKHR"><code class="docutils literal notranslate"><span class="pre">glGetPointervKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glInitDebugKHR"><code class="docutils literal notranslate"><span class="pre">glInitDebugKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glObjectLabel"><code class="docutils literal notranslate"><span class="pre">glObjectLabel()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glObjectLabelKHR"><code class="docutils literal notranslate"><span class="pre">glObjectLabelKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glObjectPtrLabel"><code class="docutils literal notranslate"><span class="pre">glObjectPtrLabel()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glObjectPtrLabelKHR"><code class="docutils literal notranslate"><span class="pre">glObjectPtrLabelKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glPopDebugGroup"><code class="docutils literal notranslate"><span class="pre">glPopDebugGroup()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glPopDebugGroupKHR"><code class="docutils literal notranslate"><span class="pre">glPopDebugGroupKHR()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glPushDebugGroup"><code class="docutils literal notranslate"><span class="pre">glPushDebugGroup()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.glPushDebugGroupKHR"><code class="docutils literal notranslate"><span class="pre">glPushDebugGroupKHR()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a><ul>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_BUFFER"><code class="docutils literal notranslate"><span class="pre">GL_BUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_BUFFER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_BUFFER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT"><code class="docutils literal notranslate"><span class="pre">GL_CONTEXT_FLAG_DEBUG_BIT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_CONTEXT_FLAG_DEBUG_BIT_KHR"><code class="docutils literal notranslate"><span class="pre">GL_CONTEXT_FLAG_DEBUG_BIT_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_CALLBACK_FUNCTION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_FUNCTION_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_CALLBACK_FUNCTION_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_CALLBACK_USER_PARAM</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_CALLBACK_USER_PARAM_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_CALLBACK_USER_PARAM_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_GROUP_STACK_DEPTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_GROUP_STACK_DEPTH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_GROUP_STACK_DEPTH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_LOGGED_MESSAGES</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_LOGGED_MESSAGES_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_LOGGED_MESSAGES_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_OUTPUT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_OUTPUT_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_OUTPUT_SYNCHRONOUS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_OUTPUT_SYNCHRONOUS_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_HIGH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_HIGH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_HIGH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_LOW</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_LOW_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_LOW_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_MEDIUM</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_MEDIUM_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_MEDIUM_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_NOTIFICATION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SEVERITY_NOTIFICATION_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SEVERITY_NOTIFICATION_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_API</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_API_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_API_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_APPLICATION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_APPLICATION_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_APPLICATION_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_OTHER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_OTHER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_OTHER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_SHADER_COMPILER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_SHADER_COMPILER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_SHADER_COMPILER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_THIRD_PARTY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_THIRD_PARTY_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_THIRD_PARTY_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_WINDOW_SYSTEM</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_SOURCE_WINDOW_SYSTEM_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_ERROR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_ERROR_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_ERROR_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_MARKER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_MARKER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_MARKER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_OTHER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_OTHER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_OTHER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PERFORMANCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PERFORMANCE_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PERFORMANCE_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_POP_GROUP</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_POP_GROUP_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_POP_GROUP_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PORTABILITY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PORTABILITY_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PORTABILITY_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PUSH_GROUP</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_PUSH_GROUP_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_PUSH_GROUP_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR"><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_DISPLAY_LIST"><code class="docutils literal notranslate"><span class="pre">GL_DISPLAY_LIST</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_GROUP_STACK_DEPTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_GROUP_STACK_DEPTH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_LOGGED_MESSAGES</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_LOGGED_MESSAGES_KHR"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_LOGGED_MESSAGES_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_MESSAGE_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_DEBUG_MESSAGE_LENGTH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_MAX_DEBUG_MESSAGE_LENGTH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH"><code class="docutils literal notranslate"><span class="pre">GL_MAX_LABEL_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_MAX_LABEL_LENGTH_KHR"><code class="docutils literal notranslate"><span class="pre">GL_MAX_LABEL_LENGTH_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM"><code class="docutils literal notranslate"><span class="pre">GL_PROGRAM</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_KHR"><code class="docutils literal notranslate"><span class="pre">GL_PROGRAM_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE"><code class="docutils literal notranslate"><span class="pre">GL_PROGRAM_PIPELINE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_PROGRAM_PIPELINE_KHR"><code class="docutils literal notranslate"><span class="pre">GL_PROGRAM_PIPELINE_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_QUERY"><code class="docutils literal notranslate"><span class="pre">GL_QUERY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_QUERY_KHR"><code class="docutils literal notranslate"><span class="pre">GL_QUERY_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_SAMPLER"><code class="docutils literal notranslate"><span class="pre">GL_SAMPLER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_SAMPLER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_SAMPLER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_SHADER"><code class="docutils literal notranslate"><span class="pre">GL_SHADER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_SHADER_KHR"><code class="docutils literal notranslate"><span class="pre">GL_SHADER_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW"><code class="docutils literal notranslate"><span class="pre">GL_STACK_OVERFLOW</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_STACK_OVERFLOW_KHR"><code class="docutils literal notranslate"><span class="pre">GL_STACK_OVERFLOW_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW"><code class="docutils literal notranslate"><span class="pre">GL_STACK_UNDERFLOW</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_STACK_UNDERFLOW_KHR"><code class="docutils literal notranslate"><span class="pre">GL_STACK_UNDERFLOW_KHR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY"><code class="docutils literal notranslate"><span class="pre">GL_VERTEX_ARRAY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GLES2.KHR.debug.GL_VERTEX_ARRAY_KHR"><code class="docutils literal notranslate"><span class="pre">GL_VERTEX_ARRAY_KHR</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

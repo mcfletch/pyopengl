@@ -1,0 +1,826 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.error" href="OpenGL.error.html"><link rel="prev" title="OpenGL.converters" href="OpenGL.converters.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.dispatch - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-dispatch">
+<span id="module-OpenGL.dispatch"></span><h1>OpenGL.dispatch<a class="headerlink" href="#opengl-dispatch" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <strong>dispatch</strong></p>
+<p>Report and control which implementation dispatches the GL entry points.</p>
+<p>PyOpenGL dispatches through one of two implementations.  The C
+implementation is generated from the Khronos registry and compiled.  It ships
+in <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> and runs under CPython where that package is
+installed.  The ctypes implementation is pure Python and runs everywhere else.
+Both implement the same API.  This module reports which one a process is
+using:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispatch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">active</span><span class="p">()</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">status</span><span class="p">()</span>
+<span class="go">Status(requested='c', active='c', available=True, reason=None)</span>
+</pre></div>
+</div>
+<p>The extension is optional.  Asking for the C implementation where it is not
+installed leaves the ctypes implementation in place, with no warning or
+error.  A program or test suite that requires the C implementation must
+check, and <a class="reference internal" href="#OpenGL.dispatch.status" title="OpenGL.dispatch.status"><code class="xref py py-func docutils literal notranslate"><span class="pre">status()</span></code></a> gives the reason when it is not active.</p>
+<p>The rest of the module controls the dispatch layer.  Under the C
+implementation each context holds its own function pointer for every entry
+point, so two contexts with different capabilities each resolve correctly.
+<a class="reference internal" href="#OpenGL.dispatch.make_current" title="OpenGL.dispatch.make_current"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_current()</span></code></a> records that a context has become current, and
+<a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a> records that one has been destroyed.  Call both under
+either implementation, because both determine which context PyOpenGL checks
+errors in.  <a class="reference internal" href="#OpenGL.dispatch.context_identity" title="OpenGL.dispatch.context_identity"><code class="xref py py-func docutils literal notranslate"><span class="pre">context_identity()</span></code></a> returns an object representing the
+current context.  A context created after another is destroyed gets a new
+identity, even where the driver reuses the old handle.</p>
+<p>The module also controls error checking.  A context that supports
+<code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> uses debug output by default.  The driver reports an error
+through a callback during the call, so the check after each call reads a flag
+instead of calling <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>.  <a class="reference internal" href="#OpenGL.dispatch.error_checking_mode" title="OpenGL.dispatch.error_checking_mode"><code class="xref py py-func docutils literal notranslate"><span class="pre">error_checking_mode()</span></code></a> returns the
+mechanism a context uses.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.active">
+<span class="sig-name descname"><span class="pre">active</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.active" title="Link to this definition">¶</a></dt>
+<dd><p>Return the implementation the entry points use, <code class="docutils literal notranslate"><span class="pre">'c'</span></code> or <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code>.</p>
+<p>The choice is made when the first entry point is built.  Before anything
+from <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code> is imported, this returns <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code> whatever the
+configuration.  Call <a class="reference internal" href="#OpenGL.dispatch.settle" title="OpenGL.dispatch.settle"><code class="xref py py-func docutils literal notranslate"><span class="pre">settle()</span></code></a> to make the choice earlier.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.available" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the compiled layer is installed and importable.</p>
+<p>Uses the loaded module where there is one.  Otherwise it queries the import
+system, which does not load the 13 MB extension.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.context_api">
+<span class="sig-name descname"><span class="pre">context_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.context_api" title="Link to this definition">¶</a></dt>
+<dd><p>Return the API <code class="docutils literal notranslate"><span class="pre">make_current</span></code> named for a context: one of <code class="xref py py-data docutils literal notranslate"><span class="pre">CONTEXT_APIS</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">handle</span></code> defaults to the current context.  A context PyOpenGL has not
+been told about is <code class="docutils literal notranslate"><span class="pre">'GL'</span></code>, and so is the answer with no context.  The
+record is filed under the context’s address and ends at
+<a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a>: a context destroyed without that call leaves its
+record to whichever context the driver next gives the address.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.context_identity">
+<span class="sig-name descname"><span class="pre">context_identity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.context_identity" title="Link to this definition">¶</a></dt>
+<dd><p>Return an object representing the current context, or None.</p>
+<p>The object stays the same while the context lives.  After
+<a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a>, a context at the same address gets a new object.
+The handle alone cannot show this, because the driver reuses a destroyed
+context’s address for the next context.  Buffers, textures and programs
+are numbered from 1 in each context.  Code holding one can store this
+identity beside the name and compare it before use.  That prevents using
+the name in another context, where the same number is a different object.</p>
+<p>Identities are only as accurate as the calls to <a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a>.
+If a context is destroyed without that call and another is created at the
+same address, the two share an identity.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.debug_output_available">
+<span class="sig-name descname"><span class="pre">debug_output_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.debug_output_available" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the current context can report errors via GL_KHR_debug.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.error_checking_mode">
+<span class="sig-name descname"><span class="pre">error_checking_mode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.error_checking_mode" title="Link to this definition">¶</a></dt>
+<dd><p>Return how GL errors are detected in the current context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">'debug-output'</span></code> where the driver reports them through a
+<code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> callback and the check reads the flag it sets,
+<code class="docutils literal notranslate"><span class="pre">'get-error'</span></code> where the check calls <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>, and <code class="docutils literal notranslate"><span class="pre">'off'</span></code> where
+errors are not checked.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.forget_context">
+<span class="sig-name descname"><span class="pre">forget_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.forget_context" title="Link to this definition">¶</a></dt>
+<dd><p>Retire the dispatch table for a destroyed context.</p>
+<p>The table is emptied and kept instead of freed.  <code class="docutils literal notranslate"><span class="pre">make_current</span></code> is per
+thread, so another thread may still point at the table.  Freeing it would
+be a use-after-free in a program with one window per thread.
+<a class="reference internal" href="#OpenGL.dispatch.reclaim_retired" title="OpenGL.dispatch.reclaim_retired"><code class="xref py py-func docutils literal notranslate"><span class="pre">reclaim_retired()</span></code></a> frees retired tables when the caller says no
+thread is using them.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.make_current">
+<span class="sig-name descname"><span class="pre">make_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.make_current" title="Link to this definition">¶</a></dt>
+<dd><p>Dispatch this thread through the table for <code class="docutils literal notranslate"><span class="pre">handle</span></code>.</p>
+<p>Call this wherever the application makes a context current, so that each
+context in a process resolves and holds its own entry points.  <code class="docutils literal notranslate"><span class="pre">handle</span></code>
+is the value <code class="docutils literal notranslate"><span class="pre">OpenGL.platform.PLATFORM.GetCurrentContext()</span></code> returns, in
+that platform’s type: an <code class="docutils literal notranslate"><span class="pre">int</span></code>, a <code class="docutils literal notranslate"><span class="pre">c_void_p</span></code>, or a ctypes pointer such
+as GLX’s <code class="docutils literal notranslate"><span class="pre">GLXContext</span></code>.  <code class="docutils literal notranslate"><span class="pre">None</span></code> or a null pointer means no context.</p>
+<p>Call it under either implementation.  The C implementation dispatches
+through the named context’s table from then on.  The ctypes implementation
+has no per-context tables, but uses this call to check errors in the new
+context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">api</span></code> names the API the context belongs to, one of <code class="xref py py-data docutils literal notranslate"><span class="pre">CONTEXT_APIS</span></code>:
+<code class="docutils literal notranslate"><span class="pre">'GL'</span></code> for desktop OpenGL, <code class="docutils literal notranslate"><span class="pre">'GLES2'</span></code> or <code class="docutils literal notranslate"><span class="pre">'GLES3'</span></code> for OpenGL ES.
+Any other name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> before anything changes.  The
+context is offered <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> error checking through that API’s own
+entry points, so an OpenGL ES program calls no desktop function.  An ES
+context uses the core entry points from ES 3.2, the <code class="docutils literal notranslate"><span class="pre">KHR</span></code> ones where an
+earlier version lists <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>, and <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> where it has
+neither.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">api</span></code> the context keeps the API it was last named with, or the
+one PyOpenGL recorded when an ES entry point first resolved in it.  A
+context with no record is a desktop one, unless the process has loaded
+<code class="docutils literal notranslate"><span class="pre">OpenGL.GLES2</span></code> or <code class="docutils literal notranslate"><span class="pre">OpenGL.GLES3</span></code> and not <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code>, which makes it
+an ES one.  The record is filed under the context’s address.  A program
+that destroys a context without calling <a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a> leaves the
+record to whichever context the driver next gives that address.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.offer_debug_output">
+<span class="sig-name descname"><span class="pre">offer_debug_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.offer_debug_output" title="Link to this definition">¶</a></dt>
+<dd><p>Switch the current context to debug-output error checking, once.</p>
+<p>Called from entry-point resolution, the first point at which a context
+exists.  Later calls for the same context do nothing.  The context is
+recorded as offered whether or not it accepted, so a context without
+<code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> is only tried once.</p>
+<p><code class="docutils literal notranslate"><span class="pre">api</span></code> is the API of the entry point being resolved.  It decides which
+entry points make the offer for a context that <a class="reference internal" href="#OpenGL.dispatch.make_current" title="OpenGL.dispatch.make_current"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_current()</span></code></a> has not
+named, and the context is recorded as that API from then on.  A context
+that was named keeps the API it was named with.  OpenGL ES 1 contexts are
+not offered debug output.</p>
+<p>This must not run inside a <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> block.  No GL query is legal there,
+<code class="docutils literal notranslate"><span class="pre">glEnable</span></code> included, and immediate-mode entry points are first resolved
+inside one.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.offer_on_first_check">
+<span class="sig-name descname"><span class="pre">offer_on_first_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">checker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.offer_on_first_check" title="Link to this definition">¶</a></dt>
+<dd><p>Make the ctypes error checker run the offer on its first check.</p>
+<p>The ctypes implementation has no resolution hook for the offer, and at
+import there is no context.  The first check is the first point where a
+context exists.  GL calls are safe right after a check, because the call
+being checked has completed.</p>
+<p>After the first check this costs nothing per call.  The bootstrap reader
+replaces itself with the reader the offer chose.  Each later check is a
+flag read or a <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>, with no test of whether the offer was made.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.reclaim_retired">
+<span class="sig-name descname"><span class="pre">reclaim_retired</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.reclaim_retired" title="Link to this definition">¶</a></dt>
+<dd><p>Free the tables of forgotten contexts and return how many were freed.</p>
+<p>A retired table uses about 43 KB and is unreachable.  A program with one or
+two contexts does not need this.  A program that opens and closes a context
+per document window over a long session accumulates retired tables, and
+calls this to free them.</p>
+<p>Only call this where no thread is still dispatching through a context this
+process has destroyed.  The caller knows whether that holds and PyOpenGL
+does not, so the caller asserts it by making this call.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.requested">
+<span class="sig-name descname"><span class="pre">requested</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.requested" title="Link to this definition">¶</a></dt>
+<dd><p>Return the requested implementation, <code class="docutils literal notranslate"><span class="pre">'c'</span></code> or <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PYOPENGL_DISPATCH</span></code> names one directly.  Unset, it is <code class="docutils literal notranslate"><span class="pre">'c'</span></code> on CPython
+and <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code> on other interpreters, where the extension is not built.
+<code class="docutils literal notranslate"><span class="pre">OpenGL.USE_ACCELERATE</span> <span class="pre">=</span> <span class="pre">False</span></code> and <code class="docutils literal notranslate"><span class="pre">OpenGL.FULL_LOGGING</span></code> also request
+ctypes; <a class="reference internal" href="#OpenGL.dispatch.status" title="OpenGL.dispatch.status"><code class="xref py py-func docutils literal notranslate"><span class="pre">status()</span></code></a> reports which setting did.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.set_error_checking">
+<span class="sig-name descname"><span class="pre">set_error_checking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_point</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.set_error_checking" title="Link to this definition">¶</a></dt>
+<dd><p>Turn per-call error checking on or off, for one entry point or all.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_CHECKING</span></code> is read once, when the layer is configured.
+This function takes effect immediately and can apply to one entry point.
+It affects only the C implementation; under ctypes it does nothing.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.settle">
+<span class="sig-name descname"><span class="pre">settle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.settle" title="Link to this definition">¶</a></dt>
+<dd><p>Choose the implementation now and return <code class="docutils literal notranslate"><span class="pre">'c'</span></code> or <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code>.</p>
+<p>Without this call, the first entry point built makes the choice.  The
+choice reads <code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_CHECKING</span></code> and the related flags, so call this
+after setting them, as with importing <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code>.</p>
+<p>Use it where code must know the implementation before rendering.  Examples
+are a test suite for the C implementation, or a program that should fail
+instead of running several times slower on ctypes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.share_context">
+<span class="sig-name descname"><span class="pre">share_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_handle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.share_context" title="Link to this definition">¶</a></dt>
+<dd><p>Say that the context at <code class="docutils literal notranslate"><span class="pre">handle</span></code> shares its objects with the one at <code class="docutils literal notranslate"><span class="pre">with_handle</span></code>.</p>
+<p>Contexts made to share (the <code class="docutils literal notranslate"><span class="pre">share</span></code> argument of <code class="docutils literal notranslate"><span class="pre">glfwCreateWindow</span></code> and
+of <code class="docutils literal notranslate"><span class="pre">eglCreateContext</span></code>, <code class="docutils literal notranslate"><span class="pre">wglShareLists</span></code>) number their
+buffers, textures, samplers and programs together: a name made in one is
+the same object in the others.  Afterwards <a class="reference internal" href="#OpenGL.dispatch.context_identity" title="OpenGL.dispatch.context_identity"><code class="xref py py-func docutils literal notranslate"><span class="pre">context_identity()</span></code></a> answers
+the same object whichever of them is current, so the deleter of a buffer
+made on a loading thread’s context runs from the rendering thread’s, and
+the other way round.  Objects that are not shared, such as vertex arrays,
+framebuffers and the state of the context, stay the one context’s.</p>
+<p>Call it after the context is made, from any thread.  The group outlives
+each member: <a class="reference internal" href="#OpenGL.dispatch.forget_context" title="OpenGL.dispatch.forget_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">forget_context()</span></code></a> on one leaves the others as they were.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.status" title="Link to this definition">¶</a></dt>
+<dd><p>Return a <a class="reference internal" href="#OpenGL.dispatch.Status" title="OpenGL.dispatch.Status"><code class="xref py py-class docutils literal notranslate"><span class="pre">Status</span></code></a> of requested, active, available and reason.</p>
+<p>The reason is a sentence naming the setting or the missing package
+responsible.  A caller can include it in an error message:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="n">dispatch</span><span class="o">.</span><span class="n">status</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">active</span> <span class="o">!=</span> <span class="s1">'c'</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s1">'this program needs the C dispatch: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">state</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.dispatch.use_debug_output">
+<span class="sig-name descname"><span class="pre">use_debug_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.use_debug_output" title="Link to this definition">¶</a></dt>
+<dd><p>Use GL_KHR_debug callbacks instead of a <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> per call.</p>
+<p>Polling <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> is expensive, often as costly as the call it
+checks, and it introduces a stall.  Most current implementations support
+<code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>, which calls a callback only when there is something to
+report.  The check after each call then reads the flag that callback set.
+Callers see the same behaviour either way.  <code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_CHECKING</span></code> and
+<a class="reference internal" href="#OpenGL.dispatch.set_error_checking" title="OpenGL.dispatch.set_error_checking"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_error_checking()</span></code></a> still choose which entry points are checked.
+The same exception is raised from the same call, with the same GL error
+code.</p>
+<p>Both implementations use it.  A context that supports <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>
+gets it by default, so programs mostly call this to turn it off.  Turning
+it off removes the callback and restores the driver state for the current
+context.  Synchronous debug output serialises the driver, and turning it
+off removes that cost.</p>
+<p>Returns True when the change took effect.  Turning it on needs a context
+that supports <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> and has no other callback installed.
+Otherwise checking stays on <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>.</p>
+<p>The entry points are those of the current context’s API, which
+<a class="reference internal" href="#OpenGL.dispatch.make_current" title="OpenGL.dispatch.make_current"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_current()</span></code></a> names.  An OpenGL ES context reaches <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>
+through <code class="docutils literal notranslate"><span class="pre">OpenGL.GLES2</span></code>, so a program that uses only ES loads no desktop
+library.</p>
+</dd></dl>
+
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.dispatch.ContextIdentity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ContextIdentity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.ContextIdentity" title="Link to this definition">¶</a></dt>
+<dd><p>One context for its lifetime; see <a class="reference internal" href="#OpenGL.dispatch.context_identity" title="OpenGL.dispatch.context_identity"><code class="xref py py-func docutils literal notranslate"><span class="pre">context_identity()</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="OpenGL.dispatch.ContextIdentity.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="#OpenGL.dispatch.ContextIdentity.address" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.ContextIdentity.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.ContextIdentity.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.ContextIdentity.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.ContextIdentity.__repr__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tuple</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status" title="Link to this definition">¶</a></dt>
+<dd><p>The requested and active implementations, availability, and reason.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.active">
+<span class="sig-name descname"><span class="pre">active</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#OpenGL.dispatch.Status.active" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.available">
+<span class="sig-name descname"><span class="pre">available</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#OpenGL.dispatch.Status.available" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Optional</span></span><a class="headerlink" href="#OpenGL.dispatch.Status.reason" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 3</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.requested">
+<span class="sig-name descname"><span class="pre">requested</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#OpenGL.dispatch.Status.requested" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.__getnewargs__">
+<span class="sig-name descname"><span class="pre">__getnewargs__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status.__getnewargs__" title="Link to this definition">¶</a></dt>
+<dd><p>Return self as a plain tuple.  Used by copy and pickle.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status.__new__" title="Link to this definition">¶</a></dt>
+<dd><p>Create new instance of Status(requested, active, available, reason)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status.__repr__">
+<span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status.__repr__" title="Link to this definition">¶</a></dt>
+<dd><p>Return a nicely formatted representation string</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status._asdict">
+<span class="sig-name descname"><span class="pre">_asdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status._asdict" title="Link to this definition">¶</a></dt>
+<dd><p>Return a new dict which maps field names to their values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status._make">
+<span class="sig-name descname"><span class="pre">_make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterable</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status._make" title="Link to this definition">¶</a></dt>
+<dd><p>Make a new Status object from a sequence or iterable</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.dispatch.Status._replace">
+<span class="sig-name descname"><span class="pre">_replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.dispatch.Status._replace" title="Link to this definition">¶</a></dt>
+<dd><p>Return a new Status object replacing specified fields with new values</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/os.html#module-os" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">os</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/sys.html#module-sys" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/threading.html#module-threading" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">threading</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.error.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.error</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.converters.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.converters</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.dispatch</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.dispatch.active"><code class="docutils literal notranslate"><span class="pre">active()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.available"><code class="docutils literal notranslate"><span class="pre">available()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.context_api"><code class="docutils literal notranslate"><span class="pre">context_api()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.context_identity"><code class="docutils literal notranslate"><span class="pre">context_identity()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.debug_output_available"><code class="docutils literal notranslate"><span class="pre">debug_output_available()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.error_checking_mode"><code class="docutils literal notranslate"><span class="pre">error_checking_mode()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.forget_context"><code class="docutils literal notranslate"><span class="pre">forget_context()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.make_current"><code class="docutils literal notranslate"><span class="pre">make_current()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.offer_debug_output"><code class="docutils literal notranslate"><span class="pre">offer_debug_output()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.offer_on_first_check"><code class="docutils literal notranslate"><span class="pre">offer_on_first_check()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.reclaim_retired"><code class="docutils literal notranslate"><span class="pre">reclaim_retired()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.requested"><code class="docutils literal notranslate"><span class="pre">requested()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.set_error_checking"><code class="docutils literal notranslate"><span class="pre">set_error_checking()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.settle"><code class="docutils literal notranslate"><span class="pre">settle()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.share_context"><code class="docutils literal notranslate"><span class="pre">share_context()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.use_debug_output"><code class="docutils literal notranslate"><span class="pre">use_debug_output()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#OpenGL.dispatch.ContextIdentity"><code class="docutils literal notranslate"><span class="pre">ContextIdentity</span></code></a><ul>
+<li><a class="reference internal" href="#OpenGL.dispatch.ContextIdentity.address"><code class="docutils literal notranslate"><span class="pre">ContextIdentity.address</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.ContextIdentity.__init__"><code class="docutils literal notranslate"><span class="pre">ContextIdentity.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.ContextIdentity.__repr__"><code class="docutils literal notranslate"><span class="pre">ContextIdentity.__repr__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status"><code class="docutils literal notranslate"><span class="pre">Status</span></code></a><ul>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.active"><code class="docutils literal notranslate"><span class="pre">Status.active</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.available"><code class="docutils literal notranslate"><span class="pre">Status.available</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.reason"><code class="docutils literal notranslate"><span class="pre">Status.reason</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.requested"><code class="docutils literal notranslate"><span class="pre">Status.requested</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.__getnewargs__"><code class="docutils literal notranslate"><span class="pre">Status.__getnewargs__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.__new__"><code class="docutils literal notranslate"><span class="pre">Status.__new__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status.__repr__"><code class="docutils literal notranslate"><span class="pre">Status.__repr__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status._asdict"><code class="docutils literal notranslate"><span class="pre">Status._asdict()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status._make"><code class="docutils literal notranslate"><span class="pre">Status._make()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.dispatch.Status._replace"><code class="docutils literal notranslate"><span class="pre">Status._replace()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

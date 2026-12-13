@@ -1,0 +1,1408 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.GL.ARB.framebuffer_sRGB" href="OpenGL.GL.ARB.framebuffer_sRGB.html"><link rel="prev" title="OpenGL.GL.ARB.framebuffer_no_attachments" href="OpenGL.GL.ARB.framebuffer_no_attachments.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.GL.ARB.framebuffer_object - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a><input aria-label="Toggle navigation of OpenGL.GL" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.AMD.html">OpenGL.GL.AMD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ANGLE.html">OpenGL.GL.ANGLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.APPLE.html">OpenGL.GL.APPLE</a></li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="OpenGL.GL.ARB.html">OpenGL.GL.ARB</a><input aria-label="Toggle navigation of OpenGL.GL.ARB" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.ES2_compatibility.html">OpenGL.GL.ARB.ES2_compatibility</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.ES3_1_compatibility.html">OpenGL.GL.ARB.ES3_1_compatibility</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.ES3_2_compatibility.html">OpenGL.GL.ARB.ES3_2_compatibility</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.ES3_compatibility.html">OpenGL.GL.ARB.ES3_compatibility</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.arrays_of_arrays.html">OpenGL.GL.ARB.arrays_of_arrays</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.base_instance.html">OpenGL.GL.ARB.base_instance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.bindless_texture.html">OpenGL.GL.ARB.bindless_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.blend_func_extended.html">OpenGL.GL.ARB.blend_func_extended</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.buffer_storage.html">OpenGL.GL.ARB.buffer_storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.cl_event.html">OpenGL.GL.ARB.cl_event</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.clear_buffer_object.html">OpenGL.GL.ARB.clear_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.clear_texture.html">OpenGL.GL.ARB.clear_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.clip_control.html">OpenGL.GL.ARB.clip_control</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.color_buffer_float.html">OpenGL.GL.ARB.color_buffer_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.compatibility.html">OpenGL.GL.ARB.compatibility</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.compressed_texture_pixel_storage.html">OpenGL.GL.ARB.compressed_texture_pixel_storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.compute_shader.html">OpenGL.GL.ARB.compute_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.compute_variable_group_size.html">OpenGL.GL.ARB.compute_variable_group_size</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.conditional_render_inverted.html">OpenGL.GL.ARB.conditional_render_inverted</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.conservative_depth.html">OpenGL.GL.ARB.conservative_depth</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.copy_buffer.html">OpenGL.GL.ARB.copy_buffer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.copy_image.html">OpenGL.GL.ARB.copy_image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.cull_distance.html">OpenGL.GL.ARB.cull_distance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.debug_output.html">OpenGL.GL.ARB.debug_output</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.depth_buffer_float.html">OpenGL.GL.ARB.depth_buffer_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.depth_clamp.html">OpenGL.GL.ARB.depth_clamp</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.depth_texture.html">OpenGL.GL.ARB.depth_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.derivative_control.html">OpenGL.GL.ARB.derivative_control</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.direct_state_access.html">OpenGL.GL.ARB.direct_state_access</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.draw_buffers.html">OpenGL.GL.ARB.draw_buffers</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.draw_buffers_blend.html">OpenGL.GL.ARB.draw_buffers_blend</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.draw_elements_base_vertex.html">OpenGL.GL.ARB.draw_elements_base_vertex</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.draw_indirect.html">OpenGL.GL.ARB.draw_indirect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.draw_instanced.html">OpenGL.GL.ARB.draw_instanced</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.enhanced_layouts.html">OpenGL.GL.ARB.enhanced_layouts</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.explicit_attrib_location.html">OpenGL.GL.ARB.explicit_attrib_location</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.explicit_uniform_location.html">OpenGL.GL.ARB.explicit_uniform_location</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_coord_conventions.html">OpenGL.GL.ARB.fragment_coord_conventions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_layer_viewport.html">OpenGL.GL.ARB.fragment_layer_viewport</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_program.html">OpenGL.GL.ARB.fragment_program</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_program_shadow.html">OpenGL.GL.ARB.fragment_program_shadow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_shader.html">OpenGL.GL.ARB.fragment_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.fragment_shader_interlock.html">OpenGL.GL.ARB.fragment_shader_interlock</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.framebuffer_no_attachments.html">OpenGL.GL.ARB.framebuffer_no_attachments</a></li>
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">OpenGL.GL.ARB.framebuffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.framebuffer_sRGB.html">OpenGL.GL.ARB.framebuffer_sRGB</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.geometry_shader4.html">OpenGL.GL.ARB.geometry_shader4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.get_program_binary.html">OpenGL.GL.ARB.get_program_binary</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.get_texture_sub_image.html">OpenGL.GL.ARB.get_texture_sub_image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.gl_spirv.html">OpenGL.GL.ARB.gl_spirv</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.gpu_shader5.html">OpenGL.GL.ARB.gpu_shader5</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.gpu_shader_fp64.html">OpenGL.GL.ARB.gpu_shader_fp64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.gpu_shader_int64.html">OpenGL.GL.ARB.gpu_shader_int64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.half_float_pixel.html">OpenGL.GL.ARB.half_float_pixel</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.half_float_vertex.html">OpenGL.GL.ARB.half_float_vertex</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.imaging.html">OpenGL.GL.ARB.imaging</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.indirect_parameters.html">OpenGL.GL.ARB.indirect_parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.instanced_arrays.html">OpenGL.GL.ARB.instanced_arrays</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.internalformat_query.html">OpenGL.GL.ARB.internalformat_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.internalformat_query2.html">OpenGL.GL.ARB.internalformat_query2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.invalidate_subdata.html">OpenGL.GL.ARB.invalidate_subdata</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.map_buffer_alignment.html">OpenGL.GL.ARB.map_buffer_alignment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.map_buffer_range.html">OpenGL.GL.ARB.map_buffer_range</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.matrix_palette.html">OpenGL.GL.ARB.matrix_palette</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.multi_bind.html">OpenGL.GL.ARB.multi_bind</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.multi_draw_indirect.html">OpenGL.GL.ARB.multi_draw_indirect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.multisample.html">OpenGL.GL.ARB.multisample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.multitexture.html">OpenGL.GL.ARB.multitexture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.occlusion_query.html">OpenGL.GL.ARB.occlusion_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.occlusion_query2.html">OpenGL.GL.ARB.occlusion_query2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.parallel_shader_compile.html">OpenGL.GL.ARB.parallel_shader_compile</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.pipeline_statistics_query.html">OpenGL.GL.ARB.pipeline_statistics_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.pixel_buffer_object.html">OpenGL.GL.ARB.pixel_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.point_parameters.html">OpenGL.GL.ARB.point_parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.point_sprite.html">OpenGL.GL.ARB.point_sprite</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.polygon_offset_clamp.html">OpenGL.GL.ARB.polygon_offset_clamp</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.post_depth_coverage.html">OpenGL.GL.ARB.post_depth_coverage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.program_interface_query.html">OpenGL.GL.ARB.program_interface_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.provoking_vertex.html">OpenGL.GL.ARB.provoking_vertex</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.query_buffer_object.html">OpenGL.GL.ARB.query_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.robust_buffer_access_behavior.html">OpenGL.GL.ARB.robust_buffer_access_behavior</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.robustness.html">OpenGL.GL.ARB.robustness</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.robustness_isolation.html">OpenGL.GL.ARB.robustness_isolation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sample_locations.html">OpenGL.GL.ARB.sample_locations</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sample_shading.html">OpenGL.GL.ARB.sample_shading</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sampler_objects.html">OpenGL.GL.ARB.sampler_objects</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.seamless_cube_map.html">OpenGL.GL.ARB.seamless_cube_map</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.seamless_cubemap_per_texture.html">OpenGL.GL.ARB.seamless_cubemap_per_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.separate_shader_objects.html">OpenGL.GL.ARB.separate_shader_objects</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_atomic_counter_ops.html">OpenGL.GL.ARB.shader_atomic_counter_ops</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_atomic_counters.html">OpenGL.GL.ARB.shader_atomic_counters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_ballot.html">OpenGL.GL.ARB.shader_ballot</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_bit_encoding.html">OpenGL.GL.ARB.shader_bit_encoding</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_clock.html">OpenGL.GL.ARB.shader_clock</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_draw_parameters.html">OpenGL.GL.ARB.shader_draw_parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_group_vote.html">OpenGL.GL.ARB.shader_group_vote</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_image_load_store.html">OpenGL.GL.ARB.shader_image_load_store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_image_size.html">OpenGL.GL.ARB.shader_image_size</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_objects.html">OpenGL.GL.ARB.shader_objects</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_precision.html">OpenGL.GL.ARB.shader_precision</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_stencil_export.html">OpenGL.GL.ARB.shader_stencil_export</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_storage_buffer_object.html">OpenGL.GL.ARB.shader_storage_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_subroutine.html">OpenGL.GL.ARB.shader_subroutine</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_texture_image_samples.html">OpenGL.GL.ARB.shader_texture_image_samples</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_texture_lod.html">OpenGL.GL.ARB.shader_texture_lod</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shader_viewport_layer_array.html">OpenGL.GL.ARB.shader_viewport_layer_array</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shading_language_100.html">OpenGL.GL.ARB.shading_language_100</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shading_language_420pack.html">OpenGL.GL.ARB.shading_language_420pack</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shading_language_include.html">OpenGL.GL.ARB.shading_language_include</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shading_language_packing.html">OpenGL.GL.ARB.shading_language_packing</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shadow.html">OpenGL.GL.ARB.shadow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.shadow_ambient.html">OpenGL.GL.ARB.shadow_ambient</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sparse_buffer.html">OpenGL.GL.ARB.sparse_buffer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sparse_texture.html">OpenGL.GL.ARB.sparse_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sparse_texture2.html">OpenGL.GL.ARB.sparse_texture2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sparse_texture_clamp.html">OpenGL.GL.ARB.sparse_texture_clamp</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.spirv_extensions.html">OpenGL.GL.ARB.spirv_extensions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.stencil_texturing.html">OpenGL.GL.ARB.stencil_texturing</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.sync.html">OpenGL.GL.ARB.sync</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.tessellation_shader.html">OpenGL.GL.ARB.tessellation_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_barrier.html">OpenGL.GL.ARB.texture_barrier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_border_clamp.html">OpenGL.GL.ARB.texture_border_clamp</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_buffer_object.html">OpenGL.GL.ARB.texture_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_buffer_object_rgb32.html">OpenGL.GL.ARB.texture_buffer_object_rgb32</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_buffer_range.html">OpenGL.GL.ARB.texture_buffer_range</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_compression.html">OpenGL.GL.ARB.texture_compression</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_compression_bptc.html">OpenGL.GL.ARB.texture_compression_bptc</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_compression_rgtc.html">OpenGL.GL.ARB.texture_compression_rgtc</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_cube_map.html">OpenGL.GL.ARB.texture_cube_map</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_cube_map_array.html">OpenGL.GL.ARB.texture_cube_map_array</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_env_add.html">OpenGL.GL.ARB.texture_env_add</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_env_combine.html">OpenGL.GL.ARB.texture_env_combine</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_env_crossbar.html">OpenGL.GL.ARB.texture_env_crossbar</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_env_dot3.html">OpenGL.GL.ARB.texture_env_dot3</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_filter_anisotropic.html">OpenGL.GL.ARB.texture_filter_anisotropic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_filter_minmax.html">OpenGL.GL.ARB.texture_filter_minmax</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_float.html">OpenGL.GL.ARB.texture_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_gather.html">OpenGL.GL.ARB.texture_gather</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_mirror_clamp_to_edge.html">OpenGL.GL.ARB.texture_mirror_clamp_to_edge</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_mirrored_repeat.html">OpenGL.GL.ARB.texture_mirrored_repeat</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_multisample.html">OpenGL.GL.ARB.texture_multisample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_non_power_of_two.html">OpenGL.GL.ARB.texture_non_power_of_two</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_query_levels.html">OpenGL.GL.ARB.texture_query_levels</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_query_lod.html">OpenGL.GL.ARB.texture_query_lod</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_rectangle.html">OpenGL.GL.ARB.texture_rectangle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_rg.html">OpenGL.GL.ARB.texture_rg</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_rgb10_a2ui.html">OpenGL.GL.ARB.texture_rgb10_a2ui</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_stencil8.html">OpenGL.GL.ARB.texture_stencil8</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_storage.html">OpenGL.GL.ARB.texture_storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_storage_multisample.html">OpenGL.GL.ARB.texture_storage_multisample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_swizzle.html">OpenGL.GL.ARB.texture_swizzle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.texture_view.html">OpenGL.GL.ARB.texture_view</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.timer_query.html">OpenGL.GL.ARB.timer_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.transform_feedback2.html">OpenGL.GL.ARB.transform_feedback2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.transform_feedback3.html">OpenGL.GL.ARB.transform_feedback3</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.transform_feedback_instanced.html">OpenGL.GL.ARB.transform_feedback_instanced</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.transform_feedback_overflow_query.html">OpenGL.GL.ARB.transform_feedback_overflow_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.transpose_matrix.html">OpenGL.GL.ARB.transpose_matrix</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.uniform_buffer_object.html">OpenGL.GL.ARB.uniform_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vboimplementation.html">OpenGL.GL.ARB.vboimplementation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_array_bgra.html">OpenGL.GL.ARB.vertex_array_bgra</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_array_object.html">OpenGL.GL.ARB.vertex_array_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_attrib_64bit.html">OpenGL.GL.ARB.vertex_attrib_64bit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_attrib_binding.html">OpenGL.GL.ARB.vertex_attrib_binding</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_blend.html">OpenGL.GL.ARB.vertex_blend</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_buffer_object.html">OpenGL.GL.ARB.vertex_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_program.html">OpenGL.GL.ARB.vertex_program</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_shader.html">OpenGL.GL.ARB.vertex_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_type_10f_11f_11f_rev.html">OpenGL.GL.ARB.vertex_type_10f_11f_11f_rev</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.vertex_type_2_10_10_10_rev.html">OpenGL.GL.ARB.vertex_type_2_10_10_10_rev</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.viewport_array.html">OpenGL.GL.ARB.viewport_array</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.ARB.window_pos.html">OpenGL.GL.ARB.window_pos</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ARM.html">OpenGL.GL.ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ATI.html">OpenGL.GL.ATI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DFX.html">OpenGL.GL.DFX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DMP.html">OpenGL.GL.DMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.EXT.html">OpenGL.GL.EXT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.FJ.html">OpenGL.GL.FJ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.GREMEDY.html">OpenGL.GL.GREMEDY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.HP.html">OpenGL.GL.HP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IBM.html">OpenGL.GL.IBM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IMG.html">OpenGL.GL.IMG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INGR.html">OpenGL.GL.INGR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INTEL.html">OpenGL.GL.INTEL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.KHR.html">OpenGL.GL.KHR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESA.html">OpenGL.GL.MESA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESAX.html">OpenGL.GL.MESAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.NV.html">OpenGL.GL.NV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.NVX.html">OpenGL.GL.NVX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OES.html">OpenGL.GL.OES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OML.html">OpenGL.GL.OML</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OVR.html">OpenGL.GL.OVR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.PGI.html">OpenGL.GL.PGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.QCOM.html">OpenGL.GL.QCOM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.REND.html">OpenGL.GL.REND</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.S3.html">OpenGL.GL.S3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGI.html">OpenGL.GL.SGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIS.html">OpenGL.GL.SGIS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIX.html">OpenGL.GL.SGIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUN.html">OpenGL.GL.SUN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUNX.html">OpenGL.GL.SUNX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VERSION.html">OpenGL.GL.VERSION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VIV.html">OpenGL.GL.VIV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.WIN.html">OpenGL.GL.WIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.exceptional.html">OpenGL.GL.exceptional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.feedback.html">OpenGL.GL.feedback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.framebufferobjects.html">OpenGL.GL.framebufferobjects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.glget.html">OpenGL.GL.glget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.images.html">OpenGL.GL.images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.pointers.html">OpenGL.GL.pointers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.selection.html">OpenGL.GL.selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.shaders.html">OpenGL.GL.shaders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.vboimplementation.html">OpenGL.GL.vboimplementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-gl-arb-framebuffer-object">
+<span id="module-OpenGL.GL.ARB.framebuffer_object"></span><h1>OpenGL.GL.ARB.framebuffer_object<a class="headerlink" href="#opengl-gl-arb-framebuffer-object" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <a class="reference internal" href="OpenGL.GL.html"><span class="doc">OpenGL.GL</span></a> / <a class="reference internal" href="OpenGL.GL.ARB.html"><span class="doc">OpenGL.GL.ARB</span></a> / <strong>framebuffer_object</strong></p>
+<p>OpenGL extension ARB.framebuffer_object</p>
+<p>This module customises the behaviour of the
+OpenGL.raw.GL.ARB.framebuffer_object to provide a more Python-friendly API</p>
+<p>Overview (from the spec)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ARB_framebuffer_object is an extension intended to address the following
+goals:
+
+- Reflect FBO-related functionality found in the OpenGL 3.0 specification.
+
+- Integrate multiple disjoint extensions into a single ARB extension.
+  These extensions are:
+
+    EXT_framebuffer_object
+    EXT_framebuffer_blit
+    EXT_framebuffer_multisample
+    EXT_packed_depth_stencil
+
+- Where appropriate, relax some of the constraints expressed by previous
+  FBO-related extensions. In particular the requirement of matching
+  attachment dimensions and component sizes has been relaxed, to allow
+  implementations the freedom to support more flexible usages where
+  possible.
+
+ARB_framebuffer_object defines an interface for drawing to rendering
+destinations other than the buffers provided to the GL by the
+window-system.
+
+In this extension, these newly defined rendering destinations are
+known collectively as "framebuffer-attachable images".  This
+extension provides a mechanism for attaching framebuffer-attachable
+images to the GL framebuffer as one of the standard GL logical
+buffers: color, depth, and stencil.  (Attaching a
+framebuffer-attachable image to the accum logical buffer is left for
+a future extension to define).  When a framebuffer-attachable image
+is attached to the framebuffer, it is used as the source and
+destination of fragment operations as described in Chapter 4.
+
+By allowing the use of a framebuffer-attachable image as a rendering
+destination, this extension enables a form of "offscreen" rendering.
+Furthermore, "render to texture" is supported by allowing the images
+of a texture to be used as framebuffer-attachable images.  A
+particular image of a texture object is selected for use as a
+framebuffer-attachable image by specifying the mipmap level, cube
+map face (for a cube map texture), and layer (for a 3D texture)
+that identifies the image.  The "render to texture" semantics of
+this extension are similar to performing traditional rendering to
+the framebuffer, followed immediately by a call to CopyTexSubImage.
+However, by using this extension instead, an application can achieve
+the same effect, but with the advantage that the GL can usually
+eliminate the data copy that would have been incurred by calling
+CopyTexSubImage.
+
+This extension also defines a new GL object type, called a
+"renderbuffer", which encapsulates a single 2D pixel image.  The
+image of renderbuffer can be used as a framebuffer-attachable image
+for generalized offscreen rendering and it also provides a means to
+support rendering to GL logical buffer types which have no
+corresponding texture format (stencil, accum, etc).  A renderbuffer
+is similar to a texture in that both renderbuffers and textures can
+be independently allocated and shared among multiple contexts.  The
+framework defined by this extension is general enough that support
+for attaching images from GL objects other than textures and
+renderbuffers could be added by layered extensions.
+
+To facilitate efficient switching between collections of
+framebuffer-attachable images, this extension introduces another new
+GL object, called a framebuffer object.  A framebuffer object
+contains the state that defines the traditional GL framebuffer,
+including its set of images.  Prior to this extension, it was the
+window-system which defined and managed this collection of images,
+traditionally by grouping them into a "drawable".  The window-system
+API's would also provide a function (i.e., wglMakeCurrent,
+glXMakeCurrent, aglSetDrawable, etc.) to bind a drawable with a GL
+context (as is done in the WGL_ARB_pbuffer extension).  In this
+extension however, this functionality is subsumed by the GL and the
+GL provides the function BindFramebufferARB to bind a framebuffer
+object to the current context.  Later, the context can bind back to
+the window-system-provided framebuffer in order to display rendered
+content.
+
+Previous extensions that enabled rendering to a texture have been
+much more complicated.  One example is the combination of
+ARB_pbuffer and ARB_render_texture, both of which are window-system
+extensions.  This combination requires calling MakeCurrent, an
+operation that may be expensive, to switch between the window and
+the pbuffer drawables.  An application must create one pbuffer per
+renderable texture in order to portably use ARB_render_texture.  An
+application must maintain at least one GL context per texture
+format, because each context can only operate on a single
+pixelformat or FBConfig.  All of these characteristics make
+ARB_render_texture both inefficient and cumbersome to use.
+
+ARB_framebuffer_object, on the other hand, is both simpler to use
+and more efficient than ARB_render_texture.  The
+ARB_framebuffer_object API is contained wholly within the GL API and
+has no (non-portable) window-system components.  Under
+ARB_framebuffer_object, it is not necessary to create a second GL
+context when rendering to a texture image whose format differs from
+that of the window.  Finally, unlike the pbuffers of
+ARB_render_texture, a single framebuffer object can facilitate
+rendering to an unlimited number of texture objects.
+
+This extension differs from EXT_framebuffer_object by splitting the
+framebuffer object binding point into separate DRAW and READ
+bindings (incorporating functionality introduced by
+EXT_framebuffer_blit). This allows copying directly from one
+framebuffer to another. In addition, a new high performance blit
+function is added to facilitate these blits and perform some data
+conversion where allowed.
+
+This extension also enables usage of multisampling in conjunction with
+renderbuffers (incorporating functionality from
+EXT_packed_depth_stencil), as follows:
+
+The new operation RenderbufferStorageMultisample() allocates
+storage for a renderbuffer object that can be used as a multisample
+buffer.  A multisample render buffer image differs from a
+single-sample render buffer image in that a multisample image has a
+number of SAMPLES that is greater than zero.  No method is provided
+for creating multisample texture images.
+
+All of the framebuffer-attachable images attached to a framebuffer
+object must have the same number of SAMPLES or else the framebuffer
+object is not "framebuffer complete".  If a framebuffer object with
+multisample attachments is "framebuffer complete", then the
+framebuffer object behaves as if SAMPLE_BUFFERS is one.
+
+In traditional multisample rendering, where
+DRAW_FRAMEBUFFER_BINDING is zero and SAMPLE_BUFFERS is one, the
+GL spec states that "the color sample values are resolved to a
+single, displayable color each time a pixel is updated."  There are,
+however, several modern hardware implementations that do not
+actually resolve for each sample update, but instead postpones the
+resolve operation to a later time and resolve a batch of sample
+updates at a time.  This is OK as long as the implementation behaves
+"as if" it had resolved a sample-at-a-time. Unfortunately, however,
+honoring the "as if" rule can sometimes degrade performance.
+
+In contrast, when DRAW_FRAMEBUFFER_BINDING is an
+application-created framebuffer object, MULTISAMPLE is enabled, and
+SAMPLE_BUFFERS is one, there is no implicit per-sample-update
+resolve.  Instead, the application explicitly controls when the
+resolve operation is performed.  The resolve operation is affected
+by calling BlitFramebuffer where the source is a multisample
+application-created framebuffer object and the destination is a
+single-sample framebuffer object (either application-created or
+window-system provided).
+
+This design for multisample resolve more closely matches current
+hardware, but still permits implementations which choose to resolve
+a single sample at a time.  If hardware that implements the
+multisample resolution "one sample at a time" exposes
+ARB_framebuffer_object, it could perform the implicit resolve
+to a driver-managed hidden surface, then read from that surface when
+the application calls BlitFramebuffer.
+
+Another motivation for granting the application explicit control
+over the multisample resolve operation has to do with the
+flexibility afforded by ARB_framebuffer_object.  Previously, a
+drawable (window or pbuffer) had exclusive access to all of its
+buffers.  There was no mechanism for sharing a buffer across
+multiple drawables.  Under ARB_framebuffer_object, however, a
+mechanism exists for sharing a framebuffer-attachable image across
+several framebuffer objects, as well as sharing an image between a
+framebuffer object and a texture.  If we had retained the "implicit"
+resolve from traditional multisampled rendering, and allowed the
+creation of "multisample" format renderbuffers, then this type of
+sharing would have lead to two problematic situations:
+
+  * Two contexts, which shared renderbuffers, might perform
+    competing resolve operations into the same single-sample buffer
+    with ambiguous results.
+
+  * It would have introduced the unfortunate ability to use the
+    single-sample buffer as a texture while MULTISAMPLE is ENABLED.
+
+Using BlitFramebuffer as an explicit resolve to serialize access to
+the multisampled contents and eliminate the implicit per-sample
+resolve operation, we avoid both of these problems.
+
+This extension also enables usage of packed depth-stencil formats in
+renderbuffers (incorporating functionality from
+EXT_packed_depth_stencil), as follows:
+
+Many OpenGL implementations have chosen to interleave the depth and
+stencil buffers into one buffer, often with 24 bits of depth
+precision and 8 bits of stencil data.  32 bits is more than is
+needed for the depth buffer much of the time; a 24-bit depth buffer,
+on the other hand, requires that reads and writes of depth data be
+unaligned with respect to power-of-two boundaries.  On the other
+hand, 8 bits of stencil data is more than sufficient for most
+applications, so it is only natural to pack the two buffers into a
+single buffer with both depth and stencil data.  OpenGL never
+provides direct access to the buffers, so the OpenGL implementation
+can provide an interface to applications where it appears the one
+merged buffer is composed of two logical buffers.
+
+One disadvantage of this scheme is that OpenGL lacks any means by
+which this packed data can be handled efficiently.  For example,
+when an application reads from the 24-bit depth buffer, using the
+type GL_UNSIGNED_SHORT will lose 8 bits of data, while
+GL_UNSIGNED_INT has 8 too many.  Both require expensive format
+conversion operations.  A 24-bit format would be no more suitable,
+because it would also suffer from the unaligned memory accesses that
+made the standalone 24-bit depth buffer an unattractive proposition
+in the first place.
+
+Many applications, such as parallel rendering applications, may also
+wish to draw to or read back from both the depth and stencil buffers
+at the same time.  Currently this requires two separate operations,
+reducing performance.  Since the buffers are interleaved, drawing to
+or reading from both should be no more expensive than using just
+one; in some cases, it may even be cheaper.
+
+This extension provides a new data format, GL_DEPTH_STENCIL,
+that can be used with the glDrawPixels, glReadPixels, and
+glCopyPixels commands, as well as a packed data type,
+GL_UNSIGNED_INT_24_8, that is meant to be used with
+GL_DEPTH_STENCIL.  No other data types are supported with
+GL_DEPTH_STENCIL.  If ARB_depth_texture or SGIX_depth_texture is
+supported, GL_DEPTH_STENCIL/GL_UNSIGNED_INT_24_8 data can
+also be used for textures; this provides a more efficient way to
+supply data for a 24-bit depth texture.
+
+GL_DEPTH_STENCIL data, when passed through the pixel path,
+undergoes both depth and stencil operations.  The depth data is
+scaled and biased by the current GL_DEPTH_SCALE and GL_DEPTH_BIAS,
+while the stencil data is shifted and offset by the current
+GL_INDEX_SHIFT and GL_INDEX_OFFSET.  The stencil data is also put
+through the stencil-to-stencil pixel map.
+
+glDrawPixels of GL_DEPTH_STENCIL data operates similarly to that
+of GL_STENCIL_INDEX data, bypassing the OpenGL fragment pipeline
+entirely, unlike the treatment of GL_DEPTH_COMPONENT data.  The
+stencil and depth masks are applied, as are the pixel ownership and
+scissor tests, but all other operations are skipped.
+
+glReadPixels of GL_DEPTH_STENCIL data reads back a rectangle
+from both the depth and stencil buffers.
+
+glCopyPixels of GL_DEPTH_STENCIL data copies a rectangle from
+both the depth and stencil buffers.  Like glDrawPixels, it applies
+both the stencil and depth masks but skips the remainder of the
+OpenGL fragment pipeline.
+
+glTex[Sub]Image[1,2,3]D of GL_DEPTH_STENCIL data loads depth and
+stencil data into a depth_stencil texture.  glGetTexImage of
+GL_DEPTH_STENCIL data can be used to retrieve depth and stencil
+data from a depth/stencil texture.
+
+In addition, a new base internal format, GL_DEPTH_STENCIL, can
+be used by both texture images and renderbuffer storage.  When an
+image with a DEPTH_STENCIL internal format is attached to both
+the depth and stencil attachment points of a framebuffer object,
+then it becomes both the depth and stencil
+buffers of the framebuffer.  This fits nicely with hardware that
+interleaves both depth and stencil data into a single buffer.  When
+a texture with DEPTH_STENCIL data is bound for texturing, only
+the depth component is accessible through the texture fetcher.  The
+stencil data can be written with TexImage or CopyTexImage, and can
+be read with GetTexImage.  When a DEPTH_STENCIL image is
+attached to the stencil attachment of the bound framebuffer object,
+the stencil data can be accessed through any operation that reads
+from or writes to the framebuffer's stencil buffer.
+</pre></div>
+</div>
+<p>The official definition of this extension is available here:
+<a class="reference external" href="http://www.opengl.org/registry/specs/ARB/framebuffer_object.txt">http://www.opengl.org/registry/specs/ARB/framebuffer_object.txt</a></p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<p>These entry points wrap an OpenGL command and are described on its reference
+page: <a class="reference internal" href="../reference/gl/glBindFramebuffer.html"><span class="doc">glBindFramebuffer</span></a>,
+<a class="reference internal" href="../reference/gl/glBindRenderbuffer.html"><span class="doc">glBindRenderbuffer</span></a>,
+<a class="reference internal" href="../reference/gl/glBlitFramebuffer.html"><span class="doc">glBlitFramebuffer</span></a>,
+<a class="reference internal" href="../reference/gl/glCheckFramebufferStatus.html"><span class="doc">glCheckFramebufferStatus</span></a>,
+<a class="reference internal" href="../reference/gl/glDeleteFramebuffers.html"><span class="doc">glDeleteFramebuffers</span></a>,
+<a class="reference internal" href="../reference/gl/glDeleteRenderbuffers.html"><span class="doc">glDeleteRenderbuffers</span></a>,
+<a class="reference internal" href="../reference/gl/glFramebufferRenderbuffer.html"><span class="doc">glFramebufferRenderbuffer</span></a>,
+<a class="reference internal" href="../reference/gl/glFramebufferTexture.html"><span class="doc">glFramebufferTexture1D</span></a>,
+<a class="reference internal" href="../reference/gl/glFramebufferTexture.html"><span class="doc">glFramebufferTexture2D</span></a>,
+<a class="reference internal" href="../reference/gl/glFramebufferTexture.html"><span class="doc">glFramebufferTexture3D</span></a>,
+<a class="reference internal" href="../reference/gl/glFramebufferTextureLayer.html"><span class="doc">glFramebufferTextureLayer</span></a>,
+<a class="reference internal" href="../reference/gl/glGenerateMipmap.html"><span class="doc">glGenerateMipmap</span></a>,
+<a class="reference internal" href="../reference/gl/glGenFramebuffers.html"><span class="doc">glGenFramebuffers</span></a>,
+<a class="reference internal" href="../reference/gl/glGenRenderbuffers.html"><span class="doc">glGenRenderbuffers</span></a>,
+<a class="reference internal" href="../reference/gl/glGetFramebufferAttachmentParameteriv.html"><span class="doc">glGetFramebufferAttachmentParameteriv</span></a>,
+<a class="reference internal" href="../reference/gl/glGetRenderbufferParameter.html"><span class="doc">glGetRenderbufferParameteriv</span></a>,
+<a class="reference internal" href="../reference/gl/glIsFramebuffer.html"><span class="doc">glIsFramebuffer</span></a>, <a class="reference internal" href="../reference/gl/glIsRenderbuffer.html"><span class="doc">glIsRenderbuffer</span></a>, <a class="reference internal" href="../reference/gl/glRenderbufferStorage.html"><span class="doc">glRenderbufferStorage</span></a>, <a class="reference internal" href="../reference/gl/glRenderbufferStorageMultisample.html"><span class="doc">glRenderbufferStorageMultisample</span></a>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.glInitFramebufferObjectARB">
+<span class="sig-name descname"><span class="pre">glInitFramebufferObjectARB</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.glInitFramebufferObjectARB" title="Link to this definition">¶</a></dt>
+<dd><p>Return boolean indicating whether this extension is available</p>
+</dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT0">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE0</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT0" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT1">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE1</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT1" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT10">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT10</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CEA</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT10" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT11">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT11</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CEB</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT11" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT12">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT12</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CEC</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT12" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT13">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT13</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CED</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT13" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT14">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT14</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CEE</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT14" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT15">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT15</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CEF</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT15" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT2">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE2</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT3">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE3</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT4">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE4</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT5">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE5</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT5" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT6">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT6</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE6</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT6" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT7">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT7</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE7</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT7" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT8">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE8</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT9">
+<span class="sig-name descname"><span class="pre">GL_COLOR_ATTACHMENT9</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CE9</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT9" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DEPTH24_STENCIL8">
+<span class="sig-name descname"><span class="pre">GL_DEPTH24_STENCIL8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x88F0</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH24_STENCIL8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_ATTACHMENT">
+<span class="sig-name descname"><span class="pre">GL_DEPTH_ATTACHMENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D00</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_ATTACHMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL">
+<span class="sig-name descname"><span class="pre">GL_DEPTH_STENCIL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x84F9</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL_ATTACHMENT">
+<span class="sig-name descname"><span class="pre">GL_DEPTH_STENCIL_ATTACHMENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x821A</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL_ATTACHMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER">
+<span class="sig-name descname"><span class="pre">GL_DRAW_FRAMEBUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CA9</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER_BINDING">
+<span class="sig-name descname"><span class="pre">GL_DRAW_FRAMEBUFFER_BINDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CA6</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER_BINDING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D40</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8215</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_BLUE_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_BLUE_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8214</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_BLUE_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8210</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8211</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8216</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_GREEN_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_GREEN_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8213</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_GREEN_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD1</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD0</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8212</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8217</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD3</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD4</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD2</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_BINDING">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_BINDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CA6</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_BINDING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_COMPLETE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_COMPLETE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD5</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_COMPLETE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_DEFAULT">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_DEFAULT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8218</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_DEFAULT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD6</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD9</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CDB</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_FORMATS">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_FORMATS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CDA</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_FORMATS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CD7</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D56</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CDC</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNDEFINED">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_UNDEFINED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8219</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNDEFINED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNSUPPORTED">
+<span class="sig-name descname"><span class="pre">GL_FRAMEBUFFER_UNSUPPORTED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CDD</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNSUPPORTED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_INDEX">
+<span class="sig-name descname"><span class="pre">GL_INDEX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8222</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_INDEX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_INVALID_FRAMEBUFFER_OPERATION">
+<span class="sig-name descname"><span class="pre">GL_INVALID_FRAMEBUFFER_OPERATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x506</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_INVALID_FRAMEBUFFER_OPERATION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_MAX_COLOR_ATTACHMENTS">
+<span class="sig-name descname"><span class="pre">GL_MAX_COLOR_ATTACHMENTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CDF</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_COLOR_ATTACHMENTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_MAX_RENDERBUFFER_SIZE">
+<span class="sig-name descname"><span class="pre">GL_MAX_RENDERBUFFER_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x84E8</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_RENDERBUFFER_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_MAX_SAMPLES">
+<span class="sig-name descname"><span class="pre">GL_MAX_SAMPLES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D57</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_SAMPLES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER">
+<span class="sig-name descname"><span class="pre">GL_READ_FRAMEBUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CA8</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER_BINDING">
+<span class="sig-name descname"><span class="pre">GL_READ_FRAMEBUFFER_BINDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CAA</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER_BINDING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D41</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_ALPHA_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_ALPHA_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D53</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_ALPHA_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BINDING">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_BINDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CA7</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BINDING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BLUE_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_BLUE_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D52</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BLUE_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_DEPTH_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_DEPTH_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D54</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_DEPTH_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_GREEN_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_GREEN_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D51</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_GREEN_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_HEIGHT">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_HEIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D43</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_HEIGHT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_INTERNAL_FORMAT">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_INTERNAL_FORMAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D44</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_INTERNAL_FORMAT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_RED_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_RED_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D50</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_RED_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_SAMPLES">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_SAMPLES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8CAB</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_SAMPLES" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_STENCIL_SIZE">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_STENCIL_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D55</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_STENCIL_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_WIDTH">
+<span class="sig-name descname"><span class="pre">GL_RENDERBUFFER_WIDTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D42</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_WIDTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_ATTACHMENT">
+<span class="sig-name descname"><span class="pre">GL_STENCIL_ATTACHMENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D20</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_ATTACHMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX1">
+<span class="sig-name descname"><span class="pre">GL_STENCIL_INDEX1</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D46</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX1" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX16">
+<span class="sig-name descname"><span class="pre">GL_STENCIL_INDEX16</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D49</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX16" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX4">
+<span class="sig-name descname"><span class="pre">GL_STENCIL_INDEX4</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D47</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX8">
+<span class="sig-name descname"><span class="pre">GL_STENCIL_INDEX8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8D48</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_TEXTURE_STENCIL_SIZE">
+<span class="sig-name descname"><span class="pre">GL_TEXTURE_STENCIL_SIZE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x88F1</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_TEXTURE_STENCIL_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_INT_24_8">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_INT_24_8</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x84FA</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_INT_24_8" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_NORMALIZED">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_NORMALIZED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8C17</span></span><a class="headerlink" href="#OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_NORMALIZED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.GL.html#module-OpenGL.GL" title="OpenGL.GL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL</span></code></a> (40 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>, <a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a>,
+<a class="reference internal" href="OpenGL.extensions.html#module-OpenGL.extensions" title="OpenGL.extensions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.extensions</span></code></a>, <a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>,
+<a class="reference internal" href="OpenGL.wrapper.html#module-OpenGL.wrapper" title="OpenGL.wrapper"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.wrapper</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.GL.ARB.framebuffer_sRGB.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.GL.ARB.framebuffer_sRGB</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.GL.ARB.framebuffer_no_attachments.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.GL.ARB.framebuffer_no_attachments</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.GL.ARB.framebuffer_object</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.glInitFramebufferObjectARB"><code class="docutils literal notranslate"><span class="pre">glInitFramebufferObjectARB()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT0"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT0</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT1"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT1</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT10"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT10</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT11"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT11</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT12"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT12</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT13"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT13</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT14"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT14</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT15"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT15</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT2"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT3"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT4"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT5"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT5</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT6"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT6</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT7"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT7</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT8"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_COLOR_ATTACHMENT9"><code class="docutils literal notranslate"><span class="pre">GL_COLOR_ATTACHMENT9</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH24_STENCIL8"><code class="docutils literal notranslate"><span class="pre">GL_DEPTH24_STENCIL8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_ATTACHMENT"><code class="docutils literal notranslate"><span class="pre">GL_DEPTH_ATTACHMENT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL"><code class="docutils literal notranslate"><span class="pre">GL_DEPTH_STENCIL</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DEPTH_STENCIL_ATTACHMENT"><code class="docutils literal notranslate"><span class="pre">GL_DEPTH_STENCIL_ATTACHMENT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER"><code class="docutils literal notranslate"><span class="pre">GL_DRAW_FRAMEBUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_DRAW_FRAMEBUFFER_BINDING"><code class="docutils literal notranslate"><span class="pre">GL_DRAW_FRAMEBUFFER_BINDING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_BLUE_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_BLUE_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_GREEN_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_GREEN_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_RED_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_BINDING"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_BINDING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_COMPLETE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_COMPLETE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_DEFAULT"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_DEFAULT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_FORMATS"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_FORMATS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNDEFINED"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_UNDEFINED</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_FRAMEBUFFER_UNSUPPORTED"><code class="docutils literal notranslate"><span class="pre">GL_FRAMEBUFFER_UNSUPPORTED</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_INDEX"><code class="docutils literal notranslate"><span class="pre">GL_INDEX</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_INVALID_FRAMEBUFFER_OPERATION"><code class="docutils literal notranslate"><span class="pre">GL_INVALID_FRAMEBUFFER_OPERATION</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_COLOR_ATTACHMENTS"><code class="docutils literal notranslate"><span class="pre">GL_MAX_COLOR_ATTACHMENTS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_RENDERBUFFER_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_MAX_RENDERBUFFER_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_MAX_SAMPLES"><code class="docutils literal notranslate"><span class="pre">GL_MAX_SAMPLES</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER"><code class="docutils literal notranslate"><span class="pre">GL_READ_FRAMEBUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_READ_FRAMEBUFFER_BINDING"><code class="docutils literal notranslate"><span class="pre">GL_READ_FRAMEBUFFER_BINDING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_ALPHA_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_ALPHA_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BINDING"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_BINDING</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_BLUE_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_BLUE_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_DEPTH_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_DEPTH_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_GREEN_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_GREEN_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_HEIGHT"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_HEIGHT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_INTERNAL_FORMAT"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_INTERNAL_FORMAT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_RED_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_RED_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_SAMPLES"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_SAMPLES</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_STENCIL_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_STENCIL_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_RENDERBUFFER_WIDTH"><code class="docutils literal notranslate"><span class="pre">GL_RENDERBUFFER_WIDTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_ATTACHMENT"><code class="docutils literal notranslate"><span class="pre">GL_STENCIL_ATTACHMENT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX1"><code class="docutils literal notranslate"><span class="pre">GL_STENCIL_INDEX1</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX16"><code class="docutils literal notranslate"><span class="pre">GL_STENCIL_INDEX16</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX4"><code class="docutils literal notranslate"><span class="pre">GL_STENCIL_INDEX4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_STENCIL_INDEX8"><code class="docutils literal notranslate"><span class="pre">GL_STENCIL_INDEX8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_TEXTURE_STENCIL_SIZE"><code class="docutils literal notranslate"><span class="pre">GL_TEXTURE_STENCIL_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_INT_24_8"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_INT_24_8</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.ARB.framebuffer_object.GL_UNSIGNED_NORMALIZED"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_NORMALIZED</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

@@ -1,0 +1,1243 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.GL.AMD" href="OpenGL.GL.AMD.html"><link rel="prev" title="OpenGL.EGL.gbmdevice" href="OpenGL.EGL.gbmdevice.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.GL - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3 current has-children current-page"><a class="current reference internal" href="#">OpenGL.GL</a><input aria-label="Toggle navigation of OpenGL.GL" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.AMD.html">OpenGL.GL.AMD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ANGLE.html">OpenGL.GL.ANGLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.APPLE.html">OpenGL.GL.APPLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ARB.html">OpenGL.GL.ARB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ARM.html">OpenGL.GL.ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ATI.html">OpenGL.GL.ATI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DFX.html">OpenGL.GL.DFX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DMP.html">OpenGL.GL.DMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.EXT.html">OpenGL.GL.EXT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.FJ.html">OpenGL.GL.FJ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.GREMEDY.html">OpenGL.GL.GREMEDY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.HP.html">OpenGL.GL.HP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IBM.html">OpenGL.GL.IBM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IMG.html">OpenGL.GL.IMG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INGR.html">OpenGL.GL.INGR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INTEL.html">OpenGL.GL.INTEL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.KHR.html">OpenGL.GL.KHR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESA.html">OpenGL.GL.MESA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESAX.html">OpenGL.GL.MESAX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.NV.html">OpenGL.GL.NV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.NVX.html">OpenGL.GL.NVX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OES.html">OpenGL.GL.OES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OML.html">OpenGL.GL.OML</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OVR.html">OpenGL.GL.OVR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.PGI.html">OpenGL.GL.PGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.QCOM.html">OpenGL.GL.QCOM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.REND.html">OpenGL.GL.REND</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.S3.html">OpenGL.GL.S3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGI.html">OpenGL.GL.SGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIS.html">OpenGL.GL.SGIS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIX.html">OpenGL.GL.SGIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUN.html">OpenGL.GL.SUN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUNX.html">OpenGL.GL.SUNX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VERSION.html">OpenGL.GL.VERSION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VIV.html">OpenGL.GL.VIV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.WIN.html">OpenGL.GL.WIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.exceptional.html">OpenGL.GL.exceptional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.feedback.html">OpenGL.GL.feedback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.framebufferobjects.html">OpenGL.GL.framebufferobjects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.glget.html">OpenGL.GL.glget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.images.html">OpenGL.GL.images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.pointers.html">OpenGL.GL.pointers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.selection.html">OpenGL.GL.selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.shaders.html">OpenGL.GL.shaders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.vboimplementation.html">OpenGL.GL.vboimplementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-gl">
+<span id="module-OpenGL.GL"></span><h1>OpenGL.GL<a class="headerlink" href="#opengl-gl" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <strong>GL</strong></p>
+<p>OpenGL.GL, the core GL library and extensions to it</p>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+</div>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Summary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.AMD.html"><span class="doc">OpenGL.GL.AMD</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.ANGLE.html"><span class="doc">OpenGL.GL.ANGLE</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.APPLE.html"><span class="doc">OpenGL.GL.APPLE</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.ARB.html"><span class="doc">OpenGL.GL.ARB</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.ARM.html"><span class="doc">OpenGL.GL.ARM</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.ATI.html"><span class="doc">OpenGL.GL.ATI</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.DFX.html"><span class="doc">OpenGL.GL.DFX</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.DMP.html"><span class="doc">OpenGL.GL.DMP</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.EXT.html"><span class="doc">OpenGL.GL.EXT</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.FJ.html"><span class="doc">OpenGL.GL.FJ</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.GREMEDY.html"><span class="doc">OpenGL.GL.GREMEDY</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.HP.html"><span class="doc">OpenGL.GL.HP</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.IBM.html"><span class="doc">OpenGL.GL.IBM</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.IMG.html"><span class="doc">OpenGL.GL.IMG</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.INGR.html"><span class="doc">OpenGL.GL.INGR</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.INTEL.html"><span class="doc">OpenGL.GL.INTEL</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.KHR.html"><span class="doc">OpenGL.GL.KHR</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.MESA.html"><span class="doc">OpenGL.GL.MESA</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.MESAX.html"><span class="doc">OpenGL.GL.MESAX</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.NV.html"><span class="doc">OpenGL.GL.NV</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.NVX.html"><span class="doc">OpenGL.GL.NVX</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.OES.html"><span class="doc">OpenGL.GL.OES</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.OML.html"><span class="doc">OpenGL.GL.OML</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.OVR.html"><span class="doc">OpenGL.GL.OVR</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.PGI.html"><span class="doc">OpenGL.GL.PGI</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.QCOM.html"><span class="doc">OpenGL.GL.QCOM</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.REND.html"><span class="doc">OpenGL.GL.REND</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.S3.html"><span class="doc">OpenGL.GL.S3</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.SGI.html"><span class="doc">OpenGL.GL.SGI</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.SGIS.html"><span class="doc">OpenGL.GL.SGIS</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.SGIX.html"><span class="doc">OpenGL.GL.SGIX</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.SUN.html"><span class="doc">OpenGL.GL.SUN</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.SUNX.html"><span class="doc">OpenGL.GL.SUNX</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.VERSION.html"><span class="doc">OpenGL.GL.VERSION</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.VIV.html"><span class="doc">OpenGL.GL.VIV</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.WIN.html"><span class="doc">OpenGL.GL.WIN</span></a></p></td>
+<td><p>OpenGL Extensions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.exceptional.html"><span class="doc">OpenGL.GL.exceptional</span></a></p></td>
+<td><p>Exceptional cases that need some extra wrapping</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.feedback.html"><span class="doc">OpenGL.GL.feedback</span></a></p></td>
+<td><p>Utility module to parse a Feedback buffer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.framebufferobjects.html"><span class="doc">OpenGL.GL.framebufferobjects</span></a></p></td>
+<td><p>Convenience API for using Frame Buffer Objects</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.glget.html"><span class="doc">OpenGL.GL.glget</span></a></p></td>
+<td><p>Implementation of the special “glGet” functions</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.images.html"><span class="doc">OpenGL.GL.images</span></a></p></td>
+<td><p>Image-handling routines</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.pointers.html"><span class="doc">OpenGL.GL.pointers</span></a></p></td>
+<td><p>Implementations for “held-pointers” of various types</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.selection.html"><span class="doc">OpenGL.GL.selection</span></a></p></td>
+<td><p>Selection-buffer handling code</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="OpenGL.GL.shaders.html"><span class="doc">OpenGL.GL.shaders</span></a></p></td>
+<td><p>Convenience module providing common shader entry points</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="OpenGL.GL.vboimplementation.html"><span class="doc">OpenGL.GL.vboimplementation</span></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<p>These entry points wrap an OpenGL command and are described on its reference
+page: <a class="reference internal" href="../reference/gl/glColorPointer.html"><span class="doc">glColorPointerf</span></a>,
+<a class="reference internal" href="../reference/gl/glColorPointer.html"><span class="doc">glColorPointeri</span></a>, <a class="reference internal" href="../reference/gl/glColorPointer.html"><span class="doc">glColorPointers</span></a>, <a class="reference internal" href="../reference/gl/glColorPointer.html"><span class="doc">glColorPointerui</span></a>, <a class="reference internal" href="../reference/gl/glColorPointer.html"><span class="doc">glColorPointerus</span></a>, <a class="reference internal" href="../reference/gl/glDrawElements.html"><span class="doc">glDrawElementsui</span></a>, <a class="reference internal" href="../reference/gl/glDrawElements.html"><span class="doc">glDrawElementsus</span></a>, <a class="reference internal" href="../reference/gl/glDrawPixels.html"><span class="doc">glDrawPixelsf</span></a>, <a class="reference internal" href="../reference/gl/glDrawPixels.html"><span class="doc">glDrawPixelsi</span></a>, <a class="reference internal" href="../reference/gl/glDrawPixels.html"><span class="doc">glDrawPixelss</span></a>, <a class="reference internal" href="../reference/gl/glDrawPixels.html"><span class="doc">glDrawPixelsui</span></a>, <a class="reference internal" href="../reference/gl/glDrawPixels.html"><span class="doc">glDrawPixelsus</span></a>, <a class="reference internal" href="../reference/gl/glGet.html"><span class="doc">glGetBoolean</span></a>,
+<a class="reference internal" href="../reference/gl/glGet.html"><span class="doc">glGetDouble</span></a>, <a class="reference internal" href="../reference/gl/glGet.html"><span class="doc">glGetFloat</span></a>, <a class="reference internal" href="../reference/gl/glGet.html"><span class="doc">glGetInteger</span></a>,
+<a class="reference internal" href="../reference/gl/glIndexPointer.html"><span class="doc">glIndexPointerf</span></a>, <a class="reference internal" href="../reference/gl/glIndexPointer.html"><span class="doc">glIndexPointeri</span></a>, <a class="reference internal" href="../reference/gl/glIndexPointer.html"><span class="doc">glIndexPointers</span></a>, <a class="reference internal" href="../reference/gl/glLight.html"><span class="doc">glLight</span></a>,
+<a class="reference internal" href="../reference/gl/glNormal.html"><span class="doc">glNormal</span></a>, <a class="reference internal" href="../reference/gl/glNormalPointer.html"><span class="doc">glNormalPointerf</span></a>, <a class="reference internal" href="../reference/gl/glNormalPointer.html"><span class="doc">glNormalPointeri</span></a>, <a class="reference internal" href="../reference/gl/glNormalPointer.html"><span class="doc">glNormalPointers</span></a>, <a class="reference internal" href="../reference/gl/glRotate.html"><span class="doc">glRotate</span></a>,
+<a class="reference internal" href="../reference/gl/glScale.html"><span class="doc">glScale</span></a>, <a class="reference internal" href="../reference/gl/glTexCoord.html"><span class="doc">glTexCoord</span></a>, <a class="reference internal" href="../reference/gl/glTexCoordPointer.html"><span class="doc">glTexCoordPointerf</span></a>, <a class="reference internal" href="../reference/gl/glTexCoordPointer.html"><span class="doc">glTexCoordPointeri</span></a>, <a class="reference internal" href="../reference/gl/glTexCoordPointer.html"><span class="doc">glTexCoordPointers</span></a>, <a class="reference internal" href="../reference/gl/glTexImage1D.html"><span class="doc">glTexImage1Df</span></a>, <a class="reference internal" href="../reference/gl/glTexImage1D.html"><span class="doc">glTexImage1Di</span></a>, <a class="reference internal" href="../reference/gl/glTexImage1D.html"><span class="doc">glTexImage1Ds</span></a>, <a class="reference internal" href="../reference/gl/glTexImage1D.html"><span class="doc">glTexImage1Dui</span></a>, <a class="reference internal" href="../reference/gl/glTexImage1D.html"><span class="doc">glTexImage1Dus</span></a>, <a class="reference internal" href="../reference/gl/glTexImage2D.html"><span class="doc">glTexImage2Df</span></a>, <a class="reference internal" href="../reference/gl/glTexImage2D.html"><span class="doc">glTexImage2Di</span></a>, <a class="reference internal" href="../reference/gl/glTexImage2D.html"><span class="doc">glTexImage2Ds</span></a>, <a class="reference internal" href="../reference/gl/glTexImage2D.html"><span class="doc">glTexImage2Dui</span></a>, <a class="reference internal" href="../reference/gl/glTexImage2D.html"><span class="doc">glTexImage2Dus</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage1D.html"><span class="doc">glTexSubImage1Df</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage1D.html"><span class="doc">glTexSubImage1Di</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage1D.html"><span class="doc">glTexSubImage1Ds</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage1D.html"><span class="doc">glTexSubImage1Dui</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage1D.html"><span class="doc">glTexSubImage1Dus</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage2D.html"><span class="doc">glTexSubImage2Df</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage2D.html"><span class="doc">glTexSubImage2Di</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage2D.html"><span class="doc">glTexSubImage2Ds</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage2D.html"><span class="doc">glTexSubImage2Dui</span></a>, <a class="reference internal" href="../reference/gl/glTexSubImage2D.html"><span class="doc">glTexSubImage2Dus</span></a>, <a class="reference internal" href="../reference/gl/glTranslate.html"><span class="doc">glTranslate</span></a>, <a class="reference internal" href="../reference/gl/glVertexPointer.html"><span class="doc">glVertexPointerf</span></a>, <a class="reference internal" href="../reference/gl/glVertexPointer.html"><span class="doc">glVertexPointeri</span></a>, <a class="reference internal" href="../reference/gl/glVertexPointer.html"><span class="doc">glVertexPointers</span></a>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glColorPointerb">
+<span class="sig-name descname"><span class="pre">glColorPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glColorPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glColorPointerd">
+<span class="sig-name descname"><span class="pre">glColorPointerd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glColorPointerd" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glColorPointerub">
+<span class="sig-name descname"><span class="pre">glColorPointerub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glColorPointerub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glDrawElementsub">
+<span class="sig-name descname"><span class="pre">glDrawElementsub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glDrawElementsub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glDrawPixelsb">
+<span class="sig-name descname"><span class="pre">glDrawPixelsb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glDrawPixelsb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glDrawPixelsub">
+<span class="sig-name descname"><span class="pre">glDrawPixelsub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glDrawPixelsub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glEdgeFlagPointerb">
+<span class="sig-name descname"><span class="pre">glEdgeFlagPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glEdgeFlagPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glIndexPointerb">
+<span class="sig-name descname"><span class="pre">glIndexPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glIndexPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glIndexPointerd">
+<span class="sig-name descname"><span class="pre">glIndexPointerd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glIndexPointerd" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glIndexPointerub">
+<span class="sig-name descname"><span class="pre">glIndexPointerub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glIndexPointerub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glNormalPointerb">
+<span class="sig-name descname"><span class="pre">glNormalPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glNormalPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glNormalPointerd">
+<span class="sig-name descname"><span class="pre">glNormalPointerd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glNormalPointerd" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexCoordPointerb">
+<span class="sig-name descname"><span class="pre">glTexCoordPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexCoordPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexCoordPointerd">
+<span class="sig-name descname"><span class="pre">glTexCoordPointerd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexCoordPointerd" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexImage1Db">
+<span class="sig-name descname"><span class="pre">glTexImage1Db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internalformat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexImage1Db" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexImage1Dub">
+<span class="sig-name descname"><span class="pre">glTexImage1Dub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internalformat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexImage1Dub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexImage2Db">
+<span class="sig-name descname"><span class="pre">glTexImage2Db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internalformat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexImage2Db" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexImage2Dub">
+<span class="sig-name descname"><span class="pre">glTexImage2Dub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internalformat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexImage2Dub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexSubImage1Db">
+<span class="sig-name descname"><span class="pre">glTexSubImage1Db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexSubImage1Db" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexSubImage1Dub">
+<span class="sig-name descname"><span class="pre">glTexSubImage1Dub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexSubImage1Dub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexSubImage2Db">
+<span class="sig-name descname"><span class="pre">glTexSubImage2Db</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexSubImage2Db" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glTexSubImage2Dub">
+<span class="sig-name descname"><span class="pre">glTexSubImage2Dub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yoffset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glTexSubImage2Dub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertexPointerb">
+<span class="sig-name descname"><span class="pre">glVertexPointerb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glVertexPointerb" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertexPointerd">
+<span class="sig-name descname"><span class="pre">glVertexPointerd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glVertexPointerd" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_CHAR">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GL_CHAR</span></span><a class="headerlink" href="#OpenGL.GL.GL_CHAR" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">builtins.bytes</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLbitfield">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLbitfield</span></span><a class="headerlink" href="#OpenGL.GL.GLbitfield" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_uint" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_uint</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLboolean">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLboolean</span></span><a class="headerlink" href="#OpenGL.GL.GLboolean" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_ubyte" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_ubyte</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLbyte">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLbyte</span></span><a class="headerlink" href="#OpenGL.GL.GLbyte" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_byte" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_byte</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLchar">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLchar</span></span><a class="headerlink" href="#OpenGL.GL.GLchar" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_char" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_char</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLclampd">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLclampd</span></span><a class="headerlink" href="#OpenGL.GL.GLclampd" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_double" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_double</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLclampf">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLclampf</span></span><a class="headerlink" href="#OpenGL.GL.GLclampf" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_float</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLclampx">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLclampx</span></span><a class="headerlink" href="#OpenGL.GL.GLclampx" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_int</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLDEBUGPROC">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLDEBUGPROC</span></span><a class="headerlink" href="#OpenGL.GL.GLDEBUGPROC" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.CFunctionType</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLDEBUGPROCAMD">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLDEBUGPROCAMD</span></span><a class="headerlink" href="#OpenGL.GL.GLDEBUGPROCAMD" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.CFunctionType</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLdouble_2">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLdouble_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLdouble_2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLdouble_3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLdouble_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLdouble_3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLdouble_4">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLdouble_4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLdouble_4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLeglClientBufferEXT">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLeglClientBufferEXT</span></span><a class="headerlink" href="#OpenGL.GL.GLeglClientBufferEXT" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_void_p" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_void_p</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLfloat_2">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLfloat_2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLfloat_2" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLfloat_3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLfloat_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLfloat_3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLfloat_4">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLfloat_4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLfloat_4" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLhalfARB">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLhalfARB</span></span><a class="headerlink" href="#OpenGL.GL.GLhalfARB" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_ushort" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_ushort</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLint64">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLint64</span></span><a class="headerlink" href="#OpenGL.GL.GLint64" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_long" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_long</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLintArray">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLintArray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">OpenGL.arrays.arraydatatype.ArrayDatatype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">OpenGL.arrays.arraydatatype.LP_c_int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLintArray" title="Link to this definition">¶</a></dt>
+<dd><p>Array datatype for GLint types</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLshort">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLshort</span></span><a class="headerlink" href="#OpenGL.GL.GLshort" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_short" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_short</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLsizeiptr">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLsizeiptr</span></span><a class="headerlink" href="#OpenGL.GL.GLsizeiptr" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#ctypes.c_ulong" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.c_ulong</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLsync">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLsync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">OpenGL._opaque._opaque_pointer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLsync" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLubyte_3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLubyte_3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_ctypes.Array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.GLubyte_3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.GLVULKANPROCNV">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLVULKANPROCNV</span></span><a class="headerlink" href="#OpenGL.GL.GLVULKANPROCNV" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">ctypes.CFunctionType</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.long">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">long</span></span><a class="headerlink" href="#OpenGL.GL.long" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">builtins.int</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.GL.unicode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">unicode</span></span><a class="headerlink" href="#OpenGL.GL.unicode" title="Link to this definition">¶</a></dt>
+<dd><p>Another name for <code class="xref py py-class docutils literal notranslate"><span class="pre">builtins.str</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_BYTE">
+<span class="sig-name descname"><span class="pre">GL_BYTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1400</span></span><a class="headerlink" href="#OpenGL.GL.GL_BYTE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_CURRENT_FOG_COORDINATE">
+<span class="sig-name descname"><span class="pre">GL_CURRENT_FOG_COORDINATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8453</span></span><a class="headerlink" href="#OpenGL.GL.GL_CURRENT_FOG_COORDINATE" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_CURRENT_FOG_COORDINATE</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_DOUBLE">
+<span class="sig-name descname"><span class="pre">GL_DOUBLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x140A</span></span><a class="headerlink" href="#OpenGL.GL.GL_DOUBLE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FALSE">
+<span class="sig-name descname"><span class="pre">GL_FALSE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x0</span></span><a class="headerlink" href="#OpenGL.GL.GL_FALSE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FIXED">
+<span class="sig-name descname"><span class="pre">GL_FIXED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x140C</span></span><a class="headerlink" href="#OpenGL.GL.GL_FIXED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FLOAT">
+<span class="sig-name descname"><span class="pre">GL_FLOAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1406</span></span><a class="headerlink" href="#OpenGL.GL.GL_FLOAT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8451</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE_ARRAY">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE_ARRAY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8457</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE_ARRAY_POINTER">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE_ARRAY_POINTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8456</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_POINTER" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_POINTER</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE_ARRAY_STRIDE">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE_ARRAY_STRIDE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8455</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_STRIDE" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_STRIDE</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE_ARRAY_TYPE">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE_ARRAY_TYPE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8454</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_TYPE" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_TYPE</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_FOG_COORDINATE_SOURCE">
+<span class="sig-name descname"><span class="pre">GL_FOG_COORDINATE_SOURCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8450</span></span><a class="headerlink" href="#OpenGL.GL.GL_FOG_COORDINATE_SOURCE" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_SOURCE</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_HALF_FLOAT">
+<span class="sig-name descname"><span class="pre">GL_HALF_FLOAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x140B</span></span><a class="headerlink" href="#OpenGL.GL.GL_HALF_FLOAT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_HALF_NV">
+<span class="sig-name descname"><span class="pre">GL_HALF_NV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1401</span></span><a class="headerlink" href="#OpenGL.GL.GL_HALF_NV" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_INT">
+<span class="sig-name descname"><span class="pre">GL_INT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1404</span></span><a class="headerlink" href="#OpenGL.GL.GL_INT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_INT64">
+<span class="sig-name descname"><span class="pre">GL_INT64</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x140E</span></span><a class="headerlink" href="#OpenGL.GL.GL_INT64" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_MODELVIEW0_MATRIX_EXT">
+<span class="sig-name descname"><span class="pre">GL_MODELVIEW0_MATRIX_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0xBA6</span></span><a class="headerlink" href="#OpenGL.GL.GL_MODELVIEW0_MATRIX_EXT" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW_MATRIX</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW_MATRIX</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_MODELVIEW0_STACK_DEPTH_EXT">
+<span class="sig-name descname"><span class="pre">GL_MODELVIEW0_STACK_DEPTH_EXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0xBA3</span></span><a class="headerlink" href="#OpenGL.GL.GL_MODELVIEW0_STACK_DEPTH_EXT" title="Link to this definition">¶</a></dt>
+<dd><p>Also exported as <code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW_STACK_DEPTH</span></code>, <code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW_STACK_DEPTH</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH">
+<span class="sig-name descname"><span class="pre">GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8B87</span></span><a class="headerlink" href="#OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORMS">
+<span class="sig-name descname"><span class="pre">GL_OBJECT_ACTIVE_UNIFORMS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8B86</span></span><a class="headerlink" href="#OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORMS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_OBJECT_COMPILE_STATUS">
+<span class="sig-name descname"><span class="pre">GL_OBJECT_COMPILE_STATUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8B81</span></span><a class="headerlink" href="#OpenGL.GL.GL_OBJECT_COMPILE_STATUS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_OBJECT_LINK_STATUS">
+<span class="sig-name descname"><span class="pre">GL_OBJECT_LINK_STATUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8B82</span></span><a class="headerlink" href="#OpenGL.GL.GL_OBJECT_LINK_STATUS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_SHORT">
+<span class="sig-name descname"><span class="pre">GL_SHORT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1402</span></span><a class="headerlink" href="#OpenGL.GL.GL_SHORT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_TRUE">
+<span class="sig-name descname"><span class="pre">GL_TRUE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1</span></span><a class="headerlink" href="#OpenGL.GL.GL_TRUE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_UNSIGNED_BYTE">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_BYTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1401</span></span><a class="headerlink" href="#OpenGL.GL.GL_UNSIGNED_BYTE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_UNSIGNED_INT">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_INT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1405</span></span><a class="headerlink" href="#OpenGL.GL.GL_UNSIGNED_INT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_UNSIGNED_INT64">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_INT64</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x8BC2</span></span><a class="headerlink" href="#OpenGL.GL.GL_UNSIGNED_INT64" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.GL_UNSIGNED_SHORT">
+<span class="sig-name descname"><span class="pre">GL_UNSIGNED_SHORT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x1403</span></span><a class="headerlink" href="#OpenGL.GL.GL_UNSIGNED_SHORT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.ES2_compatibility.html#module-OpenGL.GL.ARB.ES2_compatibility" title="OpenGL.GL.ARB.ES2_compatibility"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.ES2_compatibility</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.ES3_compatibility.html#module-OpenGL.GL.ARB.ES3_compatibility" title="OpenGL.GL.ARB.ES3_compatibility"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.ES3_compatibility</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.arrays_of_arrays.html#module-OpenGL.GL.ARB.arrays_of_arrays" title="OpenGL.GL.ARB.arrays_of_arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.arrays_of_arrays</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.base_instance.html#module-OpenGL.GL.ARB.base_instance" title="OpenGL.GL.ARB.base_instance"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.base_instance</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.clear_buffer_object.html#module-OpenGL.GL.ARB.clear_buffer_object" title="OpenGL.GL.ARB.clear_buffer_object"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.clear_buffer_object</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.compressed_texture_pixel_storage.html#module-OpenGL.GL.ARB.compressed_texture_pixel_storage" title="OpenGL.GL.ARB.compressed_texture_pixel_storage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.compressed_texture_pixel_storage</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.compute_shader.html#module-OpenGL.GL.ARB.compute_shader" title="OpenGL.GL.ARB.compute_shader"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.compute_shader</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.conservative_depth.html#module-OpenGL.GL.ARB.conservative_depth" title="OpenGL.GL.ARB.conservative_depth"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.conservative_depth</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.copy_image.html#module-OpenGL.GL.ARB.copy_image" title="OpenGL.GL.ARB.copy_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.copy_image</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.explicit_uniform_location.html#module-OpenGL.GL.ARB.explicit_uniform_location" title="OpenGL.GL.ARB.explicit_uniform_location"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.explicit_uniform_location</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.fragment_layer_viewport.html#module-OpenGL.GL.ARB.fragment_layer_viewport" title="OpenGL.GL.ARB.fragment_layer_viewport"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.fragment_layer_viewport</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.framebuffer_no_attachments.html#module-OpenGL.GL.ARB.framebuffer_no_attachments" title="OpenGL.GL.ARB.framebuffer_no_attachments"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.framebuffer_no_attachments</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.get_program_binary.html#module-OpenGL.GL.ARB.get_program_binary" title="OpenGL.GL.ARB.get_program_binary"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.get_program_binary</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.imaging.html#module-OpenGL.GL.ARB.imaging" title="OpenGL.GL.ARB.imaging"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.imaging</span></code></a> (85 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.internalformat_query.html#module-OpenGL.GL.ARB.internalformat_query" title="OpenGL.GL.ARB.internalformat_query"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.internalformat_query</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.internalformat_query2.html#module-OpenGL.GL.ARB.internalformat_query2" title="OpenGL.GL.ARB.internalformat_query2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.internalformat_query2</span></code></a> (37 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.invalidate_subdata.html#module-OpenGL.GL.ARB.invalidate_subdata" title="OpenGL.GL.ARB.invalidate_subdata"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.invalidate_subdata</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.map_buffer_alignment.html#module-OpenGL.GL.ARB.map_buffer_alignment" title="OpenGL.GL.ARB.map_buffer_alignment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.map_buffer_alignment</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.multi_draw_indirect.html#module-OpenGL.GL.ARB.multi_draw_indirect" title="OpenGL.GL.ARB.multi_draw_indirect"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.multi_draw_indirect</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.program_interface_query.html#module-OpenGL.GL.ARB.program_interface_query" title="OpenGL.GL.ARB.program_interface_query"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.program_interface_query</span></code></a> (4 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.robust_buffer_access_behavior.html#module-OpenGL.GL.ARB.robust_buffer_access_behavior" title="OpenGL.GL.ARB.robust_buffer_access_behavior"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.robust_buffer_access_behavior</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.separate_shader_objects.html#module-OpenGL.GL.ARB.separate_shader_objects" title="OpenGL.GL.ARB.separate_shader_objects"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.separate_shader_objects</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shader_atomic_counters.html#module-OpenGL.GL.ARB.shader_atomic_counters" title="OpenGL.GL.ARB.shader_atomic_counters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_atomic_counters</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shader_image_load_store.html#module-OpenGL.GL.ARB.shader_image_load_store" title="OpenGL.GL.ARB.shader_image_load_store"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_image_load_store</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shader_image_size.html#module-OpenGL.GL.ARB.shader_image_size" title="OpenGL.GL.ARB.shader_image_size"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_image_size</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shader_precision.html#module-OpenGL.GL.ARB.shader_precision" title="OpenGL.GL.ARB.shader_precision"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_precision</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shader_storage_buffer_object.html#module-OpenGL.GL.ARB.shader_storage_buffer_object" title="OpenGL.GL.ARB.shader_storage_buffer_object"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_storage_buffer_object</span></code></a> (2 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shading_language_420pack.html#module-OpenGL.GL.ARB.shading_language_420pack" title="OpenGL.GL.ARB.shading_language_420pack"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shading_language_420pack</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.shading_language_packing.html#module-OpenGL.GL.ARB.shading_language_packing" title="OpenGL.GL.ARB.shading_language_packing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shading_language_packing</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.stencil_texturing.html#module-OpenGL.GL.ARB.stencil_texturing" title="OpenGL.GL.ARB.stencil_texturing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.stencil_texturing</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.texture_buffer_range.html#module-OpenGL.GL.ARB.texture_buffer_range" title="OpenGL.GL.ARB.texture_buffer_range"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.texture_buffer_range</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.texture_query_levels.html#module-OpenGL.GL.ARB.texture_query_levels" title="OpenGL.GL.ARB.texture_query_levels"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.texture_query_levels</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.texture_storage.html#module-OpenGL.GL.ARB.texture_storage" title="OpenGL.GL.ARB.texture_storage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.texture_storage</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.texture_storage_multisample.html#module-OpenGL.GL.ARB.texture_storage_multisample" title="OpenGL.GL.ARB.texture_storage_multisample"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.texture_storage_multisample</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.texture_view.html#module-OpenGL.GL.ARB.texture_view" title="OpenGL.GL.ARB.texture_view"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.texture_view</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.transform_feedback_instanced.html#module-OpenGL.GL.ARB.transform_feedback_instanced" title="OpenGL.GL.ARB.transform_feedback_instanced"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.transform_feedback_instanced</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.vertex_attrib_64bit.html#module-OpenGL.GL.ARB.vertex_attrib_64bit" title="OpenGL.GL.ARB.vertex_attrib_64bit"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.vertex_attrib_64bit</span></code></a> (14 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.vertex_attrib_binding.html#module-OpenGL.GL.ARB.vertex_attrib_binding" title="OpenGL.GL.ARB.vertex_attrib_binding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.vertex_attrib_binding</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.ARB.viewport_array.html#module-OpenGL.GL.ARB.viewport_array" title="OpenGL.GL.ARB.viewport_array"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.viewport_array</span></code></a> (10 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.KHR.debug.html#module-OpenGL.GL.KHR.debug" title="OpenGL.GL.KHR.debug"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.KHR.debug</span></code></a> (52 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_0.html#module-OpenGL.GL.VERSION.GL_1_0" title="OpenGL.GL.VERSION.GL_1_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_0</span></code></a> (683 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_1.html#module-OpenGL.GL.VERSION.GL_1_1" title="OpenGL.GL.VERSION.GL_1_1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_1</span></code></a> (130 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_2.html#module-OpenGL.GL.VERSION.GL_1_2" title="OpenGL.GL.VERSION.GL_1_2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_2</span></code></a> (58 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_3.html#module-OpenGL.GL.VERSION.GL_1_3" title="OpenGL.GL.VERSION.GL_1_3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_3</span></code></a> (139 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_4.html#module-OpenGL.GL.VERSION.GL_1_4" title="OpenGL.GL.VERSION.GL_1_4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_4</span></code></a> (91 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_5.html#module-OpenGL.GL.VERSION.GL_1_5" title="OpenGL.GL.VERSION.GL_1_5"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_5</span></code></a> (70 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_2_0.html#module-OpenGL.GL.VERSION.GL_2_0" title="OpenGL.GL.VERSION.GL_2_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_2_0</span></code></a> (176 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_2_1.html#module-OpenGL.GL.VERSION.GL_2_1" title="OpenGL.GL.VERSION.GL_2_1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_2_1</span></code></a> (30 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_3_0.html#module-OpenGL.GL.VERSION.GL_3_0" title="OpenGL.GL.VERSION.GL_3_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_3_0</span></code></a> (307 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_3_1.html#module-OpenGL.GL.VERSION.GL_3_1" title="OpenGL.GL.VERSION.GL_3_1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_3_1</span></code></a> (73 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_3_2.html#module-OpenGL.GL.VERSION.GL_3_2" title="OpenGL.GL.VERSION.GL_3_2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_3_2</span></code></a> (77 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_3_3.html#module-OpenGL.GL.VERSION.GL_3_3" title="OpenGL.GL.VERSION.GL_3_3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_3_3</span></code></a> (75 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_0.html#module-OpenGL.GL.VERSION.GL_4_0" title="OpenGL.GL.VERSION.GL_4_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_0</span></code></a> (108 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_1.html#module-OpenGL.GL.VERSION.GL_4_1" title="OpenGL.GL.VERSION.GL_4_1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_1</span></code></a> (123 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_2.html#module-OpenGL.GL.VERSION.GL_4_2" title="OpenGL.GL.VERSION.GL_4_2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_2</span></code></a> (121 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_3.html#module-OpenGL.GL.VERSION.GL_4_3" title="OpenGL.GL.VERSION.GL_4_3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_3</span></code></a> (307 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_4.html#module-OpenGL.GL.VERSION.GL_4_4" title="OpenGL.GL.VERSION.GL_4_4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_4</span></code></a> (35 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_5.html#module-OpenGL.GL.VERSION.GL_4_5" title="OpenGL.GL.VERSION.GL_4_5"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_5</span></code></a> (170 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_4_6.html#module-OpenGL.GL.VERSION.GL_4_6" title="OpenGL.GL.VERSION.GL_4_6"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_4_6</span></code></a> (31 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.exceptional.html#module-OpenGL.GL.exceptional" title="OpenGL.GL.exceptional"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.exceptional</span></code></a> (9 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.images.html#module-OpenGL.GL.images" title="OpenGL.GL.images"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.images</span></code></a> (18 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GL.pointers.html#module-OpenGL.GL.pointers" title="OpenGL.GL.pointers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.pointers</span></code></a> (4 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL._scalar.html#module-OpenGL._scalar" title="OpenGL._scalar"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._scalar</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.arrays.arraydatatype.html#module-OpenGL.arrays.arraydatatype" title="OpenGL.arrays.arraydatatype"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays.arraydatatype</span></code></a> (3 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a> (4 names)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.html#module-OpenGL" title="OpenGL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL</span></code></a>, <a class="reference internal" href="OpenGL.GL.AMD.html#module-OpenGL.GL.AMD" title="OpenGL.GL.AMD"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.AMD</span></code></a>, <a class="reference internal" href="OpenGL.GL.ANGLE.html#module-OpenGL.GL.ANGLE" title="OpenGL.GL.ANGLE"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ANGLE</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.APPLE.html#module-OpenGL.GL.APPLE" title="OpenGL.GL.APPLE"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.APPLE</span></code></a>, <a class="reference internal" href="OpenGL.GL.ARB.html#module-OpenGL.GL.ARB" title="OpenGL.GL.ARB"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB</span></code></a>, <a class="reference internal" href="OpenGL.GL.ARM.html#module-OpenGL.GL.ARM" title="OpenGL.GL.ARM"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARM</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.ATI.html#module-OpenGL.GL.ATI" title="OpenGL.GL.ATI"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ATI</span></code></a>, <a class="reference internal" href="OpenGL.GL.DFX.html#module-OpenGL.GL.DFX" title="OpenGL.GL.DFX"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.DFX</span></code></a>, <a class="reference internal" href="OpenGL.GL.DMP.html#module-OpenGL.GL.DMP" title="OpenGL.GL.DMP"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.DMP</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.EXT.html#module-OpenGL.GL.EXT" title="OpenGL.GL.EXT"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.EXT</span></code></a>, <a class="reference internal" href="OpenGL.GL.FJ.html#module-OpenGL.GL.FJ" title="OpenGL.GL.FJ"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.FJ</span></code></a>, <a class="reference internal" href="OpenGL.GL.GREMEDY.html#module-OpenGL.GL.GREMEDY" title="OpenGL.GL.GREMEDY"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.GREMEDY</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.HP.html#module-OpenGL.GL.HP" title="OpenGL.GL.HP"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.HP</span></code></a>, <a class="reference internal" href="OpenGL.GL.IBM.html#module-OpenGL.GL.IBM" title="OpenGL.GL.IBM"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.IBM</span></code></a>, <a class="reference internal" href="OpenGL.GL.IMG.html#module-OpenGL.GL.IMG" title="OpenGL.GL.IMG"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.IMG</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.INGR.html#module-OpenGL.GL.INGR" title="OpenGL.GL.INGR"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.INGR</span></code></a>, <a class="reference internal" href="OpenGL.GL.INTEL.html#module-OpenGL.GL.INTEL" title="OpenGL.GL.INTEL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.INTEL</span></code></a>, <a class="reference internal" href="OpenGL.GL.KHR.html#module-OpenGL.GL.KHR" title="OpenGL.GL.KHR"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.KHR</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.MESA.html#module-OpenGL.GL.MESA" title="OpenGL.GL.MESA"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.MESA</span></code></a>, <a class="reference internal" href="OpenGL.GL.MESAX.html#module-OpenGL.GL.MESAX" title="OpenGL.GL.MESAX"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.MESAX</span></code></a>, <a class="reference internal" href="OpenGL.GL.NV.html#module-OpenGL.GL.NV" title="OpenGL.GL.NV"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.NV</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.NVX.html#module-OpenGL.GL.NVX" title="OpenGL.GL.NVX"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.NVX</span></code></a>, <a class="reference internal" href="OpenGL.GL.OES.html#module-OpenGL.GL.OES" title="OpenGL.GL.OES"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.OES</span></code></a>, <a class="reference internal" href="OpenGL.GL.OML.html#module-OpenGL.GL.OML" title="OpenGL.GL.OML"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.OML</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.OVR.html#module-OpenGL.GL.OVR" title="OpenGL.GL.OVR"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.OVR</span></code></a>, <a class="reference internal" href="OpenGL.GL.PGI.html#module-OpenGL.GL.PGI" title="OpenGL.GL.PGI"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.PGI</span></code></a>, <a class="reference internal" href="OpenGL.GL.QCOM.html#module-OpenGL.GL.QCOM" title="OpenGL.GL.QCOM"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.QCOM</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.REND.html#module-OpenGL.GL.REND" title="OpenGL.GL.REND"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.REND</span></code></a>, <a class="reference internal" href="OpenGL.GL.S3.html#module-OpenGL.GL.S3" title="OpenGL.GL.S3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.S3</span></code></a>, <a class="reference internal" href="OpenGL.GL.SGI.html#module-OpenGL.GL.SGI" title="OpenGL.GL.SGI"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.SGI</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.SGIS.html#module-OpenGL.GL.SGIS" title="OpenGL.GL.SGIS"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.SGIS</span></code></a>, <a class="reference internal" href="OpenGL.GL.SGIX.html#module-OpenGL.GL.SGIX" title="OpenGL.GL.SGIX"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.SGIX</span></code></a>, <a class="reference internal" href="OpenGL.GL.SUN.html#module-OpenGL.GL.SUN" title="OpenGL.GL.SUN"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.SUN</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.SUNX.html#module-OpenGL.GL.SUNX" title="OpenGL.GL.SUNX"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.SUNX</span></code></a>, <a class="reference internal" href="OpenGL.GL.VERSION.html#module-OpenGL.GL.VERSION" title="OpenGL.GL.VERSION"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION</span></code></a>, <a class="reference internal" href="OpenGL.GL.VIV.html#module-OpenGL.GL.VIV" title="OpenGL.GL.VIV"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VIV</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.WIN.html#module-OpenGL.GL.WIN" title="OpenGL.GL.WIN"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.WIN</span></code></a>, <a class="reference internal" href="OpenGL.GL.exceptional.html#module-OpenGL.GL.exceptional" title="OpenGL.GL.exceptional"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.exceptional</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.glget.html#module-OpenGL.GL.glget" title="OpenGL.GL.glget"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.glget</span></code></a>, <a class="reference internal" href="OpenGL.GL.images.html#module-OpenGL.GL.images" title="OpenGL.GL.images"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.images</span></code></a>,
+<a class="reference internal" href="OpenGL.GL.pointers.html#module-OpenGL.GL.pointers" title="OpenGL.GL.pointers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.pointers</span></code></a>, <a class="reference internal" href="OpenGL.GL.vboimplementation.html#module-OpenGL.GL.vboimplementation" title="OpenGL.GL.vboimplementation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.vboimplementation</span></code></a>,
+<a class="reference internal" href="OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>, <a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a>, <a class="reference internal" href="OpenGL.constants.html#module-OpenGL.constants" title="OpenGL.constants"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constants</span></code></a>,
+<a class="reference internal" href="OpenGL.contextdata.html#module-OpenGL.contextdata" title="OpenGL.contextdata"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.contextdata</span></code></a>, <a class="reference internal" href="OpenGL.converters.html#module-OpenGL.converters" title="OpenGL.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.converters</span></code></a>,
+<a class="reference internal" href="OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a>, <a class="reference internal" href="OpenGL.extensions.html#module-OpenGL.extensions" title="OpenGL.extensions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.extensions</span></code></a>, <a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>,
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.raw.GL.ARB.imaging</span></code>, <a class="reference internal" href="OpenGL.wrapper.html#module-OpenGL.wrapper" title="OpenGL.wrapper"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.wrapper</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.GL.AMD.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.GL.AMD</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.EGL.gbmdevice.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.EGL.gbmdevice</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.GL</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.glColorPointerb"><code class="docutils literal notranslate"><span class="pre">glColorPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glColorPointerd"><code class="docutils literal notranslate"><span class="pre">glColorPointerd()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glColorPointerub"><code class="docutils literal notranslate"><span class="pre">glColorPointerub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glDrawElementsub"><code class="docutils literal notranslate"><span class="pre">glDrawElementsub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glDrawPixelsb"><code class="docutils literal notranslate"><span class="pre">glDrawPixelsb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glDrawPixelsub"><code class="docutils literal notranslate"><span class="pre">glDrawPixelsub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glEdgeFlagPointerb"><code class="docutils literal notranslate"><span class="pre">glEdgeFlagPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glIndexPointerb"><code class="docutils literal notranslate"><span class="pre">glIndexPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glIndexPointerd"><code class="docutils literal notranslate"><span class="pre">glIndexPointerd()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glIndexPointerub"><code class="docutils literal notranslate"><span class="pre">glIndexPointerub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glNormalPointerb"><code class="docutils literal notranslate"><span class="pre">glNormalPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glNormalPointerd"><code class="docutils literal notranslate"><span class="pre">glNormalPointerd()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexCoordPointerb"><code class="docutils literal notranslate"><span class="pre">glTexCoordPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexCoordPointerd"><code class="docutils literal notranslate"><span class="pre">glTexCoordPointerd()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexImage1Db"><code class="docutils literal notranslate"><span class="pre">glTexImage1Db()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexImage1Dub"><code class="docutils literal notranslate"><span class="pre">glTexImage1Dub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexImage2Db"><code class="docutils literal notranslate"><span class="pre">glTexImage2Db()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexImage2Dub"><code class="docutils literal notranslate"><span class="pre">glTexImage2Dub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexSubImage1Db"><code class="docutils literal notranslate"><span class="pre">glTexSubImage1Db()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexSubImage1Dub"><code class="docutils literal notranslate"><span class="pre">glTexSubImage1Dub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexSubImage2Db"><code class="docutils literal notranslate"><span class="pre">glTexSubImage2Db()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glTexSubImage2Dub"><code class="docutils literal notranslate"><span class="pre">glTexSubImage2Dub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertexPointerb"><code class="docutils literal notranslate"><span class="pre">glVertexPointerb()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertexPointerd"><code class="docutils literal notranslate"><span class="pre">glVertexPointerd()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.GL_CHAR"><code class="docutils literal notranslate"><span class="pre">GL_CHAR</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLbitfield"><code class="docutils literal notranslate"><span class="pre">GLbitfield</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLboolean"><code class="docutils literal notranslate"><span class="pre">GLboolean</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLbyte"><code class="docutils literal notranslate"><span class="pre">GLbyte</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLchar"><code class="docutils literal notranslate"><span class="pre">GLchar</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLclampd"><code class="docutils literal notranslate"><span class="pre">GLclampd</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLclampf"><code class="docutils literal notranslate"><span class="pre">GLclampf</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLclampx"><code class="docutils literal notranslate"><span class="pre">GLclampx</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLDEBUGPROC"><code class="docutils literal notranslate"><span class="pre">GLDEBUGPROC</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLDEBUGPROCAMD"><code class="docutils literal notranslate"><span class="pre">GLDEBUGPROCAMD</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLdouble_2"><code class="docutils literal notranslate"><span class="pre">GLdouble_2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLdouble_3"><code class="docutils literal notranslate"><span class="pre">GLdouble_3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLdouble_4"><code class="docutils literal notranslate"><span class="pre">GLdouble_4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLeglClientBufferEXT"><code class="docutils literal notranslate"><span class="pre">GLeglClientBufferEXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLfloat_2"><code class="docutils literal notranslate"><span class="pre">GLfloat_2</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLfloat_3"><code class="docutils literal notranslate"><span class="pre">GLfloat_3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLfloat_4"><code class="docutils literal notranslate"><span class="pre">GLfloat_4</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLhalfARB"><code class="docutils literal notranslate"><span class="pre">GLhalfARB</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLint64"><code class="docutils literal notranslate"><span class="pre">GLint64</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLintArray"><code class="docutils literal notranslate"><span class="pre">GLintArray</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLshort"><code class="docutils literal notranslate"><span class="pre">GLshort</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLsizeiptr"><code class="docutils literal notranslate"><span class="pre">GLsizeiptr</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLsync"><code class="docutils literal notranslate"><span class="pre">GLsync</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLubyte_3"><code class="docutils literal notranslate"><span class="pre">GLubyte_3</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GLVULKANPROCNV"><code class="docutils literal notranslate"><span class="pre">GLVULKANPROCNV</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.long"><code class="docutils literal notranslate"><span class="pre">long</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.unicode"><code class="docutils literal notranslate"><span class="pre">unicode</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.GL_BYTE"><code class="docutils literal notranslate"><span class="pre">GL_BYTE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_CURRENT_FOG_COORDINATE"><code class="docutils literal notranslate"><span class="pre">GL_CURRENT_FOG_COORDINATE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_DOUBLE"><code class="docutils literal notranslate"><span class="pre">GL_DOUBLE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FALSE"><code class="docutils literal notranslate"><span class="pre">GL_FALSE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FIXED"><code class="docutils literal notranslate"><span class="pre">GL_FIXED</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FLOAT"><code class="docutils literal notranslate"><span class="pre">GL_FLOAT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_POINTER"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_POINTER</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_STRIDE"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_STRIDE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE_ARRAY_TYPE"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_ARRAY_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_FOG_COORDINATE_SOURCE"><code class="docutils literal notranslate"><span class="pre">GL_FOG_COORDINATE_SOURCE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_HALF_FLOAT"><code class="docutils literal notranslate"><span class="pre">GL_HALF_FLOAT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_HALF_NV"><code class="docutils literal notranslate"><span class="pre">GL_HALF_NV</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_INT"><code class="docutils literal notranslate"><span class="pre">GL_INT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_INT64"><code class="docutils literal notranslate"><span class="pre">GL_INT64</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_MODELVIEW0_MATRIX_EXT"><code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW0_MATRIX_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_MODELVIEW0_STACK_DEPTH_EXT"><code class="docutils literal notranslate"><span class="pre">GL_MODELVIEW0_STACK_DEPTH_EXT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH"><code class="docutils literal notranslate"><span class="pre">GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_OBJECT_ACTIVE_UNIFORMS"><code class="docutils literal notranslate"><span class="pre">GL_OBJECT_ACTIVE_UNIFORMS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_OBJECT_COMPILE_STATUS"><code class="docutils literal notranslate"><span class="pre">GL_OBJECT_COMPILE_STATUS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_OBJECT_LINK_STATUS"><code class="docutils literal notranslate"><span class="pre">GL_OBJECT_LINK_STATUS</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_SHORT"><code class="docutils literal notranslate"><span class="pre">GL_SHORT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_TRUE"><code class="docutils literal notranslate"><span class="pre">GL_TRUE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_UNSIGNED_BYTE"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_BYTE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_UNSIGNED_INT"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_INT</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_UNSIGNED_INT64"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_INT64</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.GL_UNSIGNED_SHORT"><code class="docutils literal notranslate"><span class="pre">GL_UNSIGNED_SHORT</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

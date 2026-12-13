@@ -1,0 +1,790 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Building the documentation" href="building-docs.html"><link rel="prev" title="How an OpenGL entry point becomes a Python function" href="wrapping.html">
+        <link rel="prefetch" href="_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>The C dispatch layer - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="the-c-dispatch-layer">
+<h1>The C dispatch layer<a class="headerlink" href="#the-c-dispatch-layer" title="Link to this heading">¶</a></h1>
+<p>PyOpenGL has two implementations of the OpenGL entry points. The <em>C</em> implementation is generated from the Khronos registry and compiled into an extension module. It ships in <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> and runs under CPython wherever that package is installed. The <em>ctypes</em> implementation is pure Python and needs nothing compiled. It runs everywhere else. Where the C implementation is available, an environment variable selects ctypes instead:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PYOPENGL_DISPATCH</span><span class="o">=</span><span class="n">ctypes</span>   <span class="n">python</span> <span class="n">yourprogram</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>Both implement the same API. A call reaches the driver about seven times faster through the C implementation, and about eleven times faster when it passes an array. The figures below were measured on a GeForce RTX 3060 Ti with CPython 3.12 and <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> installed.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>call</p></th>
+<th class="head"><p>ctypes</p></th>
+<th class="head"><p>C</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">glBindTexture(GL_TEXTURE_2D,</span> <span class="pre">0)</span></code></p></td>
+<td><p>407 ns</p></td>
+<td><p>58 ns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">glUniform1f(loc,</span> <span class="pre">1.0)</span></code></p></td>
+<td><p>382 ns</p></td>
+<td><p>51 ns</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">glUniformMatrix4fv(loc,</span> <span class="pre">1,</span> <span class="pre">False,</span> <span class="pre">m)</span></code></p></td>
+<td><p>1184 ns</p></td>
+<td><p>106 ns</p></td>
+</tr>
+<tr class="row-odd"><td><p>an empty Python function, for scale</p></td>
+<td><p>32 ns</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are per-call figures. A program gains in proportion to the share of its frame spent on dispatch. A program written for modern GL (shaders, vertex array objects, uniform buffers, instancing) issues few calls per frame. It spends its time in the driver and on the GPU, and optimised PyOpenGL applications measure about 5% faster. A program with many calls per frame approaches the table’s ratios: immediate-mode drawing, a uniform set per object, or geometry pushed through client-side arrays every frame. A program between the two sees a gain between the two.</p>
+<section id="where-the-c-implementation-comes-from">
+<h2>Where the C implementation comes from<a class="headerlink" href="#where-the-c-implementation-comes-from" title="Link to this heading">¶</a></h2>
+<p>The C dispatch is compiled, so it ships in a separate distribution, <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">PyOpenGL</span> <span class="n">PyOpenGL_accelerate</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">PyOpenGL</span></code> on its own gives the ctypes implementation on every platform. That is a complete PyOpenGL: both implementations are the same bindings with the same semantics. It is also what runs where no compiled wheel exists and no compiler is available to build one.</p>
+<p>The extension is built for CPython only. Other interpreters reach CPython’s vectorcall protocol through an emulation layer, where the C implementation would be slower than ctypes. <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> does not build it there, and ctypes runs instead.</p>
+<section id="keeping-the-pair-matched">
+<h3>Keeping the pair matched<a class="headerlink" href="#keeping-the-pair-matched" title="Link to this heading">¶</a></h3>
+<p>The two distributions carry the same version number, and the versions must be equal. The extension’s tables are generated from one <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> release, and their slot numbers mean nothing to another release. A mismatched pair dispatches through the wrong entry points. <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> therefore requires the exact <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> it was released with, so a resolver cannot assemble a mismatched pair.</p>
+<p>The requirement runs in one direction. Installing or upgrading <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> brings the matching <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> with it. Upgrading <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> alone leaves the older accelerate installed, because an installer resolves only the packages it was asked for. pip reports the conflict after installing, and other installers may not report it at all. Name both packages whenever you upgrade either:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">U</span> <span class="n">PyOpenGL</span> <span class="n">PyOpenGL_accelerate</span>
+</pre></div>
+</div>
+<p>PyOpenGL refuses a mismatched pair when it builds the first entry point, with a message naming both versions. It checks two things. The C dispatch extension records the <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> version its tables were generated from, and that version must be equal. The older Cython accelerators (the wrapper, array-datatype and format-handler modules) follow PyOpenGL’s internals and do not share its tables. They must meet a minimum version that moves with the major version. Setting <code class="docutils literal notranslate"><span class="pre">PYOPENGL_USE_ACCELERATE=0</span></code> in the environment runs on ctypes until the versions are fixed. It is read before the versions are compared, so it works inside a broken installation.</p>
+</section>
+</section>
+<section id="selecting-an-implementation">
+<h2>Selecting an implementation<a class="headerlink" href="#selecting-an-implementation" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">PYOPENGL_DISPATCH=c</span></code></dt><dd><p>The default on CPython, effective where <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> is installed. Every entry point with a C implementation uses it. An entry point without one keeps its ctypes binding. The two coexist, so there is no per-function choice to make.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">PYOPENGL_DISPATCH=ctypes</span></code></dt><dd><p>The reference semantics, the bootstrap route for a new platform, and the default on every interpreter other than CPython. It runs with <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> alone, and there is no plan to remove it.</p>
+</dd>
+</dl>
+<p>When the extension is absent, <code class="docutils literal notranslate"><span class="pre">PYOPENGL_DISPATCH=c</span></code> falls back to ctypes without an error. Two other settings select ctypes for the whole process. <code class="docutils literal notranslate"><span class="pre">OpenGL.USE_ACCELERATE</span> <span class="pre">=</span> <span class="pre">False</span></code> turns off every compiled accelerator. <code class="docutils literal notranslate"><span class="pre">OpenGL.FULL_LOGGING</span></code> needs ctypes because the ctypes wrapper chain writes the call trace.</p>
+<section id="asking-which-one-you-got">
+<h3>Asking which one you got<a class="headerlink" href="#asking-which-one-you-got" title="Link to this heading">¶</a></h3>
+<p>Requesting the C implementation and running without it is not an error. A program that requires the C dispatch must check, using <code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispatch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">requested</span><span class="p">()</span>          <span class="c1"># what the configuration asks for</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">active</span><span class="p">()</span>             <span class="c1"># what the entry points built so far use</span>
+<span class="go">'c'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">status</span><span class="p">()</span>
+<span class="go">Status(requested='c', active='c', available=True, reason=None)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">status().reason</span></code> is a sentence naming what selected ctypes: an absent extension, <code class="docutils literal notranslate"><span class="pre">USE_ACCELERATE</span></code>, <code class="docutils literal notranslate"><span class="pre">FULL_LOGGING</span></code>, or an interpreter the extension is not built for. A program can include it in the error it raises:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="n">dispatch</span><span class="o">.</span><span class="n">status</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">active</span> <span class="o">!=</span> <span class="s1">'c'</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s1">'this program needs the C dispatch: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">state</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The implementation is chosen when the first entry point is built. Until a process imports something from <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code>, <code class="docutils literal notranslate"><span class="pre">active()</span></code> returns <code class="docutils literal notranslate"><span class="pre">'ctypes'</span></code> whatever the configuration. <code class="docutils literal notranslate"><span class="pre">dispatch.settle()</span></code> makes the choice immediately and returns it. Use it in a test suite, or in a program that must know before it has a context to draw with. It reads <code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_CHECKING</span></code> and the related flags as the first entry point would, so call it after setting them.</p>
+</section>
+</section>
+<section id="what-is-implemented-in-c">
+<h2>What is implemented in C<a class="headerlink" href="#what-is-implemented-in-c" title="Link to this heading">¶</a></h2>
+<p>4,859 of PyOpenGL’s 4,880 bindings are implemented in C, across GL, GLES 1/2/3, GLSC2, GLX, WGL and EGL. This includes the families whose array length is computed from other values: images, sized from format, type, dimensions and the current pixel-store state; arrays whose element type is an argument, such as <code class="docutils literal notranslate"><span class="pre">glDrawElements</span></code>; the client-side array pointers, whose memory the GL keeps after the call returns; and the string-array parameters. Image sizing stays in Python because <code class="docutils literal notranslate"><span class="pre">OpenGL.images.registerImage</span></code> is a public entry point that third parties use to add formats. The C code calls into it.</p>
+<p>The remaining 21 keep their ctypes binding. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">src/check_registry.py</span></code> lists them with the reason for each:</p>
+<ul class="simple">
+<li><p>12 return a pointer to a struct the binding has no element type for, mostly GLX and X11 (<code class="docutils literal notranslate"><span class="pre">XVisualInfo</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">GLXFBConfig</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">Display</span> <span class="pre">*</span></code>).</p></li>
+<li><p>7 have an output argument that is not the last argument.</p></li>
+<li><p>1 has a parameter type the generator does not know (<code class="docutils literal notranslate"><span class="pre">EGLnsecsANDROID</span></code>).</p></li>
+<li><p>1 belongs to a hand-written family.</p></li>
+</ul>
+</section>
+<section id="contexts">
+<h2>Contexts<a class="headerlink" href="#contexts" title="Link to this heading">¶</a></h2>
+<p>Under the C implementation, each OpenGL context holds its own function pointer for every entry point, resolved in that context. This matters when two contexts differ: a discrete-GPU context beside a software one, a core context beside a compatibility one, or GLES beside desktop GL. Under the ctypes implementation, the first context to resolve an entry point sets the binding for the whole process.</p>
+<p>Two consequences are visible from Python. <code class="docutils literal notranslate"><span class="pre">bool(glFoo)</span></code> and <code class="docutils literal notranslate"><span class="pre">glInitXxx()</span></code> report on the current context, so the same expression can be true in one context and false in another. A binding held in a local variable across a context switch still dispatches correctly. The entry point object holds a slot index and does not store an address.</p>
+<section id="knowing-which-context-is-current">
+<h3>Knowing which context is current<a class="headerlink" href="#knowing-which-context-is-current" title="Link to this heading">¶</a></h3>
+<p>Applications make a context current through their windowing toolkit. glfw, Qt, pygame and SDL all call <code class="docutils literal notranslate"><span class="pre">glXMakeCurrent</span></code> or <code class="docutils literal notranslate"><span class="pre">eglMakeCurrent</span></code> themselves. PyOpenGL is not on that call path and is not told about the switch. Querying the driver instead costs about 97 ns per call on the reference machine, more than a whole dispatch.</p>
+<p>By default, PyOpenGL re-reads the current context whenever an entry point needs resolving. Otherwise it assumes the context has not changed. The ctypes implementation holds one binding per process and cannot distinguish contexts at all. Under ctypes, a process with two contexts of differing capability is exposed on every entry point. Per-context tables reduce that exposure.</p>
+<p>A program that switches between contexts of different capability, such as a discrete-GPU context and a software one, has two exact options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PYOPENGL_CONTEXT_TRACKING=verify</span></code> queries the driver on every call. The program needs no change. The cost is the 97 ns: about 177 ns per call instead of 58, compared with 383 for ctypes.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.make_current(handle)</span></code> after each switch, with the handle that <code class="docutils literal notranslate"><span class="pre">OpenGL.platform.PLATFORM.GetCurrentContext()</span></code> returns. This is exact and costs nothing, and the program must make the call itself. <code class="docutils literal notranslate"><span class="pre">make_current(handle,</span> <span class="pre">api='GLES3')</span></code> names an OpenGL ES context, so that its <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> error checking and its version and extension queries go through the ES library. Without <code class="docutils literal notranslate"><span class="pre">api</span></code>, a context keeps the API it was last named with. The record is filed under the context’s address, so call <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> when a context is destroyed.</p></li>
+</ul>
+<p>The handle takes whatever form names a context on the platform: an <code class="docutils literal notranslate"><span class="pre">int</span></code> from WGL or CGL, a <code class="docutils literal notranslate"><span class="pre">c_void_p</span></code>, or a ctypes pointer such as GLX’s <code class="docutils literal notranslate"><span class="pre">GLXContext</span></code>. A toolkit can pass the object its own API returned. <code class="docutils literal notranslate"><span class="pre">None</span></code> or a null pointer means no context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.forget_context(handle)</span></code> releases a destroyed context’s table. A table holds a slot and a flag per entry point, about 43 KB, so a hundred live contexts use 4.3 MB.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.context_identity()</span></code> returns an object representing the current context. The object stays the same for the life of the context. It changes once <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> has been called for that context, even if the driver reuses the handle for the next context. Buffers, textures and programs are numbered from 1 in each context, so a name kept after its context is gone refers to some other object in the next one. Store the identity with the name and compare it before using the name. <code class="docutils literal notranslate"><span class="pre">OpenGL.arrays.vbo.VBO</span></code> compares it before deleting its buffer at garbage collection, and otherwise leaves the buffer to its context. The identity is only as exact as the <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> calls. A context destroyed without one and a new context at the same address share an identity.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.share_context(handle,</span> <span class="pre">with_handle=other)</span></code> says that the context at <code class="docutils literal notranslate"><span class="pre">handle</span></code> shares its objects with the one at <code class="docutils literal notranslate"><span class="pre">other</span></code>, as a context made with the <code class="docutils literal notranslate"><span class="pre">share</span></code> argument of <code class="docutils literal notranslate"><span class="pre">glfwCreateWindow</span></code> or <code class="docutils literal notranslate"><span class="pre">eglCreateContext</span></code> does. Their buffers, textures and programs are numbered together, so <code class="docutils literal notranslate"><span class="pre">context_identity()</span></code> then returns the same object in either, and a buffer made on a loading thread’s context is deleted from the rendering thread’s. Vertex arrays and framebuffers are not shared and stay the context’s own. <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> on one member leaves the others as they were. A context PyOpenGL does not create, such as a GLFW or EGL context, is reported by the program calling <code class="docutils literal notranslate"><span class="pre">share_context</span></code>. The <code class="docutils literal notranslate"><span class="pre">share=</span></code> argument of <code class="docutils literal notranslate"><span class="pre">OpenGL.Tk</span></code> widgets and of <code class="docutils literal notranslate"><span class="pre">OpenGL.WGL.offscreen.OffscreenContext</span></code> makes the call itself.</p>
+</section>
+<section id="a-glbegin-block-and-the-life-of-a-context">
+<h3>A glBegin block and the life of a context<a class="headerlink" href="#a-glbegin-block-and-the-life-of-a-context" title="Link to this heading">¶</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> block must be closed in the context that opened it. Creating or destroying a context while a block is open is undefined, and a driver may crash on the missing <code class="docutils literal notranslate"><span class="pre">glEnd</span></code>. Intel’s Windows ICD leaves state behind that makes the <em>next</em> context creation in the process fault. The access violation then appears far from the block that caused it.</p>
+<p>An exception that escapes a block leaves it open, for example a bad vertex or an entry point the driver does not export. The exception-safe form is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">glBegin</span><span class="p">(</span><span class="n">GL_POINTS</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="o">...</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">glEnd</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make_current</span></code> and <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> close an open block, which is a second reason to call them. PyOpenGL is <em>not</em> told when a context is created, because creation happens inside the toolkit. Call <code class="docutils literal notranslate"><span class="pre">OpenGL.error.end_abandoned_block()</span></code> before creating one. It closes any open block and returns whether there was one. <code class="docutils literal notranslate"><span class="pre">OpenGL.error.inside_begin_block()</span></code> returns whether a block is open without closing it. With <code class="docutils literal notranslate"><span class="pre">PYOPENGL_ERROR_CHECKING=0</span></code>, PyOpenGL keeps no record of an open block and both return False. A program run that way must close its own blocks.</p>
+</section>
+</section>
+<section id="arrays">
+<h2>Arrays<a class="headerlink" href="#arrays" title="Link to this heading">¶</a></h2>
+<p>The C implementation accepts every array argument the ctypes implementation accepts. A buffer whose element type already matches is used directly. Anything else is converted by <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> exactly as under ctypes: a different dtype, a non-contiguous array, a list, <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, a ctypes object, a VBO, or an object from a <code class="docutils literal notranslate"><span class="pre">FormatHandler</span></code> you registered yourself. A type the C layer does not recognise is not an error. It takes the unaccelerated path.</p>
+<p>Registering a new array type therefore needs no knowledge of this layer. A type registered against an older PyOpenGL keeps working.</p>
+<section id="a-pass-in-array-of-the-wrong-type">
+<h3>A pass-in array of the wrong type<a class="headerlink" href="#a-pass-in-array-of-the-wrong-type" title="Link to this heading">¶</a></h3>
+<p>Entry points that fill an array accept one you supply, and return it:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="n">glGenTextures</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>              <span class="c1"># allocated for you</span>
+<span class="n">glGenTextures</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>               <span class="c1"># or filled in an array you own</span>
+</pre></div>
+</div>
+<p>Use the return value, because it may be a different object from the array you passed. When the array you pass already has the element type the call needs, the GL writes into it directly and the two are the same object. Otherwise (an <code class="docutils literal notranslate"><span class="pre">int32</span></code> array of four where <code class="docutils literal notranslate"><span class="pre">uint32</span></code> was wanted, or a list) the array is converted first. The GL writes into the converted copy, and <em>that</em> copy is returned. Your original is unchanged:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s1">'int32'</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">glGetFloatv</span><span class="p">(</span><span class="n">GL_COLOR_CLEAR_VALUE</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="c1"># b holds the clear colour; a is still [0 0 0 0]</span>
+</pre></div>
+</div>
+<p>Both implementations behave this way. Much code passes a list or an array of a convenient type and reads the result from the return value, so this is not refused. Passing <code class="docutils literal notranslate"><span class="pre">None</span></code> or an array of the right type both get an array written in place.</p>
+<p>Two cases are refused, because nothing usable would come back: a conversion that produced a <em>smaller</em> buffer than the one you passed, and an array too short for the number of elements the call was told to write. The second would let the driver write past the end of the array.</p>
+</section>
+</section>
+<section id="strings">
+<h2>Strings<a class="headerlink" href="#strings" title="Link to this heading">¶</a></h2>
+<p>Some entry points take several strings: <code class="docutils literal notranslate"><span class="pre">glShaderSource</span></code>, <code class="docutils literal notranslate"><span class="pre">glTransformFeedbackVaryings</span></code>, <code class="docutils literal notranslate"><span class="pre">glGetUniformIndices</span></code>, <code class="docutils literal notranslate"><span class="pre">glCreateShaderProgramv</span></code>, <code class="docutils literal notranslate"><span class="pre">glCompileShaderIncludeARB</span></code> and their <code class="docutils literal notranslate"><span class="pre">ARB</span></code>/<code class="docutils literal notranslate"><span class="pre">EXT</span></code> spellings. They are declared as an array of pointers to nul-terminated strings. They accept four forms:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">glShaderSource</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>                  <span class="c1"># one str</span>
+<span class="n">glShaderSource</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="n">source</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>         <span class="c1"># one bytes, or a bytearray</span>
+<span class="n">glShaderSource</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="p">[</span><span class="n">header</span><span class="p">,</span> <span class="n">body</span><span class="p">])</span>          <span class="c1"># a list or tuple of any of those</span>
+<span class="n">glShaderSource</span><span class="p">(</span><span class="n">shader</span><span class="p">,</span> <span class="n">prepared_char_pp</span><span class="p">)</span>        <span class="c1"># a pointer array you built</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">str</span></code> is encoded as UTF-8. <code class="docutils literal notranslate"><span class="pre">bytes</span></code> and <code class="docutils literal notranslate"><span class="pre">bytearray</span></code> are passed as the bytes they hold. A single string counts as an array of one, the usual way to pass one shader source or one varying name. An item that is not a string is refused. Converting it would compile the text of a Python repr as GLSL, and the driver’s error would name a shader line instead of the argument.</p>
+<p>Both implementations accept the same forms, for every entry point in the list. <code class="docutils literal notranslate"><span class="pre">OpenGL._string_array</span></code> defines what counts as a string. The C layer calls back into it, and the ctypes bindings convert with it. The two differ only in the exception type for a refusal: ctypes wraps the conversion’s exception in <code class="docutils literal notranslate"><span class="pre">ctypes.ArgumentError</span></code>.</p>
+<p>Some of these entry points also take the count, such as <code class="docutils literal notranslate"><span class="pre">glTransformFeedbackVaryings(program,</span> <span class="pre">count,</span> <span class="pre">varyings,</span> <span class="pre">bufferMode)</span></code>. The driver reads <code class="docutils literal notranslate"><span class="pre">count</span></code> pointers. Fewer strings than the count, or <code class="docutils literal notranslate"><span class="pre">None</span></code> with a positive count, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> before the call. More strings than the count are accepted. A pointer array you built is passed unchanged, because only the caller knows its length. <code class="docutils literal notranslate"><span class="pre">OpenGL.ARRAY_SIZE_CHECKING</span> <span class="pre">=</span> <span class="pre">False</span></code> disables this check along with the other array-length checks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">glGetUniformIndices</span></code> takes the names the same way and derives the count from them. It returns a <code class="docutils literal notranslate"><span class="pre">GLuint</span></code> array with one index per name:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">indices</span> <span class="o">=</span> <span class="n">glGetUniformIndices</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="p">[</span><span class="s1">'blockColor'</span><span class="p">,</span> <span class="s1">'blockEdge'</span><span class="p">])</span>
+<span class="n">glGetUniformIndices</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">indices</span><span class="p">)</span>    <span class="c1"># or into an array you own</span>
+<span class="n">glGetUniformIndices</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">uniformNames</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>    <span class="c1"># by keyword</span>
+<span class="n">glGetUniformIndices</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">prepared_char_pp</span><span class="p">)</span>   <span class="c1"># or the C ordering</span>
+</pre></div>
+</div>
+<p>A name the program does not declare, or one its compiler removed, gets <code class="docutils literal notranslate"><span class="pre">GL_INVALID_INDEX</span></code>. The C ordering (the count, then the names) is detected when the second argument is a count. It serves a caller who built the pointer array themselves, and the result array is allocated from the count. The names are required in either form. <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code>, <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.uniform_buffer_object</span></code> and <code class="docutils literal notranslate"><span class="pre">OpenGL.GLES3</span></code> provide the same function, because GL 3.1 adopted the extension and OpenGL ES 3.0 declares the same entry point.</p>
+</section>
+<section id="error-checking">
+<h2>Error checking<a class="headerlink" href="#error-checking" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_CHECKING</span></code> is read when the layer is configured and applies per entry point, per context. The API’s <code class="docutils literal notranslate"><span class="pre">getError</span></code> function is called from C without a Python callback, so checking costs the driver round trip only. <code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.set_error_checking(enable,</span> <span class="pre">entry_point=None)</span></code> changes the setting at run time, for one entry point or for all. The import-time flag cannot do that.</p>
+<p>Each API has its own error function and its own success value, so the function called depends on the API the entry point belongs to:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>API</p></th>
+<th class="head"><p>error function</p></th>
+<th class="head"><p>means success</p></th>
+<th class="head"><p>raises</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GL, GLES1/2/3, GLSC2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glGetError</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GL_NO_ERROR</span></code> (0)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLError</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>EGL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eglGetError</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EGL_SUCCESS</span></code> (0x3000)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EGLError</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GLX, WGL</p></td>
+<td><p>nothing to poll</p></td>
+<td><p>none</p></td>
+<td><p>not checked</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each API states this once, in <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/&lt;api&gt;/_errors.py</span></code>, and both implementations read that file. The ctypes bindings call the checker it builds. <code class="docutils literal notranslate"><span class="pre">register_error_source</span></code> passes the same three facts to the compiled layer, which makes the call itself. A single <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> for every API would miss all of EGL’s errors. When a GL context happened to be current, it would also report a GL error against the next EGL call.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> (below) and the error-checking suspension inside <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> apply only to the GL family. Both are GL constructs. An EGL call is checked with <code class="docutils literal notranslate"><span class="pre">eglGetError</span></code> in every case.</p>
+<section id="checking-through-gl-khr-debug">
+<h3>Checking through GL_KHR_debug<a class="headerlink" href="#checking-through-gl-khr-debug" title="Link to this heading">¶</a></h3>
+<p>The driver round trip is the cost of error checking. When the context offers <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>, the driver reports errors through a callback during the call. The check afterwards reads the flag that the callback set. PyOpenGL enables this on every desktop GL and OpenGL ES context that offers it, under either implementation, without the program asking. An ES context uses the core entry points from ES 3.2 and the <code class="docutils literal notranslate"><span class="pre">KHR</span></code>-suffixed ones where an earlier version lists <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>; the offer calls ES entry points only. An ES context with neither is checked with <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL</span><span class="w"> </span><span class="kn">import</span> <span class="n">dispatch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dispatch</span><span class="o">.</span><span class="n">error_checking_mode</span><span class="p">()</span>
+<span class="go">'debug-output'</span>
+</pre></div>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">glBindTexture</span></code></p></th>
+<th class="head"><p>ns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>checking via <code class="docutils literal notranslate"><span class="pre">glGetError</span></code></p></td>
+<td><p>48.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>checking via <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code></p></td>
+<td><p>38.4</p></td>
+</tr>
+<tr class="row-even"><td><p>no checking at all</p></td>
+<td><p>37.6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With the callback, checking costs 0.8 ns instead of 11 ns, so it can stay on without a speed penalty. The exception is the same <code class="docutils literal notranslate"><span class="pre">GLError</span></code> with the same <code class="docutils literal notranslate"><span class="pre">err</span></code> and <code class="docutils literal notranslate"><span class="pre">baseOperation</span></code>, raised from the same call. It also carries <code class="docutils literal notranslate"><span class="pre">description</span></code>, the driver’s own message about the error, and <code class="docutils literal notranslate"><span class="pre">debugMessageID</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GL_DEBUG_OUTPUT_SYNCHRONOUS</span></code> is enabled with it. The callback must run during the call that caused the error, so the error is attributed to the right entry point. Non-error messages are not requested, so the driver does not spend time formatting them.</p>
+<section id="turning-it-off">
+<h4>Turning it off<a class="headerlink" href="#turning-it-off" title="Link to this heading">¶</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">OpenGL.ERROR_DEBUG_OUTPUT</span> <span class="pre">=</span> <span class="pre">False</span></code></dt><dd><p>Set before the first call, for a program that does not want the driver in synchronous debug output at all. Checking uses the <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> round trip.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dispatch.use_debug_output(False)</span></code></dt><dd><p>Callable at any point, for the current context. It removes the callback and restores the driver state. PyOpenGL does not enable debug output on that context again.</p>
+</dd>
+</dl>
+<p>A context that already has a debug callback keeps it. PyOpenGL checks for one before installing its own. If another component uses <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>, the context stays on <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>. Replacing that callback would silence the program’s own diagnostics, and the program’s next <code class="docutils literal notranslate"><span class="pre">glDebugMessageCallback</span></code> would silence PyOpenGL’s checking.</p>
+</section>
+<section id="checking-the-callback-with-glgeterror">
+<h4>Checking the callback with glGetError<a class="headerlink" href="#checking-the-callback-with-glgeterror" title="Link to this heading">¶</a></h4>
+<p>A flag that is never set looks the same as a context with no errors. So a context checking this way also queries the driver once every 64 calls. If that query finds an error the callback never reported, the callback does not belong to this context. The context then switches to <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> permanently.</p>
+<p>The audit keeps the mechanism safe to leave on. The driver reuses context handles. A program that destroys a context without telling PyOpenGL can leave a table describing a context that no longer exists. A check that reads only the flag would then pass every call. The audit limits that to 64 calls and repairs it. A thread returning to a context it left audits on its first call back. The audit costs about a sixth of a nanosecond per call.</p>
+<p>The ctypes implementation has no context handle to record until the program provides one. A context it enables before then is recorded as unnamed. That record is dropped when the program reports a change, through <code class="docutils literal notranslate"><span class="pre">forget_context</span></code> or a <code class="docutils literal notranslate"><span class="pre">make_current</span></code> naming a context. The context current afterwards may not be the one that was enabled. The next context is offered the mechanism again.</p>
+<p>Calling <code class="docutils literal notranslate"><span class="pre">dispatch.forget_context(handle)</span></code> when a context is destroyed, and <code class="docutils literal notranslate"><span class="pre">dispatch.make_current(handle)</span></code> when one becomes current, is better than relying on the audit. Neither is required, and both help under either implementation.</p>
+</section>
+</section>
+<section id="extensions-that-declare-the-same-function">
+<h3>Extensions that declare the same function<a class="headerlink" href="#extensions-that-declare-the-same-function" title="Link to this heading">¶</a></h3>
+<p>A command is often declared by more than one extension. <code class="docutils literal notranslate"><span class="pre">GL_NV_gpu_shader5</span></code> and <code class="docutils literal notranslate"><span class="pre">GL_AMD_gpu_shader_int64</span></code> both declare <code class="docutils literal notranslate"><span class="pre">glUniform1i64NV</span></code>, and two KHR extensions declare each EGL sync entry point. A context advertising any one of them has the function, which is all resolution requires. <code class="docutils literal notranslate"><span class="pre">proc.extension</span></code> reports the single extension the entry point is recorded under.</p>
+<p>A command may also be declared by a core version <em>and</em> by an extension. <code class="docutils literal notranslate"><span class="pre">glGetPointerv</span></code> is GL 1.1, and <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> re-specifies it to report a debug callback. Import order decides which declaration <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code> holds. It does not change where the entry point is looked up. This matters most on Windows, where <code class="docutils literal notranslate"><span class="pre">opengl32</span></code> exports GL 1.1 and nothing above it. <code class="docutils literal notranslate"><span class="pre">wglGetProcAddress</span></code> returns everything above GL 1.1, and NULL for the 1.1 set. PyOpenGL looks up each name in both.</p>
+<p>Mesa’s Windows <code class="docutils literal notranslate"><span class="pre">osmesa</span></code> library has the same split: the same export list, with <code class="docutils literal notranslate"><span class="pre">OSMesaGetProcAddress</span></code> for the rest. With <code class="docutils literal notranslate"><span class="pre">PYOPENGL_PLATFORM=osmesa</span></code> on Windows, PyOpenGL looks in the library and then through the lookup function. Each platform declares which lookup routes it has. Only a platform whose lookup function is a <em>query</em>, returning NULL for a name it does not have, uses this fallback. Under libglvnd, <code class="docutils literal notranslate"><span class="pre">glXGetProcAddressARB</span></code> returns a dispatch stub for any name at all. A Linux fallback would therefore report an entry point as present when the driver lacks it.</p>
+<p>The driver’s extension string does not decide it either. An extension that re-specifies a core entry point changes which arguments it takes. The entry point exists either way. Importing <code class="docutils literal notranslate"><span class="pre">glGetPointerv</span></code> from <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.KHR.debug</span></code> therefore gives a working entry point on a driver that does not advertise <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>. Apple’s driver is one: it implements no GL version that includes it. The extension check is skipped only for a name a core version declares. macOS exports every entry point its framework implements, whether or not the current context supports it, so an extension that is absent is still reported absent.</p>
+</section>
+</section>
+<section id="docstrings-and-introspection">
+<h2>Docstrings and introspection<a class="headerlink" href="#docstrings-and-introspection" title="Link to this heading">¶</a></h2>
+<p>Under the C implementation, entry points carry a docstring and a text signature. Under ctypes they have neither:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">glBindTexture</span><span class="o">.</span><span class="vm">__doc__</span>
+<span class="go">'glBindTexture(target: GLenum, texture: GLuint) -&gt; None'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">glGenTextures</span><span class="o">.</span><span class="vm">__doc__</span>
+<span class="go">'glGenTextures(n: GLsizei) -&gt; textures: GLuint[]'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">glGenTextures</span><span class="p">)</span>
+<span class="go">&lt;Signature (n, textures=None, /)&gt;</span>
+</pre></div>
+</div>
+<p>The signature is built from the registry, so every entry point has one without an external documentation source. The types are the registry’s own, such as <code class="docutils literal notranslate"><span class="pre">GLenum</span></code> and <code class="docutils literal notranslate"><span class="pre">GLuint</span></code>, because callers make that distinction and the man pages use those names. An array argument is written <code class="docutils literal notranslate"><span class="pre">GLfloat[]</span></code>, with one <code class="docutils literal notranslate"><span class="pre">[]</span></code> per level of indirection. The <code class="docutils literal notranslate"><span class="pre">.pyi</span></code> stubs beside the package give the same signatures in Python types, for type checkers.</p>
+<section id="what-an-editor-sees">
+<h3>What an editor sees<a class="headerlink" href="#what-an-editor-sees" title="Link to this heading">¶</a></h3>
+<p>A friendly module (a public wrapper such as <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.vertex_array_object</span></code>) fills its namespace at import, from the same tables the entry points come from: <code class="docutils literal notranslate"><span class="pre">_define(globals(),</span> <span class="pre">'OpenGL.raw.GL.ARB.vertex_array_object')</span></code>. A tool reading the file cannot follow that call. Each module therefore ships a stub beside it listing what the import defines:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">OpenGL</span><span class="o">/</span><span class="n">GL</span><span class="o">/</span><span class="n">ARB</span><span class="o">/</span><span class="n">vertex_array_object</span><span class="o">.</span><span class="n">pyi</span>
+
+<span class="n">GL_VERTEX_ARRAY_BINDING</span><span class="p">:</span> <span class="nb">int</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">glBindVertexArray</span><span class="p">(</span><span class="n">array</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">glGenVertexArrays</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">arrays</span><span class="p">:</span> <span class="n">UIntArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UIntArrayResult</span><span class="p">:</span> <span class="o">...</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">glInitVertexArrayObjectARB</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>Completion on <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">OpenGL.GL.ARB</span> <span class="pre">import</span> <span class="pre">vertex_array_object</span></code> therefore offers what that extension declares. A type checker sees the signatures instead of <code class="docutils literal notranslate"><span class="pre">Any</span></code>. There are 1,299 stubs, generated from the module table in the same pass as the C, so a registry update regenerates them. The array aliases they use are defined in <code class="docutils literal notranslate"><span class="pre">OpenGL/_typing.pyi</span></code>, a stub file with no module to import.</p>
+</section>
+</section>
+<section id="threads">
+<h2>Threads<a class="headerlink" href="#threads" title="Link to this heading">¶</a></h2>
+<p>A GL context is current in one thread at a time. The usual arrangement is one rendering thread, with other threads doing everything else. Two properties of the dispatch layer affect that arrangement.</p>
+<section id="calls-that-can-wait-release-the-gil">
+<h3>Calls that can wait release the GIL<a class="headerlink" href="#calls-that-can-wait-release-the-gil" title="Link to this heading">¶</a></h3>
+<p>A call that waits on the driver releases the GIL while it waits, so the other threads in the process keep running. These calls include <code class="docutils literal notranslate"><span class="pre">glFinish</span></code>, <code class="docutils literal notranslate"><span class="pre">glReadPixels</span></code>, <code class="docutils literal notranslate"><span class="pre">glClientWaitSync</span></code>, a shader compile, a buffer mapping, a swap under vsync, and a large texture or buffer upload. During a 4096×4096 <code class="docutils literal notranslate"><span class="pre">glReadPixels</span></code> taking 20 ms, a second thread runs several hundred times instead of once or twice.</p>
+<p>Releasing the GIL costs 15 to 25 ns, against 57 ns for a whole <code class="docutils literal notranslate"><span class="pre">glBindTexture</span></code>. It is therefore done only for calls that can block. <code class="docutils literal notranslate"><span class="pre">src/cdispatch/blocking.py</span></code> holds the list: 26 exact names and 19 family patterns, 244 entry points in total. The choice is made when the C is generated, with no test on each call. A call not on the list holds the GIL, which suits a call that returns in tens of nanoseconds.</p>
+<p>Arguments converted for the call (the arrays, the strings, the buffers) are held by the calling frame while the GIL is released. Nothing the driver is reading from can be collected during the call.</p>
+</section>
+<section id="free-threaded-builds">
+<h3>Free-threaded builds<a class="headerlink" href="#free-threaded-builds" title="Link to this heading">¶</a></h3>
+<p>The dispatch layer declares compatibility with the free-threaded builds of Python 3.13 and later (<code class="docutils literal notranslate"><span class="pre">Py_mod_gil</span></code>). Each call touches only its own context’s table. A lock guards the registry of tables, and the configuration a call reads is set once at import. On a platform that cannot report the current context, two threads may share a table. They then race to write the same resolved address.</p>
+<p>Importing PyOpenGL on a free-threaded build still re-enables the GIL. The dispatch layer ships in <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> with that package’s other compiled modules, and <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">OpenGL.GL</span></code> loads six of them: <code class="docutils literal notranslate"><span class="pre">errorchecker</span></code>, <code class="docutils literal notranslate"><span class="pre">arraydatatype</span></code>, <code class="docutils literal notranslate"><span class="pre">formathandler</span></code>, <code class="docutils literal notranslate"><span class="pre">latebind</span></code>, <code class="docutils literal notranslate"><span class="pre">wrapper</span></code> and <code class="docutils literal notranslate"><span class="pre">vbo</span></code>. None of the six declares free-threading compatibility. Each one turns the GIL back on as it loads, and the interpreter prints a warning:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ne">RuntimeWarning</span><span class="p">:</span> <span class="n">The</span> <span class="k">global</span> <span class="n">interpreter</span> <span class="n">lock</span> <span class="p">(</span><span class="n">GIL</span><span class="p">)</span> <span class="n">has</span> <span class="n">been</span> <span class="n">enabled</span> <span class="n">to</span> <span class="n">load</span>
+<span class="n">module</span> <span class="s1">'OpenGL_accelerate.errorchecker'</span><span class="p">,</span> <span class="n">which</span> <span class="n">has</span> <span class="ow">not</span> <span class="n">declared</span> <span class="n">that</span> <span class="n">it</span> <span class="n">can</span>
+<span class="n">run</span> <span class="n">safely</span> <span class="n">without</span> <span class="n">the</span> <span class="n">GIL</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>Running <code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> without <code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> keeps the GIL disabled, at ctypes speed. Having both needs those six modules audited for free-threaded safety and declared, and their current code does not support that. For example, <code class="docutils literal notranslate"><span class="pre">LateBind</span></code> resolves its target by writing an attribute on its first call. Two threads reaching that write together race on a reference count. Until those modules are audited, a free-threaded process gets either the GIL with the C dispatch or no GIL with ctypes.</p>
+<p>Error-checking suspension inside <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> is per thread under the C implementation. The ctypes implementation keeps the flag on a shared object, so one thread’s <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> block silences error checking for every thread.</p>
+<p>Subinterpreters with their own GIL are refused at import. The layer keeps one set of context tables per process, so a second interpreter would share the first one’s contexts.</p>
+</section>
+</section>
+<section id="what-differs-from-the-ctypes-implementation">
+<h2>What differs from the ctypes implementation<a class="headerlink" href="#what-differs-from-the-ctypes-implementation" title="Link to this heading">¶</a></h2>
+<p>These are the differences a program can observe. Everything else behaves identically, and the test suite runs under both implementations to check that.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>behaviour</p></th>
+<th class="head"><p>ctypes</p></th>
+<th class="head"><p>C</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type(glBindTexture)</span></code></p></td>
+<td><p>a ctypes function pointer, or <code class="docutils literal notranslate"><span class="pre">_NullFunctionPointer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLProc</span></code>. An <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> check against <code class="docutils literal notranslate"><span class="pre">ctypes._CFuncPtr</span></code> is the idiom most likely to be affected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repr(glBindTexture)</span></code></p></td>
+<td><p>ctypes’ wording</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;OpenGL</span> <span class="pre">entry</span> <span class="pre">point</span> <span class="pre">glBindTexture&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>exception message text for a bad argument</p></td>
+<td><p>ctypes’ wording</p></td>
+<td><p>PyOpenGL’s own wording. The exception <em>type</em> is the same: <code class="docutils literal notranslate"><span class="pre">ctypes.ArgumentError</span></code> for a bad argument, <code class="docutils literal notranslate"><span class="pre">NullFunctionError</span></code> for an absent entry point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bool(glFoo)</span></code>, <code class="docutils literal notranslate"><span class="pre">glInitXxx()</span></code></p></td>
+<td><p>resolved once, cached for the process</p></td>
+<td><p>evaluated for the current context</p></td>
+</tr>
+<tr class="row-even"><td><p>error checking suspended by <code class="docutils literal notranslate"><span class="pre">glBegin</span></code></p></td>
+<td><p>process-wide: one thread’s block silences another thread’s checking</p></td>
+<td><p>per thread</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OpenGL.FULL_LOGGING</span></code></p></td>
+<td><p>logs every call</p></td>
+<td><p>not implemented in C. Tracing selects the ctypes implementation for the process.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">glFoo.__doc__</span></code> and <code class="docutils literal notranslate"><span class="pre">inspect.signature(glFoo)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code>; <code class="docutils literal notranslate"><span class="pre">signature()</span></code> raises</p></td>
+<td><p>a signature line, and a Signature. Both are additions under C.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">glFoo.extension</span></code> for a command promoted into core</p></td>
+<td><p>whichever declaration the namespace holds, which depends on import order</p></td>
+<td><p>the core declaration. A command adopted into a GL version is declared twice: by the extension that introduced it and by the version that adopted it. <code class="docutils literal notranslate"><span class="pre">proc.extension</span></code> reports one of the two. Both implementations resolve the entry point either way. A name a core version declares is present whether or not the extension that re-specified it is advertised. Neither the declaration a caller imported nor the driver’s extension string decides whether the entry point exists.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tests/bindings/dispatch/test_attribute_surface.py</span></code> surveys every entry point under both implementations in separate processes and compares the results. A difference not in the table above fails that test.</p>
+<section id="ways-out">
+<h3>Ways out<a class="headerlink" href="#ways-out" title="Link to this heading">¶</a></h3>
+<p>Assigning <code class="docutils literal notranslate"><span class="pre">errcheck</span></code> or <code class="docutils literal notranslate"><span class="pre">argtypes</span></code> to an entry point moves that entry point to the ctypes implementation for the life of the process. Debugging habits that use either keep working. Assigning <code class="docutils literal notranslate"><span class="pre">restype</span></code> the conversion the entry point already performs has no effect. Assigning a different <code class="docutils literal notranslate"><span class="pre">restype</span></code> also moves the entry point to ctypes. <code class="docutils literal notranslate"><span class="pre">PYOPENGL_DISPATCH=ctypes</span></code> switches everything else.</p>
+</section>
+</section>
+<section id="what-is-not-implemented-in-c">
+<h2>What is not implemented in C<a class="headerlink" href="#what-is-not-implemented-in-c" title="Link to this heading">¶</a></h2>
+<p>GL, GLES 1/2/3, GLSC2, GLX, WGL and EGL are generated from the registry. GLU, GLUT, GLE and OSMesa are hand-maintained and the registry does not describe them, so there is no table to generate them from. They keep their ctypes bindings, about 210 entry points, none of them on a hot path.</p>
+</section>
+<section id="where-the-opengl-raw-modules-come-from">
+<h2>Where the OpenGL.raw modules come from<a class="headerlink" href="#where-the-opengl-raw-modules-come-from" title="Link to this heading">¶</a></h2>
+<p>The modules under <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> hold only constants, entry-point declarations and re-exports. They are not shipped as files. A finder that PyOpenGL adds to <code class="docutils literal notranslate"><span class="pre">sys.meta_path</span></code> builds them on import from declaration tables, one per API: <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/&lt;API&gt;.dat</span></code>. The tables describe 1,298 modules in 1.2 MB. As files, those modules would be 1,298 entries in the wheel. That accounts for most of the difference between a 4.0 MB wheel and a 2.9 MB one.</p>
+<p>Nothing needs to be enabled, and importing code sees no difference: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">OpenGL.raw.GL.VERSION.GL_1_1</span> <span class="pre">import</span> <span class="pre">*</span></code> works unchanged. A tool that inspects the module sees the tables. <code class="docutils literal notranslate"><span class="pre">__spec__.origin</span></code> is the table the definitions came from, and <code class="docutils literal notranslate"><span class="pre">__file__</span></code> names that table instead of a <code class="docutils literal notranslate"><span class="pre">.py</span></code> source.</p>
+<p>Where the C extension is installed, the definitions are read from its own tables instead, which are already in memory. Both sets of tables are generated in one pass and describe the same modules.</p>
+<p>Two kinds of module are real files. The packages have <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files. The private modules (<code class="docutils literal notranslate"><span class="pre">_types</span></code>, <code class="docutils literal notranslate"><span class="pre">_errors</span></code>, <code class="docutils literal notranslate"><span class="pre">_glgets</span></code>) hold classes and conditionals, which have no table form.</p>
+<p>There is no switch to turn this off. The files are not shipped and the generator does not write them, so these names resolve from the tables or not at all. <code class="docutils literal notranslate"><span class="pre">tests/bindings/generated/test_virtual_modules.py</span></code> holds the tables to what the files defined. It compares every constant and every signature against a recorded survey of the modules as files.</p>
+</section>
+<section id="regenerating-and-keeping-up-with-the-registry">
+<h2>Regenerating and keeping up with the registry<a class="headerlink" href="#regenerating-and-keeping-up-with-the-registry" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">src</span><span class="o">/</span><span class="n">regenerate_c</span><span class="o">.</span><span class="n">py</span>     <span class="c1"># registry and shipped tree in, C out</span>
+<span class="n">python</span> <span class="n">src</span><span class="o">/</span><span class="n">check_registry</span><span class="o">.</span><span class="n">py</span>   <span class="c1"># what changed, and what needs a person</span>
+</pre></div>
+</div>
+<p>Maintaining or extending the generator is covered in <code class="docutils literal notranslate"><span class="pre">src/cdispatch/README.md</span></code>: how the pipeline fits together, how to add an entry point that needs hand-written C, and how to add an array element type.</p>
+<p><code class="docutils literal notranslate"><span class="pre">check_registry.py</span></code> reports registry commands with no binding, bindings whose signature no longer matches, enums with no constant, and every entry point still on the ctypes path with its reason. Known differences are recorded in <code class="docutils literal notranslate"><span class="pre">src/cdispatch/registry_baseline.json</span></code>, each with a reason. The tool exits non-zero only for new differences, so it can drive a scheduled job.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="building-docs.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Building the documentation</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="wrapping.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">How an OpenGL entry point becomes a Python function</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">The C dispatch layer</a><ul>
+<li><a class="reference internal" href="#where-the-c-implementation-comes-from">Where the C implementation comes from</a><ul>
+<li><a class="reference internal" href="#keeping-the-pair-matched">Keeping the pair matched</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#selecting-an-implementation">Selecting an implementation</a><ul>
+<li><a class="reference internal" href="#asking-which-one-you-got">Asking which one you got</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-implemented-in-c">What is implemented in C</a></li>
+<li><a class="reference internal" href="#contexts">Contexts</a><ul>
+<li><a class="reference internal" href="#knowing-which-context-is-current">Knowing which context is current</a></li>
+<li><a class="reference internal" href="#a-glbegin-block-and-the-life-of-a-context">A glBegin block and the life of a context</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#arrays">Arrays</a><ul>
+<li><a class="reference internal" href="#a-pass-in-array-of-the-wrong-type">A pass-in array of the wrong type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#strings">Strings</a></li>
+<li><a class="reference internal" href="#error-checking">Error checking</a><ul>
+<li><a class="reference internal" href="#checking-through-gl-khr-debug">Checking through GL_KHR_debug</a><ul>
+<li><a class="reference internal" href="#turning-it-off">Turning it off</a></li>
+<li><a class="reference internal" href="#checking-the-callback-with-glgeterror">Checking the callback with glGetError</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#extensions-that-declare-the-same-function">Extensions that declare the same function</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#docstrings-and-introspection">Docstrings and introspection</a><ul>
+<li><a class="reference internal" href="#what-an-editor-sees">What an editor sees</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#threads">Threads</a><ul>
+<li><a class="reference internal" href="#calls-that-can-wait-release-the-gil">Calls that can wait release the GIL</a></li>
+<li><a class="reference internal" href="#free-threaded-builds">Free-threaded builds</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-differs-from-the-ctypes-implementation">What differs from the ctypes implementation</a><ul>
+<li><a class="reference internal" href="#ways-out">Ways out</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-not-implemented-in-c">What is not implemented in C</a></li>
+<li><a class="reference internal" href="#where-the-opengl-raw-modules-come-from">Where the OpenGL.raw modules come from</a></li>
+<li><a class="reference internal" href="#regenerating-and-keeping-up-with-the-registry">Regenerating and keeping up with the registry</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

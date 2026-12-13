@@ -1,0 +1,856 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.Tk.widget" href="OpenGL.Tk.widget.html"><link rel="prev" title="OpenGL.Tk.glx" href="OpenGL.Tk.glx.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.Tk.togl - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a><input aria-label="Toggle navigation of OpenGL.Tk" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.aqua.html">OpenGL.Tk.aqua</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.attributes.html">OpenGL.Tk.attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.cocoa.html">OpenGL.Tk.cocoa</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.context.html">OpenGL.Tk.context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.errors.html">OpenGL.Tk.errors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.glx.html">OpenGL.Tk.glx</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">OpenGL.Tk.togl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.widget.html">OpenGL.Tk.widget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.Tk.win32.html">OpenGL.Tk.win32</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-tk-togl">
+<span id="module-OpenGL.Tk.togl"></span><h1>OpenGL.Tk.togl<a class="headerlink" href="#opengl-tk-togl" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <a class="reference internal" href="OpenGL.Tk.html"><span class="doc">OpenGL.Tk</span></a> / <strong>togl</strong></p>
+<p>The Togl widget, and the examination widgets built on it.</p>
+<p>Togl is a Tcl C extension that must be installed separately (Debian packages
+it as <code class="docutils literal notranslate"><span class="pre">libtogl2</span></code>).  <a class="reference internal" href="#OpenGL.Tk.togl.Togl" title="OpenGL.Tk.togl.Togl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Togl</span></code></a> is the only class in this package that
+needs it.  <a class="reference internal" href="OpenGL.Tk.widget.html#OpenGL.Tk.widget.GLFrame" title="OpenGL.Tk.widget.GLFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLFrame</span></code></a> does not.  <a class="reference internal" href="#OpenGL.Tk.togl.Togl" title="OpenGL.Tk.togl.Togl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Togl</span></code></a> is
+provided for code that uses it directly.  Togl is loaded by the first call to
+<a class="reference internal" href="#OpenGL.Tk.togl.loadTogl" title="OpenGL.Tk.togl.loadTogl"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadTogl()</span></code></a>, not when this module is imported.</p>
+<p><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl" title="OpenGL.Tk.togl.RawOpengl"><code class="xref py py-class docutils literal notranslate"><span class="pre">RawOpengl</span></code></a> and <a class="reference internal" href="#OpenGL.Tk.togl.Opengl" title="OpenGL.Tk.togl.Opengl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Opengl</span></code></a> are <code class="docutils literal notranslate"><span class="pre">GLFrame</span></code> subclasses and do not
+need Togl.  Both draw with the fixed-function pipeline (<code class="docutils literal notranslate"><span class="pre">glMatrixMode</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gluPerspective</span></code>, <code class="docutils literal notranslate"><span class="pre">glLightfv</span></code>), so both request a compatibility profile.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.attributesFromToglOptions">
+<span class="sig-name descname"><span class="pre">attributesFromToglOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.attributesFromToglOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Split Togl’s widget options out of a widget’s keyword arguments</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">(attributes,</span> <span class="pre">remaining,</span> <span class="pre">animate)</span></code>: the context attributes to
+request, the options to pass to Tk, and the animation interval (Togl’s
+<code class="docutils literal notranslate"><span class="pre">time</span></code> option).  <code class="docutils literal notranslate"><span class="pre">options</span></code> is not modified.</p>
+<p>This function does not use Tk or a display, so it can be tested without
+one.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.dot">
+<span class="sig-name descname"><span class="pre">dot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.dot" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.glDistFromLine">
+<span class="sig-name descname"><span class="pre">glDistFromLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.glDistFromLine" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.glRotateScene">
+<span class="sig-name descname"><span class="pre">glRotateScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xcenter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ycenter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zcenter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mousex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mousey</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.glRotateScene" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.glTranslateScene">
+<span class="sig-name descname"><span class="pre">glTranslateScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mousex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mousey</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.glTranslateScene" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.loadTogl">
+<span class="sig-name descname"><span class="pre">loadTogl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">master</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.loadTogl" title="Link to this definition">¶</a></dt>
+<dd><p>Load the Togl Tcl package into <code class="docutils literal notranslate"><span class="pre">master</span></code>’s interpreter</p>
+<p>Returns the widget whose interpreter Togl was loaded into.  Raises
+<code class="docutils literal notranslate"><span class="pre">TclError</span></code> if Togl is not installed, naming the package that provides
+it.</p>
+<p><a class="reference internal" href="#OpenGL.Tk.togl.Togl" title="OpenGL.Tk.togl.Togl"><code class="xref py py-class docutils literal notranslate"><span class="pre">Togl</span></code></a> calls this when it is created.  Importing <a class="reference internal" href="OpenGL.Tk.html#module-OpenGL.Tk" title="OpenGL.Tk"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.Tk</span></code></a>
+therefore needs neither a display nor Togl.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.sub">
+<span class="sig-name descname"><span class="pre">sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.sub" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.toglLibraryPath">
+<span class="sig-name descname"><span class="pre">toglLibraryPath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.toglLibraryPath" title="Link to this definition">¶</a></dt>
+<dd><p>The directory in this package for a Togl built for this interpreter</p>
+<p><code class="docutils literal notranslate"><span class="pre">src/togl.py</span></code> in the source distribution downloads a binary Togl into
+it.  Togl 2.0 and above use Tcl stubs, so the Tk version does not matter.
+A 64-bit Python needs a 64-bit build, so the name has a <code class="docutils literal notranslate"><span class="pre">-64</span></code> suffix.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.v3distsq">
+<span class="sig-name descname"><span class="pre">v3distsq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.v3distsq" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Opengl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">OpenGL.Tk.togl.RawOpengl</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl" title="Link to this definition">¶</a></dt>
+<dd><p>Tkinter bindings for an Opengl widget.
+Mike Hartshorn
+Department of Chemistry
+University of York, UK
+<a class="reference external" href="http://www.yorvic.york.ac.uk/~mjh/">http://www.yorvic.york.ac.uk/~mjh/</a></p>
+<p>A model viewer with mouse bindings: button 1 translates, button 2 rotates and
+button 3 zooms.  Set <code class="docutils literal notranslate"><span class="pre">redraw</span></code> to a callable taking the widget, or subclass
+and override it.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">master</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create an opengl widget. Arrange for redraws when the window is exposed
+or when it changes size.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.activate" title="Link to this definition">¶</a></dt>
+<dd><p>Cause this Opengl widget to be the current destination for drawing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.basic_lighting">
+<span class="sig-name descname"><span class="pre">basic_lighting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.basic_lighting" title="Link to this definition">¶</a></dt>
+<dd><p>Set up some basic lighting (single infinite light source).</p>
+<p>Also switch on the depth buffer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.do_AutoSpin">
+<span class="sig-name descname"><span class="pre">do_AutoSpin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.do_AutoSpin" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.help">
+<span class="sig-name descname"><span class="pre">help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.help" title="Link to this definition">¶</a></dt>
+<dd><p>Help for the widget.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.initgl">
+<span class="sig-name descname"><span class="pre">initgl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.initgl" title="Link to this definition">¶</a></dt>
+<dd><p>Set up lighting once the context exists</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.redraw">
+<span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">named</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.redraw" title="Link to this definition">¶</a></dt>
+<dd><p>Prevent access errors if user doesn’t set redraw fast enough</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.render" title="Link to this definition">¶</a></dt>
+<dd><p>Draw the scene: clear, set up the camera, and call <code class="docutils literal notranslate"><span class="pre">redraw</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset rotation matrix for this widget.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.reshape">
+<span class="sig-name descname"><span class="pre">reshape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.reshape" title="Link to this definition">¶</a></dt>
+<dd><p>Do nothing; <a class="reference internal" href="#OpenGL.Tk.togl.Opengl.render" title="OpenGL.Tk.togl.Opengl.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> sets the viewport and camera per frame</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.set_background">
+<span class="sig-name descname"><span class="pre">set_background</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.set_background" title="Link to this definition">¶</a></dt>
+<dd><p>Change the background colour of the widget.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.set_centerpoint">
+<span class="sig-name descname"><span class="pre">set_centerpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.set_centerpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Set the new center point for the model. This is where we are looking.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.set_eyepoint">
+<span class="sig-name descname"><span class="pre">set_eyepoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.set_eyepoint" title="Link to this definition">¶</a></dt>
+<dd><p>Set how far the eye is from the position we are looking.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.StartRotate">
+<span class="sig-name descname"><span class="pre">StartRotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.StartRotate" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkAutoSpin">
+<span class="sig-name descname"><span class="pre">tkAutoSpin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkAutoSpin" title="Link to this definition">¶</a></dt>
+<dd><p>Perform autospin of scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkHandlePick">
+<span class="sig-name descname"><span class="pre">tkHandlePick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkHandlePick" title="Link to this definition">¶</a></dt>
+<dd><p>Handle a pick on the scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkPrint">
+<span class="sig-name descname"><span class="pre">tkPrint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkPrint" title="Link to this definition">¶</a></dt>
+<dd><p>Turn the current scene into PostScript via the feedback buffer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkRecordMouse">
+<span class="sig-name descname"><span class="pre">tkRecordMouse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkRecordMouse" title="Link to this definition">¶</a></dt>
+<dd><p>Record the current mouse position.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkRotate">
+<span class="sig-name descname"><span class="pre">tkRotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkRotate" title="Link to this definition">¶</a></dt>
+<dd><p>Perform rotation of scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkScale">
+<span class="sig-name descname"><span class="pre">tkScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkScale" title="Link to this definition">¶</a></dt>
+<dd><p>Scale the scene.  Achieved by moving the eye position.</p>
+<p>Dragging up zooms in, while dragging down zooms out</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Opengl.tkTranslate">
+<span class="sig-name descname"><span class="pre">tkTranslate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Opengl.tkTranslate" title="Link to this definition">¶</a></dt>
+<dd><p>Perform translation of scene.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.RawOpengl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RawOpengl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">OpenGL.Tk.widget.GLFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tkinter.Misc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.RawOpengl" title="Link to this definition">¶</a></dt>
+<dd><p>Widget without any sophisticated bindings by Tom Schwaller</p>
+<p>A <a class="reference internal" href="OpenGL.Tk.widget.html#OpenGL.Tk.widget.GLFrame" title="OpenGL.Tk.widget.GLFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLFrame</span></code></a> that saves and restores the
+projection matrix around each frame, as its subclasses expect.  The matrix
+stack needs a compatibility profile context.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.RawOpengl.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">master</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.RawOpengl.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.RawOpengl.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.RawOpengl.render" title="Link to this definition">¶</a></dt>
+<dd><p>Draw one frame, restoring the projection matrix afterwards</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.RawOpengl.tkExpose">
+<span class="sig-name descname"><span class="pre">tkExpose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">dummy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.RawOpengl.tkExpose" title="Link to this definition">¶</a></dt>
+<dd><p>Draw one frame; <a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.render" title="OpenGL.Tk.togl.RawOpengl.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> under the Togl widget’s name</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.RawOpengl.tkMap">
+<span class="sig-name descname"><span class="pre">tkMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">dummy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.RawOpengl.tkMap" title="Link to this definition">¶</a></dt>
+<dd><p>Draw one frame; <a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.render" title="OpenGL.Tk.togl.RawOpengl.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> under the Togl widget’s name</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Togl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tkinter.Widget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl" title="Link to this definition">¶</a></dt>
+<dd><p>Togl Widget
+Keith Junius
+Department of Biophysical Chemistry
+University of Groningen, The Netherlands
+Very basic widget which provides access to Togl functions.</p>
+<p>Needs the Togl Tcl extension, which <a class="reference internal" href="#OpenGL.Tk.togl.loadTogl" title="OpenGL.Tk.togl.loadTogl"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadTogl()</span></code></a> loads when the first
+instance is created.  <a class="reference internal" href="OpenGL.Tk.widget.html#OpenGL.Tk.widget.GLFrame" title="OpenGL.Tk.widget.GLFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLFrame</span></code></a> needs no Tcl
+extension.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">master</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cnf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.alloccolor">
+<span class="sig-name descname"><span class="pre">alloccolor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">red</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">green</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.alloccolor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.alloccoloroverlay">
+<span class="sig-name descname"><span class="pre">alloccoloroverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">red</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">green</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.alloccoloroverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.existsoverlay">
+<span class="sig-name descname"><span class="pre">existsoverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.existsoverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.freecolor">
+<span class="sig-name descname"><span class="pre">freecolor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.freecolor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.freecoloroverlay">
+<span class="sig-name descname"><span class="pre">freecoloroverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.freecoloroverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.getoverlaytransparentvalue">
+<span class="sig-name descname"><span class="pre">getoverlaytransparentvalue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.getoverlaytransparentvalue" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.hideoverlay">
+<span class="sig-name descname"><span class="pre">hideoverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.hideoverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.ismappedoverlay">
+<span class="sig-name descname"><span class="pre">ismappedoverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.ismappedoverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.loadbitmapfont">
+<span class="sig-name descname"><span class="pre">loadbitmapfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.loadbitmapfont" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.makecurrent">
+<span class="sig-name descname"><span class="pre">makecurrent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.makecurrent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.render" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.setcolor">
+<span class="sig-name descname"><span class="pre">setcolor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">red</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">green</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.setcolor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.showoverlay">
+<span class="sig-name descname"><span class="pre">showoverlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.showoverlay" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.swapbuffers">
+<span class="sig-name descname"><span class="pre">swapbuffers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.swapbuffers" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.unloadbitmapfont">
+<span class="sig-name descname"><span class="pre">unloadbitmapfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontbase</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.unloadbitmapfont" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="OpenGL.Tk.togl.Togl.uselayer">
+<span class="sig-name descname"><span class="pre">uselayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.Tk.togl.Togl.uselayer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.GL.VERSION.GL_1_0.html#module-OpenGL.GL.VERSION.GL_1_0" title="OpenGL.GL.VERSION.GL_1_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.VERSION.GL_1_0</span></code></a> (29 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.GLU.html#module-OpenGL.GLU" title="OpenGL.GLU"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLU</span></code></a> (5 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL.Tk.attributes.html#module-OpenGL.Tk.attributes" title="OpenGL.Tk.attributes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.Tk.attributes</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.Tk.widget.html#module-OpenGL.Tk.widget" title="OpenGL.Tk.widget"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.Tk.widget</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL._scalar.html#module-OpenGL._scalar" title="OpenGL._scalar"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._scalar</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference external" href="https://docs.python.org/3/library/logging.html#module-logging" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">logging</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/math.html#module-math" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">math</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/os.html#module-os" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">os</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/sys.html#module-sys" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a>,
+<a class="reference external" href="https://docs.python.org/3/library/tkinter.html#module-tkinter" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tkinter</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.Tk.widget.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.Tk.widget</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.Tk.glx.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.Tk.glx</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.Tk.togl</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.attributesFromToglOptions"><code class="docutils literal notranslate"><span class="pre">attributesFromToglOptions()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.dot"><code class="docutils literal notranslate"><span class="pre">dot()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.glDistFromLine"><code class="docutils literal notranslate"><span class="pre">glDistFromLine()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.glRotateScene"><code class="docutils literal notranslate"><span class="pre">glRotateScene()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.glTranslateScene"><code class="docutils literal notranslate"><span class="pre">glTranslateScene()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.loadTogl"><code class="docutils literal notranslate"><span class="pre">loadTogl()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.sub"><code class="docutils literal notranslate"><span class="pre">sub()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.toglLibraryPath"><code class="docutils literal notranslate"><span class="pre">toglLibraryPath()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.v3distsq"><code class="docutils literal notranslate"><span class="pre">v3distsq()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl"><code class="docutils literal notranslate"><span class="pre">Opengl</span></code></a><ul>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.__init__"><code class="docutils literal notranslate"><span class="pre">Opengl.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.activate"><code class="docutils literal notranslate"><span class="pre">Opengl.activate()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.basic_lighting"><code class="docutils literal notranslate"><span class="pre">Opengl.basic_lighting()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.do_AutoSpin"><code class="docutils literal notranslate"><span class="pre">Opengl.do_AutoSpin()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.help"><code class="docutils literal notranslate"><span class="pre">Opengl.help()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.initgl"><code class="docutils literal notranslate"><span class="pre">Opengl.initgl()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.redraw"><code class="docutils literal notranslate"><span class="pre">Opengl.redraw()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.render"><code class="docutils literal notranslate"><span class="pre">Opengl.render()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.reset"><code class="docutils literal notranslate"><span class="pre">Opengl.reset()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.reshape"><code class="docutils literal notranslate"><span class="pre">Opengl.reshape()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.set_background"><code class="docutils literal notranslate"><span class="pre">Opengl.set_background()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.set_centerpoint"><code class="docutils literal notranslate"><span class="pre">Opengl.set_centerpoint()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.set_eyepoint"><code class="docutils literal notranslate"><span class="pre">Opengl.set_eyepoint()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.StartRotate"><code class="docutils literal notranslate"><span class="pre">Opengl.StartRotate()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkAutoSpin"><code class="docutils literal notranslate"><span class="pre">Opengl.tkAutoSpin()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkHandlePick"><code class="docutils literal notranslate"><span class="pre">Opengl.tkHandlePick()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkPrint"><code class="docutils literal notranslate"><span class="pre">Opengl.tkPrint()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkRecordMouse"><code class="docutils literal notranslate"><span class="pre">Opengl.tkRecordMouse()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkRotate"><code class="docutils literal notranslate"><span class="pre">Opengl.tkRotate()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkScale"><code class="docutils literal notranslate"><span class="pre">Opengl.tkScale()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Opengl.tkTranslate"><code class="docutils literal notranslate"><span class="pre">Opengl.tkTranslate()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl"><code class="docutils literal notranslate"><span class="pre">RawOpengl</span></code></a><ul>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.__init__"><code class="docutils literal notranslate"><span class="pre">RawOpengl.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.render"><code class="docutils literal notranslate"><span class="pre">RawOpengl.render()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.tkExpose"><code class="docutils literal notranslate"><span class="pre">RawOpengl.tkExpose()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.RawOpengl.tkMap"><code class="docutils literal notranslate"><span class="pre">RawOpengl.tkMap()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl"><code class="docutils literal notranslate"><span class="pre">Togl</span></code></a><ul>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.__init__"><code class="docutils literal notranslate"><span class="pre">Togl.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.alloccolor"><code class="docutils literal notranslate"><span class="pre">Togl.alloccolor()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.alloccoloroverlay"><code class="docutils literal notranslate"><span class="pre">Togl.alloccoloroverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.existsoverlay"><code class="docutils literal notranslate"><span class="pre">Togl.existsoverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.freecolor"><code class="docutils literal notranslate"><span class="pre">Togl.freecolor()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.freecoloroverlay"><code class="docutils literal notranslate"><span class="pre">Togl.freecoloroverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.getoverlaytransparentvalue"><code class="docutils literal notranslate"><span class="pre">Togl.getoverlaytransparentvalue()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.hideoverlay"><code class="docutils literal notranslate"><span class="pre">Togl.hideoverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.ismappedoverlay"><code class="docutils literal notranslate"><span class="pre">Togl.ismappedoverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.loadbitmapfont"><code class="docutils literal notranslate"><span class="pre">Togl.loadbitmapfont()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.makecurrent"><code class="docutils literal notranslate"><span class="pre">Togl.makecurrent()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.render"><code class="docutils literal notranslate"><span class="pre">Togl.render()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.setcolor"><code class="docutils literal notranslate"><span class="pre">Togl.setcolor()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.showoverlay"><code class="docutils literal notranslate"><span class="pre">Togl.showoverlay()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.swapbuffers"><code class="docutils literal notranslate"><span class="pre">Togl.swapbuffers()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.unloadbitmapfont"><code class="docutils literal notranslate"><span class="pre">Togl.unloadbitmapfont()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.Tk.togl.Togl.uselayer"><code class="docutils literal notranslate"><span class="pre">Togl.uselayer()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

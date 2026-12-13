@@ -1,0 +1,850 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="eglClientWaitSync" href="eglClientWaitSync.html"><link rel="prev" title="eglBindTexImage" href="eglBindTexImage.html">
+        <link rel="prefetch" href="../../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>eglChooseConfig - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gl/index.html">OpenGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles1/index.html">OpenGL ES 1.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles2/index.html">OpenGL ES 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles3/index.html">OpenGL ES 3.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glu/index.html">GLU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glut/index.html">GLUT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gle/index.html">GLE</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">EGL</a><input aria-label="Toggle navigation of EGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="eglBindAPI.html">eglBindAPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglBindTexImage.html">eglBindTexImage</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">eglChooseConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglClientWaitSync.html">eglClientWaitSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCopyBuffers.html">eglCopyBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateContext.html">eglCreateContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateImage.html">eglCreateImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePbufferFromClientBuffer.html">eglCreatePbufferFromClientBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePbufferSurface.html">eglCreatePbufferSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePixmapSurface.html">eglCreatePixmapSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePlatformPixmapSurface.html">eglCreatePlatformPixmapSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePlatformWindowSurface.html">eglCreatePlatformWindowSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateSync.html">eglCreateSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateWindowSurface.html">eglCreateWindowSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroyContext.html">eglDestroyContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroyImage.html">eglDestroyImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroySurface.html">eglDestroySurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroySync.html">eglDestroySync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetConfigAttrib.html">eglGetConfigAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetConfigs.html">eglGetConfigs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentContext.html">eglGetCurrentContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentDisplay.html">eglGetCurrentDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentSurface.html">eglGetCurrentSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetDisplay.html">eglGetDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetError.html">eglGetError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetPlatformDisplay.html">eglGetPlatformDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetProcAddress.html">eglGetProcAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetSyncAttrib.html">eglGetSyncAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglInitialize.html">eglInitialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglIntro.html">eglIntro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglMakeCurrent.html">eglMakeCurrent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryAPI.html">eglQueryAPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryContext.html">eglQueryContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryString.html">eglQueryString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQuerySurface.html">eglQuerySurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglReleaseTexImage.html">eglReleaseTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglReleaseThread.html">eglReleaseThread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSurfaceAttrib.html">eglSurfaceAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSwapBuffers.html">eglSwapBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSwapInterval.html">eglSwapInterval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglTerminate.html">eglTerminate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitClient.html">eglWaitClient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitGL.html">eglWaitGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitNative.html">eglWaitNative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitSync.html">eglWaitSync</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../glx/index.html">GLX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wgl/index.html">WGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="eglchooseconfig">
+<span id="ref-egl-eglchooseconfig"></span><h1>eglChooseConfig<a class="headerlink" href="#eglchooseconfig" title="Link to this heading">¶</a></h1>
+<p>return a list of EGL frame buffer configurations that match specified
+attributes</p>
+<section id="signature">
+<h2>Signature<a class="headerlink" href="#signature" title="Link to this heading">¶</a></h2>
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">EGLBoolean</span> <span class="pre">eglChooseConfig(EGLDisplay</span> <span class="pre">display,</span> <span class="pre">EGLint</span> <span class="pre">const</span> <span class="pre">*</span> <span class="pre">attrib_list,</span> <span class="pre">EGLConfig</span> <span class="pre">*</span> <span class="pre">configs,</span> <span class="pre">EGLint</span> <span class="pre">config_size,</span> <span class="pre">EGLint</span> <span class="pre">*</span> <span class="pre">num_config)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.EGL.eglChooseConfig">
+<span class="sig-name descname"><span class="pre">eglChooseConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dpy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrib_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">AnyArray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#OpenGL.EGL.eglChooseConfig" title="Link to this definition">¶</a></dt>
+<dd><p>eglChooseConfig(dpy: EGLDisplay, attrib_list: GLint[], configs: void[][],
+config_size: EGLint, num_config: GLint[]) -&gt; EGLBoolean</p>
+</dd></dl>
+
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">¶</a></h2>
+<dl class="simple" id="ref-egl-eglchooseconfig-param-display">
+<dt><em>display</em></dt><dd><p>Specifies the EGL display connection.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-egl-eglchooseconfig-param-attrib-list">
+<dt><em>attrib_list</em></dt><dd><p>Specifies attributes required to match by configs.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-egl-eglchooseconfig-param-configs">
+<dt><em>configs</em></dt><dd><p>Returns an array of frame buffer configurations.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-egl-eglchooseconfig-param-config-size">
+<dt><em>config_size</em></dt><dd><p>Specifies the size of the array of frame buffer configurations.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-egl-eglchooseconfig-param-num-config">
+<dt><em>num_config</em></dt><dd><p>Returns the number of frame buffer configurations returned.</p>
+</dd>
+</dl>
+</section>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">eglChooseConfig</span></code> returns in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a> a list of all EGL frame buffer
+configurations that match the attributes specified in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a>. The returned <code class="docutils literal notranslate"><span class="pre">EGLConfig</span></code>s can
+be used in any EGL function that requires an EGL frame buffer configuration.</p>
+<p>If <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a> is not <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, up
+to <a class="reference internal" href="#ref-egl-eglchooseconfig-param-config-size"><span class="std std-ref">config_size</span></a> configs will
+be returned in the array pointed to by <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a>. The number of configs actually
+returned will be returned in *<a class="reference internal" href="#ref-egl-eglchooseconfig-param-num-config"><span class="std std-ref">num_config</span></a>.</p>
+<p>If <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, no
+configs will be returned in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a>. Instead, the total number of configs
+matching <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> will be
+returned in *<a class="reference internal" href="#ref-egl-eglchooseconfig-param-num-config"><span class="std std-ref">num_config</span></a>.
+In this case <a class="reference internal" href="#ref-egl-eglchooseconfig-param-config-size"><span class="std std-ref">config_size</span></a> is
+ignored. This form of <code class="docutils literal notranslate"><span class="pre">eglChooseConfig</span></code> is used to determine the number of
+matching frame buffer configurations, followed by allocating an array of
+<code class="docutils literal notranslate"><span class="pre">EGLConfig</span></code> to pass into another call to <code class="docutils literal notranslate"><span class="pre">eglChooseConfig</span></code> with all other
+parameters unchanged.</p>
+<p>All attributes in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a>, including boolean attributes, are
+immediately followed by the corresponding desired value. The list is terminated
+with <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>. If an attribute is not specified in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> then the default value (see below)
+is used (and the attribute is said to be specified implicitly). For example, if
+<code class="docutils literal notranslate"><span class="pre">EGL_DEPTH_SIZE</span></code> is not specified then it is assumed to be zero. For some
+attributes, the default is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code> meaning that any value is OK for
+this attribute, so the attribute will not be checked.</p>
+<p>Attributes are matched in an attribute-specific manner. Some of the attributes,
+such as <code class="docutils literal notranslate"><span class="pre">EGL_LEVEL</span></code>, must match the specified value exactly. Others, such as,
+<code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code> must meet or exceed the specified minimum values. If more than
+one EGL frame buffer configuration matching all attributes is found, then a
+list of configurations, sorted according to the ``best’’ match criteria, is
+returned. The match criteria for each attribute and the exact sorting order is
+defined below.</p>
+<p>For the bitmask attributes <code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">EGL_SURFACE_TYPE</span></code>, only the nonzero bits of the mask are considered when
+matching. Any bits that are zero in the specified bitmask attribute value may
+be either zero or one in the resulting config’s attribute value.</p>
+<p>Attributes which may appear in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a>, and their descriptions and
+allowed values, are:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_MASK_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired alpha mask
+buffer size, in bits. The smallest alpha mask buffers of at least the specified
+size are preferred. The default value is zero.</p>
+<p>The alpha mask buffer is used only by OpenVG.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired size of
+the alpha component of the color buffer, in bits. If this value is zero, color
+buffers with the smallest alpha component size are preferred. Otherwise, color
+buffers with the largest alpha component of at least the specified size are
+preferred. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_BIND_TO_TEXTURE_RGB</span></code></dt><dd><p>Must be followed by <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code>, or <code class="docutils literal notranslate"><span class="pre">EGL_FALSE</span></code>. If
+<code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code> is specified, then only frame buffer configurations that support
+binding of color buffers to an OpenGL ES RGB texture will be considered.
+Currently only frame buffer configurations that support pbuffers allow this.
+The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_BIND_TO_TEXTURE_RGBA</span></code></dt><dd><p>Must be followed by one of <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code>, or <code class="docutils literal notranslate"><span class="pre">EGL_FALSE</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code> is specified, then only frame buffer configurations that
+support binding of color buffers to an OpenGL ES RGBA texture will be
+considered. Currently only frame buffer configurations that support pbuffers
+allow this. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_BLUE_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired size of
+the blue component of the color buffer, in bits. If this value is zero, color
+buffers with the smallest blue component size are preferred. Otherwise, color
+buffers with the largest blue component of at least the specified size are
+preferred. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_BUFFER_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired color
+buffer size, in bits. The smallest color buffers of at least the specified size
+are preferred. The default value is zero.</p>
+<p>The color buffer size is the sum of <code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_GREEN_SIZE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_BLUE_SIZE</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_SIZE</span></code>, and does not include any padding
+bits which may be present in the pixel format. It is usually preferable to
+specify desired sizes for these color components individually.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_COLOR_BUFFER_TYPE</span></code></dt><dd><p>Must be followed by one of <code class="docutils literal notranslate"><span class="pre">EGL_RGB_BUFFER</span></code> or <code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_BUFFER</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_RGB_BUFFER</span></code> indicates an RGB color buffer; in this case, attributes
+<code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_GREEN_SIZE</span></code> and <code class="docutils literal notranslate"><span class="pre">EGL_BLUE_SIZE</span></code> must be non-zero,
+and <code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code> must be zero.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_BUFFER</span></code> indicates a luminance color buffer. In this case
+<code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_GREEN_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_BLUE_SIZE</span></code> must be zero, and
+<code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code> must be non-zero.</p>
+<p>For both RGB and luminance color buffers, <code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_SIZE</span></code> may be zero or
+non-zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_CONFIG_CAVEAT</span></code></dt><dd><p>Must be followed by <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_SLOW_CONFIG</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">EGL_NON_CONFORMANT_CONFIG</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code> is specified, then configs are not matched for this
+attribute. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code> is specified, then configs are matched for this attribute, but
+only configs with no caveats (neither <code class="docutils literal notranslate"><span class="pre">EGL_SLOW_CONFIG</span></code> or
+<code class="docutils literal notranslate"><span class="pre">EGL_NON_CONFORMANT_CONFIG</span></code>) will be considered.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">EGL_SLOW_CONFIG</span></code> is specified, then only slow configs configurations will
+be considered. The meaning of``slow’’ is implementation-dependent, but
+typically indicates a non-hardware-accelerated (software) implementation.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">EGL_NON_CONFORMANT_CONFIG</span></code> is specified, then only configs supporting
+non-conformant OpenGL ES contexts will be considered.</p>
+<p>If the EGL version is 1.3 or later, caveat <code class="docutils literal notranslate"><span class="pre">EGL_NON_CONFORMANT_CONFIG</span></code> is
+obsolete, since the same information can be specified via the
+<code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code> attribute on a per-client-API basis, not just for OpenGL ES.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_CONFIG_ID</span></code></dt><dd><p>Must be followed by a valid integer ID that indicates the desired EGL frame
+buffer configuration. When a <code class="docutils literal notranslate"><span class="pre">EGL_CONFIG_ID</span></code> is specified, all other
+attributes are ignored. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+<p>The meaning of config IDs is implementation-dependent. They are used only to
+uniquely identify different frame buffer configurations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code></dt><dd><p>Must be followed by a bitmask indicating which types of client API contexts
+created with respect to the frame buffer configuration config must pass the
+required conformance tests for that API. Mask bits include:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_BIT</span></code></dt><dd><p>Config supports creating OpenGL contexts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES_BIT</span></code></dt><dd><p>Config supports creating OpenGL ES 1.0 and/or 1.1 contexts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES2_BIT</span></code></dt><dd><p>Config supports creating OpenGL ES 2.0 contexts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_OPENVG_BIT</span></code></dt><dd><p>Config supports creating OpenVG contexts.</p>
+</dd>
+</dl>
+<p>For example, if the bitmask is set to <code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES_BIT</span></code>, only frame buffer
+configurations that support creating conformant OpenGL ES contexts will match.
+The default value is zero.</p>
+<p>Most EGLConfigs should be conformant for all supported client APIs, and it is
+rarely desirable to select a nonconformant config. Conformance requirements
+limit the number of non-conformant configs that an implementation can define.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_DEPTH_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired depth
+buffer size, in bits. The smallest depth buffers of at least the specified size
+is preferred. If the desired size is zero, frame buffer configurations with no
+depth buffer are preferred. The default value is zero.</p>
+<p>The depth buffer is used only by OpenGL and OpenGL ES client APIs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_GREEN_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired size of
+the green component of the color buffer, in bits. If this value is zero, color
+buffers with the smallest green component size are preferred. Otherwise, color
+buffers with the largest green component of at least the specified size are
+preferred. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_LEVEL</span></code></dt><dd><p>Must be followed by an integer buffer level specification. This specification
+is honored exactly. Buffer level zero corresponds to the default frame buffer
+of the display. Buffer level one is the first overlay frame buffer, level two
+the second overlay frame buffer, and so on. Negative buffer levels correspond
+to underlay frame buffers. The default value is zero.</p>
+<p>Most platforms do not support buffer levels other than zero. The behavior of
+windows placed in overlay and underlay planes depends on the underlying
+platform.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired size of
+the luminance component of the color buffer, in bits. If this value is zero,
+color buffers with the smallest luminance component size are preferred.
+Otherwise, color buffers with the largest luminance component of at least the
+specified size are preferred. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_MATCH_NATIVE_PIXMAP</span></code></dt><dd><p>Must be followed by the handle of a valid native pixmap, cast to <code class="docutils literal notranslate"><span class="pre">EGLint</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>. If the value is not <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>, only configs which support
+creating pixmap surfaces with this pixmap using <a class="reference internal" href="eglCreatePixmapSurface.html"><span class="doc">eglCreatePixmapSurface</span></a> will match this attribute. If the
+value is <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>, then configs are not matched for this attribute. The
+default value is <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_MATCH_NATIVE_PIXMAP</span></code> was introduced due to the difficulty of determining
+an <code class="docutils literal notranslate"><span class="pre">EGLConfig</span></code> compatibile with a native pixmap using only color component
+sizes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_NATIVE_RENDERABLE</span></code></dt><dd><p>Must be followed by <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code>, or <code class="docutils literal notranslate"><span class="pre">EGL_FALSE</span></code>. If
+<code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code> is specified, then only frame buffer configurations that allow
+native rendering into the surface will be considered. The default value is
+<code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_MAX_SWAP_INTERVAL</span></code></dt><dd><p>Must be followed by a integer that indicates the maximum value that can be
+passed to <a class="reference internal" href="eglSwapInterval.html"><span class="doc">eglSwapInterval</span></a>. The default
+value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_MIN_SWAP_INTERVAL</span></code></dt><dd><p>Must be followed by a integer that indicates the minimum value that can be
+passed to eglSwapInterval. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired size of
+the red component of the color buffer, in bits. If this value is zero, color
+buffers with the smallest red component size are preferred. Otherwise, color
+buffers with the largest red component of at least the specified size are
+preferred. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_SAMPLE_BUFFERS</span></code></dt><dd><p>Must be followed by the minimum acceptable number of multisample buffers.
+Configurations with the smallest number of multisample buffers that meet or
+exceed this minimum number are preferred. Currently operation with more than
+one multisample buffer is undefined, so only values of zero or one will produce
+a match. The default value is zero.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_SAMPLES</span></code></dt><dd><p>Must be followed by the minimum number of samples required in multisample
+buffers. Configurations with the smallest number of samples that meet or exceed
+the specified minimum number are preferred. Note that it is possible for color
+samples in the multisample buffer to have fewer bits than colors in the main
+color buffers. However, multisampled colors maintain at least as much color
+resolution in aggregate as the main color buffers.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_STENCIL_SIZE</span></code></dt><dd><p>Must be followed by a nonnegative integer that indicates the desired stencil
+buffer size, in bits. The smallest stencil buffers of at least the specified
+size are preferred. If the desired size is zero, frame buffer configurations
+with no stencil buffer are preferred. The default value is zero.</p>
+<p>The stencil buffer is used only by OpenGL and OpenGL ES client APIs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code></dt><dd><p>Must be followed by a bitmask indicating which types of client API contexts the
+frame buffer configuration must support creating with <a class="reference internal" href="eglCreateContext.html"><span class="doc">eglCreateContext</span></a>). Mask bits are the same as for attribute
+<code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code>. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES_BIT</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_SURFACE_TYPE</span></code></dt><dd><p>Must be followed by a bitmask indicating which EGL surface types and
+capabilities the frame buffer configuration must support. Mask bits include:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_MULTISAMPLE_RESOLVE_BOX_BIT</span></code></dt><dd><p>Config allows specifying box filtered multisample resolve behavior with
+<a class="reference internal" href="eglSurfaceAttrib.html"><span class="doc">eglSurfaceAttrib</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_PBUFFER_BIT</span></code></dt><dd><p>Config supports creating pixel buffer surfaces.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_PIXMAP_BIT</span></code></dt><dd><p>Config supports creating pixmap surfaces.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_SWAP_BEHAVIOR_PRESERVED_BIT</span></code></dt><dd><p>Config allows setting swap behavior for color buffers with
+<a class="reference internal" href="eglSurfaceAttrib.html"><span class="doc">eglSurfaceAttrib</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_VG_ALPHA_FORMAT_PRE_BIT</span></code></dt><dd><p>Config allows specifying OpenVG rendering with premultiplied alpha values at
+surface creation time (see <a class="reference internal" href="eglCreatePbufferSurface.html"><span class="doc">eglCreatePbufferSurface</span></a>, <a class="reference internal" href="eglCreatePixmapSurface.html"><span class="doc">eglCreatePixmapSurface</span></a>, and <a class="reference internal" href="eglCreateWindowSurface.html"><span class="doc">eglCreateWindowSurface</span></a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_VG_COLORSPACE_LINEAR_BIT</span></code></dt><dd><p>Config allows specifying OpenVG rendering in a linear colorspace at surface
+creation time (see <a class="reference internal" href="eglCreatePbufferSurface.html"><span class="doc">eglCreatePbufferSurface</span></a>, <a class="reference internal" href="eglCreatePixmapSurface.html"><span class="doc">eglCreatePixmapSurface</span></a>, and <a class="reference internal" href="eglCreateWindowSurface.html"><span class="doc">eglCreateWindowSurface</span></a>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_WINDOW_BIT</span></code></dt><dd><p>Config supports creating window surfaces.</p>
+</dd>
+</dl>
+<p>For example, if the bitmask is set to <code class="docutils literal notranslate"><span class="pre">EGL_WINDOW_BIT</span></code> | <code class="docutils literal notranslate"><span class="pre">EGL_PIXMAP_BIT</span></code>,
+only frame buffer configurations that support both windows and pixmaps will be
+considered. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_WINDOW_BIT</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_TYPE</span></code></dt><dd><p>Must be followed by one of <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code> or <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RGB</span></code>. If
+<code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code> is specified, then only opaque frame buffer configurations will be
+considered. If <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RGB</span></code> is specified, then only transparent
+frame buffer configurations will be considered. The default value is
+<code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>.</p>
+<p>Most implementations support only opaque frame buffer configurations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RED_VALUE</span></code></dt><dd><p>Must be followed by an integer value indicating the transparent red value. The
+value must be between zero and the maximum color buffer value for red. Only
+frame buffer configurations that use the specified transparent red value will
+be considered. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+<p>This attribute is ignored unless <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_TYPE</span></code> is included in
+<a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> and specified as
+<code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RGB</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_GREEN_VALUE</span></code></dt><dd><p>Must be followed by an integer value indicating the transparent green value.
+The value must be between zero and the maximum color buffer value for green.
+Only frame buffer configurations that use the specified transparent green value
+will be considered. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+<p>This attribute is ignored unless <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_TYPE</span></code> is included in
+<a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> and specified as
+<code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RGB</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_BLUE_VALUE</span></code></dt><dd><p>Must be followed by an integer value indicating the transparent blue value. The
+value must be between zero and the maximum color buffer value for blue. Only
+frame buffer configurations that use the specified transparent blue value will
+be considered. The default value is <code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code>.</p>
+<p>This attribute is ignored unless <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_TYPE</span></code> is included in
+<a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> and specified as
+<code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RGB</span></code>.</p>
+</dd>
+</dl>
+<p>When more than one EGL frame buffer configuration matches the specified
+attributes, a list of matching configurations is returned. The list is sorted
+according to the following precedence rules, which are applied in ascending
+order (i.e., configurations that are considered equal by a lower numbered rule
+are sorted by the higher numbered rule):</p>
+<ol class="arabic">
+<li><p>Special: by <code class="docutils literal notranslate"><span class="pre">EGL_CONFIG_CAVEAT</span></code>, where the precedence is <code class="docutils literal notranslate"><span class="pre">EGL_NONE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_SLOW_CONFIG</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_NON_CONFORMANT_CONFIG</span></code>.</p></li>
+<li><p>Special: by <code class="docutils literal notranslate"><span class="pre">EGL_COLOR_BUFFER_TYPE</span></code>, where the precedence is
+<code class="docutils literal notranslate"><span class="pre">EGL_RGB_BUFFER</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_BUFFER</span></code>.</p></li>
+<li><p>Special: by larger total number of color bits (for an RGB color buffer, this is
+the sum of <code class="docutils literal notranslate"><span class="pre">EGL_RED_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_GREEN_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_BLUE_SIZE</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_SIZE</span></code>; for a luminance color buffer, the sum of
+<code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code> and <code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_SIZE</span></code>). If the requested number of bits
+in <a class="reference internal" href="#ref-egl-eglchooseconfig-param-attrib-list"><span class="std std-ref">attrib_list</span></a> is <code class="docutils literal notranslate"><span class="pre">0</span></code> or
+<code class="docutils literal notranslate"><span class="pre">EGL_DONT_CARE</span></code> for a particular color component, then the number of bits for
+that component is not considered.</p>
+<p>This sort rule places configs with deeper color buffers before configs with
+shallower color buffers, which may be counterintuitive.</p>
+</li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_BUFFER_SIZE</span></code>.</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_SAMPLE_BUFFERS</span></code>.</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_SAMPLES</span></code>.</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_DEPTH_SIZE</span></code>.</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_STENCIL_SIZE</span></code>.</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_MASK_SIZE</span></code>.</p></li>
+<li><p>Special: <code class="docutils literal notranslate"><span class="pre">EGL_NATIVE_VISUAL_TYPE</span></code> (the actual sort order is
+implementation-defined, depending on the meaning of native visual types).</p></li>
+<li><p>Smaller <code class="docutils literal notranslate"><span class="pre">EGL_CONFIG_ID</span></code> (this is always the last sorting rule, and guarantees
+a unique ordering).</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">EGLConfigs</span></code> are not sorted with respect to the attributes
+<code class="docutils literal notranslate"><span class="pre">EGL_BIND_TO_TEXTURE_RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_BIND_TO_TEXTURE_RGBA</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_LEVEL</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_NATIVE_RENDERABLE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_MAX_SWAP_INTERVAL</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_MIN_SWAP_INTERVAL</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_SURFACE_TYPE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_RED_VALUE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_GREEN_VALUE</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_TRANSPARENT_BLUE_VALUE</span></code>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<p>The following example specifies a frame buffer configuration in the normal
+frame buffer (not an overlay or underlay). The returned frame buffer
+configuration supports a color buffer with at least 4 bits each of red, green
+and blue, and possibly no alpha bits. The code shown in the example may or may
+not have a depth buffer, or a stencil buffer.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">EGLint</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">attrib_list</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">EGL_RED_SIZE</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="n">EGL_GREEN_SIZE</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="n">EGL_BLUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="n">EGL_NONE</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code> bit <code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_BIT</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_SURFACE_TYPE</span></code> bits
+<code class="docutils literal notranslate"><span class="pre">EGL_MULTISAMPLE_RESOLVE_BOX_BIT</span></code> and <code class="docutils literal notranslate"><span class="pre">EGL_SWAP_BEHAVIOR_PRESERVED_BIT</span></code> are
+supported only if the EGL version is 1.4 or greater.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_CONFORMANT</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_MATCH_NATIVE_PIXMAP</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code> bit
+<code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES2_BIT</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_SURFACE_TYPE</span></code> bits
+<code class="docutils literal notranslate"><span class="pre">EGL_VG_ALPHA_FORMAT_PRE_BIT</span></code> and <code class="docutils literal notranslate"><span class="pre">EGL_VG_COLORSPACE_LINEAR_BIT</span></code> are
+supported only if the EGL version is 1.3 or greater.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_ALPHA_MASK_SIZE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_COLOR_BUFFER_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code>, and <code class="docutils literal notranslate"><span class="pre">EGL_RENDERABLE_TYPE</span></code> bits <code class="docutils literal notranslate"><span class="pre">EGL_OPENGL_ES_BIT</span></code>
+and <code class="docutils literal notranslate"><span class="pre">EGL_OPENVG_BIT</span></code> are supported only if the EGL version is 1.2 or greater.</p>
+<p>If OpenGL or OpenGL ES rendering is supported for a luminance color buffer, it
+is treated as RGB rendering with the value of <code class="docutils literal notranslate"><span class="pre">GL_RED_BITS</span></code> equal to
+<code class="docutils literal notranslate"><span class="pre">EGL_LUMINANCE_SIZE</span></code> and the values of <code class="docutils literal notranslate"><span class="pre">GL_GREEN_BITS</span></code> and <code class="docutils literal notranslate"><span class="pre">GL_BLUE_BITS</span></code>
+equal to zero. The red component of fragments is written to the luminance
+channel of the color buffer while the green and blue components are discarded.</p>
+<p><a class="reference internal" href="eglGetConfigs.html"><span class="doc">eglGetConfigs</span></a> and
+<a class="reference internal" href="eglGetConfigAttrib.html"><span class="doc">eglGetConfigAttrib</span></a> can be used to
+implement selection algorithms other than the generic one implemented by
+<code class="docutils literal notranslate"><span class="pre">eglChooseConfig</span></code>. Call <a class="reference internal" href="eglGetConfigs.html"><span class="doc">eglGetConfigs</span></a>
+to retrieve all the frame buffer configurations, or alternatively, all the
+frame buffer configurations with a particular set of attributes. Next call
+<a class="reference internal" href="eglGetConfigAttrib.html"><span class="doc">eglGetConfigAttrib</span></a> to retrieve
+additional attributes for the frame buffer configurations and then select
+between them.</p>
+<p>EGL implementors are strongly discouraged, but not proscribed, from changing
+the selection algorithm used by <code class="docutils literal notranslate"><span class="pre">eglChooseConfig</span></code>. Therefore, selections may
+change from release to release of the client-side library.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_FALSE</span></code> is returned on failure, <code class="docutils literal notranslate"><span class="pre">EGL_TRUE</span></code> otherwise. <a class="reference internal" href="#ref-egl-eglchooseconfig-param-configs"><span class="std std-ref">configs</span></a> and <a class="reference internal" href="#ref-egl-eglchooseconfig-param-num-config"><span class="std std-ref">num_config</span></a> are not modified when <code class="docutils literal notranslate"><span class="pre">EGL_FALSE</span></code>
+is returned.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_BAD_DISPLAY</span></code> is generated if <a class="reference internal" href="#ref-egl-eglchooseconfig-param-display"><span class="std std-ref">display</span></a> is not an EGL display connection.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_BAD_ATTRIBUTE</span></code> is generated if <em>attribute_list</em> contains an invalid
+frame buffer configuration attribute or an attribute value that is unrecognized
+or out of range.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_NOT_INITIALIZED</span></code> is generated if <a class="reference internal" href="#ref-egl-eglchooseconfig-param-display"><span class="std std-ref">display</span></a> has not been initialized.</p>
+<p><code class="docutils literal notranslate"><span class="pre">EGL_BAD_PARAMETER</span></code> is generated if <a class="reference internal" href="#ref-egl-eglchooseconfig-param-num-config"><span class="std std-ref">num_config</span></a> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>.</p>
+</section>
+<section id="copyright">
+<h2>Copyright<a class="headerlink" href="#copyright" title="Link to this heading">¶</a></h2>
+<p>Copyright © 2003-2014 The Khronos Group Inc. Permission is hereby granted, free
+of charge, to any person obtaining a copy of this software and/or associated
+documentation files (the “Materials”), to deal in the Materials without
+restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Materials,
+and to permit persons to whom the Materials are furnished to do so, subject to
+the condition that this copyright notice and permission notice shall be
+included in all copies or substantial portions of the Materials.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="eglCreateContext.html"><span class="doc">eglCreateContext</span></a>,
+<a class="reference internal" href="eglCreatePbufferSurface.html"><span class="doc">eglCreatePbufferSurface</span></a>,
+<a class="reference internal" href="eglCreatePixmapSurface.html"><span class="doc">eglCreatePixmapSurface</span></a>,
+<a class="reference internal" href="eglCreateWindowSurface.html"><span class="doc">eglCreateWindowSurface</span></a>,
+<a class="reference internal" href="eglGetConfigs.html"><span class="doc">eglGetConfigs</span></a>, <a class="reference internal" href="eglGetConfigAttrib.html"><span class="doc">eglGetConfigAttrib</span></a>, <a class="reference internal" href="eglSurfaceAttrib.html"><span class="doc">eglSurfaceAttrib</span></a>, <a class="reference internal" href="eglSwapInterval.html"><span class="doc">eglSwapInterval</span></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="eglClientWaitSync.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">eglClientWaitSync</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="eglBindTexImage.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">eglBindTexImage</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">eglChooseConfig</a><ul>
+<li><a class="reference internal" href="#signature">Signature</a><ul>
+<li><a class="reference internal" href="#OpenGL.EGL.eglChooseConfig"><code class="docutils literal notranslate"><span class="pre">eglChooseConfig()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#parameters">Parameters</a></li>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+<li><a class="reference internal" href="#notes">Notes</a></li>
+<li><a class="reference internal" href="#errors">Errors</a></li>
+<li><a class="reference internal" href="#copyright">Copyright</a></li>
+<li><a class="reference internal" href="#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

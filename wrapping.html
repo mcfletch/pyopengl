@@ -1,0 +1,622 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="The C dispatch layer" href="c-dispatch.html"><link rel="prev" title="Contributing to PyOpenGL" href="development.html">
+        <link rel="prefetch" href="_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>How an OpenGL entry point becomes a Python function - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="how-an-opengl-entry-point-becomes-a-python-function">
+<h1>How an OpenGL entry point becomes a Python function<a class="headerlink" href="#how-an-opengl-entry-point-becomes-a-python-function" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">glTexImage2D</span></code> takes eleven arguments in C and nine in PyOpenGL. PyOpenGL computes the length of the last one from four of the other arguments and from GL state the caller does not pass. That behaviour comes from four sources: the Khronos registry, a generated declaration, an annotation that states how the Python signature differs from the C one, and, for most entry points, a C function generated from all three.</p>
+<p>This page describes where each of those parts lives and how they combine. It is for debugging a call that raises something unexpected, and for finding where to add an entry point or an argument convention.</p>
+<section id="the-four-things-that-make-an-entry-point">
+<h2>The four things that make an entry point<a class="headerlink" href="#the-four-things-that-make-an-entry-point" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>what</p></th>
+<th class="head"><p>where</p></th>
+<th class="head"><p>says</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>the registry</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/khronosapi/xml/{gl,glx,wgl}.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">src/eglapi/api/egl.xml</span></code></p></td>
+<td><p>The C signature, which feature or extension declares it, and <code class="docutils literal notranslate"><span class="pre">COMPSIZE(...)</span></code>: how long an array argument is in terms of the other arguments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>the declaration</strong></p></td>
+<td><p>the generated <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> tables</p></td>
+<td><p>The ctypes signature (result type, argument types, argument names) and the extension string. Held in the C extension’s <code class="docutils literal notranslate"><span class="pre">.rodata</span></code> and in <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/&lt;API&gt;.dat</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>the customisation</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/annotations.json</span></code>, shipped as <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/_annotations.dat</span></code></p></td>
+<td><p>What makes the Python signature differ from the C one: which arguments are outputs, which are sized from others, which are images.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>the implementation</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accelerate/src/c/generated/pygl_&lt;API&gt;.c</span></code>, or <code class="docutils literal notranslate"><span class="pre">OpenGL/wrapper.py</span></code></p></td>
+<td><p>The code that converts arguments, calls the driver and converts the result.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-annotation-table">
+<h2>The annotation table<a class="headerlink" href="#the-annotation-table" title="Link to this heading">¶</a></h2>
+<p>The customisations are stored as data in <code class="docutils literal notranslate"><span class="pre">src/cdispatch/annotations.json</span></code>. The file has 2,082 entries, keyed <code class="docutils literal notranslate"><span class="pre">&quot;&lt;API&gt;.&lt;command&gt;&quot;</span></code>. Parameters are keyed by name instead of position, because a position moves when the registry adds an argument and a name does not:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"GL.glTexImage2D"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"pixels"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"image"</span><span class="p">,</span> <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"format"</span><span class="p">,</span>
+                        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span> <span class="s2">"dimensions"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"width"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">]}}}}</span>
+</pre></div>
+</div>
+<p>Of 4,880 commands, 2,798 are plain pass-throughs, fully described by the registry. The other 2,082 carry an annotation. The annotation is the only machine-readable record of what it states.</p>
+<p>Generation reads the registry, the declaration tables and this table. It does not read the friendly modules. A customisation chain in a friendly module is a second copy of what the table holds. Migrating a module deletes its chain, so anything held only in the chain would be lost. <code class="docutils literal notranslate"><span class="pre">tests/cdispatch/test_generation_is_data_driven.py</span></code> checks that generation uses only the data, by emitting every stub from each source and comparing the C.</p>
+<p>Twenty-eight modules carry a chain, for customisations the table cannot express: a hand-written converter, a resolver, or an image size computed from a format and a type together. For those modules the two copies can be compared. <code class="docutils literal notranslate"><span class="pre">tests/cdispatch/test_annotation_wrapping.py</span></code> compares them: applying the table must produce the same wrapper as the chain, on the real entry points. A copy of the table ships as <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/_annotations.dat</span></code> for the pure-Python path.</p>
+<section id="rebuilding-a-customisation-from-the-table">
+<h3>Rebuilding a customisation from the table<a class="headerlink" href="#rebuilding-a-customisation-from-the-table" title="Link to this heading">¶</a></h3>
+<p>A parameter gets an array conversion when its declared type is an array type, or when the table gives it a size spec. The length comes from the table where the table has one. Both rules are needed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">setInputArraySize('value',</span> <span class="pre">None)</span></code> records no length, so the table holds nothing for it. It does install <code class="docutils literal notranslate"><span class="pre">ArrayDatatype.asArray</span></code>. Rebuilding from the table alone would drop that conversion and pass the driver a list, so the declared type supplies the conversion.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">glDrawElements</span></code>, <code class="docutils literal notranslate"><span class="pre">glColorPointer</span></code> and <code class="docutils literal notranslate"><span class="pre">glDrawPixels</span></code> declare their array argument as <code class="docutils literal notranslate"><span class="pre">ctypes.c_void_p</span></code>, because it may be a client pointer <em>or</em> an offset into a bound buffer. Their type does not mark them as arrays; the table’s <code class="docutils literal notranslate"><span class="pre">typed-array</span></code> and <code class="docutils literal notranslate"><span class="pre">image</span></code> kinds do.</p></li>
+</ul>
+</section>
+</section>
+<section id="reading-the-customisation">
+<h2>Reading the customisation<a class="headerlink" href="#reading-the-customisation" title="Link to this heading">¶</a></h2>
+<p>Under the ctypes implementation, a chain of calls on <code class="docutils literal notranslate"><span class="pre">wrapper.wrapper</span></code> applies the difference between the C signature and the Python one. The chain is built from the table, or, in the twenty-eight modules that carry one, from the chain written in the module. There are only a few kinds of call, and each corresponds to one annotation:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>call</p></th>
+<th class="head"><p>means</p></th>
+<th class="head"><p>generator sees</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.setOutput('data',</span> <span class="pre">size)</span></code></p></td>
+<td><p>The caller does not pass <code class="docutils literal notranslate"><span class="pre">data</span></code>; it is allocated, filled by the driver and returned.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Parameter.direction</span> <span class="pre">=</span> <span class="pre">OUT</span></code> with a size spec.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.setOutput('data',</span> <span class="pre">_glgets.GL_GET_SIZES)</span></code></p></td>
+<td><p>The length depends on which <code class="docutils literal notranslate"><span class="pre">pname</span></code> was asked for, through the 1,798-entry table in <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/&lt;API&gt;/_glgets.py</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLGetTable(pname_argument)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.setInputArraySize('v',</span> <span class="pre">4)</span></code></p></td>
+<td><p>The array must hold exactly four elements.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Fixed(4)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.setInputArraySize('v',</span> <span class="pre">None)</span></code></p></td>
+<td><p>Any length; the caller is trusted.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NO_SIZE</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.setInputArrayCount('v',</span> <span class="pre">'count',</span> <span class="pre">4)</span></code></p></td>
+<td><p>The array must hold at least <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">*</span> <span class="pre">4</span></code> elements, which is what the driver reads; a longer one is accepted.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FromArg(index,</span> <span class="pre">multiplier=4)</span></code>; the C uses <code class="docutils literal notranslate"><span class="pre">PYGL_ARRAY_IN_MIN</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.setInputArrayCount('varyings',</span> <span class="pre">'count')</span></code> on a <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">**</span></code></p></td>
+<td><p>At least <code class="docutils literal notranslate"><span class="pre">count</span></code> strings, or a pointer array the caller built, which is passed unmeasured.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FromArg(index)</span></code>; the C uses <code class="docutils literal notranslate"><span class="pre">PYGL_STRING_ARRAY_MIN</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.setPyConverter('count')</span></code> then <code class="docutils literal notranslate"><span class="pre">.setCConverter('count',</span> <span class="pre">...)</span></code></p></td>
+<td><p>The argument is dropped from the Python signature and computed from another one.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FromArg(index,</span> <span class="pre">divisor)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">images.setImageInput(...)</span></code></p></td>
+<td><p>The length is a function of format, type, the dimensions and the pixel-store state.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ImageSize(format,</span> <span class="pre">type,</span> <span class="pre">dimensions)</span></code>, cross-checked against the registry’s <code class="docutils literal notranslate"><span class="pre">COMPSIZE</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.setStoreValues(...)</span></code></p></td>
+<td><p>The GL keeps reading the memory after the call returns, so the array must be held against the context.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Parameter.retain</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">wrapper.pyArgNames()</span></code> lists the arguments a wrapper’s Python call takes after all of these: the C argument names, minus those a <code class="docutils literal notranslate"><span class="pre">setPyConverter</span></code> removed. The list is the same whichever converters the configuration installed. For example, under <code class="docutils literal notranslate"><span class="pre">ERROR_ON_COPY</span></code> an array argument is passed through with no converter. Read a call’s arguments from <code class="docutils literal notranslate"><span class="pre">pyArgNames()</span></code>. <code class="docutils literal notranslate"><span class="pre">pyConverterNames</span></code> exists only once a converter has been set.</p>
+<p>The table was built by parsing these chains, without importing the modules, so extraction needs no GL context and no working build. Extraction also reads the registry, because the chains are not enough on their own. For example, <code class="docutils literal notranslate"><span class="pre">images.py</span></code> reaches <code class="docutils literal notranslate"><span class="pre">glReadPixels</span></code> through a wrapper with a different name, and only the registry’s <code class="docutils literal notranslate"><span class="pre">COMPSIZE(format,type,width,height)</span></code> identifies the entry point. The parser runs in the migration tooling and in the test that compares the two copies. Generation does not use it.</p>
+</section>
+<section id="what-runs-when-you-call-one">
+<h2>What runs when you call one<a class="headerlink" href="#what-runs-when-you-call-one" title="Link to this heading">¶</a></h2>
+<p>Under the C implementation, calling <code class="docutils literal notranslate"><span class="pre">glTexImage2D(...)</span></code> reaches a generated C function which, in order:</p>
+<ol class="arabic simple">
+<li><p>checks the argument count;</p></li>
+<li><p>converts each scalar with the CPython C API;</p></li>
+<li><p>for the image argument, calls back into <code class="docutils literal notranslate"><span class="pre">OpenGL.images</span></code> to compute the length. <code class="docutils literal notranslate"><span class="pre">OpenGL.images.registerImage</span></code> is a public entry point that lets a third party add a format, so the sizing cannot be fixed in C;</p></li>
+<li><p>acquires a buffer over the array, taking the fast path when the element type already matches and falling through to <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> and the format-handler registry when it does not;</p></li>
+<li><p>loads the function pointer for the current context out of that context’s dispatch table and calls it;</p></li>
+<li><p>releases every buffer it acquired, on the failure paths as well as the successful one;</p></li>
+<li><p>converts the result, and checks for an error if error checking is on.</p></li>
+</ol>
+<p>Under the ctypes implementation, <code class="docutils literal notranslate"><span class="pre">OpenGL/wrapper.py</span></code> performs the same steps with a chain of Python objects built at import time. The two implementations are meant to behave identically from outside. <code class="docutils literal notranslate"><span class="pre">tests/test_attribute_surface.py</span></code> compares every entry point’s attributes under both.</p>
+</section>
+<section id="where-a-call-can-go-wrong-and-what-it-means">
+<h2>Where a call can go wrong, and what it means<a class="headerlink" href="#where-a-call-can-go-wrong-and-what-it-means" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>symptom</p></th>
+<th class="head"><p>usually means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NullFunctionError</span></code></p></td>
+<td><p>The entry point did not resolve. The message gives one of three reasons. <em>The library was not found on this machine</em>: every entry point in it is undefined, and the message names the library and where to get it. This is the usual cause for GLU, GLUT and GLE, which are separate packages on Linux. <em>No context is current</em>: every entry point above GL 1.1 is resolved through the context, so the call came before a context was created. <em>The library does not export it</em>: the driver is too old for it, or this machine lacks the extension. Check <code class="docutils literal notranslate"><span class="pre">bool(glFoo)</span></code> <em>with the context current</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NoContext</span></code> error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OpenGL.CONTEXT_CHECKING</span></code> is on and there was no current context. The check is off by default, because cleanup handlers commonly delete objects after the context is gone, and that does no harm.</p></td>
+</tr>
+<tr class="row-even"><td><p>a <code class="docutils literal notranslate"><span class="pre">GLError</span></code> naming a call you did not make</p></td>
+<td><p>Without <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code>, an error is reported by the next call that checks for errors. Switch on <code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch.use_debug_output()</span></code> to have the driver report the call that caused it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>an argument-count error mentioning more arguments than you passed</p></td>
+<td><p>The entry point demoted to ctypes and lost a customisation. See the demotion section below.</p></td>
+</tr>
+<tr class="row-even"><td><p>wrong pixels, or a crash, from an image call</p></td>
+<td><p>The pixel-store state at call time is part of the length calculation. <code class="docutils literal notranslate"><span class="pre">glPixelStorei(GL_UNPACK_ALIGNMENT,</span> <span class="pre">...)</span></code> changes how much memory the driver reads.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="asking-whether-an-entry-point-is-there">
+<h2>Asking whether an entry point is there<a class="headerlink" href="#asking-whether-an-entry-point-is-there" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">bool(glFoo)</span></code> is true when calling <code class="docutils literal notranslate"><span class="pre">glFoo</span></code> will reach the driver. Check it before an optional call:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">glDrawArraysInstanced</span><span class="p">:</span>
+    <span class="n">glDrawArraysInstanced</span><span class="p">(</span><span class="n">GL_TRIANGLES</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="o">...</span><span class="n">draw</span> <span class="n">them</span> <span class="n">one</span> <span class="n">at</span> <span class="n">a</span> <span class="n">time</span><span class="o">...</span>
+</pre></div>
+</div>
+<p>The check resolves the entry point, so make it <em>with the context current</em>. What a driver exports depends on the context, and a check made before there is a context is always false. A false result is not cached: an entry point that cannot resolve without a context resolves once there is one, so check again after creating the context. Each entry point is resolved once, so repeated checks cost nothing after the first true result.</p>
+<p>A few entry points are Python wrappers instead of bindings. For example, <code class="docutils literal notranslate"><span class="pre">glutInit</span></code> collects <code class="docutils literal notranslate"><span class="pre">argv</span></code> before calling. <code class="docutils literal notranslate"><span class="pre">bool()</span></code> on such a wrapper reports on the function it calls, so the check is the same for both kinds.</p>
+</section>
+<section id="demotion-to-ctypes">
+<h2>Demotion to ctypes<a class="headerlink" href="#demotion-to-ctypes" title="Link to this heading">¶</a></h2>
+<p>The C layer implements the entry point itself. It does not implement the friendly module’s whole customisation chain. When a friendly module applies a customisation the C already performs, the C <em>swallows</em> it: the call is recorded and the entry point stays in C. When a friendly module applies a customisation the C does not perform (anything that changes which arguments the function takes), the entry point <em>demotes</em>. PyOpenGL builds the ctypes binding and replays onto it every customisation the chain swallowed earlier. The result is what you would have had with no C layer at all. The ctypes path is slower, and it applies every customisation.</p>
+<p>Each chain records what it swallowed. The first swallowed call on a chain returns a separate <code class="docutils literal notranslate"><span class="pre">GLProc</span></code> for that chain. That <code class="docutils literal notranslate"><span class="pre">GLProc</span></code> dispatches through the same slot as the entry point, and holds the record that the chain replays if it demotes. For example, <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.pointers</span></code> builds <code class="docutils literal notranslate"><span class="pre">glColorPointerd</span></code> and <code class="docutils literal notranslate"><span class="pre">glColorPointerf</span></code> from the one <code class="docutils literal notranslate"><span class="pre">glColorPointer</span></code>, each with its own array converter. Each demotes to a wrapper carrying its own converter, in whatever order the chains are built. The <code class="docutils literal notranslate"><span class="pre">glColorPointer</span></code> that <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code> exports is such a chain, so assigning <code class="docutils literal notranslate"><span class="pre">errcheck</span></code> to it demotes it to a wrapper with its customisations. The entry point that <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> exports carries none, and demotes to the plain binding.</p>
+<p>A chain must use the value each call returns, as every friendly module does: <code class="docutils literal notranslate"><span class="pre">glFoo</span> <span class="pre">=</span> <span class="pre">wrapper.wrapper(glFoo).setPyConverter(...)</span></code>. If a call is made only for its side effect and its return value is discarded, the customisation is recorded on a chain that is then dropped.</p>
+<p>Demotion needs a ctypes binding behind every C entry point. The binding is built on the first demotion that needs it, instead of at import, because only a few dozen of nearly five thousand entry points ever demote.</p>
+<p><code class="docutils literal notranslate"><span class="pre">type(glFoo)</span></code> is <code class="docutils literal notranslate"><span class="pre">GLProc</span></code> where the C implements the entry point, and another type where it does not. <code class="docutils literal notranslate"><span class="pre">OpenGL/_dispatch/support.py</span></code> holds the machinery: <code class="docutils literal notranslate"><span class="pre">record_custom</span></code> records a swallowed call on its chain, and <code class="docutils literal notranslate"><span class="pre">demote_and_call</span></code> implements the fallback.</p>
+</section>
+<section id="adding-or-changing-an-entry-point">
+<h2>Adding or changing an entry point<a class="headerlink" href="#adding-or-changing-an-entry-point" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>A new entry point from the registry - nothing to do by hand. Pull the registry, run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">src/regenerate_c.py</span></code>, and the entry point appears. The weekly workflow in <code class="docutils literal notranslate"><span class="pre">.github/workflows/registry-update.yml</span></code> does this and opens a pull request when anything changed.</p></li>
+<li><p>A new argument convention (a sizing rule no existing annotation describes) - add a size spec to <code class="docutils literal notranslate"><span class="pre">src/cdispatch/model.py</span></code>, extend <code class="docutils literal notranslate"><span class="pre">src/cdispatch/extract.py</span></code> to recognise it, and add a macro to <code class="docutils literal notranslate"><span class="pre">accelerate/src/c/pygl.h</span></code> for the generated C to use. <code class="docutils literal notranslate"><span class="pre">tests/cdispatch/</span></code> has a test file per family; write the test first.</p></li>
+<li><p>An entry point that needs hand-written C (one whose behaviour an annotation cannot describe) - add it to <code class="docutils literal notranslate"><span class="pre">src/cdispatch/handwritten.py</span></code> and write the body in <code class="docutils literal notranslate"><span class="pre">accelerate/src/c/pygl_handwritten.c</span></code>. <code class="docutils literal notranslate"><span class="pre">glShaderSource</span></code> is an example. Its friendly form takes two arguments where the C entry point takes four, and the friendly module describes that by dropping the other two. <code class="docutils literal notranslate"><span class="pre">handwritten.py</span></code> names the friendly form’s arguments, so the C can recognise that customisation as one it already performs. The entry point then stays in C instead of demoting to ctypes.</p></li>
+<li><p>A new array element type - one row in the element table and one <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> subclass. It needs no new C and no change to any stub.</p></li>
+</ol>
+<p>For any change, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">src/check_registry.py</span></code> reports every entry point not implemented in C, with the reason. It fails on anything new since the recorded baseline, so every entry point on the ctypes path has a recorded reason.</p>
+</section>
+<section id="where-the-names-come-from">
+<h2>Where the names come from<a class="headerlink" href="#where-the-names-come-from" title="Link to this heading">¶</a></h2>
+<p>A friendly module does not import a generated module. It contains:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL._declarations</span><span class="w"> </span><span class="kn">import</span> <span class="n">define</span> <span class="k">as</span> <span class="n">_define</span>
+<span class="n">_EXTENSION_NAME</span> <span class="o">=</span> <span class="n">_define</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="s1">'OpenGL.raw.GL.VERSION.GL_1_1'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">define</span></code> writes the constants and entry points directly into the module’s namespace. It reads them from the C extension’s tables when the C layer is in use, and from <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/&lt;API&gt;.dat</span></code> otherwise. The same generator pass writes both sources, so they cannot drift apart. The string argument is a generated-module name, and it identifies where a declaration came from.</p>
+</section>
+<section id="the-files">
+<h2>The files<a class="headerlink" href="#the-files" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>file</p></th>
+<th class="head"><p>holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/fetch_registries.py</span></code></p></td>
+<td><p>Fetching both Khronos registries; run first by <code class="docutils literal notranslate"><span class="pre">regenerate_c.py</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/extract.py</span></code></p></td>
+<td><p>Reading the shipped tree and the registries into command records.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/annotations.py</span></code></p></td>
+<td><p>The customisations as data, and the round trip that checks them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/eglgen.py</span></code></p></td>
+<td><p>Bindings for what the EGL registry declares and the tree lacks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/model.py</span></code></p></td>
+<td><p>The command record: one field per thing that can be emitted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/emit_c.py</span></code></p></td>
+<td><p>Turning a record into a C function, and deciding when it cannot.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/modules.py</span></code></p></td>
+<td><p>What each generated module declared, for the tables and the data file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/handwritten.py</span></code></p></td>
+<td><p>The entry points whose C is written by a person.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">accelerate/src/c/pygl.h</span></code></p></td>
+<td><p>The macro vocabulary every generated stub is written in.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">accelerate/src/c/pygl_runtime.c</span></code></p></td>
+<td><p>Dispatch tables, buffer acquisition, image and array helpers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OpenGL/_declarations.py</span></code></p></td>
+<td><p>Filling a friendly module’s namespace from either source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OpenGL/_dispatch/support.py</span></code></p></td>
+<td><p>Resolution, demotion, and what the C calls back into.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OpenGL/wrapper.py</span></code></p></td>
+<td><p>The ctypes implementation of everything above.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/README.md</span></code> is the maintainer’s guide to the generator. <code class="docutils literal notranslate"><span class="pre">plans/C-DISPATCH.md</span></code> is the design record, including what was tried and measured. <a class="reference internal" href="c-dispatch.html"><span class="doc">The C dispatch layer</span></a> describes what the C layer covers and how it differs.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="c-dispatch.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">The C dispatch layer</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="development.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Contributing to PyOpenGL</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">How an OpenGL entry point becomes a Python function</a><ul>
+<li><a class="reference internal" href="#the-four-things-that-make-an-entry-point">The four things that make an entry point</a></li>
+<li><a class="reference internal" href="#the-annotation-table">The annotation table</a><ul>
+<li><a class="reference internal" href="#rebuilding-a-customisation-from-the-table">Rebuilding a customisation from the table</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reading-the-customisation">Reading the customisation</a></li>
+<li><a class="reference internal" href="#what-runs-when-you-call-one">What runs when you call one</a></li>
+<li><a class="reference internal" href="#where-a-call-can-go-wrong-and-what-it-means">Where a call can go wrong, and what it means</a></li>
+<li><a class="reference internal" href="#asking-whether-an-entry-point-is-there">Asking whether an entry point is there</a></li>
+<li><a class="reference internal" href="#demotion-to-ctypes">Demotion to ctypes</a></li>
+<li><a class="reference internal" href="#adding-or-changing-an-entry-point">Adding or changing an entry point</a></li>
+<li><a class="reference internal" href="#where-the-names-come-from">Where the names come from</a></li>
+<li><a class="reference internal" href="#the-files">The files</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

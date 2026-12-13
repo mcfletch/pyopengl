@@ -1,0 +1,1440 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="glVertexArrayElementBuffer" href="glVertexArrayElementBuffer.html"><link rel="prev" title="glValidateProgramPipeline" href="glValidateProgramPipeline.html">
+        <link rel="prefetch" href="../../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>glVertex - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="gl_ClipDistance.html">gl_ClipDistance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_CullDistance.html">gl_CullDistance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_FragCoord.html">gl_FragCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_FragDepth.html">gl_FragDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_FrontFacing.html">gl_FrontFacing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_GlobalInvocationID.html">gl_GlobalInvocationID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_HelperInvocation.html">gl_HelperInvocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_InstanceID.html">gl_InstanceID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_InvocationID.html">gl_InvocationID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_Layer.html">gl_Layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_LocalInvocationID.html">gl_LocalInvocationID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_LocalInvocationIndex.html">gl_LocalInvocationIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_NumSamples.html">gl_NumSamples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_NumWorkGroups.html">gl_NumWorkGroups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_PatchVerticesIn.html">gl_PatchVerticesIn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_PointCoord.html">gl_PointCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_PointSize.html">gl_PointSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_Position.html">gl_Position</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_PrimitiveID.html">gl_PrimitiveID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_PrimitiveIDIn.html">gl_PrimitiveIDIn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_SampleID.html">gl_SampleID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_SampleMask.html">gl_SampleMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_SampleMaskIn.html">gl_SampleMaskIn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_SamplePosition.html">gl_SamplePosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_TessCoord.html">gl_TessCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_TessLevelInner.html">gl_TessLevelInner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_TessLevelOuter.html">gl_TessLevelOuter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_VertexID.html">gl_VertexID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_ViewportIndex.html">gl_ViewportIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_WorkGroupID.html">gl_WorkGroupID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gl_WorkGroupSize.html">gl_WorkGroupSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glAccum.html">glAccum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glActiveShaderProgram.html">glActiveShaderProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glActiveTexture.html">glActiveTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glAlphaFunc.html">glAlphaFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glAreTexturesResident.html">glAreTexturesResident</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glArrayElement.html">glArrayElement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glAttachShader.html">glAttachShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBegin.html">glBegin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBeginConditionalRender.html">glBeginConditionalRender</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBeginQuery.html">glBeginQuery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBeginQueryIndexed_glEndQueryIndexed.html">glBeginQueryIndexed, glEndQueryIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBeginTransformFeedback.html">glBeginTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindAttribLocation.html">glBindAttribLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBuffer.html">glBindBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBufferBase.html">glBindBufferBase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBufferRange.html">glBindBufferRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBuffersBase.html">glBindBuffersBase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindBuffersRange.html">glBindBuffersRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindFragDataLocation.html">glBindFragDataLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindFragDataLocationIndexed.html">glBindFragDataLocationIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindFramebuffer.html">glBindFramebuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindImageTexture.html">glBindImageTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindImageTextures.html">glBindImageTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindProgramPipeline.html">glBindProgramPipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindRenderbuffer.html">glBindRenderbuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindSampler.html">glBindSampler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindSamplers.html">glBindSamplers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindTexture.html">glBindTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindTextures.html">glBindTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindTextureUnit.html">glBindTextureUnit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindTransformFeedback.html">glBindTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindVertexArray.html">glBindVertexArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindVertexBuffer.html">glBindVertexBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBindVertexBuffers.html">glBindVertexBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBitmap.html">glBitmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendColor.html">glBlendColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendEquation.html">glBlendEquation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendEquationSeparate.html">glBlendEquationSeparate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendFunc.html">glBlendFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlendFuncSeparate.html">glBlendFuncSeparate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBlitFramebuffer.html">glBlitFramebuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBufferData.html">glBufferData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBufferStorage.html">glBufferStorage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glBufferSubData.html">glBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCallList.html">glCallList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCallLists.html">glCallLists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCheckFramebufferStatus.html">glCheckFramebufferStatus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClampColor.html">glClampColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClear.html">glClear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearAccum.html">glClearAccum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearBuffer.html">glClearBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearBufferData.html">glClearBufferData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearBufferSubData.html">glClearBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearColor.html">glClearColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearDepth.html">glClearDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearIndex.html">glClearIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearStencil.html">glClearStencil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearTexImage.html">glClearTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClearTexSubImage.html">glClearTexSubImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClientActiveTexture.html">glClientActiveTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClientWaitSync.html">glClientWaitSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClipControl.html">glClipControl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glClipPlane.html">glClipPlane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColor.html">glColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorMask.html">glColorMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorMaterial.html">glColorMaterial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorPointer.html">glColorPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorSubTable.html">glColorSubTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorTable.html">glColorTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glColorTableParameter.html">glColorTableParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompileShader.html">glCompileShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexImage1D.html">glCompressedTexImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexImage2D.html">glCompressedTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexImage3D.html">glCompressedTexImage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexSubImage1D.html">glCompressedTexSubImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexSubImage2D.html">glCompressedTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCompressedTexSubImage3D.html">glCompressedTexSubImage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glConvolutionFilter1D.html">glConvolutionFilter1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glConvolutionFilter2D.html">glConvolutionFilter2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glConvolutionParameter.html">glConvolutionParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyBufferSubData.html">glCopyBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyColorSubTable.html">glCopyColorSubTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyColorTable.html">glCopyColorTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyConvolutionFilter1D.html">glCopyConvolutionFilter1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyConvolutionFilter2D.html">glCopyConvolutionFilter2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyImageSubData.html">glCopyImageSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyPixels.html">glCopyPixels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexImage1D.html">glCopyTexImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexImage2D.html">glCopyTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexSubImage1D.html">glCopyTexSubImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexSubImage2D.html">glCopyTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCopyTexSubImage3D.html">glCopyTexSubImage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateBuffers.html">glCreateBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateFramebuffers.html">glCreateFramebuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateProgram.html">glCreateProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateProgramPipelines.html">glCreateProgramPipelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateQueries.html">glCreateQueries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateRenderbuffers.html">glCreateRenderbuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateSamplers.html">glCreateSamplers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateShader.html">glCreateShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateShaderProgram.html">glCreateShaderProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateTextures.html">glCreateTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateTransformFeedbacks.html">glCreateTransformFeedbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCreateVertexArrays.html">glCreateVertexArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glCullFace.html">glCullFace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDebugMessageCallback.html">glDebugMessageCallback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDebugMessageControl.html">glDebugMessageControl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDebugMessageInsert.html">glDebugMessageInsert</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteBuffers.html">glDeleteBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteFramebuffers.html">glDeleteFramebuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteLists.html">glDeleteLists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteProgram.html">glDeleteProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteProgramPipelines.html">glDeleteProgramPipelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteQueries.html">glDeleteQueries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteRenderbuffers.html">glDeleteRenderbuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteSamplers.html">glDeleteSamplers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteShader.html">glDeleteShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteSync.html">glDeleteSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteTextures.html">glDeleteTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteTransformFeedbacks.html">glDeleteTransformFeedbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDeleteVertexArrays.html">glDeleteVertexArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthFunc.html">glDepthFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthMask.html">glDepthMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthRange.html">glDepthRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthRangeArray.html">glDepthRangeArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDepthRangeIndexed.html">glDepthRangeIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDetachShader.html">glDetachShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDispatchCompute.html">glDispatchCompute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDispatchComputeIndirect.html">glDispatchComputeIndirect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawArrays.html">glDrawArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawArraysIndirect.html">glDrawArraysIndirect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawArraysInstanced.html">glDrawArraysInstanced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawArraysInstancedBaseInstance.html">glDrawArraysInstancedBaseInstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawBuffer.html">glDrawBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawBuffers.html">glDrawBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElements.html">glDrawElements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsBaseVertex.html">glDrawElementsBaseVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsIndirect.html">glDrawElementsIndirect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsInstanced.html">glDrawElementsInstanced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsInstancedBaseInstance.html">glDrawElementsInstancedBaseInstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsInstancedBaseVertex.html">glDrawElementsInstancedBaseVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawElementsInstancedBaseVertexBaseInstance.html">glDrawElementsInstancedBaseVertexBaseInstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawPixels.html">glDrawPixels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawRangeElements.html">glDrawRangeElements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawRangeElementsBaseVertex.html">glDrawRangeElementsBaseVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawTransformFeedback.html">glDrawTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawTransformFeedbackInstanced.html">glDrawTransformFeedbackInstanced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawTransformFeedbackStream.html">glDrawTransformFeedbackStream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glDrawTransformFeedbackStreamInstanced.html">glDrawTransformFeedbackStreamInstanced</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEdgeFlag.html">glEdgeFlag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEdgeFlagPointer.html">glEdgeFlagPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEnable.html">glEnable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEnableClientState.html">glEnableClientState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEnableVertexAttribArray.html">glEnableVertexAttribArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEvalCoord.html">glEvalCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEvalMesh.html">glEvalMesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glEvalPoint.html">glEvalPoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFeedbackBuffer.html">glFeedbackBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFenceSync.html">glFenceSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFinish.html">glFinish</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFlush.html">glFlush</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFlushMappedBufferRange.html">glFlushMappedBufferRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFog.html">glFog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFogCoord.html">glFogCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFogCoordPointer.html">glFogCoordPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFramebufferParameteri.html">glFramebufferParameteri</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFramebufferRenderbuffer.html">glFramebufferRenderbuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFramebufferTexture.html">glFramebufferTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFramebufferTextureLayer.html">glFramebufferTextureLayer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFrontFace.html">glFrontFace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glFrustum.html">glFrustum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenBuffers.html">glGenBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenerateMipmap.html">glGenerateMipmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenFramebuffers.html">glGenFramebuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenLists.html">glGenLists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenProgramPipelines.html">glGenProgramPipelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenQueries.html">glGenQueries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenRenderbuffers.html">glGenRenderbuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenSamplers.html">glGenSamplers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenTextures.html">glGenTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenTransformFeedbacks.html">glGenTransformFeedbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGenVertexArrays.html">glGenVertexArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGet.html">glGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveAtomicCounterBufferiv.html">glGetActiveAtomicCounterBufferiv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveAttrib.html">glGetActiveAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveSubroutineName.html">glGetActiveSubroutineName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveSubroutineUniform.html">glGetActiveSubroutineUniform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveSubroutineUniformName.html">glGetActiveSubroutineUniformName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveUniform.html">glGetActiveUniform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveUniformBlock.html">glGetActiveUniformBlock</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveUniformBlockName.html">glGetActiveUniformBlockName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveUniformName.html">glGetActiveUniformName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetActiveUniformsiv.html">glGetActiveUniformsiv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetAttachedShaders.html">glGetAttachedShaders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetAttribLocation.html">glGetAttribLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetBufferParameteriv.html">glGetBufferParameteriv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetBufferPointerv.html">glGetBufferPointerv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetBufferSubData.html">glGetBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetClipPlane.html">glGetClipPlane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetColorTable.html">glGetColorTable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetColorTableParameter.html">glGetColorTableParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetCompressedTexImage.html">glGetCompressedTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetCompressedTextureSubImage.html">glGetCompressedTextureSubImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetConvolutionFilter.html">glGetConvolutionFilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetConvolutionParameter.html">glGetConvolutionParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetDebugMessageLog.html">glGetDebugMessageLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetError.html">glGetError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetFragDataIndex.html">glGetFragDataIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetFragDataLocation.html">glGetFragDataLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetFramebufferAttachmentParameteriv.html">glGetFramebufferAttachmentParameteriv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetFramebufferParameter.html">glGetFramebufferParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetGraphicsResetStatus.html">glGetGraphicsResetStatus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetHistogram.html">glGetHistogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetHistogramParameter.html">glGetHistogramParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetInternalformat.html">glGetInternalformat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetLight.html">glGetLight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMap.html">glGetMap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMaterial.html">glGetMaterial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMinmax.html">glGetMinmax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMinmaxParameter.html">glGetMinmaxParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetMultisamplefv.html">glGetMultisamplefv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetObjectLabel.html">glGetObjectLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetObjectPtrLabel.html">glGetObjectPtrLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetPixelMap.html">glGetPixelMap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetPointerv.html">glGetPointerv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetPolygonStipple.html">glGetPolygonStipple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgram.html">glGetProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramBinary.html">glGetProgramBinary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramInfoLog.html">glGetProgramInfoLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramInterface.html">glGetProgramInterface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramPipeline.html">glGetProgramPipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramPipelineInfoLog.html">glGetProgramPipelineInfoLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramResource.html">glGetProgramResource</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramResourceIndex.html">glGetProgramResourceIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramResourceLocation.html">glGetProgramResourceLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramResourceLocationIndex.html">glGetProgramResourceLocationIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramResourceName.html">glGetProgramResourceName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetProgramStage.html">glGetProgramStage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetQueryIndexediv.html">glGetQueryIndexediv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetQueryiv.html">glGetQueryiv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetQueryObject.html">glGetQueryObject</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetRenderbufferParameter.html">glGetRenderbufferParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetSamplerParameter.html">glGetSamplerParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetSeparableFilter.html">glGetSeparableFilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetShader.html">glGetShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetShaderInfoLog.html">glGetShaderInfoLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetShaderPrecisionFormat.html">glGetShaderPrecisionFormat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetShaderSource.html">glGetShaderSource</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetString.html">glGetString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetSubroutineIndex.html">glGetSubroutineIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetSubroutineUniformLocation.html">glGetSubroutineUniformLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetSynciv.html">glGetSynciv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexEnv.html">glGetTexEnv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexGen.html">glGetTexGen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexImage.html">glGetTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexLevelParameter.html">glGetTexLevelParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTexParameter.html">glGetTexParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTextureSubImage.html">glGetTextureSubImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTransformFeedback.html">glGetTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetTransformFeedbackVarying.html">glGetTransformFeedbackVarying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetUniform.html">glGetUniform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetUniformBlockIndex.html">glGetUniformBlockIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetUniformIndices.html">glGetUniformIndices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetUniformLocation.html">glGetUniformLocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetUniformSubroutine.html">glGetUniformSubroutine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetVertexArrayIndexed.html">glGetVertexArrayIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetVertexArrayiv.html">glGetVertexArrayiv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetVertexAttrib.html">glGetVertexAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glGetVertexAttribPointerv.html">glGetVertexAttribPointerv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glHint.html">glHint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glHistogram.html">glHistogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIndex.html">glIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIndexMask.html">glIndexMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIndexPointer.html">glIndexPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInitNames.html">glInitNames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInterleavedArrays.html">glInterleavedArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateBufferData.html">glInvalidateBufferData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateBufferSubData.html">glInvalidateBufferSubData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateFramebuffer.html">glInvalidateFramebuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateSubFramebuffer.html">glInvalidateSubFramebuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateTexImage.html">glInvalidateTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glInvalidateTexSubImage.html">glInvalidateTexSubImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsBuffer.html">glIsBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsEnabled.html">glIsEnabled</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsFramebuffer.html">glIsFramebuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsList.html">glIsList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsProgram.html">glIsProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsProgramPipeline.html">glIsProgramPipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsQuery.html">glIsQuery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsRenderbuffer.html">glIsRenderbuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsSampler.html">glIsSampler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsShader.html">glIsShader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsSync.html">glIsSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsTexture.html">glIsTexture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsTransformFeedback.html">glIsTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glIsVertexArray.html">glIsVertexArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLight.html">glLight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLightModel.html">glLightModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLineStipple.html">glLineStipple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLineWidth.html">glLineWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLinkProgram.html">glLinkProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glListBase.html">glListBase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadIdentity.html">glLoadIdentity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadMatrix.html">glLoadMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadName.html">glLoadName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLoadTransposeMatrix.html">glLoadTransposeMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glLogicOp.html">glLogicOp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMap1.html">glMap1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMap2.html">glMap2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMapBuffer.html">glMapBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMapBufferRange.html">glMapBufferRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMapGrid.html">glMapGrid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMaterial.html">glMaterial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMatrixMode.html">glMatrixMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMemoryBarrier.html">glMemoryBarrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMinmax.html">glMinmax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMinSampleShading.html">glMinSampleShading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawArrays.html">glMultiDrawArrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawArraysIndirect.html">glMultiDrawArraysIndirect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawArraysIndirectCount.html">glMultiDrawArraysIndirectCount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawElements.html">glMultiDrawElements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawElementsBaseVertex.html">glMultiDrawElementsBaseVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawElementsIndirect.html">glMultiDrawElementsIndirect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiDrawElementsIndirectCount.html">glMultiDrawElementsIndirectCount</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultiTexCoord.html">glMultiTexCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultMatrix.html">glMultMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glMultTransposeMatrix.html">glMultTransposeMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glNewList.html">glNewList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glNormal.html">glNormal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glNormalPointer.html">glNormalPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glObjectLabel.html">glObjectLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glObjectPtrLabel.html">glObjectPtrLabel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glOrtho.html">glOrtho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPassThrough.html">glPassThrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPatchParameter.html">glPatchParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPauseTransformFeedback.html">glPauseTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPixelMap.html">glPixelMap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPixelStore.html">glPixelStore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPixelTransfer.html">glPixelTransfer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPixelZoom.html">glPixelZoom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPointParameter.html">glPointParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPointSize.html">glPointSize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPolygonMode.html">glPolygonMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPolygonOffset.html">glPolygonOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPolygonOffsetClamp.html">glPolygonOffsetClamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPolygonStipple.html">glPolygonStipple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPopDebugGroup.html">glPopDebugGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPrimitiveRestartIndex.html">glPrimitiveRestartIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPrioritizeTextures.html">glPrioritizeTextures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glProgramBinary.html">glProgramBinary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glProgramParameter.html">glProgramParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glProgramUniform.html">glProgramUniform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glProvokingVertex.html">glProvokingVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushAttrib.html">glPushAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushClientAttrib.html">glPushClientAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushDebugGroup.html">glPushDebugGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushMatrix.html">glPushMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glPushName.html">glPushName</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glQueryCounter.html">glQueryCounter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRasterPos.html">glRasterPos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glReadBuffer.html">glReadBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glReadPixels.html">glReadPixels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRect.html">glRect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glReleaseShaderCompiler.html">glReleaseShaderCompiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRenderbufferStorage.html">glRenderbufferStorage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRenderbufferStorageMultisample.html">glRenderbufferStorageMultisample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRenderMode.html">glRenderMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glResetHistogram.html">glResetHistogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glResetMinmax.html">glResetMinmax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glResumeTransformFeedback.html">glResumeTransformFeedback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glRotate.html">glRotate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSampleCoverage.html">glSampleCoverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSampleMaski.html">glSampleMaski</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSamplerParameter.html">glSamplerParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScale.html">glScale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScissor.html">glScissor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScissorArray.html">glScissorArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glScissorIndexed.html">glScissorIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSecondaryColor.html">glSecondaryColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSecondaryColorPointer.html">glSecondaryColorPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSelectBuffer.html">glSelectBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glSeparableFilter2D.html">glSeparableFilter2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glShadeModel.html">glShadeModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glShaderBinary.html">glShaderBinary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glShaderSource.html">glShaderSource</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glShaderStorageBlockBinding.html">glShaderStorageBlockBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilFunc.html">glStencilFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilFuncSeparate.html">glStencilFuncSeparate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilMask.html">glStencilMask</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilMaskSeparate.html">glStencilMaskSeparate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilOp.html">glStencilOp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glStencilOpSeparate.html">glStencilOpSeparate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexBuffer.html">glTexBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexBufferRange.html">glTexBufferRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexCoord.html">glTexCoord</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexCoordPointer.html">glTexCoordPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexEnv.html">glTexEnv</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexGen.html">glTexGen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage1D.html">glTexImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage2D.html">glTexImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage2DMultisample.html">glTexImage2DMultisample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage3D.html">glTexImage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexImage3DMultisample.html">glTexImage3DMultisample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexParameter.html">glTexParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexStorage1D.html">glTexStorage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexStorage2D.html">glTexStorage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexStorage2DMultisample.html">glTexStorage2DMultisample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexStorage3D.html">glTexStorage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexStorage3DMultisample.html">glTexStorage3DMultisample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexSubImage1D.html">glTexSubImage1D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexSubImage2D.html">glTexSubImage2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTexSubImage3D.html">glTexSubImage3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTextureBarrier.html">glTextureBarrier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTextureView.html">glTextureView</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTransformFeedbackBufferBase.html">glTransformFeedbackBufferBase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTransformFeedbackBufferRange.html">glTransformFeedbackBufferRange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTransformFeedbackVaryings.html">glTransformFeedbackVaryings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glTranslate.html">glTranslate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUniform.html">glUniform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUniformBlockBinding.html">glUniformBlockBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUniformSubroutines.html">glUniformSubroutines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUnmapBuffer.html">glUnmapBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUseProgram.html">glUseProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glUseProgramStages.html">glUseProgramStages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glValidateProgram.html">glValidateProgram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glValidateProgramPipeline.html">glValidateProgramPipeline</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">glVertex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexArrayElementBuffer.html">glVertexArrayElementBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexAttrib.html">glVertexAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexAttribBinding.html">glVertexAttribBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexAttribDivisor.html">glVertexAttribDivisor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexAttribFormat.html">glVertexAttribFormat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexAttribPointer.html">glVertexAttribPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexBindingDivisor.html">glVertexBindingDivisor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glVertexPointer.html">glVertexPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glViewport.html">glViewport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glViewportArray.html">glViewportArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glViewportIndexed.html">glViewportIndexed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glWaitSync.html">glWaitSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glWindowPos.html">glWindowPos</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gles1/index.html">OpenGL ES 1.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles2/index.html">OpenGL ES 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles3/index.html">OpenGL ES 3.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glu/index.html">GLU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glut/index.html">GLUT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gle/index.html">GLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../egl/index.html">EGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glx/index.html">GLX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wgl/index.html">WGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="glvertex">
+<span id="ref-gl-glvertex"></span><h1>glVertex<a class="headerlink" href="#glvertex" title="Link to this heading">¶</a></h1>
+<p>specify a vertex</p>
+<section id="signature">
+<h2>Signature<a class="headerlink" href="#signature" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex">
+<span class="sig-name descname"><span class="pre">glVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL.GL.glVertex" title="Link to this definition">¶</a></dt>
+<dd><p>Choose glVertexX based on number of args</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2d(GLdouble</span> <span class="pre">x,</span> <span class="pre">GLdouble</span> <span class="pre">y)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2d">
+<span class="sig-name descname"><span class="pre">glVertex2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2d" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2d(x: GLdouble, y: GLdouble) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2dv(const</span> <span class="pre">GLdouble</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2dv">
+<span class="sig-name descname"><span class="pre">glVertex2dv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DoubleArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2dv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2dv(v: GLdouble[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2f(GLfloat</span> <span class="pre">x,</span> <span class="pre">GLfloat</span> <span class="pre">y)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2f">
+<span class="sig-name descname"><span class="pre">glVertex2f</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2f" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2f(x: GLfloat, y: GLfloat) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2fv(const</span> <span class="pre">GLfloat</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2fv">
+<span class="sig-name descname"><span class="pre">glVertex2fv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">FloatArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2fv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2fv(v: GLfloat[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2i(GLint</span> <span class="pre">x,</span> <span class="pre">GLint</span> <span class="pre">y)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2i">
+<span class="sig-name descname"><span class="pre">glVertex2i</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2i" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2i(x: GLint, y: GLint) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2iv(const</span> <span class="pre">GLint</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2iv">
+<span class="sig-name descname"><span class="pre">glVertex2iv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2iv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2iv(v: GLint[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2s(GLshort</span> <span class="pre">x,</span> <span class="pre">GLshort</span> <span class="pre">y)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2s">
+<span class="sig-name descname"><span class="pre">glVertex2s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2s" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2s(x: GLshort, y: GLshort) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex2sv(const</span> <span class="pre">GLshort</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex2sv">
+<span class="sig-name descname"><span class="pre">glVertex2sv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ShortArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex2sv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex2sv(v: GLshort[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3d(GLdouble</span> <span class="pre">x,</span> <span class="pre">GLdouble</span> <span class="pre">y,</span> <span class="pre">GLdouble</span> <span class="pre">z)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3d">
+<span class="sig-name descname"><span class="pre">glVertex3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3d" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3d(x: GLdouble, y: GLdouble, z: GLdouble) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3dv(const</span> <span class="pre">GLdouble</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3dv">
+<span class="sig-name descname"><span class="pre">glVertex3dv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DoubleArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3dv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3dv(v: GLdouble[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3f(GLfloat</span> <span class="pre">x,</span> <span class="pre">GLfloat</span> <span class="pre">y,</span> <span class="pre">GLfloat</span> <span class="pre">z)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3f">
+<span class="sig-name descname"><span class="pre">glVertex3f</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3f" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3f(x: GLfloat, y: GLfloat, z: GLfloat) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3fv(const</span> <span class="pre">GLfloat</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3fv">
+<span class="sig-name descname"><span class="pre">glVertex3fv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">FloatArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3fv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3fv(v: GLfloat[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3i(GLint</span> <span class="pre">x,</span> <span class="pre">GLint</span> <span class="pre">y,</span> <span class="pre">GLint</span> <span class="pre">z)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3i">
+<span class="sig-name descname"><span class="pre">glVertex3i</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3i" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3i(x: GLint, y: GLint, z: GLint) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3iv(const</span> <span class="pre">GLint</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3iv">
+<span class="sig-name descname"><span class="pre">glVertex3iv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3iv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3iv(v: GLint[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3s(GLshort</span> <span class="pre">x,</span> <span class="pre">GLshort</span> <span class="pre">y,</span> <span class="pre">GLshort</span> <span class="pre">z)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3s">
+<span class="sig-name descname"><span class="pre">glVertex3s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3s" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3s(x: GLshort, y: GLshort, z: GLshort) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex3sv(const</span> <span class="pre">GLshort</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex3sv">
+<span class="sig-name descname"><span class="pre">glVertex3sv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ShortArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex3sv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex3sv(v: GLshort[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4d(GLdouble</span> <span class="pre">x,</span> <span class="pre">GLdouble</span> <span class="pre">y,</span> <span class="pre">GLdouble</span> <span class="pre">z,</span> <span class="pre">GLdouble</span> <span class="pre">w)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4d">
+<span class="sig-name descname"><span class="pre">glVertex4d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4d" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4d(x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4dv(const</span> <span class="pre">GLdouble</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4dv">
+<span class="sig-name descname"><span class="pre">glVertex4dv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DoubleArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4dv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4dv(v: GLdouble[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4f(GLfloat</span> <span class="pre">x,</span> <span class="pre">GLfloat</span> <span class="pre">y,</span> <span class="pre">GLfloat</span> <span class="pre">z,</span> <span class="pre">GLfloat</span> <span class="pre">w)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4f">
+<span class="sig-name descname"><span class="pre">glVertex4f</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4f" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4f(x: GLfloat, y: GLfloat, z: GLfloat, w: GLfloat) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4fv(const</span> <span class="pre">GLfloat</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4fv">
+<span class="sig-name descname"><span class="pre">glVertex4fv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">FloatArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4fv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4fv(v: GLfloat[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4i(GLint</span> <span class="pre">x,</span> <span class="pre">GLint</span> <span class="pre">y,</span> <span class="pre">GLint</span> <span class="pre">z,</span> <span class="pre">GLint</span> <span class="pre">w)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4i">
+<span class="sig-name descname"><span class="pre">glVertex4i</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4i" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4i(x: GLint, y: GLint, z: GLint, w: GLint) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4iv(const</span> <span class="pre">GLint</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4iv">
+<span class="sig-name descname"><span class="pre">glVertex4iv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IntArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4iv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4iv(v: GLint[]) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4s(GLshort</span> <span class="pre">x,</span> <span class="pre">GLshort</span> <span class="pre">y,</span> <span class="pre">GLshort</span> <span class="pre">z,</span> <span class="pre">GLshort</span> <span class="pre">w)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4s">
+<span class="sig-name descname"><span class="pre">glVertex4s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4s" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4s(x: GLshort, y: GLshort, z: GLshort, w: GLshort) -&gt; None</p>
+</dd></dl>
+
+<div class="c-prototype docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">glVertex4sv(const</span> <span class="pre">GLshort</span> <span class="pre">*</span> <span class="pre">v)</span></code></p>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.glVertex4sv">
+<span class="sig-name descname"><span class="pre">glVertex4sv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ShortArray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#OpenGL.GL.glVertex4sv" title="Link to this definition">¶</a></dt>
+<dd><p>glVertex4sv(v: GLshort[]) -&gt; None</p>
+</dd></dl>
+
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">¶</a></h2>
+<span id="ref-gl-glvertex-param-z"></span><span id="ref-gl-glvertex-param-y"></span><span id="ref-gl-glvertex-param-x"></span><dl class="simple" id="ref-gl-glvertex-param-w">
+<dt><em>x</em>, <em>y</em>, <em>z</em>, <em>w</em></dt><dd><p>Specify <em>x</em>, <em>y</em>, <em>z</em>, and <em>w</em> coordinates of a vertex. Not all parameters are
+present in all forms of the command.</p>
+</dd>
+</dl>
+<dl class="simple" id="ref-gl-glvertex-param-v">
+<dt><em>v</em></dt><dd><p>Specifies a pointer to an array of two, three, or four elements. The elements
+of a two-element array are <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">x</mi></math></span> and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">y</mi></math></span>; of a three-element array, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">x</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">y</mi></math></span>, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">z</mi></math></span>; and of a four-element array,
+<span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">x</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">y</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">z</mi></math></span>, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">w</mi></math></span>.</p>
+</dd>
+</dl>
+</section>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">glVertex</span></code> commands are used within <a class="reference internal" href="glBegin.html"><span class="doc">glBegin</span></a>/<a class="reference internal" href="glBegin.html"><span class="doc">glEnd</span></a> pairs to specify
+point, line, and polygon vertices. The current color, normal, texture
+coordinates, and fog coordinate are associated with the vertex when
+<code class="docutils literal notranslate"><span class="pre">glVertex</span></code> is called.</p>
+<p>When only <span class="raw-html"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">x</mi></math></span> and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">y</mi></math></span> are specified, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">z</mi></math></span> defaults to 0 and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">w</mi></math></span> defaults to 1. When <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">x</mi></math></span>, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">y</mi></math></span>, and <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">z</mi></math></span> are specified, <span class="raw-html"><math
+xmlns="http://www.w3.org/1998/Math/MathML"><mi
+mathvariant="italic">w</mi></math></span> defaults to 1.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<p>Invoking <code class="docutils literal notranslate"><span class="pre">glVertex</span></code> outside of a <a class="reference internal" href="glBegin.html"><span class="doc">glBegin</span></a>/<a class="reference internal" href="glBegin.html"><span class="doc">glEnd</span></a> pair results in
+undefined behavior.</p>
+</section>
+<section id="copyright">
+<h2>Copyright<a class="headerlink" href="#copyright" title="Link to this heading">¶</a></h2>
+<p>Copyright © 1991-2006 Silicon Graphics, Inc. This document is licensed under
+the SGI Free Software B License. For details, see
+<a class="reference external" href="https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt">https://khronos.org/registry/OpenGL-Refpages/LICENSES/LicenseRef-FreeB.txt</a>.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="glBegin.html"><span class="doc">glBegin</span></a>, <a class="reference internal" href="glCallList.html"><span class="doc">glCallList</span></a>, <a class="reference internal" href="glColor.html"><span class="doc">glColor</span></a>,
+<a class="reference internal" href="glEdgeFlag.html"><span class="doc">glEdgeFlag</span></a>, <a class="reference internal" href="glEvalCoord.html"><span class="doc">glEvalCoord</span></a>, <a class="reference internal" href="glFogCoord.html"><span class="doc">glFogCoord</span></a>,
+<a class="reference internal" href="glIndex.html"><span class="doc">glIndex</span></a>, <a class="reference internal" href="glMaterial.html"><span class="doc">glMaterial</span></a>, <a class="reference internal" href="glMultiTexCoord.html"><span class="doc">glMultiTexCoord</span></a>, <a class="reference internal" href="glNormal.html"><span class="doc">glNormal</span></a>,
+<a class="reference internal" href="glRect.html"><span class="doc">glRect</span></a>, <a class="reference internal" href="glTexCoord.html"><span class="doc">glTexCoord</span></a>, <a class="reference internal" href="glVertexPointer.html"><span class="doc">glVertexPointer</span></a></p>
+</section>
+<section id="sample-code-references">
+<h2>Sample code references<a class="headerlink" href="#sample-code-references" title="Link to this heading">¶</a></h2>
+<p>These code samples appear to reference the entry points described here.  They
+are other people’s projects, gathered by scanning source, so a sample may be
+old or may not use PyOpenGL at all.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/font.py#L12">OpenGLContext/scenegraph/text/font.py</a> – lines 12, 320, 321, 322, 323, 342, 343, 344, 345, 363, 364, 365, 366</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/toolsfont.py#L11">OpenGLContext/scenegraph/text/toolsfont.py</a> – lines 11, 96</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/redbook_surface_cb.py#L142">tests/redbook_surface_cb.py</a> – lines 142</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/_bitmap_font.py#L56">tests/_bitmap_font.py</a> – lines 56, 58, 70, 72, 85, 87</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/MoreStimuli.py#L254">VisionEgg/MoreStimuli.py</a> – lines 254, 255, 256, 257</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Textures.py#L1300">VisionEgg/Textures.py</a> – lines 1300, 1304, 1308, 1312, 1609, 1612, 1615, 1618</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Gratings.py#L701">VisionEgg/Gratings.py</a> – lines 701, 704, 707, 710</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Examples/_OpenGL/_MiniExamples/OpenGLComponent.py#L25">Code/Python/Kamaelia/Examples/_OpenGL/_MiniExamples/OpenGLComponent.py</a> – lines 25, 34, 46, 47, 48, 49</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Examples/_OpenGL/_Checkers/CheckersBoard.py#L31">Code/Python/Kamaelia/Examples/_OpenGL/_Checkers/CheckersBoard.py</a> – lines 31, 48, 49, 50, 51</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Examples/_OpenGL/_Checkers/CheckersPiece.py#L32">Code/Python/Kamaelia/Examples/_OpenGL/_Checkers/CheckersPiece.py</a> – lines 32</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLComponent.py#L188">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLComponent.py</a> – lines 188, 461, 473, 474, 475, 476</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Examples/Checkers/CheckersBoard.py#L50">Sketches/THF/Packages/Examples/Checkers/CheckersBoard.py</a> – lines 50, 51, 52, 53</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLComponent.py#L459">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLComponent.py</a> – lines 459, 471, 472, 473, 474</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/Examples/Checkers/CheckersBoard.py#L50">Sketches/MPS/Examples/Checkers/CheckersBoard.py</a> – lines 50, 51, 52, 53</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Examples/OpenGL/MiniExamples/OpenGLComponent.py#L34">Sketches/MPS/BugReports/FixTests/Kamaelia/Examples/OpenGL/MiniExamples/OpenGLComponent.py</a> – lines 34, 46, 47, 48, 49</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Examples/OpenGL/Checkers/CheckersBoard.py#L50">Sketches/MPS/BugReports/FixTests/Kamaelia/Examples/OpenGL/Checkers/CheckersBoard.py</a> – lines 50, 51, 52, 53</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLComponent.py#L462">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLComponent.py</a> – lines 462, 474, 475, 476, 477</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Examples/Checkers/CheckersBoard.py#L50">Sketches/CL/Topology3D/THF/Examples/Checkers/CheckersBoard.py</a> – lines 50, 51, 52, 53</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLComponent.py#L459">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLComponent.py</a> – lines 459, 471, 472, 473, 474</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/examples/customWobject.py#L23">examples/customWobject.py</a> – lines 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex2d</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/toolsfont.py#L167">OpenGLContext/scenegraph/text/toolsfont.py</a> – lines 167, 169</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/textbox/__init__.py#L24">psychopy/visual/textbox/__init__.py</a> – lines 24, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex2dv</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/glu_tess.py#L69">tests/glu_tess.py</a> – lines 69</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex2f</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/shaderfont.py#L257">OpenGLContext/scenegraph/text/shaderfont.py</a> – lines 257, 259, 261, 263</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/unit/test_shader_comparison.py#L329">tests/unit/test_shader_comparison.py</a> – lines 329, 330</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/tom/demo.py#L54">OpenGL_Demo/tom/demo.py</a> – lines 54, 56, 58, 60</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/tom/Line.py#L13">OpenGL_Demo/tom/Line.py</a> – lines 13, 15, 17, 19</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson44/glCamera.py#L924">OpenGL_Demo/NeHe/lesson44/glCamera.py</a> – lines 924, 926, 928, 930</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson44/glFont.py#L57">OpenGL_Demo/NeHe/lesson44/glFont.py</a> – lines 57, 59, 61, 63</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson43/glFreeType.py#L161">OpenGL_Demo/NeHe/lesson43/glFreeType.py</a> – lines 161, 162, 163, 164</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/redbook/lines.py#L68">OpenGL_Demo/redbook/lines.py</a> – lines 68, 69, 108</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/redbook/smooth.py#L71">OpenGL_Demo/redbook/smooth.py</a> – lines 71, 73, 75</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/system/openglgraphics.py#L123">system/openglgraphics.py</a> – lines 123</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Textures.py#L1497">VisionEgg/Textures.py</a> – lines 1497, 1500, 1503, 1506</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/examples/apps/particles/particles.py#L196">examples/apps/particles/particles.py</a> – lines 196</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/examples/desktop/desktop-multi.py#L5">examples/desktop/desktop-multi.py</a> – lines 5, 231</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/graphx/bezier.py#L38">pymt/graphx/bezier.py</a> – lines 38, 116</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/graphx/draw.py#L165">pymt/graphx/draw.py</a> – lines 165, 166, 171, 174, 177, 178, 183, 186, 189, 190, 195, 198, 201, 202, 207, 210, 270, 315, 316, 317, …</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/graphx/paint.py#L17">pymt/graphx/paint.py</a> – lines 17, 132</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/ui/widgets/objectdisplay.py#L7">pymt/ui/widgets/objectdisplay.py</a> – lines 7, 50, 51</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/ui/widgets/radial.py#L9">pymt/ui/widgets/radial.py</a> – lines 9, 147, 148, 149</div>
+<div class="line">{LGPL} pygl2d <a class="reference external" href="https://github.com/RyanHope/PyGL2D/blob/master/pygl2d/draw.py#L100">pygl2d/draw.py</a> – lines 100</div>
+<div class="line">{GPL} Scocca <a class="reference external" href="http://bazaar.launchpad.net/~bebraw/scocca/devel/view/head:/scocca/graphics/opengl/draw.py">scocca/graphics/opengl/draw.py</a> – lines 29, 30, 62, 70</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/core/axes.py#L981">visvis/core/axes.py</a> – lines 981, 983, 985, 987</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/core/baseWibjects.py#L76">visvis/core/baseWibjects.py</a> – lines 76, 77, 78, 79, 97, 98, 99, 100</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/core/base.py#L612">visvis/core/base.py</a> – lines 612, 613, 614, 615</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/functions/boxplot.py#L261">visvis/functions/boxplot.py</a> – lines 261, 262, 263, 264, 269, 270, 272, 273, 274, 275, 277, 278, 279, 280, 302, 326, 327, 328, 329</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/wibjects/sliders.py#L370">visvis/wibjects/sliders.py</a> – lines 370, 371, 372, 373</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/wibjects/colorWibjects.py#L663">visvis/wibjects/colorWibjects.py</a> – lines 663, 665, 667, 669, 687, 688, 689, 690</div>
+<div class="line">VisPy <a class="reference external" href="https://github.com/vispy/vispy/blob/main/examples/demo/gloo/jfa/jfa_translation.py#L168">examples/demo/gloo/jfa/jfa_translation.py</a> – lines 168, 170, 172, 174</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/image.py#L421">psychopy/visual/image.py</a> – lines 421, 425, 429, 433</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/grating.py#L538">psychopy/visual/grating.py</a> – lines 538, 542, 546, 550</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/window.py#L4579">psychopy/visual/window.py</a> – lines 4579, 4581, 4583, 4585</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/textbox/fontmanager.py#L21">psychopy/visual/textbox/fontmanager.py</a> – lines 21, 533, 534, 535, 536</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/textbox2/textbox2.py#L1784">psychopy/visual/textbox2/textbox2.py</a> – lines 1784, 1785</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex2fv</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/unit/test_glvertex2fcrash.py#L16">tests/unit/test_glvertex2fcrash.py</a> – lines 16</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/MoreStimuli.py#L479">VisionEgg/MoreStimuli.py</a> – lines 479, 480, 519, 520</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex2i</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson42.py#L409">OpenGL_Demo/NeHe/lesson42.py</a> – lines 409, 411, 413, 415</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/renderers/openglPygame.py#L298">renderers/openglPygame.py</a> – lines 298, 300, 302, 304</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/renderers/openglBase.py#L140">renderers/openglBase.py</a> – lines 140, 141, 142, 143, 155, 157, 159, 161, 168, 169, 186, 188, 190, 192, 231, 233, 235, 237</div>
+<div class="line">{LGPL} PyUI2 <a class="reference external" href="https://github.com/Ripsnorta/pyui2/blob/master/system/openglgraphics.py#L85">system/openglgraphics.py</a> – lines 85, 102, 103, 104, 105, 132, 140, 158, 160, 162, 164, 350, 352, 354, 356</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/window.py#L1625">psychopy/visual/window.py</a> – lines 1625</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/visual/textbox/textgrid.py#L18">psychopy/visual/textbox/textgrid.py</a> – lines 18, 255, 256, 258, 259</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex3d</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/tom/lorentz.py#L31">OpenGL_Demo/tom/lorentz.py</a> – lines 31, 40</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/wobjects/sliceTextures.py#L245">visvis/wobjects/sliceTextures.py</a> – lines 245, 251, 253, 255, 257</div>
+<div class="line">Visvis <a class="reference external" href="https://github.com/almarklein/visvis/blob/main/visvis/wobjects/textures.py#L562">visvis/wobjects/textures.py</a> – lines 562, 564, 566, 568</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex3dv</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/boundingvolume.py#L277">OpenGLContext/scenegraph/boundingvolume.py</a> – lines 277, 283, 284</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/glvertex.py#L16">tests/glvertex.py</a> – lines 16</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex3f</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/multiview/grid.py#L306">OpenGLContext/multiview/grid.py</a> – lines 306</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/indexedlineset.py#L138">OpenGLContext/scenegraph/indexedlineset.py</a> – lines 138, 146, 160</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/gear.py#L253">OpenGLContext/scenegraph/gear.py</a> – lines 253, 254, 255, 256, 264, 265, 266, 267, 276, 277, 278, 279, 287, 288, 289, 290, 297, 298, 305, 306, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/volumedata.py#L166">OpenGLContext/scenegraph/volumedata.py</a> – lines 166</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/pillowfont.py#L28">OpenGLContext/scenegraph/text/pillowfont.py</a> – lines 28, 249</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/OpenGLContext/scenegraph/text/toolsfont.py#L130">OpenGLContext/scenegraph/text/toolsfont.py</a> – lines 130</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6.py#L98">tests/nehe6.py</a> – lines 98, 100, 102, 104, 107, 109, 111, 113, 116, 118, 120, 122, 125, 127, 129, 131, 134, 136, 138, 140, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe3.py#L41">tests/nehe3.py</a> – lines 41, 43, 45, 53, 54, 55, 56</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_multi.py#L136">tests/nehe6_multi.py</a> – lines 136, 138, 140, 142, 145, 147, 149, 151, 154, 156, 158, 160, 163, 165, 167, 169, 172, 174, 176, 178, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe8.py#L196">tests/nehe8.py</a> – lines 196, 198, 200, 202, 206, 208, 210, 212, 216, 218, 220, 222, 226, 228, 230, 232, 236, 238, 240, 242, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/redbook_alpha.py#L90">tests/redbook_alpha.py</a> – lines 90, 91, 92, 98, 99, 100</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe2.py#L61">tests/nehe2.py</a> – lines 61, 62, 63, 71, 72, 73, 74</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_compressed.py#L68">tests/nehe6_compressed.py</a> – lines 68, 70, 72, 74, 77, 79, 81, 83, 86, 88, 90, 92, 95, 97, 99, 101, 104, 106, 108, 110, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_convolve.py#L173">tests/nehe6_convolve.py</a> – lines 173, 175, 177, 179, 182, 184, 186, 188, 191, 193, 195, 197, 200, 202, 204, 206, 209, 211, 213, 215, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe4.py#L63">tests/nehe4.py</a> – lines 63, 65, 67, 80, 81, 82, 83</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe7.py#L188">tests/nehe7.py</a> – lines 188, 190, 192, 194, 198, 200, 202, 204, 208, 210, 212, 214, 218, 220, 222, 224, 228, 230, 232, 234, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe5.py#L52">tests/nehe5.py</a> – lines 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 83, 84, 85, 86, 88, 89, 90, 91, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/glu_tess2.py#L59">tests/glu_tess2.py</a> – lines 59</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/multitexture_1.py#L62">tests/multitexture_1.py</a> – lines 62, 64, 66, 68</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/nehe6_timer.py#L114">tests/nehe6_timer.py</a> – lines 114, 116, 118, 120, 123, 125, 127, 129, 132, 134, 136, 138, 141, 143, 145, 147, 150, 152, 154, 156, …</div>
+<div class="line">OpenGLContext <a class="reference external" href="http://github.com/mcfletch/openglcontext/blob/main/tests/unit/test_texture_luminance.py#L34">tests/unit/test_texture_luminance.py</a> – lines 34, 89</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/simpleTexture/texturedQuad.py#L69">OpenGL_Demo/proesch/simpleTexture/texturedQuad.py</a> – lines 69, 71, 73, 75</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/shaderProg/textureShader.py#L176">OpenGL_Demo/proesch/shaderProg/textureShader.py</a> – lines 176, 178, 180, 182</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/nurbsCurve/nurbsCurve.py#L71">OpenGL_Demo/proesch/nurbsCurve/nurbsCurve.py</a> – lines 71</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/nurbsCurve/nurbsCircle.py#L74">OpenGL_Demo/proesch/nurbsCurve/nurbsCircle.py</a> – lines 74</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/simple/simpleQuad.py#L23">OpenGL_Demo/proesch/simple/simpleQuad.py</a> – lines 23, 24, 25, 26</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/simple/simpleAnimation.py#L42">OpenGL_Demo/proesch/simple/simpleAnimation.py</a> – lines 42, 43, 44, 45</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/proesch/simple/simpleInteraction.py#L135">OpenGL_Demo/proesch/simple/simpleInteraction.py</a> – lines 135, 136, 137, 138</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/GLUT/glutplane.py#L54">OpenGL_Demo/GLUT/glutplane.py</a> – lines 54, 55, 57, 58, 73, 74, 79, 82, 83, 85, 86, 89</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/GLUT/gears.py#L36">OpenGL_Demo/GLUT/gears.py</a> – lines 36, 37, 38, 39, 47, 48, 49, 50, 59, 60, 61, 62, 70, 71, 72, 73, 80, 81, 88, 89, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/GLUT/tom/logo.py#L14">OpenGL_Demo/GLUT/tom/logo.py</a> – lines 14</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/GLUT/tom/lorentz.py#L43">OpenGL_Demo/GLUT/tom/lorentz.py</a> – lines 43, 53</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/tom/logo.py#L12">OpenGL_Demo/tom/logo.py</a> – lines 12</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/tile.py#L37">OpenGL_Demo/dek/tile.py</a> – lines 37, 38, 39, 40</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/OglSurface/triangle.py#L95">OpenGL_Demo/dek/OglSurface/triangle.py</a> – lines 95, 100</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson3.py#L93">OpenGL_Demo/NeHe/lesson3.py</a> – lines 93, 95, 97, 106, 107, 108, 109</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson42.py#L454">OpenGL_Demo/NeHe/lesson42.py</a> – lines 454, 456, 458, 460</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson16.py#L124">OpenGL_Demo/NeHe/lesson16.py</a> – lines 124, 126, 128, 130, 134, 136, 138, 140, 144, 146, 148, 150, 154, 156, 158, 160, 164, 166, 168, 170, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6.py#L138">OpenGL_Demo/NeHe/lesson6.py</a> – lines 138, 140, 142, 144, 148, 150, 152, 154, 158, 160, 162, 164, 168, 170, 172, 174, 178, 180, 182, 184, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson41.py#L267">OpenGL_Demo/NeHe/lesson41.py</a> – lines 267, 270, 273, 276, 289, 292, 295, 298, 308, 311, 314, 317, 327, 330, 333, 336, 346, 349, 352, 355</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson4.py#L106">OpenGL_Demo/NeHe/lesson4.py</a> – lines 106, 108, 110, 125, 126, 127, 128</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson6-multi.py#L178">OpenGL_Demo/NeHe/lesson6-multi.py</a> – lines 178, 181, 184, 187, 192, 195, 198, 201, 206, 209, 212, 215, 220, 223, 226, 229, 234, 237, 240, 243, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson11.py#L106">OpenGL_Demo/NeHe/lesson11.py</a> – lines 106, 111, 115, 123</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson23.py#L105">OpenGL_Demo/NeHe/lesson23.py</a> – lines 105, 107, 109, 111, 116, 118, 120, 122, 127, 129, 131, 133, 138, 140, 142, 144, 149, 151, 153, 155, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson26.py#L123">OpenGL_Demo/NeHe/lesson26.py</a> – lines 123, 126, 129, 132</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson12.py#L82">OpenGL_Demo/NeHe/lesson12.py</a> – lines 82, 84, 86, 88, 91, 93, 95, 97, 100, 102, 104, 106, 109, 111, 113, 115, 118, 120, 122, 124, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson5.py#L112">OpenGL_Demo/NeHe/lesson5.py</a> – lines 112, 116, 120, 124, 128, 132, 137, 141, 145, 150, 154, 158, 172, 174, 176, 178, 183, 185, 187, 189, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson2.py#L91">OpenGL_Demo/NeHe/lesson2.py</a> – lines 91, 92, 93, 101, 102, 103, 104</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson18.py#L149">OpenGL_Demo/NeHe/lesson18.py</a> – lines 149, 151, 153, 155, 159, 161, 163, 165, 169, 171, 173, 175, 179, 181, 183, 185, 189, 191, 193, 195, …</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson19.py#L165">OpenGL_Demo/NeHe/lesson19.py</a> – lines 165, 168, 171, 174</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/NeHe/lesson48/Lesson48.py#L132">OpenGL_Demo/NeHe/lesson48/Lesson48.py</a> – lines 132, 143</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/redbook/hello.py#L69">OpenGL_Demo/redbook/hello.py</a> – lines 69, 70, 71, 72</div>
+<div class="line">{Artistic License} PymmLib <a class="reference external" href="https://github.com/masci/mmLib/blob/master/pymmlib/applications/glutviewer.py#L86">pymmlib/applications/glutviewer.py</a> – lines 86, 87, 88, 89, 98, 99, 100, 101</div>
+<div class="line">{Artistic License} PymmLib <a class="reference external" href="https://github.com/masci/mmLib/blob/master/pymmlib/mmLib/OpenGLDriver.py#L420">pymmlib/mmLib/OpenGLDriver.py</a> – lines 420, 425, 431, 432, 489, 490, 526, 527, 531, 532, 536, 537, 572, 573, 574, 575, 576, 577</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/SphereMap.py#L170">VisionEgg/SphereMap.py</a> – lines 170, 171, 180, 181, 476, 479, 482, 485</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/MoreStimuli.py#L129">VisionEgg/MoreStimuli.py</a> – lines 129, 130, 131, 132, 166, 167, 168, 169, 333, 334, 335, 336, 340, 341, 342, 376, 377, 378, 379, 380, …</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Dots.py#L46">VisionEgg/Dots.py</a> – lines 46</div>
+<div class="line">{LGPL} VisionEgg <a class="reference external" href="http://github.com/visionegg/visionegg/blob/master/VisionEgg/Gratings.py#L412">VisionEgg/Gratings.py</a> – lines 412, 415, 418, 421</div>
+<div class="line">{LGPL} PyMT <a class="reference external" href="http://github.com/tito/pymt/blob/master/pymt/lib/squirtle.py#L17">pymt/lib/squirtle.py</a> – lines 17, 521, 541</div>
+<div class="line">{LGPL} Pyggel <a class="reference external" href="https://github.com/philippTheCat/pyggel/blob/master/pyggel/image.py#L66">pyggel/image.py</a> – lines 66, 69, 72, 75, 208, 211, 214, 217</div>
+<div class="line">{LGPL} Pyggel <a class="reference external" href="https://github.com/philippTheCat/pyggel/blob/master/pyggel/mesh.py#L153">pyggel/mesh.py</a> – lines 153</div>
+<div class="line">{LGPL} Pyggel <a class="reference external" href="https://github.com/philippTheCat/pyggel/blob/master/pyggel/geometry.py#L130">pyggel/geometry.py</a> – lines 130, 211, 213, 215, 217, 220, 222, 224, 226, 271, 273, 275, 277, 280, 282, 284, 286, 436, 564, 637</div>
+<div class="line">{LGPL} Pyggel <a class="reference external" href="https://github.com/philippTheCat/pyggel/blob/master/pyggel/misc.py#L314">pyggel/misc.py</a> – lines 314, 318</div>
+<div class="line">{LGPL} pygl2d <a class="reference external" href="https://github.com/RyanHope/PyGL2D/blob/master/pygl2d/image.py#L137">pygl2d/image.py</a> – lines 137, 138, 139, 140</div>
+<div class="line">{LGPL} pygl2d <a class="reference external" href="https://github.com/RyanHope/PyGL2D/blob/master/pygl2d/draw.py#L47">pygl2d/draw.py</a> – lines 47, 48, 66, 68, 80, 115</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SimpleButton.py#L62">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SimpleButton.py</a> – lines 62, 108, 109, 110, 111, 113, 114, 115, 116, 118, 119, 120, 121, 123, 124, 125, 126, 130, 131, 132, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SimpleCube.py#L56">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SimpleCube.py</a> – lines 56, 73, 74, 75, 76, 80, 81, 82, 83, 87, 88, 89, 90, 94, 95, 96, 97, 101, 102, 103, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Button.py#L82">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Button.py</a> – lines 82, 148, 149, 150, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 164, 165, 166, 176, 178, 180, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SkyGrassBackground.py#L45">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/SkyGrassBackground.py</a> – lines 45, 64, 65, 66, 67, 69, 70, 71, 72</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py#L60">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 60, 97, 98, 99, 100</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/ProgressBar.py#L68">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/ProgressBar.py</a> – lines 68, 113, 114, 115, 116, 118, 119, 120, 121, 123, 124, 125, 126, 128, 129, 130, 131, 145, 146, 147, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L292">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 292, 876, 877, 878, 879</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Label.py#L69">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/Label.py</a> – lines 69, 123, 124, 125, 126, 128, 129, 130, 131, 133, 134, 135, 136, 138, 139, 140, 141, 151, 153, 155, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py#L96">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 96, 162, 163, 164, 165, 167, 168, 169, 170, 172, 173, 174, 175, 177, 178, 179, 180, 182, 183, 184, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/UI/OpenGL/ArrowButton.py#L52">Code/Python/Kamaelia/Kamaelia/UI/OpenGL/ArrowButton.py</a> – lines 52, 72, 73, 74, 75, 77, 78, 79, 80, 82, 83, 84, 85, 91, 92, 93, 95, 96, 97</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Code/Python/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py#L170">Code/Python/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py</a> – lines 170, 496, 497, 498, 499, 501, 502, 503, 504, 506, 507, 508, 509, 511, 512, 513, 514, 524, 526, 528, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MH/OpenGL/3dFolding.py#L142">Sketches/MH/OpenGL/3dFolding.py</a> – lines 142</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MH/OpenGL/Folding.py#L59">Sketches/MH/OpenGL/Folding.py</a> – lines 59, 65</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Display3D.py#L487">Sketches/THF/3D/Display3D.py</a> – lines 487, 488, 489, 490, 500, 501, 502, 503, 505, 506, 507, 508</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/SimpleCube.py#L144">Sketches/THF/3D/SimpleCube.py</a> – lines 144, 145, 146, 147, 150, 151, 152, 153, 156, 157, 158, 159, 162, 163, 164, 165, 168, 169, 170, 171, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Object3D.py#L128">Sketches/THF/3D/Object3D.py</a> – lines 128, 129, 130, 131, 134, 135, 136, 137, 140, 141, 142, 143, 146, 147, 148, 149, 152, 153, 154, 155, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/TexPlane.py#L149">Sketches/THF/3D/TexPlane.py</a> – lines 149, 150, 151, 152</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Progress3D.py#L152">Sketches/THF/3D/Progress3D.py</a> – lines 152, 153, 154, 155, 157, 158, 159, 160, 162, 163, 164, 165, 167, 168, 169, 170, 182, 183, 184, 185, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/PygameWrapperPlane.py#L159">Sketches/THF/3D/PygameWrapperPlane.py</a> – lines 159, 160, 161, 162</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Scrollbar3D.py#L174">Sketches/THF/3D/Scrollbar3D.py</a> – lines 174, 175, 176, 177, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 199, 200, 201, 202, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/Button3D.py#L191">Sketches/THF/3D/Button3D.py</a> – lines 191, 192, 193, 194, 196, 197, 198, 199, 201, 202, 203, 204, 206, 207, 208, 209, 220, 222, 224, 226, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/Display3D.py#L538">Sketches/THF/3D/playground/Display3D.py</a> – lines 538, 539, 540, 541</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/SimpleCube.py#L53">Sketches/THF/3D/playground/SimpleCube.py</a> – lines 53, 54, 55, 56, 59, 60, 61, 62, 65, 66, 67, 68, 71, 72, 73, 74, 77, 78, 79, 80, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/Button.py#L79">Sketches/THF/3D/playground/Button.py</a> – lines 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 94, 95, 96, 97, 108, 110, 112, 114, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/SkyGrassBackground.py#L49">Sketches/THF/3D/playground/SkyGrassBackground.py</a> – lines 49, 50, 51, 52, 54, 55, 56, 57</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/TexPlane.py#L62">Sketches/THF/3D/playground/TexPlane.py</a> – lines 62, 63, 64, 65</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/PygameWrapperPlane.py#L81">Sketches/THF/3D/playground/PygameWrapperPlane.py</a> – lines 81, 83, 85, 87</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/3D/playground/ProgressBar.py#L69">Sketches/THF/3D/playground/ProgressBar.py</a> – lines 69, 70, 71, 72, 74, 75, 76, 77, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SimpleButton.py#L110">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SimpleButton.py</a> – lines 110, 111, 112, 113, 115, 116, 117, 118, 120, 121, 122, 123, 125, 126, 127, 128, 132, 133, 134, 135, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SimpleCube.py#L76">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SimpleCube.py</a> – lines 76, 77, 78, 79, 83, 84, 85, 86, 90, 91, 92, 93, 97, 98, 99, 100, 104, 105, 106, 107, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Button.py#L148">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Button.py</a> – lines 148, 149, 150, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 164, 165, 166, 176, 178, 180, 182, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SkyGrassBackground.py#L67">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/SkyGrassBackground.py</a> – lines 67, 68, 69, 70, 72, 73, 74, 75</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/TexPlane.py#L101">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 101, 102, 103, 104</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/ProgressBar.py#L113">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/ProgressBar.py</a> – lines 113, 114, 115, 116, 118, 119, 120, 121, 123, 124, 125, 126, 128, 129, 130, 131, 145, 146, 147, 148, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L848">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 848, 849, 850, 851</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Label.py#L123">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/Label.py</a> – lines 123, 124, 125, 126, 128, 129, 130, 131, 133, 134, 135, 136, 138, 139, 140, 141, 151, 153, 155, 157, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/PygameWrapper.py#L162">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 162, 163, 164, 165, 167, 168, 169, 170, 172, 173, 174, 175, 177, 178, 179, 180, 182, 183, 184, 185, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/ArrowButton.py#L73">Sketches/THF/Packages/Kamaelia/Community/THF/Kamaelia/UI/OpenGL/ArrowButton.py</a> – lines 73, 74, 75, 76, 78, 79, 80, 81, 83, 84, 85, 86, 92, 93, 94, 96, 97, 98</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/simplecube/simplecube_controlled.py#L128">Sketches/THF/simplecube/simplecube_controlled.py</a> – lines 128, 129, 130, 131, 134, 135, 136, 137, 140, 141, 142, 143, 146, 147, 148, 149, 152, 153, 154, 155, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/THF/simplecube/simplecube.py#L67">Sketches/THF/simplecube/simplecube.py</a> – lines 67, 68, 69, 70, 73, 74, 75, 76, 79, 80, 81, 82, 85, 86, 87, 88, 91, 92, 93, 94, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/Old/SoC/simplecube.py#L104">Sketches/MPS/Old/SoC/simplecube.py</a> – lines 104, 105, 106, 107, 110, 111, 112, 113, 116, 117, 118, 119, 122, 123, 124, 125, 128, 129, 130, 131, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SimpleButton.py#L110">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SimpleButton.py</a> – lines 110, 111, 112, 113, 115, 116, 117, 118, 120, 121, 122, 123, 125, 126, 127, 128, 132, 133, 134, 135, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SimpleCube.py#L76">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SimpleCube.py</a> – lines 76, 77, 78, 79, 83, 84, 85, 86, 90, 91, 92, 93, 97, 98, 99, 100, 104, 105, 106, 107, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Button.py#L148">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Button.py</a> – lines 148, 149, 150, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 164, 165, 166, 176, 178, 180, 182, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SkyGrassBackground.py#L67">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/SkyGrassBackground.py</a> – lines 67, 68, 69, 70, 72, 73, 74, 75</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py#L101">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 101, 102, 103, 104</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/ProgressBar.py#L113">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/ProgressBar.py</a> – lines 113, 114, 115, 116, 118, 119, 120, 121, 123, 124, 125, 126, 128, 129, 130, 131, 145, 146, 147, 148, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L871">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 871, 872, 873, 874</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Label.py#L123">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/Label.py</a> – lines 123, 124, 125, 126, 128, 129, 130, 131, 133, 134, 135, 136, 138, 139, 140, 141, 151, 153, 155, 157, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py#L162">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 162, 163, 164, 165, 167, 168, 169, 170, 172, 173, 174, 175, 177, 178, 179, 180, 182, 183, 184, 185, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/ArrowButton.py#L73">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/UI/OpenGL/ArrowButton.py</a> – lines 73, 74, 75, 76, 78, 79, 80, 81, 83, 84, 85, 86, 92, 93, 94, 96, 97, 98</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py#L494">Sketches/MPS/BugReports/FixTests/Kamaelia/Kamaelia/Visualisation/PhysicsGraph3D/Particles3D.py</a> – lines 494, 495, 496, 497, 499, 500, 501, 502, 504, 505, 506, 507, 509, 510, 511, 512, 522, 524, 526, 528, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/Utils/Particles3D.py#L230">Sketches/CL/Topology3D/Utils/Particles3D.py</a> – lines 230, 231, 232, 233, 235, 236, 237, 238, 240, 241, 242, 243, 245, 246, 247, 248, 258, 260, 262, 264, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Examples/simplecube/simplecube_controlled.py#L129">Sketches/CL/Topology3D/THF/Examples/simplecube/simplecube_controlled.py</a> – lines 129, 130, 131, 132, 135, 136, 137, 138, 141, 142, 143, 144, 147, 148, 149, 150, 153, 154, 155, 156, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Examples/simplecube/simplecube.py#L67">Sketches/CL/Topology3D/THF/Examples/simplecube/simplecube.py</a> – lines 67, 68, 69, 70, 73, 74, 75, 76, 79, 80, 81, 82, 85, 86, 87, 88, 91, 92, 93, 94, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SimpleButton.py#L110">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SimpleButton.py</a> – lines 110, 111, 112, 113, 115, 116, 117, 118, 120, 121, 122, 123, 125, 126, 127, 128, 132, 133, 134, 135, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SimpleCube.py#L76">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SimpleCube.py</a> – lines 76, 77, 78, 79, 83, 84, 85, 86, 90, 91, 92, 93, 97, 98, 99, 100, 104, 105, 106, 107, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Button.py#L152">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Button.py</a> – lines 152, 153, 154, 155, 157, 158, 159, 160, 162, 163, 164, 165, 167, 168, 169, 170, 180, 182, 184, 186, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SkyGrassBackground.py#L67">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/SkyGrassBackground.py</a> – lines 67, 68, 69, 70, 72, 73, 74, 75</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/TexPlane.py#L101">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/TexPlane.py</a> – lines 101, 102, 103, 104</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/ProgressBar.py#L113">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/ProgressBar.py</a> – lines 113, 114, 115, 116, 118, 119, 120, 121, 123, 124, 125, 126, 128, 129, 130, 131, 145, 146, 147, 148, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py#L849">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/OpenGLDisplay.py</a> – lines 849, 850, 851, 852</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Label.py#L123">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/Label.py</a> – lines 123, 124, 125, 126, 128, 129, 130, 131, 133, 134, 135, 136, 138, 139, 140, 141, 151, 153, 155, 157, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/PygameWrapper.py#L162">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/PygameWrapper.py</a> – lines 162, 163, 164, 165, 167, 168, 169, 170, 172, 173, 174, 175, 177, 178, 179, 180, 182, 183, 184, 185, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/ArrowButton.py#L73">Sketches/CL/Topology3D/THF/Kamaelia/UI/OpenGL/ArrowButton.py</a> – lines 73, 74, 75, 76, 78, 79, 80, 81, 83, 84, 85, 86, 92, 93, 94, 96, 97, 98</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Display3D.py#L487">Sketches/CL/Topology3D/THF/Sketches/Display3D.py</a> – lines 487, 488, 489, 490, 500, 501, 502, 503, 505, 506, 507, 508</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/SimpleCube.py#L144">Sketches/CL/Topology3D/THF/Sketches/SimpleCube.py</a> – lines 144, 145, 146, 147, 150, 151, 152, 153, 156, 157, 158, 159, 162, 163, 164, 165, 168, 169, 170, 171, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Object3D.py#L128">Sketches/CL/Topology3D/THF/Sketches/Object3D.py</a> – lines 128, 129, 130, 131, 134, 135, 136, 137, 140, 141, 142, 143, 146, 147, 148, 149, 152, 153, 154, 155, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/TexPlane.py#L149">Sketches/CL/Topology3D/THF/Sketches/TexPlane.py</a> – lines 149, 150, 151, 152</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Progress3D.py#L152">Sketches/CL/Topology3D/THF/Sketches/Progress3D.py</a> – lines 152, 153, 154, 155, 157, 158, 159, 160, 162, 163, 164, 165, 167, 168, 169, 170, 182, 183, 184, 185, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/PygameWrapperPlane.py#L159">Sketches/CL/Topology3D/THF/Sketches/PygameWrapperPlane.py</a> – lines 159, 160, 161, 162</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Scrollbar3D.py#L174">Sketches/CL/Topology3D/THF/Sketches/Scrollbar3D.py</a> – lines 174, 175, 176, 177, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 199, 200, 201, 202, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/Button3D.py#L191">Sketches/CL/Topology3D/THF/Sketches/Button3D.py</a> – lines 191, 192, 193, 194, 196, 197, 198, 199, 201, 202, 203, 204, 206, 207, 208, 209, 220, 222, 224, 226, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/Display3D.py#L538">Sketches/CL/Topology3D/THF/Sketches/playground/Display3D.py</a> – lines 538, 539, 540, 541</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/SimpleCube.py#L53">Sketches/CL/Topology3D/THF/Sketches/playground/SimpleCube.py</a> – lines 53, 54, 55, 56, 59, 60, 61, 62, 65, 66, 67, 68, 71, 72, 73, 74, 77, 78, 79, 80, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/Button.py#L79">Sketches/CL/Topology3D/THF/Sketches/playground/Button.py</a> – lines 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 94, 95, 96, 97, 108, 110, 112, 114, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/SkyGrassBackground.py#L49">Sketches/CL/Topology3D/THF/Sketches/playground/SkyGrassBackground.py</a> – lines 49, 50, 51, 52, 54, 55, 56, 57</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/TexPlane.py#L62">Sketches/CL/Topology3D/THF/Sketches/playground/TexPlane.py</a> – lines 62, 63, 64, 65</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/PygameWrapperPlane.py#L81">Sketches/CL/Topology3D/THF/Sketches/playground/PygameWrapperPlane.py</a> – lines 81, 83, 85, 87</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/THF/Sketches/playground/ProgressBar.py#L69">Sketches/CL/Topology3D/THF/Sketches/playground/ProgressBar.py</a> – lines 69, 70, 71, 72, 74, 75, 76, 77, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, …</div>
+<div class="line">{LGPL or GPL or MPL} Kamaelia <a class="reference external" href="https://github.com/sparkslabs/kamaelia/blob/master/Sketches/CL/Topology3D/Experiments/Cubes.py#L207">Sketches/CL/Topology3D/Experiments/Cubes.py</a> – lines 207, 208, 209, 210, 214, 215, 216, 217, 220, 221, 222, 223, 226, 227, 228, 229, 232, 233, 234, 235, …</div>
+<div class="line">{GPL3} OpenGL-Programmable <a class="reference external" href="https://bitbucket.org/rndblnch/opengl-programmable/src/tip/02-displaylist.py#lines-107">02-displaylist.py</a> – lines 107</div>
+<div class="line">{GPL3} OpenGL-Programmable <a class="reference external" href="https://bitbucket.org/rndblnch/opengl-programmable/src/tip/01-direct.py#lines-96">01-direct.py</a> – lines 96</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/demos/coder/stimuli/embeddedOpenGL.py#L18">psychopy/demos/coder/stimuli/embeddedOpenGL.py</a> – lines 18, 20, 22</div>
+<div class="line">{GPL3} PsychoPy <a class="reference external" href="https://github.com/psychopy/psychopy/blob/dev/psychopy/demos/coder/hardware/RiftHeadTrackingExample.py#L73">psychopy/demos/coder/hardware/RiftHeadTrackingExample.py</a> – lines 73, 75, 77</div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">glVertex3fv</span></code></dt><dd><div class="line-block">
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/OglSurface/triangle.py#L65">OpenGL_Demo/dek/OglSurface/triangle.py</a> – lines 65, 70, 75</div>
+<div class="line">OpenGL-Demo <a class="reference external" href="http://github.com/mcfletch/pyopengl-demo/blob/master/OpenGL_Demo/dek/OglSurface/OglFrame.py#L27">OpenGL_Demo/dek/OglSurface/OglFrame.py</a> – lines 27, 28, 32, 33, 37, 38</div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="glVertexArrayElementBuffer.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">glVertexArrayElementBuffer</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="glValidateProgramPipeline.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">glValidateProgramPipeline</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">glVertex</a><ul>
+<li><a class="reference internal" href="#signature">Signature</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex"><code class="docutils literal notranslate"><span class="pre">glVertex()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2d"><code class="docutils literal notranslate"><span class="pre">glVertex2d()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2dv"><code class="docutils literal notranslate"><span class="pre">glVertex2dv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2f"><code class="docutils literal notranslate"><span class="pre">glVertex2f()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2fv"><code class="docutils literal notranslate"><span class="pre">glVertex2fv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2i"><code class="docutils literal notranslate"><span class="pre">glVertex2i()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2iv"><code class="docutils literal notranslate"><span class="pre">glVertex2iv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2s"><code class="docutils literal notranslate"><span class="pre">glVertex2s()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex2sv"><code class="docutils literal notranslate"><span class="pre">glVertex2sv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3d"><code class="docutils literal notranslate"><span class="pre">glVertex3d()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3dv"><code class="docutils literal notranslate"><span class="pre">glVertex3dv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3f"><code class="docutils literal notranslate"><span class="pre">glVertex3f()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3fv"><code class="docutils literal notranslate"><span class="pre">glVertex3fv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3i"><code class="docutils literal notranslate"><span class="pre">glVertex3i()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3iv"><code class="docutils literal notranslate"><span class="pre">glVertex3iv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3s"><code class="docutils literal notranslate"><span class="pre">glVertex3s()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex3sv"><code class="docutils literal notranslate"><span class="pre">glVertex3sv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4d"><code class="docutils literal notranslate"><span class="pre">glVertex4d()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4dv"><code class="docutils literal notranslate"><span class="pre">glVertex4dv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4f"><code class="docutils literal notranslate"><span class="pre">glVertex4f()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4fv"><code class="docutils literal notranslate"><span class="pre">glVertex4fv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4i"><code class="docutils literal notranslate"><span class="pre">glVertex4i()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4iv"><code class="docutils literal notranslate"><span class="pre">glVertex4iv()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4s"><code class="docutils literal notranslate"><span class="pre">glVertex4s()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.glVertex4sv"><code class="docutils literal notranslate"><span class="pre">glVertex4sv()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#parameters">Parameters</a></li>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#notes">Notes</a></li>
+<li><a class="reference internal" href="#copyright">Copyright</a></li>
+<li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#sample-code-references">Sample code references</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

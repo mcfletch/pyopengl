@@ -1,0 +1,685 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="eglBindAPI" href="eglBindAPI.html"><link rel="prev" title="gleTwistExtrusion" href="../gle/gleTwistExtrusion.html">
+        <link rel="prefetch" href="../../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>EGL - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gl/index.html">OpenGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles1/index.html">OpenGL ES 1.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles2/index.html">OpenGL ES 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles3/index.html">OpenGL ES 3.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glu/index.html">GLU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glut/index.html">GLUT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gle/index.html">GLE</a></li>
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">EGL</a><input aria-label="Toggle navigation of EGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="eglBindAPI.html">eglBindAPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglBindTexImage.html">eglBindTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglChooseConfig.html">eglChooseConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglClientWaitSync.html">eglClientWaitSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCopyBuffers.html">eglCopyBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateContext.html">eglCreateContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateImage.html">eglCreateImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePbufferFromClientBuffer.html">eglCreatePbufferFromClientBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePbufferSurface.html">eglCreatePbufferSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePixmapSurface.html">eglCreatePixmapSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePlatformPixmapSurface.html">eglCreatePlatformPixmapSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreatePlatformWindowSurface.html">eglCreatePlatformWindowSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateSync.html">eglCreateSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglCreateWindowSurface.html">eglCreateWindowSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroyContext.html">eglDestroyContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroyImage.html">eglDestroyImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroySurface.html">eglDestroySurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglDestroySync.html">eglDestroySync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetConfigAttrib.html">eglGetConfigAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetConfigs.html">eglGetConfigs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentContext.html">eglGetCurrentContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentDisplay.html">eglGetCurrentDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetCurrentSurface.html">eglGetCurrentSurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetDisplay.html">eglGetDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetError.html">eglGetError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetPlatformDisplay.html">eglGetPlatformDisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetProcAddress.html">eglGetProcAddress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglGetSyncAttrib.html">eglGetSyncAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglInitialize.html">eglInitialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglIntro.html">eglIntro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglMakeCurrent.html">eglMakeCurrent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryAPI.html">eglQueryAPI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryContext.html">eglQueryContext</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQueryString.html">eglQueryString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglQuerySurface.html">eglQuerySurface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglReleaseTexImage.html">eglReleaseTexImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglReleaseThread.html">eglReleaseThread</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSurfaceAttrib.html">eglSurfaceAttrib</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSwapBuffers.html">eglSwapBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglSwapInterval.html">eglSwapInterval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglTerminate.html">eglTerminate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitClient.html">eglWaitClient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitGL.html">eglWaitGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitNative.html">eglWaitNative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eglWaitSync.html">eglWaitSync</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../glx/index.html">GLX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wgl/index.html">WGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="egl">
+<h1>EGL<a class="headerlink" href="#egl" title="Link to this heading">¶</a></h1>
+<p>Contexts and surfaces on Linux, Android and anywhere without a display server.
+See <a class="reference internal" href="../../offscreen.html#offscreen-egl"><span class="std std-ref">offscreen rendering on EGL</span></a>.</p>
+<p>Exported from <a class="reference internal" href="../../api/OpenGL.EGL.html#module-OpenGL.EGL" title="OpenGL.EGL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.EGL</span></code></a>.  <a class="reference internal" href="../index.html"><span class="doc">Back to the reference</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="reference-pages">
+<h2>Reference pages<a class="headerlink" href="#reference-pages" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto entry-point-index docutils container">
+<table class="entry-point-index docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry point</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="eglBindAPI.html"><span class="doc">eglBindAPI</span></a></p></td>
+<td><p>Set the current rendering API</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglBindTexImage.html"><span class="doc">eglBindTexImage</span></a></p></td>
+<td><p>Defines a two-dimensional texture image</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglChooseConfig.html"><span class="doc">eglChooseConfig</span></a></p></td>
+<td><p>return a list of EGL frame buffer configurations that match specified attributes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglClientWaitSync.html"><span class="doc">eglClientWaitSync</span></a></p></td>
+<td><p>Wait in the client for a sync object to be signalled</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglCopyBuffers.html"><span class="doc">eglCopyBuffers</span></a></p></td>
+<td><p>copy EGL surface color buffer to a native pixmap</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglCreateContext.html"><span class="doc">eglCreateContext</span></a></p></td>
+<td><p>create a new EGL rendering context</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglCreateImage.html"><span class="doc">eglCreateImage</span></a></p></td>
+<td><p>Create a new EGLImage object</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglCreatePbufferFromClientBuffer.html"><span class="doc">eglCreatePbufferFromClientBuffer</span></a></p></td>
+<td><p>create a new EGL pixel buffer surface bound to an OpenVG image</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglCreatePbufferSurface.html"><span class="doc">eglCreatePbufferSurface</span></a></p></td>
+<td><p>create a new EGL pixel buffer surface</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglCreatePixmapSurface.html"><span class="doc">eglCreatePixmapSurface</span></a></p></td>
+<td><p>create a new EGL offscreen surface</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglCreatePlatformPixmapSurface.html"><span class="doc">eglCreatePlatformPixmapSurface</span></a></p></td>
+<td><p>create a new EGL offscreen surface</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglCreatePlatformWindowSurface.html"><span class="doc">eglCreatePlatformWindowSurface</span></a></p></td>
+<td><p>create a new EGL on-screen rendering surface</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglCreateSync.html"><span class="doc">eglCreateSync</span></a></p></td>
+<td><p>create a new EGL sync object</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglCreateWindowSurface.html"><span class="doc">eglCreateWindowSurface</span></a></p></td>
+<td><p>create a new EGL window surface</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglDestroyContext.html"><span class="doc">eglDestroyContext</span></a></p></td>
+<td><p>destroy an EGL rendering context</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglDestroyImage.html"><span class="doc">eglDestroyImage</span></a></p></td>
+<td><p>Destroy an EGLImage object</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglDestroySurface.html"><span class="doc">eglDestroySurface</span></a></p></td>
+<td><p>destroy an EGL surface</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglDestroySync.html"><span class="doc">eglDestroySync</span></a></p></td>
+<td><p>Destroy a sync object</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglGetConfigAttrib.html"><span class="doc">eglGetConfigAttrib</span></a></p></td>
+<td><p>return information about an EGL frame buffer configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglGetConfigs.html"><span class="doc">eglGetConfigs</span></a></p></td>
+<td><p>return a list of all EGL frame buffer configurations for a display</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglGetCurrentContext.html"><span class="doc">eglGetCurrentContext</span></a></p></td>
+<td><p>return the current EGL rendering context</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglGetCurrentDisplay.html"><span class="doc">eglGetCurrentDisplay</span></a></p></td>
+<td><p>return the display for the current EGL rendering context</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglGetCurrentSurface.html"><span class="doc">eglGetCurrentSurface</span></a></p></td>
+<td><p>return the read or draw surface for the current EGL rendering context</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglGetDisplay.html"><span class="doc">eglGetDisplay</span></a></p></td>
+<td><p>return an EGL display connection</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglGetError.html"><span class="doc">eglGetError</span></a></p></td>
+<td><p>return error information</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglGetPlatformDisplay.html"><span class="doc">eglGetPlatformDisplay</span></a></p></td>
+<td><p>return an EGL display connection</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglGetProcAddress.html"><span class="doc">eglGetProcAddress</span></a></p></td>
+<td><p>return a GL or an EGL extension function</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglGetSyncAttrib.html"><span class="doc">eglGetSyncAttrib</span></a></p></td>
+<td><p>Return an attribute of a sync object</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglInitialize.html"><span class="doc">eglInitialize</span></a></p></td>
+<td><p>initialize an EGL display connection</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglIntro.html"><span class="doc">eglIntro</span></a></p></td>
+<td><p>introduction to managing client API rendering through the EGL API.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglMakeCurrent.html"><span class="doc">eglMakeCurrent</span></a></p></td>
+<td><p>attach an EGL rendering context to EGL surfaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglQueryAPI.html"><span class="doc">eglQueryAPI</span></a></p></td>
+<td><p>Query the current rendering API</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglQueryContext.html"><span class="doc">eglQueryContext</span></a></p></td>
+<td><p>return EGL rendering context information</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglQueryString.html"><span class="doc">eglQueryString</span></a></p></td>
+<td><p>return a string describing properties of the EGL client or of an EGL display connection</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglQuerySurface.html"><span class="doc">eglQuerySurface</span></a></p></td>
+<td><p>return EGL surface information</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglReleaseTexImage.html"><span class="doc">eglReleaseTexImage</span></a></p></td>
+<td><p>Releases a color buffer that is being used as a texture</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglReleaseThread.html"><span class="doc">eglReleaseThread</span></a></p></td>
+<td><p>Release EGL per-thread state</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglSurfaceAttrib.html"><span class="doc">eglSurfaceAttrib</span></a></p></td>
+<td><p>set an EGL surface attribute</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglSwapBuffers.html"><span class="doc">eglSwapBuffers</span></a></p></td>
+<td><p>post EGL surface color buffer to a native window</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglSwapInterval.html"><span class="doc">eglSwapInterval</span></a></p></td>
+<td><p>specifies the minimum number of video frame periods per buffer swap for the window associated with the current context.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglTerminate.html"><span class="doc">eglTerminate</span></a></p></td>
+<td><p>terminate an EGL display connection</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglWaitClient.html"><span class="doc">eglWaitClient</span></a></p></td>
+<td><p>Complete client API execution prior to subsequent native rendering calls</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglWaitGL.html"><span class="doc">eglWaitGL</span></a></p></td>
+<td><p>Complete GL execution prior to subsequent native rendering calls</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="eglWaitNative.html"><span class="doc">eglWaitNative</span></a></p></td>
+<td><p>complete native execution prior to subsequent GL rendering calls</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="eglWaitSync.html"><span class="doc">eglWaitSync</span></a></p></td>
+<td><p>Wait in the server for a sync object to be signalled</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="entry-points-with-no-reference-page">
+<h2>Entry points with no reference page<a class="headerlink" href="#entry-points-with-no-reference-page" title="Link to this heading">¶</a></h2>
+<p>Extensions, and whatever else Khronos publishes no reference page for.  Each
+links to its declaration on the module that exports it.</p>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.EXT.platform_base.html#OpenGL.EGL.EXT.platform_base.eglGetPlatformDisplayEXT" title="OpenGL.EGL.EXT.platform_base.eglGetPlatformDisplayEXT"><code class="xref py py-func docutils literal notranslate"><span class="pre">eglGetPlatformDisplayEXT()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_0.html#OpenGL.EGL.VERSION.EGL_1_0.glInitEgl10VERSION" title="OpenGL.EGL.VERSION.EGL_1_0.glInitEgl10VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl10VERSION()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_1.html#OpenGL.EGL.VERSION.EGL_1_1.glInitEgl11VERSION" title="OpenGL.EGL.VERSION.EGL_1_1.glInitEgl11VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl11VERSION()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_2.html#OpenGL.EGL.VERSION.EGL_1_2.glInitEgl12VERSION" title="OpenGL.EGL.VERSION.EGL_1_2.glInitEgl12VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl12VERSION()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_3.html#OpenGL.EGL.VERSION.EGL_1_3.glInitEgl13VERSION" title="OpenGL.EGL.VERSION.EGL_1_3.glInitEgl13VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl13VERSION()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_4.html#OpenGL.EGL.VERSION.EGL_1_4.glInitEgl14VERSION" title="OpenGL.EGL.VERSION.EGL_1_4.glInitEgl14VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl14VERSION()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_5.html#OpenGL.EGL.VERSION.EGL_1_5.glInitEgl15VERSION" title="OpenGL.EGL.VERSION.EGL_1_5.glInitEgl15VERSION"><code class="xref py py-func docutils literal notranslate"><span class="pre">glInitEgl15VERSION()</span></code></a></p>
+</section>
+<section id="extension-modules">
+<h2>Extension modules<a class="headerlink" href="#extension-modules" title="Link to this heading">¶</a></h2>
+<p>One module per extension, each documented in the <a class="reference internal" href="../../api/index.html"><span class="doc">API pages</span></a>.
+Importing one is how a program reaches an extension’s entry points by the
+extension rather than by the version that adopted it; see <a class="reference internal" href="../../using.html"><span class="doc">Using OpenGL in Python</span></a>.</p>
+<section id="android">
+<h3>ANDROID<a class="headerlink" href="#android" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.blob_cache.html#module-OpenGL.EGL.ANDROID.blob_cache" title="OpenGL.EGL.ANDROID.blob_cache"><code class="xref py py-mod docutils literal notranslate"><span class="pre">blob_cache</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.create_native_client_buffer.html#module-OpenGL.EGL.ANDROID.create_native_client_buffer" title="OpenGL.EGL.ANDROID.create_native_client_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_native_client_buffer</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.framebuffer_target.html#module-OpenGL.EGL.ANDROID.framebuffer_target" title="OpenGL.EGL.ANDROID.framebuffer_target"><code class="xref py py-mod docutils literal notranslate"><span class="pre">framebuffer_target</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.get_frame_timestamps.html#module-OpenGL.EGL.ANDROID.get_frame_timestamps" title="OpenGL.EGL.ANDROID.get_frame_timestamps"><code class="xref py py-mod docutils literal notranslate"><span class="pre">get_frame_timestamps</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.get_native_client_buffer.html#module-OpenGL.EGL.ANDROID.get_native_client_buffer" title="OpenGL.EGL.ANDROID.get_native_client_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">get_native_client_buffer</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.image_native_buffer.html#module-OpenGL.EGL.ANDROID.image_native_buffer" title="OpenGL.EGL.ANDROID.image_native_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_native_buffer</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.native_fence_sync.html#module-OpenGL.EGL.ANDROID.native_fence_sync" title="OpenGL.EGL.ANDROID.native_fence_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">native_fence_sync</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.presentation_time.html#module-OpenGL.EGL.ANDROID.presentation_time" title="OpenGL.EGL.ANDROID.presentation_time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">presentation_time</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANDROID.recordable.html#module-OpenGL.EGL.ANDROID.recordable" title="OpenGL.EGL.ANDROID.recordable"><code class="xref py py-mod docutils literal notranslate"><span class="pre">recordable</span></code></a></p>
+</section>
+<section id="angle">
+<h3>ANGLE<a class="headerlink" href="#angle" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.d3d_share_handle_client_buffer.html#module-OpenGL.EGL.ANGLE.d3d_share_handle_client_buffer" title="OpenGL.EGL.ANGLE.d3d_share_handle_client_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">d3d_share_handle_client_buffer</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.device_d3d.html#module-OpenGL.EGL.ANGLE.device_d3d" title="OpenGL.EGL.ANGLE.device_d3d"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_d3d</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.query_surface_pointer.html#module-OpenGL.EGL.ANGLE.query_surface_pointer" title="OpenGL.EGL.ANGLE.query_surface_pointer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">query_surface_pointer</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.surface_d3d_texture_2d_share_handle.html#module-OpenGL.EGL.ANGLE.surface_d3d_texture_2d_share_handle" title="OpenGL.EGL.ANGLE.surface_d3d_texture_2d_share_handle"><code class="xref py py-mod docutils literal notranslate"><span class="pre">surface_d3d_texture_2d_share_handle</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.sync_control_rate.html#module-OpenGL.EGL.ANGLE.sync_control_rate" title="OpenGL.EGL.ANGLE.sync_control_rate"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sync_control_rate</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.ANGLE.window_fixed_size.html#module-OpenGL.EGL.ANGLE.window_fixed_size" title="OpenGL.EGL.ANGLE.window_fixed_size"><code class="xref py py-mod docutils literal notranslate"><span class="pre">window_fixed_size</span></code></a></p>
+</section>
+<section id="arm">
+<h3>ARM<a class="headerlink" href="#arm" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.ARM.pixmap_multisample_discard.html#module-OpenGL.EGL.ARM.pixmap_multisample_discard" title="OpenGL.EGL.ARM.pixmap_multisample_discard"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pixmap_multisample_discard</span></code></a></p>
+</section>
+<section id="ext">
+<h3>EXT<a class="headerlink" href="#ext" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.EXT.buffer_age.html#module-OpenGL.EGL.EXT.buffer_age" title="OpenGL.EGL.EXT.buffer_age"><code class="xref py py-mod docutils literal notranslate"><span class="pre">buffer_age</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.client_extensions.html#module-OpenGL.EGL.EXT.client_extensions" title="OpenGL.EGL.EXT.client_extensions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">client_extensions</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.client_sync.html#module-OpenGL.EGL.EXT.client_sync" title="OpenGL.EGL.EXT.client_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">client_sync</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.compositor.html#module-OpenGL.EGL.EXT.compositor" title="OpenGL.EGL.EXT.compositor"><code class="xref py py-mod docutils literal notranslate"><span class="pre">compositor</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.create_context_robustness.html#module-OpenGL.EGL.EXT.create_context_robustness" title="OpenGL.EGL.EXT.create_context_robustness"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_context_robustness</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_base.html#module-OpenGL.EGL.EXT.device_base" title="OpenGL.EGL.EXT.device_base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_base</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_drm.html#module-OpenGL.EGL.EXT.device_drm" title="OpenGL.EGL.EXT.device_drm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_drm</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_enumeration.html#module-OpenGL.EGL.EXT.device_enumeration" title="OpenGL.EGL.EXT.device_enumeration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_enumeration</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_openwf.html#module-OpenGL.EGL.EXT.device_openwf" title="OpenGL.EGL.EXT.device_openwf"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_openwf</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_persistent_id.html#module-OpenGL.EGL.EXT.device_persistent_id" title="OpenGL.EGL.EXT.device_persistent_id"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_persistent_id</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.device_query.html#module-OpenGL.EGL.EXT.device_query" title="OpenGL.EGL.EXT.device_query"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_query</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.display_alloc.html#module-OpenGL.EGL.EXT.display_alloc" title="OpenGL.EGL.EXT.display_alloc"><code class="xref py py-mod docutils literal notranslate"><span class="pre">display_alloc</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.image_dma_buf_import.html#module-OpenGL.EGL.EXT.image_dma_buf_import" title="OpenGL.EGL.EXT.image_dma_buf_import"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_dma_buf_import</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.image_dma_buf_import_modifiers.html#module-OpenGL.EGL.EXT.image_dma_buf_import_modifiers" title="OpenGL.EGL.EXT.image_dma_buf_import_modifiers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_dma_buf_import_modifiers</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.multiview_window.html#module-OpenGL.EGL.EXT.multiview_window" title="OpenGL.EGL.EXT.multiview_window"><code class="xref py py-mod docutils literal notranslate"><span class="pre">multiview_window</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.output_base.html#module-OpenGL.EGL.EXT.output_base" title="OpenGL.EGL.EXT.output_base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">output_base</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.output_drm.html#module-OpenGL.EGL.EXT.output_drm" title="OpenGL.EGL.EXT.output_drm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">output_drm</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.output_openwf.html#module-OpenGL.EGL.EXT.output_openwf" title="OpenGL.EGL.EXT.output_openwf"><code class="xref py py-mod docutils literal notranslate"><span class="pre">output_openwf</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.platform_base.html#module-OpenGL.EGL.EXT.platform_base" title="OpenGL.EGL.EXT.platform_base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_base</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.platform_device.html#module-OpenGL.EGL.EXT.platform_device" title="OpenGL.EGL.EXT.platform_device"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_device</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.platform_wayland.html#module-OpenGL.EGL.EXT.platform_wayland" title="OpenGL.EGL.EXT.platform_wayland"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_wayland</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.platform_x11.html#module-OpenGL.EGL.EXT.platform_x11" title="OpenGL.EGL.EXT.platform_x11"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_x11</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.protected_surface.html#module-OpenGL.EGL.EXT.protected_surface" title="OpenGL.EGL.EXT.protected_surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">protected_surface</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.stream_consumer_egloutput.html#module-OpenGL.EGL.EXT.stream_consumer_egloutput" title="OpenGL.EGL.EXT.stream_consumer_egloutput"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_consumer_egloutput</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.surface_compression.html#module-OpenGL.EGL.EXT.surface_compression" title="OpenGL.EGL.EXT.surface_compression"><code class="xref py py-mod docutils literal notranslate"><span class="pre">surface_compression</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.swap_buffers_with_damage.html#module-OpenGL.EGL.EXT.swap_buffers_with_damage" title="OpenGL.EGL.EXT.swap_buffers_with_damage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">swap_buffers_with_damage</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.sync_reuse.html#module-OpenGL.EGL.EXT.sync_reuse" title="OpenGL.EGL.EXT.sync_reuse"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sync_reuse</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.EXT.yuv_surface.html#module-OpenGL.EGL.EXT.yuv_surface" title="OpenGL.EGL.EXT.yuv_surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">yuv_surface</span></code></a></p>
+</section>
+<section id="hi">
+<h3>HI<a class="headerlink" href="#hi" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.HI.clientpixmap.html#module-OpenGL.EGL.HI.clientpixmap" title="OpenGL.EGL.HI.clientpixmap"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clientpixmap</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.HI.colorformats.html#module-OpenGL.EGL.HI.colorformats" title="OpenGL.EGL.HI.colorformats"><code class="xref py py-mod docutils literal notranslate"><span class="pre">colorformats</span></code></a></p>
+</section>
+<section id="img">
+<h3>IMG<a class="headerlink" href="#img" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.IMG.context_priority.html#module-OpenGL.EGL.IMG.context_priority" title="OpenGL.EGL.IMG.context_priority"><code class="xref py py-mod docutils literal notranslate"><span class="pre">context_priority</span></code></a></p>
+</section>
+<section id="khr">
+<h3>KHR<a class="headerlink" href="#khr" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.KHR.cl_event.html#module-OpenGL.EGL.KHR.cl_event" title="OpenGL.EGL.KHR.cl_event"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cl_event</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.cl_event2.html#module-OpenGL.EGL.KHR.cl_event2" title="OpenGL.EGL.KHR.cl_event2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cl_event2</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.client_get_all_proc_addresses.html#module-OpenGL.EGL.KHR.client_get_all_proc_addresses" title="OpenGL.EGL.KHR.client_get_all_proc_addresses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">client_get_all_proc_addresses</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.config_attribs.html#module-OpenGL.EGL.KHR.config_attribs" title="OpenGL.EGL.KHR.config_attribs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config_attribs</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.create_context.html#module-OpenGL.EGL.KHR.create_context" title="OpenGL.EGL.KHR.create_context"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_context</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.create_context_no_error.html#module-OpenGL.EGL.KHR.create_context_no_error" title="OpenGL.EGL.KHR.create_context_no_error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_context_no_error</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.debug.html#module-OpenGL.EGL.KHR.debug" title="OpenGL.EGL.KHR.debug"><code class="xref py py-mod docutils literal notranslate"><span class="pre">debug</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.display_reference.html#module-OpenGL.EGL.KHR.display_reference" title="OpenGL.EGL.KHR.display_reference"><code class="xref py py-mod docutils literal notranslate"><span class="pre">display_reference</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.fence_sync.html#module-OpenGL.EGL.KHR.fence_sync" title="OpenGL.EGL.KHR.fence_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fence_sync</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.get_all_proc_addresses.html#module-OpenGL.EGL.KHR.get_all_proc_addresses" title="OpenGL.EGL.KHR.get_all_proc_addresses"><code class="xref py py-mod docutils literal notranslate"><span class="pre">get_all_proc_addresses</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.gl_colorspace.html#module-OpenGL.EGL.KHR.gl_colorspace" title="OpenGL.EGL.KHR.gl_colorspace"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gl_colorspace</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.gl_renderbuffer_image.html#module-OpenGL.EGL.KHR.gl_renderbuffer_image" title="OpenGL.EGL.KHR.gl_renderbuffer_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gl_renderbuffer_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.gl_texture_2D_image.html#module-OpenGL.EGL.KHR.gl_texture_2D_image" title="OpenGL.EGL.KHR.gl_texture_2D_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gl_texture_2D_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.gl_texture_3D_image.html#module-OpenGL.EGL.KHR.gl_texture_3D_image" title="OpenGL.EGL.KHR.gl_texture_3D_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gl_texture_3D_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.gl_texture_cubemap_image.html#module-OpenGL.EGL.KHR.gl_texture_cubemap_image" title="OpenGL.EGL.KHR.gl_texture_cubemap_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">gl_texture_cubemap_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.image.html#module-OpenGL.EGL.KHR.image" title="OpenGL.EGL.KHR.image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.image_base.html#module-OpenGL.EGL.KHR.image_base" title="OpenGL.EGL.KHR.image_base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_base</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.image_pixmap.html#module-OpenGL.EGL.KHR.image_pixmap" title="OpenGL.EGL.KHR.image_pixmap"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_pixmap</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.lock_surface.html#module-OpenGL.EGL.KHR.lock_surface" title="OpenGL.EGL.KHR.lock_surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lock_surface</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.lock_surface2.html#module-OpenGL.EGL.KHR.lock_surface2" title="OpenGL.EGL.KHR.lock_surface2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lock_surface2</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.lock_surface3.html#module-OpenGL.EGL.KHR.lock_surface3" title="OpenGL.EGL.KHR.lock_surface3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lock_surface3</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.partial_update.html#module-OpenGL.EGL.KHR.partial_update" title="OpenGL.EGL.KHR.partial_update"><code class="xref py py-mod docutils literal notranslate"><span class="pre">partial_update</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.platform_android.html#module-OpenGL.EGL.KHR.platform_android" title="OpenGL.EGL.KHR.platform_android"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_android</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.platform_gbm.html#module-OpenGL.EGL.KHR.platform_gbm" title="OpenGL.EGL.KHR.platform_gbm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_gbm</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.platform_wayland.html#module-OpenGL.EGL.KHR.platform_wayland" title="OpenGL.EGL.KHR.platform_wayland"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_wayland</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.platform_x11.html#module-OpenGL.EGL.KHR.platform_x11" title="OpenGL.EGL.KHR.platform_x11"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_x11</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.reusable_sync.html#module-OpenGL.EGL.KHR.reusable_sync" title="OpenGL.EGL.KHR.reusable_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">reusable_sync</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream.html#module-OpenGL.EGL.KHR.stream" title="OpenGL.EGL.KHR.stream"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_attrib.html#module-OpenGL.EGL.KHR.stream_attrib" title="OpenGL.EGL.KHR.stream_attrib"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_attrib</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_consumer_gltexture.html#module-OpenGL.EGL.KHR.stream_consumer_gltexture" title="OpenGL.EGL.KHR.stream_consumer_gltexture"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_consumer_gltexture</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_cross_process_fd.html#module-OpenGL.EGL.KHR.stream_cross_process_fd" title="OpenGL.EGL.KHR.stream_cross_process_fd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_cross_process_fd</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_fifo.html#module-OpenGL.EGL.KHR.stream_fifo" title="OpenGL.EGL.KHR.stream_fifo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_fifo</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_producer_aldatalocator.html#module-OpenGL.EGL.KHR.stream_producer_aldatalocator" title="OpenGL.EGL.KHR.stream_producer_aldatalocator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_producer_aldatalocator</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.KHR.stream_producer_eglsurface.html#module-OpenGL.EGL.KHR.stream_producer_eglsurface" title="OpenGL.EGL.KHR.stream_producer_eglsurface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_producer_eglsurface</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.surfaceless_context.html#module-OpenGL.EGL.KHR.surfaceless_context" title="OpenGL.EGL.KHR.surfaceless_context"><code class="xref py py-mod docutils literal notranslate"><span class="pre">surfaceless_context</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.swap_buffers_with_damage.html#module-OpenGL.EGL.KHR.swap_buffers_with_damage" title="OpenGL.EGL.KHR.swap_buffers_with_damage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">swap_buffers_with_damage</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.vg_parent_image.html#module-OpenGL.EGL.KHR.vg_parent_image" title="OpenGL.EGL.KHR.vg_parent_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vg_parent_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.KHR.wait_sync.html#module-OpenGL.EGL.KHR.wait_sync" title="OpenGL.EGL.KHR.wait_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">wait_sync</span></code></a></p>
+</section>
+<section id="mesa">
+<h3>MESA<a class="headerlink" href="#mesa" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.MESA.drm_image.html#module-OpenGL.EGL.MESA.drm_image" title="OpenGL.EGL.MESA.drm_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">drm_image</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.MESA.image_dma_buf_export.html#module-OpenGL.EGL.MESA.image_dma_buf_export" title="OpenGL.EGL.MESA.image_dma_buf_export"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_dma_buf_export</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.MESA.platform_gbm.html#module-OpenGL.EGL.MESA.platform_gbm" title="OpenGL.EGL.MESA.platform_gbm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">platform_gbm</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.MESA.query_driver.html#module-OpenGL.EGL.MESA.query_driver" title="OpenGL.EGL.MESA.query_driver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">query_driver</span></code></a></p>
+</section>
+<section id="nok">
+<h3>NOK<a class="headerlink" href="#nok" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.NOK.swap_region.html#module-OpenGL.EGL.NOK.swap_region" title="OpenGL.EGL.NOK.swap_region"><code class="xref py py-mod docutils literal notranslate"><span class="pre">swap_region</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NOK.swap_region2.html#module-OpenGL.EGL.NOK.swap_region2" title="OpenGL.EGL.NOK.swap_region2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">swap_region2</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NOK.texture_from_pixmap.html#module-OpenGL.EGL.NOK.texture_from_pixmap" title="OpenGL.EGL.NOK.texture_from_pixmap"><code class="xref py py-mod docutils literal notranslate"><span class="pre">texture_from_pixmap</span></code></a></p>
+</section>
+<section id="nv">
+<h3>NV<a class="headerlink" href="#nv" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.NV.EGL_3dvision_surface.html#module-OpenGL.EGL.NV.EGL_3dvision_surface" title="OpenGL.EGL.NV.EGL_3dvision_surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_3dvision_surface</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.NV.coverage_sample.html#module-OpenGL.EGL.NV.coverage_sample" title="OpenGL.EGL.NV.coverage_sample"><code class="xref py py-mod docutils literal notranslate"><span class="pre">coverage_sample</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.NV.coverage_sample_resolve.html#module-OpenGL.EGL.NV.coverage_sample_resolve" title="OpenGL.EGL.NV.coverage_sample_resolve"><code class="xref py py-mod docutils literal notranslate"><span class="pre">coverage_sample_resolve</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.NV.cuda_event.html#module-OpenGL.EGL.NV.cuda_event" title="OpenGL.EGL.NV.cuda_event"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cuda_event</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.depth_nonlinear.html#module-OpenGL.EGL.NV.depth_nonlinear" title="OpenGL.EGL.NV.depth_nonlinear"><code class="xref py py-mod docutils literal notranslate"><span class="pre">depth_nonlinear</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.device_cuda.html#module-OpenGL.EGL.NV.device_cuda" title="OpenGL.EGL.NV.device_cuda"><code class="xref py py-mod docutils literal notranslate"><span class="pre">device_cuda</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.native_query.html#module-OpenGL.EGL.NV.native_query" title="OpenGL.EGL.NV.native_query"><code class="xref py py-mod docutils literal notranslate"><span class="pre">native_query</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.post_convert_rounding.html#module-OpenGL.EGL.NV.post_convert_rounding" title="OpenGL.EGL.NV.post_convert_rounding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">post_convert_rounding</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.post_sub_buffer.html#module-OpenGL.EGL.NV.post_sub_buffer" title="OpenGL.EGL.NV.post_sub_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">post_sub_buffer</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_consumer_eglimage.html#module-OpenGL.EGL.NV.stream_consumer_eglimage" title="OpenGL.EGL.NV.stream_consumer_eglimage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_consumer_eglimage</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_consumer_gltexture_yuv.html#module-OpenGL.EGL.NV.stream_consumer_gltexture_yuv" title="OpenGL.EGL.NV.stream_consumer_gltexture_yuv"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_consumer_gltexture_yuv</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_flush.html#module-OpenGL.EGL.NV.stream_flush" title="OpenGL.EGL.NV.stream_flush"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_flush</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_metadata.html#module-OpenGL.EGL.NV.stream_metadata" title="OpenGL.EGL.NV.stream_metadata"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_metadata</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_reset.html#module-OpenGL.EGL.NV.stream_reset" title="OpenGL.EGL.NV.stream_reset"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_reset</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.stream_sync.html#module-OpenGL.EGL.NV.stream_sync" title="OpenGL.EGL.NV.stream_sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stream_sync</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.NV.sync.html#module-OpenGL.EGL.NV.sync" title="OpenGL.EGL.NV.sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sync</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.NV.system_time.html#module-OpenGL.EGL.NV.system_time" title="OpenGL.EGL.NV.system_time"><code class="xref py py-mod docutils literal notranslate"><span class="pre">system_time</span></code></a></p>
+</section>
+<section id="tizen">
+<h3>TIZEN<a class="headerlink" href="#tizen" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.TIZEN.image_native_buffer.html#module-OpenGL.EGL.TIZEN.image_native_buffer" title="OpenGL.EGL.TIZEN.image_native_buffer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_native_buffer</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.TIZEN.image_native_surface.html#module-OpenGL.EGL.TIZEN.image_native_surface" title="OpenGL.EGL.TIZEN.image_native_surface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">image_native_surface</span></code></a></p>
+</section>
+<section id="version">
+<h3>VERSION<a class="headerlink" href="#version" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_0.html#module-OpenGL.EGL.VERSION.EGL_1_0" title="OpenGL.EGL.VERSION.EGL_1_0"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_0</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_1.html#module-OpenGL.EGL.VERSION.EGL_1_1" title="OpenGL.EGL.VERSION.EGL_1_1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_1</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_2.html#module-OpenGL.EGL.VERSION.EGL_1_2" title="OpenGL.EGL.VERSION.EGL_1_2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_2</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_3.html#module-OpenGL.EGL.VERSION.EGL_1_3" title="OpenGL.EGL.VERSION.EGL_1_3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_3</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_4.html#module-OpenGL.EGL.VERSION.EGL_1_4" title="OpenGL.EGL.VERSION.EGL_1_4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_4</span></code></a>, <a class="reference internal" href="../../api/OpenGL.EGL.VERSION.EGL_1_5.html#module-OpenGL.EGL.VERSION.EGL_1_5" title="OpenGL.EGL.VERSION.EGL_1_5"><code class="xref py py-mod docutils literal notranslate"><span class="pre">EGL_1_5</span></code></a></p>
+</section>
+<section id="wl">
+<h3>WL<a class="headerlink" href="#wl" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="../../api/OpenGL.EGL.WL.bind_wayland_display.html#module-OpenGL.EGL.WL.bind_wayland_display" title="OpenGL.EGL.WL.bind_wayland_display"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bind_wayland_display</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.EGL.WL.create_wayland_buffer_from_image.html#module-OpenGL.EGL.WL.create_wayland_buffer_from_image" title="OpenGL.EGL.WL.create_wayland_buffer_from_image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">create_wayland_buffer_from_image</span></code></a></p>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="eglBindAPI.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">eglBindAPI</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../gle/gleTwistExtrusion.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">gleTwistExtrusion</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">EGL</a><ul>
+<li><a class="reference internal" href="#reference-pages">Reference pages</a></li>
+<li><a class="reference internal" href="#entry-points-with-no-reference-page">Entry points with no reference page</a></li>
+<li><a class="reference internal" href="#extension-modules">Extension modules</a><ul>
+<li><a class="reference internal" href="#android">ANDROID</a></li>
+<li><a class="reference internal" href="#angle">ANGLE</a></li>
+<li><a class="reference internal" href="#arm">ARM</a></li>
+<li><a class="reference internal" href="#ext">EXT</a></li>
+<li><a class="reference internal" href="#hi">HI</a></li>
+<li><a class="reference internal" href="#img">IMG</a></li>
+<li><a class="reference internal" href="#khr">KHR</a></li>
+<li><a class="reference internal" href="#mesa">MESA</a></li>
+<li><a class="reference internal" href="#nok">NOK</a></li>
+<li><a class="reference internal" href="#nv">NV</a></li>
+<li><a class="reference internal" href="#tizen">TIZEN</a></li>
+<li><a class="reference internal" href="#version">VERSION</a></li>
+<li><a class="reference internal" href="#wl">WL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="OpenGL on Windows" href="platform-windows.html"><link rel="prev" title="OpenGL on Linux" href="platform-linux.html">
+        <link rel="prefetch" href="_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL on macOS - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-on-macos">
+<h1>OpenGL on macOS<a class="headerlink" href="#opengl-on-macos" title="Link to this heading">¶</a></h1>
+<p>macOS ships OpenGL as part of the system, in
+<code class="docutils literal notranslate"><span class="pre">/System/Library/Frameworks/OpenGL.framework</span></code>, so PyOpenGL needs nothing
+installed to use it.  That one framework provides GL, GLU and CGL.  GLUT comes
+from a second system framework, <code class="docutils literal notranslate"><span class="pre">GLUT.framework</span></code>.</p>
+<p>Intel and Apple Silicon Macs both have OpenGL.</p>
+<section id="cgl-and-nsgl">
+<h2>CGL and NSGL<a class="headerlink" href="#cgl-and-nsgl" title="Link to this heading">¶</a></h2>
+<p>macOS has two interfaces for creating a context.  PyOpenGL binds one of them:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">CGL</span></code></dt><dd><p>Core OpenGL, the lowest-level OpenGL interface on macOS.  It has no window
+functions, and it can create a context with no window server running.
+<a class="reference internal" href="api/OpenGL.CGL.html#module-OpenGL.CGL" title="OpenGL.CGL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.CGL</span></code></a> binds it: pixel formats, contexts, renderer queries
+and the offscreen path.  The test suite creates its macOS context with CGL.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">NSGL</span></code></dt><dd><p>The AppKit interface, built on CGL: <a class="reference external" href="https://developer.apple.com/documentation/appkit/nsopenglcontext">NSOpenGLContext</a> and
+<code class="docutils literal notranslate"><span class="pre">NSOpenGLPixelFormat</span></code>.  Cocoa toolkits (PyQt, PySide, wxPython, pygame)
+create their contexts through NSGL, and PyOpenGL draws into whichever
+context the toolkit made current.  PyOpenGL does not bind NSGL.
+<a class="reference internal" href="tk-widget.html"><span class="doc">OpenGL.Tk</span></a> on Aqua creates an <code class="docutils literal notranslate"><span class="pre">NSOpenGLContext</span></code> and
+chooses its pixel format and profile with <a class="reference internal" href="api/OpenGL.CGL.html#module-OpenGL.CGL" title="OpenGL.CGL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.CGL</span></code></a>.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.platform.PLATFORM.releaseCurrentContext()</span></code> releases a context made
+through either interface, because CGL is underneath both.  Releasing the
+context lets a program pass the thread to a second GL binding.</p>
+</section>
+<section id="what-version-apple-s-opengl-is">
+<h2>What version Apple’s OpenGL is<a class="headerlink" href="#what-version-apple-s-opengl-is" title="Link to this heading">¶</a></h2>
+<p>The highest version is GL 4.1 core.  There is no compatibility profile above
+2.1.  A context is one of legacy 2.1 with the fixed-function pipeline, 3.2
+core or 4.1 core.  <a class="reference internal" href="offscreen.html#offscreen-cgl"><span class="std std-ref">The profile table</span></a> lists them.</p>
+<p>Apple deprecated OpenGL in macOS 10.14, and every release since has still
+shipped it.  For more than GL 4.1 on a Mac, a program has to use Metal, or
+Vulkan through <a class="reference external" href="https://github.com/KhronosGroup/MoltenVK">MoltenVK</a>.
+PyOpenGL binds neither.</p>
+</section>
+<section id="hardware-and-the-software-renderer">
+<h2>Hardware and the software renderer<a class="headerlink" href="#hardware-and-the-software-renderer" title="Link to this heading">¶</a></h2>
+<p>A Mac with a usable GPU has an accelerated renderer.  A virtual machine, a
+session with no window server, or a remote shell may have only Apple’s CPU
+renderer.  On such a machine a request for acceleration fails instead of
+falling back, so a library that requires <code class="docutils literal notranslate"><span class="pre">kCGLPFAAccelerated</span></code> gets no
+context at all.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.CGL.renderers()</span></code> lists the renderers a machine has.  It creates no
+context and opens no window, so it works on a machine where no context can be
+made:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL.CGL</span><span class="w"> </span><span class="kn">import</span> <span class="n">renderers</span>
+
+<span class="k">for</span> <span class="n">renderer</span> <span class="ow">in</span> <span class="n">renderers</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span>      <span class="c1"># index, id, accelerated or software, GL version, VRAM</span>
+</pre></div>
+</div>
+<p>Each entry reports whether the renderer is accelerated, whether it is
+<em>online</em>, the major GL version it supports, and how much video memory it has.
+An online renderer is attached to a display.  A GPU with no display attached
+can still render.  The software renderer and the hardware renderer on one
+machine can support different GL versions, so a program should check the GL
+version of the renderer it actually got before choosing a shader version.</p>
+<p><code class="docutils literal notranslate"><span class="pre">choose_pixel_format</span></code> tries <code class="docutils literal notranslate"><span class="pre">accelerated</span></code>, then <code class="docutils literal notranslate"><span class="pre">any</span></code>, then <code class="docutils literal notranslate"><span class="pre">software</span></code>,
+and returns the kind it chose alongside the format.  <code class="docutils literal notranslate"><span class="pre">renderer=</span></code> selects one
+kind and tries no other.</p>
+</section>
+<section id="rendering-with-no-window">
+<h2>Rendering with no window<a class="headerlink" href="#rendering-with-no-window" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="offscreen.html#offscreen-cgl"><span class="std std-ref">CGL, on macOS</span></a> is the only offscreen route on macOS.  macOS has no EGL,
+and Apple’s frameworks do not include OSMesa.  That section covers creating
+the context, the renderer choice above, and building a framebuffer object to
+render into.  A windowless context has no default framebuffer, so drawing to
+framebuffer zero silently produces nothing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">tests/report_cgl_context.py</span></code> reports whether a context can be made
+on a given machine, and by which renderer, for each of the three profiles.
+Run it first when a suite skips every GL case on a Mac.</p>
+</section>
+<section id="apple-silicon-and-intel">
+<h2>Apple Silicon and Intel<a class="headerlink" href="#apple-silicon-and-intel" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PyOpenGL</span></code> is a pure-Python wheel and installs on either.
+<code class="docutils literal notranslate"><span class="pre">PyOpenGL_accelerate</span></code> is compiled, and is published as binary wheels for
+both architectures: <code class="docutils literal notranslate"><span class="pre">arm64</span></code> for Apple Silicon (macOS 11 and later) and
+<code class="docutils literal notranslate"><span class="pre">x86_64</span></code> for Intel Macs and for x86_64 interpreters running under Rosetta.
+There are wheels for CPython 3.9 to 3.14, including the free-threaded 3.14t.
+Another interpreter builds accelerate from the source distribution, which
+needs the Xcode command line tools (<code class="docutils literal notranslate"><span class="pre">xcode-select</span> <span class="pre">--install</span></code>).  PyOpenGL
+runs on ctypes without accelerate.</p>
+<p>An interpreter and the libraries it loads must have the same architecture.
+The system frameworks are universal and load into either, so desktop GL always
+loads.  Check the architecture of libraries you installed yourself.  Homebrew
+installs under <code class="docutils literal notranslate"><span class="pre">/opt/homebrew</span></code> on Apple Silicon and <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code> on
+Intel.  A universal2 Python launched as x86_64 on Apple Silicon looks for
+x86_64 libraries in whichever of those directories it was configured with.</p>
+</section>
+<section id="finding-the-libraries">
+<h2>Finding the libraries<a class="headerlink" href="#finding-the-libraries" title="Link to this heading">¶</a></h2>
+<p>PyOpenGL first calls <code class="docutils literal notranslate"><span class="pre">ctypes.util.find_library</span></code>, and loads what it returns.
+If it returns nothing, PyOpenGL tries the bare name, then the explicit
+framework path <code class="docutils literal notranslate"><span class="pre">/System/Library/Frameworks/&lt;name&gt;.framework/&lt;name&gt;</span></code>.  The
+explicit path loads <code class="docutils literal notranslate"><span class="pre">OpenGL</span></code> and <code class="docutils literal notranslate"><span class="pre">GLUT</span></code> on machines where
+<code class="docutils literal notranslate"><span class="pre">find_library</span></code> finds nothing.  The frameworks live in the dyld shared cache
+and not as files on disk, so a search for the file fails.</p>
+<p>A library outside the frameworks, such as a Homebrew freeglut, is found by
+<code class="docutils literal notranslate"><span class="pre">find_library</span></code> or by the dynamic loader’s own search.  <code class="docutils literal notranslate"><span class="pre">/opt/homebrew/lib</span></code>
+is not on that search path by default.  Set <code class="docutils literal notranslate"><span class="pre">DYLD_FALLBACK_LIBRARY_PATH</span></code> to
+point the loader at a Homebrew library.</p>
+</section>
+<section id="getting-a-window">
+<h2>Getting a window<a class="headerlink" href="#getting-a-window" title="Link to this heading">¶</a></h2>
+<p>GLFW, pygame, PyQt, PySide and wxPython all create Mac windows with a GL
+context.  GLUT is in the system frameworks, so <code class="docutils literal notranslate"><span class="pre">OpenGL.GLUT</span></code> works with
+nothing installed.  Apple ships the original GLUT implementation instead of
+freeglut, and deprecates it along with the rest of the framework.
+<code class="docutils literal notranslate"><span class="pre">OpenGL.Tk</span></code> works with the system Tcl/Tk or a Homebrew one.</p>
+</section>
+<section id="naming-the-platform-yourself">
+<h2>Naming the platform yourself<a class="headerlink" href="#naming-the-platform-yourself" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PYOPENGL_PLATFORM=darwin</span></code> selects this implementation explicitly.  PyOpenGL
+selects the same one on macOS by default.  No other value works on macOS:
+<code class="docutils literal notranslate"><span class="pre">osmesa</span></code> needs an OSMesa this system does not have, and <code class="docutils literal notranslate"><span class="pre">angle</span></code> loads
+Windows DLLs.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="platform-windows.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL on Windows</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="platform-linux.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL on Linux</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL on macOS</a><ul>
+<li><a class="reference internal" href="#cgl-and-nsgl">CGL and NSGL</a></li>
+<li><a class="reference internal" href="#what-version-apple-s-opengl-is">What version Apple’s OpenGL is</a></li>
+<li><a class="reference internal" href="#hardware-and-the-software-renderer">Hardware and the software renderer</a></li>
+<li><a class="reference internal" href="#rendering-with-no-window">Rendering with no window</a></li>
+<li><a class="reference internal" href="#apple-silicon-and-intel">Apple Silicon and Intel</a></li>
+<li><a class="reference internal" href="#finding-the-libraries">Finding the libraries</a></li>
+<li><a class="reference internal" href="#getting-a-window">Getting a window</a></li>
+<li><a class="reference internal" href="#naming-the-platform-yourself">Naming the platform yourself</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

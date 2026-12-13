@@ -1,0 +1,774 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL._null" href="OpenGL._null.html"><link rel="prev" title="OpenGL._dispatch.finder" href="OpenGL._dispatch.finder.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL._dispatch.support - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a><input aria-label="Toggle navigation of OpenGL._dispatch" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="OpenGL._dispatch._tables.html">OpenGL._dispatch._tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL._dispatch.finder.html">OpenGL._dispatch.finder</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">OpenGL._dispatch.support</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-dispatch-support">
+<span id="module-OpenGL._dispatch.support"></span><h1>OpenGL._dispatch.support<a class="headerlink" href="#opengl-dispatch-support" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <a class="reference internal" href="OpenGL._dispatch.html"><span class="doc">OpenGL._dispatch</span></a> /
+<strong>support</strong></p>
+<p>Python functions the C dispatch layer calls back into.</p>
+<p>None of these run on the hot path.  They resolve a proc address once per entry
+point per context, convert an array the fast path did not match, raise GL
+errors, and build the ctypes binding an entry point falls back to when a client
+demotes it.</p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.array_type_map">
+<span class="sig-name descname"><span class="pre">array_type_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.array_type_map" title="Link to this definition">¶</a></dt>
+<dd><p>Return every <code class="docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code> class, keyed by its C table name.</p>
+<p>The C table stores a name per element and looks the names up here at
+configure time, filling its own table in its own order.  The two sides
+share names, never positions.  Shared positions would need a generated
+Python list to match a compiled index.  A checkout whose Python is newer
+than its built extension would then convert with the wrong class and
+raise no error.</p>
+<p>Built from the package instead of a generated list, so any class the
+table names is found if it exists, and reported by name if it does not.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.as_pointer">
+<span class="sig-name descname"><span class="pre">as_pointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.as_pointer" title="Link to this definition">¶</a></dt>
+<dd><p>Return the address of a value a client passes as a pointer argument.</p>
+<p>Accepts what the ctypes layer accepts: plain integers, ctypes instances,
+the opaque pointer classes, and the byref result the ctypes array handlers
+return from <code class="docutils literal notranslate"><span class="pre">dataPointer</span></code>.  A byref result holds a reference to its
+object instead of an address.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.as_typed_array">
+<span class="sig-name descname"><span class="pre">as_typed_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.as_typed_array" title="Link to this definition">¶</a></dt>
+<dd><p>Convert to the array type the GL constant names.</p>
+<p><code class="docutils literal notranslate"><span class="pre">glDrawElements</span></code> and the client-side array pointers take the element
+type as an argument, so the type is a value and not a property of the
+entry point.  Any type registered in <code class="docutils literal notranslate"><span class="pre">GL_CONSTANT_TO_ARRAY_TYPE</span></code> works
+here.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.ctypes_callable">
+<span class="sig-name descname"><span class="pre">ctypes_callable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.ctypes_callable" title="Link to this definition">¶</a></dt>
+<dd><p>Return an entry point’s ctypes binding, for demotion and attributes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">api</span></code> selects the binding.  <code class="docutils literal notranslate"><span class="pre">glClear</span></code> exists in GL and in GLES2 as
+separate bindings from separate libraries.  Taking the first name that
+matches can return the desktop GL function for a GLES2 entry point, and on
+a system with both, demoting would then bind the wrong library.  The C
+layer passes <code class="docutils literal notranslate"><span class="pre">api</span></code>.  With <code class="docutils literal notranslate"><span class="pre">None</span></code>, the first match in API order is
+returned.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.current_context">
+<span class="sig-name descname"><span class="pre">current_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.current_context" title="Link to this definition">¶</a></dt>
+<dd><p>Return the current context as an integer handle, or 0.</p>
+<p>The platform layer determines which interface owns the context.  A Linux
+process can hold GLX and EGL contexts at once, and querying the wrong one
+returns no context.</p>
+<p>Converted with <a class="reference internal" href="#OpenGL._dispatch.support.as_pointer" title="OpenGL._dispatch.support.as_pointer"><code class="xref py py-func docutils literal notranslate"><span class="pre">as_pointer()</span></code></a>, because <code class="xref py py-meth docutils literal notranslate"><span class="pre">GetCurrentContext()</span></code>
+returns each platform’s own handle type.  <code class="docutils literal notranslate"><span class="pre">int()</span></code> parses any object
+with the buffer protocol as a string of digits, and every ctypes object
+has one.  A pointer would then fail into the 0 below, reporting no current
+context while one is current.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.demote_and_call">
+<span class="sig-name descname"><span class="pre">demote_and_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keywords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.demote_and_call" title="Link to this definition">¶</a></dt>
+<dd><p>Apply a customisation the C layer lacks, through the ctypes wrapper.</p>
+<p>Some calls change which arguments the entry point takes, and the C layer
+cannot perform them.  Such a call rebuilds the chain’s wrapper over the
+ctypes binding.  The customisations the chain absorbed are replayed first,
+so the result is the same as without the C layer.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.demoted_callable">
+<span class="sig-name descname"><span class="pre">demoted_callable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.demoted_callable" title="Link to this definition">¶</a></dt>
+<dd><p>Return the callable that replaces an entry point a client demotes.</p>
+<p>Assigning <code class="docutils literal notranslate"><span class="pre">errcheck</span></code> or <code class="docutils literal notranslate"><span class="pre">argtypes</span></code> moves one entry point to the ctypes
+path.  The replacement must be the function the friendly module would
+have built.  Where the C layer absorbed customisations, the replacement is
+a wrapper that applies them.  <code class="docutils literal notranslate"><span class="pre">glShaderSource(shader,</span> <span class="pre">string)</span></code> must
+still take two arguments after demotion, while the binding underneath
+takes the four the registry declares.  Only <code class="xref py py-obj docutils literal notranslate"><span class="pre">proc</span></code>’s own chain record is
+replayed, so the entry point <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> exports demotes to the
+binding.</p>
+<p>Most entry points have declarative customisations or none, and demote to
+the binding itself.  <code class="docutils literal notranslate"><span class="pre">argtypes</span></code>, <code class="docutils literal notranslate"><span class="pre">DLL</span></code> and the other attributes are
+then read from the binding.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.image_input">
+<span class="sig-name descname"><span class="pre">image_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.image_input" title="Link to this definition">¶</a></dt>
+<dd><p>Return the array for a pixels argument, after setting the transfer mode.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> stays <code class="docutils literal notranslate"><span class="pre">None</span></code>.  An upload with no pixels allocates storage
+without initialising it, which is a common call.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.image_output">
+<span class="sig-name descname"><span class="pre">image_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.image_output" title="Link to this definition">¶</a></dt>
+<dd><p>Return the array a read writes into: the caller’s, or a new one.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.image_pointer">
+<span class="sig-name descname"><span class="pre">image_pointer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.image_pointer" title="Link to this definition">¶</a></dt>
+<dd><p>Return the address of a converted image, or the buffer offset unchanged.</p>
+<p>A <code class="xref py py-obj docutils literal notranslate"><span class="pre">const</span> <span class="pre">void</span> <span class="pre">*</span></code> argument that names a buffer offset has already been
+converted to a <code class="docutils literal notranslate"><span class="pre">c_void_p</span></code> holding it, and that value is passed as is.
+Taking its address would pass the driver a pointer to the offset.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.image_result">
+<span class="sig-name descname"><span class="pre">image_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.image_result" title="Link to this definition">¶</a></dt>
+<dd><p>Return the result of a pixel read.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenGL.UNSIGNED_BYTE_IMAGES_AS_STRING</span></code> converts an unsigned byte image
+to bytes, but only for an image this layer allocated.  A raw pointer
+passed by the caller is returned unchanged.  <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.images</span></code> passes
+one when it has allocated the storage itself.  Formatting a pointer as an
+image would read from whatever memory it points at.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.is_pointer_sized">
+<span class="sig-name descname"><span class="pre">is_pointer_sized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.is_pointer_sized" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">value</span></code> is a ctypes scalar whose value is an address.</p>
+<p><code class="docutils literal notranslate"><span class="pre">c_void_p</span></code> is the common case.  WGL’s handles (<code class="docutils literal notranslate"><span class="pre">HDC</span></code>, <code class="docutils literal notranslate"><span class="pre">HGLRC</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HPBUFFERARB</span></code>) are why this checks the type code instead of a class.
+They are pointer-sized simple types instead of pointer classes, because
+ctypes shares every reference to <code class="docutils literal notranslate"><span class="pre">c_void_p</span></code> and a shared one would
+disable the array machinery for every other use.  So
+<code class="docutils literal notranslate"><span class="pre">isinstance(handle,</span> <span class="pre">c_void_p)</span></code> is False for them, while <code class="docutils literal notranslate"><span class="pre">.value</span></code> is the
+handle itself.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.lookup_int">
+<span class="sig-name descname"><span class="pre">lookup_int</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.lookup_int" title="Link to this definition">¶</a></dt>
+<dd><p>Return the element count for an output whose size is a GL query.</p>
+<p><code class="docutils literal notranslate"><span class="pre">_glgets</span></code> records a few pnames, such as GL_COMPRESSED_TEXTURE_FORMATS
+and the pixel-map sizes, whose output length is the result of
+<code class="docutils literal notranslate"><span class="pre">glGetIntegerv</span></code> on another pname.  The query goes to <code class="docutils literal notranslate"><span class="pre">api</span></code>’s own
+<code class="docutils literal notranslate"><span class="pre">glGetIntegerv</span></code>, so an OpenGL ES program never imports <code class="docutils literal notranslate"><span class="pre">OpenGL.GL</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.module_for">
+<span class="sig-name descname"><span class="pre">module_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.module_for" title="Link to this definition">¶</a></dt>
+<dd><p>Return the name of the module that declared this entry point.</p>
+<p><code class="docutils literal notranslate"><span class="pre">api</span></code> is needed for the same reason as in <a class="reference internal" href="#OpenGL._dispatch.support.ctypes_callable" title="OpenGL._dispatch.support.ctypes_callable"><code class="xref py py-func docutils literal notranslate"><span class="pre">ctypes_callable()</span></code></a>.
+Without it, <code class="docutils literal notranslate"><span class="pre">GLES2.glClear.__module__</span></code> reports the desktop GL module.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.opaque">
+<span class="sig-name descname"><span class="pre">opaque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.opaque" title="Link to this definition">¶</a></dt>
+<dd><p>Return the object for an opaque return value, matching the ctypes path.</p>
+<p>A pointer class, such as GL’s <code class="docutils literal notranslate"><span class="pre">GLsync</span></code> or EGL’s <code class="docutils literal notranslate"><span class="pre">EGLDisplay</span></code>, gives an
+instance of that class.  Callers comparing two such values rely on this.
+A pointer-sized scalar, which is how WGL declares <code class="docutils literal notranslate"><span class="pre">HDC</span></code> and similar
+handles, gives a plain integer, because ctypes converts such a result to
+one.  Both implementations return the same types, so a program sees the
+same values on either.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.probe_allowed">
+<span class="sig-name descname"><span class="pre">probe_allowed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.probe_allowed" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the layer may load EGL or GLX to find the context.</p>
+<p>True only when <code class="docutils literal notranslate"><span class="pre">CONTEXT_CHECKING</span></code> is on.  That setting asks for an error
+when no context is current, which requires a definite answer.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.raise_debug_error">
+<span class="sig-name descname"><span class="pre">raise_debug_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">identifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.raise_debug_error" title="Link to this definition">¶</a></dt>
+<dd><p>Raise a GL_KHR_debug error report as the exception <a class="reference internal" href="../reference/gl/glGetError.html"><span class="doc">glGetError</span></a> gives.</p>
+<p><code class="docutils literal notranslate"><span class="pre">description</span></code> is the driver’s own message, instead of a description
+looked up from the code.  <code class="docutils literal notranslate"><span class="pre">err</span></code> stays the GL error code, because
+<code class="docutils literal notranslate"><span class="pre">GLError</span></code> documents it that way and callers branch on it.  The driver’s
+message identifier is a per-driver, per-message number, stored as
+<code class="docutils literal notranslate"><span class="pre">debugMessageID</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">baseOperation</span></code> is the entry point instead of its name, as in
+<a class="reference internal" href="#OpenGL._dispatch.support.raise_gl_error" title="OpenGL._dispatch.support.raise_gl_error"><code class="xref py py-func docutils literal notranslate"><span class="pre">raise_gl_error()</span></code></a>, and the class comes from the same table.  A
+caller gets the same exception whichever mechanism detected the error.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.raise_gl_error">
+<span class="sig-name descname"><span class="pre">raise_gl_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.raise_gl_error" title="Link to this definition">¶</a></dt>
+<dd><p>Raise the exception for a failed call.</p>
+<p>The exception carries the call’s arguments, which identify the failing
+call.  Clients read <code class="docutils literal notranslate"><span class="pre">err.pyArgs</span></code>, which the ctypes path leaves empty.</p>
+<p><code class="docutils literal notranslate"><span class="pre">baseOperation</span></code> is the entry point instead of its name, so
+<code class="docutils literal notranslate"><span class="pre">err.baseOperation.__name__</span></code> works and <code class="docutils literal notranslate"><span class="pre">format_baseOperation</span></code> in
+<code class="docutils literal notranslate"><span class="pre">error.py</span></code> takes its entry-point branch.  <code class="docutils literal notranslate"><span class="pre">cArguments</span></code> is filled as
+well as <code class="docutils literal notranslate"><span class="pre">cArgs</span></code>, because <code class="docutils literal notranslate"><span class="pre">GLError</span></code>’s docstring documents it.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.record_custom">
+<span class="sig-name descname"><span class="pre">record_custom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.record_custom" title="Link to this definition">¶</a></dt>
+<dd><p>Record a customisation the C layer performs; return the chain.</p>
+<p>A friendly module may build a derived function from an entry point, such
+as glVertexPointerd(array) from glVertexPointer(size, type, stride,
+pointer).  It does so by continuing the chain with a call that changes the
+arity.  That call must demote, and the wrapper it demotes to needs the
+customisations its chain absorbed before it.  Each derived function has
+its own customisations (<a class="reference internal" href="../reference/gl/glVertexPointer.html"><span class="doc">glVertexPointerf</span></a> converts to float, and
+glVertexPointerd to double), so the record belongs to the chain.
+<code class="docutils literal notranslate"><span class="pre">proc._chained()</span></code> returns <code class="xref py py-obj docutils literal notranslate"><span class="pre">proc</span></code> if it is already a chain, and a new
+<code class="docutils literal notranslate"><span class="pre">GLProc</span></code> for the same command if it is the entry point.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.register_ctypes_binding">
+<span class="sig-name descname"><span class="pre">register_ctypes_binding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binding</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.register_ctypes_binding" title="Link to this definition">¶</a></dt>
+<dd><p>Record the ctypes binding a C entry point replaced.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.register_ctypes_factory">
+<span class="sig-name descname"><span class="pre">register_ctypes_factory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factory</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.register_ctypes_factory" title="Link to this definition">¶</a></dt>
+<dd><p>Record the factory for the ctypes binding an entry point demotes to.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.register_error_class">
+<span class="sig-name descname"><span class="pre">register_error_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errorClass</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.register_error_class" title="Link to this definition">¶</a></dt>
+<dd><p>Record the exception class <code class="docutils literal notranslate"><span class="pre">api</span></code> raises for its errors.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.register_module">
+<span class="sig-name descname"><span class="pre">register_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.register_module" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.resolve">
+<span class="sig-name descname"><span class="pre">resolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extension</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alternates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.resolve" title="Link to this definition">¶</a></dt>
+<dd><p>Return the address of an entry point in the current context, or None.</p>
+<p>This applies the same rules as <code class="docutils literal notranslate"><span class="pre">BasePlatform.constructFunction</span></code>, so an
+entry point the ctypes path refuses is refused here too.  It runs once per
+entry point per context.</p>
+<p><code class="docutils literal notranslate"><span class="pre">alternates</span></code> is a comma-separated list of the other extensions that
+declare the same command.  Many commands are declared by two extensions.
+<code class="docutils literal notranslate"><span class="pre">glUniform1i64NV</span></code>, for example, is in both <code class="docutils literal notranslate"><span class="pre">GL_NV_gpu_shader5</span></code> and
+<code class="docutils literal notranslate"><span class="pre">GL_AMD_gpu_shader_int64</span></code>.  A driver advertising either has the
+function, so one match is enough.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.restype_matches">
+<span class="sig-name descname"><span class="pre">restype_matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.restype_matches" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether an assigned <code class="docutils literal notranslate"><span class="pre">restype</span></code> matches the existing conversion.</p>
+<p>Assigning the conversion the C stub already performs changes nothing, so
+it is accepted.  Assigning a different one demotes that entry point to
+ctypes, where any restype behaves as in ctypes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.retain">
+<span class="sig-name descname"><span class="pre">retain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">array</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.retain" title="Link to this definition">¶</a></dt>
+<dd><p>Keep an argument alive against the current context.</p>
+<p>GL keeps reading a client-side array after the call that registered it
+returns.  Dropping the reference would cause a crash.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.signature_for">
+<span class="sig-name descname"><span class="pre">signature_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.signature_for" title="Link to this definition">¶</a></dt>
+<dd><p>Return an <code class="docutils literal notranslate"><span class="pre">inspect.Signature</span></code> for an entry point.</p>
+<p><code class="docutils literal notranslate"><span class="pre">inspect.signature()</span></code> reads <code class="docutils literal notranslate"><span class="pre">__text_signature__</span></code> only from the builtin
+callable types.  Entry points therefore return the Signature directly,
+built from the same string the C code carries.</p>
+<p>The string is parsed instead of compiled and run.  pydoc, Sphinx autodoc
+and PyOpenGL’s documentation generator call this.  A generated signature
+that fails to parse must not raise a SyntaxError in those tools.</p>
+<p>Cached per <code class="docutils literal notranslate"><span class="pre">(api,</span> <span class="pre">name)</span></code>, because two APIs declare <code class="docutils literal notranslate"><span class="pre">glClear</span></code> and the
+name alone does not identify the entry point.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.string_list">
+<span class="sig-name descname"><span class="pre">string_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.string_list" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of bytes from one string or a sequence of strings.</p>
+<p><code class="docutils literal notranslate"><span class="pre">glShaderSource</span></code> and <code class="docutils literal notranslate"><span class="pre">glTransformFeedbackVaryings</span></code> take either form.
+One string becomes a list of one.  <code class="docutils literal notranslate"><span class="pre">OpenGL._string_array</span></code> decides what
+counts as a string, so the result matches the ctypes bindings.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL._dispatch.support.swallowed_for">
+<span class="sig-name descname"><span class="pre">swallowed_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpenGL._dispatch.support.swallowed_for" title="Link to this definition">¶</a></dt>
+<dd><p>Return the customisations a chain absorbed, as a mapping (may be empty).</p>
+<p>The record is kept on the chain: the <code class="docutils literal notranslate"><span class="pre">GLProc</span></code> a friendly module holds
+once the C layer has absorbed one of its customisation calls.  An entry
+point itself, and anything that is not a <code class="docutils literal notranslate"><span class="pre">GLProc</span></code>, has an empty record.</p>
+</dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>, <a class="reference internal" href="OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a>, <a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>,
+<a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/sys.html#module-sys" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL._null.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL._null</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL._dispatch.finder.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL._dispatch.finder</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL._dispatch.support</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.array_type_map"><code class="docutils literal notranslate"><span class="pre">array_type_map()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.as_pointer"><code class="docutils literal notranslate"><span class="pre">as_pointer()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.as_typed_array"><code class="docutils literal notranslate"><span class="pre">as_typed_array()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.ctypes_callable"><code class="docutils literal notranslate"><span class="pre">ctypes_callable()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.current_context"><code class="docutils literal notranslate"><span class="pre">current_context()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.demote_and_call"><code class="docutils literal notranslate"><span class="pre">demote_and_call()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.demoted_callable"><code class="docutils literal notranslate"><span class="pre">demoted_callable()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.image_input"><code class="docutils literal notranslate"><span class="pre">image_input()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.image_output"><code class="docutils literal notranslate"><span class="pre">image_output()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.image_pointer"><code class="docutils literal notranslate"><span class="pre">image_pointer()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.image_result"><code class="docutils literal notranslate"><span class="pre">image_result()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.is_pointer_sized"><code class="docutils literal notranslate"><span class="pre">is_pointer_sized()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.lookup_int"><code class="docutils literal notranslate"><span class="pre">lookup_int()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.module_for"><code class="docutils literal notranslate"><span class="pre">module_for()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.opaque"><code class="docutils literal notranslate"><span class="pre">opaque()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.probe_allowed"><code class="docutils literal notranslate"><span class="pre">probe_allowed()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.raise_debug_error"><code class="docutils literal notranslate"><span class="pre">raise_debug_error()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.raise_gl_error"><code class="docutils literal notranslate"><span class="pre">raise_gl_error()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.record_custom"><code class="docutils literal notranslate"><span class="pre">record_custom()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.register_ctypes_binding"><code class="docutils literal notranslate"><span class="pre">register_ctypes_binding()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.register_ctypes_factory"><code class="docutils literal notranslate"><span class="pre">register_ctypes_factory()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.register_error_class"><code class="docutils literal notranslate"><span class="pre">register_error_class()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.register_module"><code class="docutils literal notranslate"><span class="pre">register_module()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.resolve"><code class="docutils literal notranslate"><span class="pre">resolve()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.restype_matches"><code class="docutils literal notranslate"><span class="pre">restype_matches()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.retain"><code class="docutils literal notranslate"><span class="pre">retain()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.signature_for"><code class="docutils literal notranslate"><span class="pre">signature_for()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.string_list"><code class="docutils literal notranslate"><span class="pre">string_list()</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL._dispatch.support.swallowed_for"><code class="docutils literal notranslate"><span class="pre">swallowed_for()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

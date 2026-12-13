@@ -1,0 +1,762 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="How an OpenGL entry point becomes a Python function" href="wrapping.html"><link rel="prev" title="OpenGL_accelerate.wrapper" href="api/OpenGL_accelerate.wrapper.html">
+        <link rel="prefetch" href="_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Contributing to PyOpenGL - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="contributing-to-pyopengl">
+<h1>Contributing to PyOpenGL<a class="headerlink" href="#contributing-to-pyopengl" title="Link to this heading">¶</a></h1>
+<p>This page describes the architecture of PyOpenGL and where to start work on it.
+It assumes familiarity with Python, NumPy and ctypes.</p>
+<section id="getting-the-code">
+<h2>Getting the code<a class="headerlink" href="#getting-the-code" title="Link to this heading">¶</a></h2>
+<p>PyOpenGL is developed on <a class="reference external" href="https://github.com/mcfletch/pyopengl">GitHub</a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mcfletch/pyopengl.git
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>pyopengl
+<span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="w"> </span>./accelerate
+</pre></div>
+</div>
+<p>The last command installs both packages; <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> explains why.
+Send changes as pull requests, with test cases wherever a case can be written.</p>
+</section>
+<section id="design-goals">
+<h2>Design goals<a class="headerlink" href="#design-goals" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt>Access to all of OpenGL</dt><dd><p>OpenGL 1.1 through 4.x, OpenGL ES 1 through 3, and the registered
+extensions.</p>
+</dd>
+<dt>Compatibility with existing PyOpenGL code</dt><dd><p>Most code should run unchanged, and the rest with small changes.
+Application code should not depend on the implementation underneath, so
+it keeps working when that implementation changes.</p>
+</dd>
+<dt>Playing well with others</dt><dd><p>Working with alternative Python implementations, GUI libraries, numeric
+libraries, multimedia libraries, and the host program’s threading model.</p>
+</dd>
+<dt>Robustness</dt><dd><p>Degrading instead of failing where functionality is absent, reporting
+errors that name the cause, and being easy to debug.</p>
+</dd>
+<dt>Ease of installation</dt><dd><p>Portable to anywhere ctypes runs, installable with standard tooling, and
+extensible with new data types through plugins.</p>
+</dd>
+</dl>
+</section>
+<section id="platform-abstraction">
+<h2>Platform abstraction<a class="headerlink" href="#platform-abstraction" title="Link to this heading">¶</a></h2>
+<p>PyOpenGL exposes the host platform’s OpenGL to Python.  The differences
+between platforms are kept in the <code class="docutils literal notranslate"><span class="pre">platform</span></code> subpackage, so porting to a new
+platform is mostly a matter of writing one small module there.</p>
+<p>Each platform has its own
+<a class="reference internal" href="api/OpenGL.platform.baseplatform.html#OpenGL.platform.baseplatform.BasePlatform" title="OpenGL.platform.baseplatform.BasePlatform"><code class="xref py py-class docutils literal notranslate"><span class="pre">OpenGL.platform.baseplatform.BasePlatform</span></code></a> subclass, which provides:</p>
+<ul>
+<li><p>the library objects for GL, GLU, GLUT and GLE.  How the libraries are found,
+what they are called and what flags loading them needs are all
+platform-specific;</p></li>
+<li><p>the function type used to call into those libraries, which sets the calling
+convention (<code class="docutils literal notranslate"><span class="pre">stdcall</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">cdecl</span></code> elsewhere);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GetCurrentContext()</span></code> and <code class="docutils literal notranslate"><span class="pre">CurrentContextIsValid()</span></code>, which the
+context-specific storage is keyed on;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getExtensionProcedure(name)</span></code>, to resolve an extension entry point;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getGLUTFontPointer(constant)</span></code>, since each platform represents a GLUT font
+differently;</p></li>
+<li><p>the flags <code class="docutils literal notranslate"><span class="pre">HAS_DYNAMIC_EXT</span></code> and <code class="docutils literal notranslate"><span class="pre">EXT_DEFINES_PROTO</span></code>, saying whether the
+platform can load extensions dynamically and whether it defines prototypes;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">safeGetError()</span></code>, which reads OpenGL’s error state only where that is
+safe: with a valid context, or on a platform that allows the call without
+one;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">createBaseFunction</span></code> and <code class="docutils literal notranslate"><span class="pre">createExtensionFunction</span></code>, which build the
+callable for an entry point:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">createBaseFunction</span><span class="p">(</span>
+    <span class="n">functionName</span><span class="p">,</span> <span class="n">dll</span><span class="o">=</span><span class="n">OpenGL</span><span class="p">,</span>
+    <span class="n">resultType</span><span class="o">=</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">argTypes</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">doc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argNames</span><span class="o">=</span><span class="p">(),</span>
+<span class="p">):</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">createExtensionFunction</span><span class="p">(</span>
+    <span class="n">functionName</span><span class="p">,</span> <span class="n">dll</span><span class="o">=</span><span class="n">OpenGL</span><span class="p">,</span>
+    <span class="n">resultType</span><span class="o">=</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">argTypes</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">doc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">argNames</span><span class="o">=</span><span class="p">(),</span>
+<span class="p">):</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>Each platform implementation is registered as a <code class="docutils literal notranslate"><span class="pre">PlatformPlugin</span></code> in
+<code class="docutils literal notranslate"><span class="pre">OpenGL/__init__.py</span></code>, under one or more names.  To add your own, create a
+<code class="docutils literal notranslate"><span class="pre">PlatformPlugin</span></code> before importing <code class="docutils literal notranslate"><span class="pre">OpenGL.platform</span></code>.  Importing
+<code class="docutils literal notranslate"><span class="pre">OpenGL.platform</span></code> loads the first plugin whose name matches one of these
+values, in order:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PYOPENGL_PLATFORM</span></code>, from the environment;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XDG_SESSION_TYPE</span></code>, lower-cased (<code class="docutils literal notranslate"><span class="pre">x11</span></code> and <code class="docutils literal notranslate"><span class="pre">wayland</span></code> are registered);</p></li>
+<li><p>on Linux with <code class="docutils literal notranslate"><span class="pre">PYOPENGL_PLATFORM</span></code> unset, <code class="docutils literal notranslate"><span class="pre">wayland</span></code> where
+<code class="docutils literal notranslate"><span class="pre">WAYLAND_DISPLAY</span></code> is set, otherwise <code class="docutils literal notranslate"><span class="pre">linux</span></code> where <code class="docutils literal notranslate"><span class="pre">DISPLAY</span></code> is;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sys.platform</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">os.name</span></code>.</p></li>
+</ol>
+<p>A value that names no plugin is skipped.  A misspelt <code class="docutils literal notranslate"><span class="pre">PYOPENGL_PLATFORM</span></code>
+therefore has no effect, and PyOpenGL chooses the platform as if it were
+unset.  If a plugin’s import fails, PyOpenGL raises <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming the
+plugin, and logs the reason to the <code class="docutils literal notranslate"><span class="pre">OpenGL.plugins</span></code> logger.  The values each
+platform accepts are in <a class="reference internal" href="platform-linux.html"><span class="doc">OpenGL on Linux</span></a>, <a class="reference internal" href="platform-macos.html"><span class="doc">OpenGL on macOS</span></a> and
+<a class="reference internal" href="platform-windows.html"><span class="doc">OpenGL on Windows</span></a>.</p>
+</section>
+<section id="generated-bindings">
+<h2>Generated bindings<a class="headerlink" href="#generated-bindings" title="Link to this heading">¶</a></h2>
+<p>Almost everything PyOpenGL exports is generated from the Khronos XML
+registries.  Khronos publishes two registry repositories.  Both are fetched as
+working copies; neither is vendored into this repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>src/fetch_registries.py
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">src/khronosapi</span></code></dt><dd><p><a class="reference external" href="https://github.com/KhronosGroup/OpenGL-Registry">OpenGL-Registry</a>:
+<code class="docutils literal notranslate"><span class="pre">gl.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">glx.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">wgl.xml</span></code>, and the extension specifications.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">src/eglapi</span></code></dt><dd><p><a class="reference external" href="https://github.com/KhronosGroup/EGL-Registry">EGL-Registry</a>:
+<code class="docutils literal notranslate"><span class="pre">api/egl.xml</span></code>.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">src/cdispatch/registry_lock.json</span></code> records the commit of each registry that
+the shipped bindings came from.  A fetch that finds a different commit stops
+the run.  Every enum value and signature comes from those repositories, and
+the tests are generated from the same input, so no test can catch a wrong
+value.  Moving to a newer registry is therefore requested explicitly, and
+produces a diff to review:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>src/regenerate_c.py<span class="w"> </span>--update-registries
+</pre></div>
+</div>
+<section id="what-the-generators-write">
+<h3>What the generators write<a class="headerlink" href="#what-the-generators-write" title="Link to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>src/regenerate_c.py<span class="w">      </span><span class="c1"># the compiled entry points</span>
+<span class="gp">$ </span>python<span class="w"> </span>src/xml_generate.py<span class="w">      </span><span class="c1"># the Python-level API</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">regenerate_c.py</span></code> writes the C dispatch layer into
+<code class="docutils literal notranslate"><span class="pre">accelerate/src/c/generated</span></code>, which is compiled into
+<code class="docutils literal notranslate"><span class="pre">OpenGL_accelerate.dispatch</span></code>.  <a class="reference internal" href="c-dispatch.html"><span class="doc">The C dispatch layer</span></a> describes that layer.
+<code class="docutils literal notranslate"><span class="pre">src/cdispatch/README.md</span></code> is the guide to the generator, including how to
+add an entry point that needs hand-written C.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xml_generate.py</span></code> writes the Python-level API: the declaration tables in
+<code class="docutils literal notranslate"><span class="pre">OpenGL/raw/_declarations/*.dat</span></code>, and the friendly modules beside them.  At
+import time a finder turns the tables into the <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> namespaces.
+There are no <code class="docutils literal notranslate"><span class="pre">OpenGL.raw</span></code> source files; the tables are the only source.</p>
+<p>The generator also registers each <code class="docutils literal notranslate"><span class="pre">glGet</span></code> constant against the size of the
+array it returns, so a <code class="docutils literal notranslate"><span class="pre">glGet*</span></code> call returns an array of the right length.
+The sizes come from the specifications and <code class="docutils literal notranslate"><span class="pre">src/glgetsizes.csv</span></code>.  Each
+extension module also gets the specification’s “Overview” as its docstring.</p>
+<p>GLU, GLUT and GLE are not in the registries, so their wrappers are written by
+hand.  All three APIs have been stable for many years.</p>
+</section>
+<section id="checking-a-regeneration">
+<h3>Checking a regeneration<a class="headerlink" href="#checking-a-regeneration" title="Link to this heading">¶</a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>src/check_registry.py<span class="w"> </span>--verbose
+</pre></div>
+</div>
+<p>This reports where the shipped bindings and the registry disagree: a registry
+command with no binding, a binding whose signature no longer matches, an enum
+with no constant, and every entry point still on the ctypes path, with the
+reason.  Known differences are recorded in
+<code class="docutils literal notranslate"><span class="pre">src/cdispatch/registry_baseline.json</span></code>, each with a reason.  With
+<code class="docutils literal notranslate"><span class="pre">--new-only</span></code>, the command exits non-zero for any difference not recorded
+there.</p>
+<p><code class="docutils literal notranslate"><span class="pre">.github/workflows/registry-update.yml</span></code> runs this check weekly.  It fetches
+the registries, regenerates, checks for unrecorded drift, and opens a pull
+request when the regeneration produced a diff.  The pull request body holds
+the report, so the change can be reviewed without a checkout.  Khronos adds
+entry points to the registry continuously.  Without this job, a missing
+binding would only be found when someone tried to call it.</p>
+<p>Regenerating by hand is therefore only needed when working on a generator.  In
+the weekly pull request, only an entry point whose generated body is not a
+plain macro expansion needs review by a person; the rest is table data.</p>
+</section>
+<section id="customising-a-generated-module">
+<h3>Customising a generated module<a class="headerlink" href="#customising-a-generated-module" title="Link to this heading">¶</a></h3>
+<p>An extension module is a single file with its generated half above a marker:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1">### DO NOT EDIT above the line "END AUTOGENERATED SECTION" below!</span>
+<span class="o">...</span>
+<span class="c1">### END AUTOGENERATED SECTION</span>
+</pre></div>
+</div>
+<p>Customisations go below the marker.  Removing the marker stops the generator
+from updating the module, so the module also misses later improvements to the
+generator.  Changes that make an extension module more Pythonic are welcome.</p>
+</section>
+</section>
+<section id="converters-and-wrappers">
+<h2>Converters and wrappers<a class="headerlink" href="#converters-and-wrappers" title="Link to this heading">¶</a></h2>
+<p>Where the generated ctypes wrapper cannot be used as it stands, the entry point
+is built from <a class="reference internal" href="api/OpenGL.wrapper.html#OpenGL.wrapper.Wrapper" title="OpenGL.wrapper.Wrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">OpenGL.wrapper.Wrapper</span></code></a> and the converters in
+<a class="reference internal" href="api/OpenGL.converters.html#module-OpenGL.converters" title="OpenGL.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.converters</span></code></a>.  <code class="docutils literal notranslate"><span class="pre">Wrapper</span></code> provides a set of argument
+transformation stages, and most entry points are composed from a few simple
+operations.  Each operation is specified explicitly for its entry point.  A
+SWIG-style generator would match them by rule instead.</p>
+<p>Where a custom function using raw ctypes is simpler, write one and bind it to
+the entry point’s name.  The lazy wrapper below makes that easier.</p>
+<p>The stages of a wrapped call are:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pyConverters</span></code> - accept or suppress an incoming Python argument.  A
+converter can convert an argument to the expected type, or remove it from
+the argument list entirely.  Removal is how an argument implied by the
+shape of another one disappears from the Python signature.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cConverters</span></code> - look at the whole Python argument list and produce a
+one-to-one list of Python objects for the ctypes call.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cResolvers</span></code> - turn those into the low-level values ctypes passes.</p></li>
+<li><p>the call itself, with error checking.  An error is annotated with the
+arguments the call was made with.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storeValues</span></code> - keep alive anything the driver reads after the call
+returns, such as the array behind a pointer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">returnValues</span></code> - decide what the wrapped entry point returns.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">Wrapper.setOutput</span></code> builds an output array for a call from a size tuple, a
+dictionary or a function.  <a class="reference internal" href="api/OpenGL.GL.glget.html#module-OpenGL.GL.glget" title="OpenGL.GL.glget"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.glget</span></code></a> has many examples.</p>
+<section id="lazy-wrapping">
+<h3>Lazy wrapping<a class="headerlink" href="#lazy-wrapping" title="Link to this heading">¶</a></h3>
+<p>To write a small piece of Python around a generated entry point, use
+<a class="reference internal" href="api/OpenGL.lazywrapper.html#module-OpenGL.lazywrapper" title="OpenGL.lazywrapper"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.lazywrapper</span></code></a>.  The decorated function receives the base
+operation as its first argument:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@lazy</span><span class="p">(</span><span class="n">glGetInfoLogARB</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">glGetInfoLogARB</span><span class="p">(</span><span class="n">baseOperation</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Retrieve the program/shader's error messages as a Python string</span>
+
+<span class="sd">    returns string which is '' if no message</span>
+<span class="sd">    """</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">glGetObjectParameterivARB</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">GL_INFO_LOG_LENGTH_ARB</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">log</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">create_string_buffer</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+        <span class="n">baseOperation</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">log</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">log</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="sa">b</span><span class="s1">'</span><span class="se">\000</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">''</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="array-handling">
+<h2>Array handling<a class="headerlink" href="#array-handling" title="Link to this heading">¶</a></h2>
+<p>A Python program passes most of its work to OpenGL through array operations,
+so array handling largely sets the binding’s speed in practice.  NumPy is the
+preferred array implementation.</p>
+<p>The machinery is in <a class="reference internal" href="api/OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>.  Two kinds of class do the work.
+A <a class="reference internal" href="api/OpenGL.arrays.formathandler.html#module-OpenGL.arrays.formathandler" title="OpenGL.arrays.formathandler"><code class="xref py py-mod docutils literal notranslate"><span class="pre">FormatHandler</span></code></a> gives access to the
+data of one Python type, and an <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> models one OpenGL array
+format.  <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> uses the format handlers to read whatever data the
+caller passed.</p>
+<section id="arraydatatypes">
+<h3>ArrayDatatypes<a class="headerlink" href="#arraydatatypes" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> API is mostly classmethods, called on the class instead
+of an instance.  PyOpenGL uses it throughout to handle a Python argument for a
+particular array format.  The types defined are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code></dt><dd><p>generic array operations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GLclampdArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLclampfArray</span></code></dt><dd><p>clamped floating-point.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GLfloatArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLdoubleArray</span></code></dt><dd><p>unclamped floating-point.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GLbyteArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLcharArray</span></code> (<code class="docutils literal notranslate"><span class="pre">GLcharARBArray</span></code>), <code class="docutils literal notranslate"><span class="pre">GLubyteArray</span></code></dt><dd><p>character.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GLshortArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLintArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLsizeiArray</span></code>, <code class="docutils literal notranslate"><span class="pre">GLenumArray</span></code></dt><dd><p>integer.</p>
+</dd>
+</dl>
+<p>New code inside PyOpenGL should go through the <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> interfaces, so
+that a generic operation dispatches to whichever format handler the caller’s
+data needs.</p>
+</section>
+<section id="format-handlers">
+<h3>Format handlers<a class="headerlink" href="#format-handlers" title="Link to this heading">¶</a></h3>
+<p>A format handler implements the API that <code class="docutils literal notranslate"><span class="pre">ArrayDatatype</span></code> calls.  It may
+implement only the parts that apply to its type.  For example, a write-only
+type such as a byte string does not need <code class="docutils literal notranslate"><span class="pre">zeros</span></code>.  The handlers shipped are:</p>
+<dl class="simple">
+<dt><a class="reference internal" href="api/OpenGL.arrays.nones.html#module-OpenGL.arrays.nones" title="OpenGL.arrays.nones"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nones.NoneHandler</span></code></a></dt><dd><p>passes <code class="docutils literal notranslate"><span class="pre">None</span></code> as an array pointer.  Registered as <code class="docutils literal notranslate"><span class="pre">nones</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="api/OpenGL.arrays.numpymodule.html#module-OpenGL.arrays.numpymodule" title="OpenGL.arrays.numpymodule"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpymodule.NumpyHandler</span></code></a></dt><dd><p>the full handler for NumPy arrays, written in Python against a stable API.
+Registered as <code class="docutils literal notranslate"><span class="pre">numpy</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="api/OpenGL.arrays.numbers.html#module-OpenGL.arrays.numbers" title="OpenGL.arrays.numbers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numbers.NumberHandler</span></code></a></dt><dd><p>a single Python int or float as a one-element array.  Input only, since
+single-value output arguments come back as arrays.  Registered as
+<code class="docutils literal notranslate"><span class="pre">numbers</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="api/OpenGL.arrays.strings.html#module-OpenGL.arrays.strings" title="OpenGL.arrays.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings.StringHandler</span></code></a></dt><dd><p>byte strings as a data source; input only.  Registered as <code class="docutils literal notranslate"><span class="pre">strings</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="api/OpenGL.arrays.ctypesarrays.html#module-OpenGL.arrays.ctypesarrays" title="OpenGL.arrays.ctypesarrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypesarrays.CtypesArrayHandler</span></code></a> and <a class="reference internal" href="api/OpenGL.arrays.ctypespointers.html#module-OpenGL.arrays.ctypespointers" title="OpenGL.arrays.ctypespointers"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypespointers.CtypesPointerHandler</span></code></a></dt><dd><p>ctypes arrays in full, ctypes pointers for input.  Registered as
+<code class="docutils literal notranslate"><span class="pre">ctypesarrays</span></code> and <code class="docutils literal notranslate"><span class="pre">ctypespointers</span></code>.</p>
+</dd>
+<dt><a class="reference internal" href="api/OpenGL.arrays.lists.html#module-OpenGL.arrays.lists" title="OpenGL.arrays.lists"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lists.ListHandler</span></code></a></dt><dd><p>Python lists and tuples, for use where NumPy is not installed.  Registered
+as <code class="docutils literal notranslate"><span class="pre">lists</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="registering-a-new-format-handler">
+<h3>Registering a new format handler<a class="headerlink" href="#registering-a-new-format-handler" title="Link to this heading">¶</a></h3>
+<p>Register a handler with <a class="reference internal" href="api/OpenGL.plugins.html#module-OpenGL.plugins" title="OpenGL.plugins"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.plugins</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormatHandler</span>
+<span class="n">FormatHandler</span><span class="p">(</span><span class="s1">'numpy'</span><span class="p">,</span> <span class="s1">'OpenGL.arrays.numpymodule.NumpyHandler'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'numpy.ndarray'</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The first argument names the plugin, the second is the class to load, and the
+third, if given, is the list of <code class="docutils literal notranslate"><span class="pre">module.classname</span></code> values the handler claims.
+A plugin registered without that third argument is loaded unconditionally.</p>
+<p>The set of handlers is resolved at the first call that needs one.  Before that
+call, an application can choose which handler builds output arrays, naming it
+by its registered name.  The chosen handler must define <code class="docutils literal notranslate"><span class="pre">zeros</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">OpenGL.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">formathandler</span>
+<span class="n">formathandler</span><span class="o">.</span><span class="n">FormatHandler</span><span class="o">.</span><span class="n">chooseOutput</span><span class="p">(</span><span class="s1">'ctypesarrays'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="image-handling">
+<h2>Image handling<a class="headerlink" href="#image-handling" title="Link to this heading">¶</a></h2>
+<p>Image data is array data, so the array handling above does most of the work.
+The rest is OpenGL pixel-store state.  Python image libraries produce tightly
+packed buffers, and OpenGL’s default packing would read them wrongly.</p>
+<p><a class="reference internal" href="api/OpenGL.images.html#module-OpenGL.images" title="OpenGL.images"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.images</span></code></a> holds the functions and the tables that describe each
+image format, for input and for output.  Registering a new image type means
+adding to those tables.  <a class="reference internal" href="api/OpenGL.GL.images.html#module-OpenGL.GL.images" title="OpenGL.GL.images"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.images</span></code></a> implements the core image
+entry points on top of that module, and is an example to follow.</p>
+</section>
+<section id="error-handling">
+<h2>Error handling<a class="headerlink" href="#error-handling" title="Link to this heading">¶</a></h2>
+<p>Each API has one error checker, an <code class="docutils literal notranslate"><span class="pre">_ErrorChecker</span></code> from
+<a class="reference internal" href="api/OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a> built in <code class="docutils literal notranslate"><span class="pre">OpenGL/raw/&lt;API&gt;/_errors.py</span></code>.  It names
+the function that reads an error code (<code class="docutils literal notranslate"><span class="pre">glGetError</span></code>, <code class="docutils literal notranslate"><span class="pre">eglGetError</span></code>), the
+code that means success and the exception to raise.  The ctypes bindings call
+the checker after each call.  <code class="docutils literal notranslate"><span class="pre">OpenGL._dispatch.register_error_source</span></code> hands
+the same three values to the C dispatch layer, which makes the check itself.</p>
+<p>The GL, GLES2 and GLES3 checkers start on <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>.  On the first check in each context,
+<code class="docutils literal notranslate"><span class="pre">OpenGL.dispatch</span></code> offers debug output: where the context offers
+<code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> and has no callback of its own, it installs a debug callback
+and calls the checker’s <code class="docutils literal notranslate"><span class="pre">setErrorReader</span></code> with a function that reads the flag
+the callback sets.  Each checker gets a reader bound to its own <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>,
+and an ES context reaches <code class="docutils literal notranslate"><span class="pre">GL_KHR_debug</span></code> through <code class="docutils literal notranslate"><span class="pre">OpenGL.GLES2</span></code>.
+<code class="docutils literal notranslate"><span class="pre">setErrorReader()</span></code> with no argument goes back to <code class="docutils literal notranslate"><span class="pre">glGetError</span></code>.  <a class="reference internal" href="using.html"><span class="doc">Using OpenGL in Python</span></a> lists when a context stays on
+<code class="docutils literal notranslate"><span class="pre">glGetError</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">glBegin</span></code> calls the checker’s <code class="docutils literal notranslate"><span class="pre">onBegin</span></code> and <code class="docutils literal notranslate"><span class="pre">glEnd</span></code> its <code class="docutils literal notranslate"><span class="pre">onEnd</span></code>.
+Checking is suspended between the two, because <code class="docutils literal notranslate"><span class="pre">glGetError</span></code> cannot be called
+inside a <code class="docutils literal notranslate"><span class="pre">glBegin</span></code> block.</p>
+<p><a class="reference internal" href="api/OpenGL.error.html#module-OpenGL.error" title="OpenGL.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.error</span></code></a> defines the errors raised; <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> and
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a> come from argument conversion.  The wrappers catch an
+OpenGL error and annotate it with the arguments of the call that raised it.</p>
+</section>
+<section id="context-specific-data">
+<h2>Context-specific data<a class="headerlink" href="#context-specific-data" title="Link to this heading">¶</a></h2>
+<p>A pointer passed to the driver needs the Python object behind it to stay
+alive.  <a class="reference internal" href="api/OpenGL.contextdata.html#module-OpenGL.contextdata" title="OpenGL.contextdata"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.contextdata</span></code></a> stores such objects against a key for the
+current context, which the platform module’s <code class="docutils literal notranslate"><span class="pre">GetCurrentContext()</span></code>
+provides.  A <code class="docutils literal notranslate"><span class="pre">context</span></code> argument of <code class="docutils literal notranslate"><span class="pre">None</span></code> means the current context.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">setValue</span><span class="p">(</span><span class="n">constant</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">weak</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Set a stored value for the given context"""</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">getValue</span><span class="p">(</span><span class="n">constant</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Get a stored value for the given constant"""</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">delValue</span><span class="p">(</span><span class="n">constant</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Delete the specified value for the given context"""</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">getValue</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> where nothing is stored, and <code class="docutils literal notranslate"><span class="pre">delValue</span></code>
+returns whether there was a value to delete.  When a rendering context is
+destroyed, clear each stored value, or call
+<a class="reference internal" href="api/OpenGL.contextdata.html#OpenGL.contextdata.cleanupContext" title="OpenGL.contextdata.cleanupContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">OpenGL.contextdata.cleanupContext()</span></code></a> to clear them all.</p>
+</section>
+<section id="extensions">
+<h2>Extensions<a class="headerlink" href="#extensions" title="Link to this heading">¶</a></h2>
+<p>Most new OpenGL functionality appears as an extension before it reaches the
+core, and hundreds of extensions are registered.  Most add constants and a few
+entry points, and the generator handles them without help.</p>
+<p>A few of the larger ones, such as <a class="reference internal" href="api/OpenGL.GL.ARB.shader_objects.html#module-OpenGL.GL.ARB.shader_objects" title="OpenGL.GL.ARB.shader_objects"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.shader_objects</span></code></a> and
+<a class="reference internal" href="api/OpenGL.GL.ARB.vertex_buffer_object.html#module-OpenGL.GL.ARB.vertex_buffer_object" title="OpenGL.GL.ARB.vertex_buffer_object"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL.ARB.vertex_buffer_object</span></code></a>, need hand-written code beyond
+the generated code.  Those wrappers live under <code class="docutils literal notranslate"><span class="pre">OpenGL.GL.*</span></code>, with the
+generated API underneath them in <code class="docutils literal notranslate"><span class="pre">OpenGL.raw.*</span></code>.</p>
+</section>
+<section id="running-the-tests-and-the-gates">
+<h2>Running the tests and the gates<a class="headerlink" href="#running-the-tests-and-the-gates" title="Link to this heading">¶</a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pytest
+<span class="gp">$ </span>tox<span class="w"> </span>-e<span class="w"> </span>errorpaths
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tox.ini</span></code> declares the environments CI runs, including the linting and
+typing gates.  <code class="docutils literal notranslate"><span class="pre">tests/</span></code> has the suite.  The backends in <a class="reference internal" href="offscreen.html"><span class="doc">Offscreen rendering</span></a>
+give it a context without a display.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="wrapping.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">How an OpenGL entry point becomes a Python function</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="api/OpenGL_accelerate.wrapper.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL_accelerate.wrapper</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Contributing to PyOpenGL</a><ul>
+<li><a class="reference internal" href="#getting-the-code">Getting the code</a></li>
+<li><a class="reference internal" href="#design-goals">Design goals</a></li>
+<li><a class="reference internal" href="#platform-abstraction">Platform abstraction</a></li>
+<li><a class="reference internal" href="#generated-bindings">Generated bindings</a><ul>
+<li><a class="reference internal" href="#what-the-generators-write">What the generators write</a></li>
+<li><a class="reference internal" href="#checking-a-regeneration">Checking a regeneration</a></li>
+<li><a class="reference internal" href="#customising-a-generated-module">Customising a generated module</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#converters-and-wrappers">Converters and wrappers</a><ul>
+<li><a class="reference internal" href="#lazy-wrapping">Lazy wrapping</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#array-handling">Array handling</a><ul>
+<li><a class="reference internal" href="#arraydatatypes">ArrayDatatypes</a></li>
+<li><a class="reference internal" href="#format-handlers">Format handlers</a></li>
+<li><a class="reference internal" href="#registering-a-new-format-handler">Registering a new format handler</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#image-handling">Image handling</a></li>
+<li><a class="reference internal" href="#error-handling">Error handling</a></li>
+<li><a class="reference internal" href="#context-specific-data">Context-specific data</a></li>
+<li><a class="reference internal" href="#extensions">Extensions</a></li>
+<li><a class="reference internal" href="#running-the-tests-and-the-gates">Running the tests and the gates</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

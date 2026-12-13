@@ -1,0 +1,685 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="OpenGL.GL.NV.fragment_coverage_to_color" href="OpenGL.GL.NV.fragment_coverage_to_color.html"><link rel="prev" title="OpenGL.GL.NV.float_buffer" href="OpenGL.GL.NV.float_buffer.html">
+        <link rel="prefetch" href="../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>OpenGL.GL.NV.fog_distance - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="OpenGL.html">OpenGL</a><input aria-label="Toggle navigation of OpenGL" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.CGL.html">OpenGL.CGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.EGL.html">OpenGL.EGL</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="OpenGL.GL.html">OpenGL.GL</a><input aria-label="Toggle navigation of OpenGL.GL" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.AMD.html">OpenGL.GL.AMD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ANGLE.html">OpenGL.GL.ANGLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.APPLE.html">OpenGL.GL.APPLE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ARB.html">OpenGL.GL.ARB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ARM.html">OpenGL.GL.ARM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.ATI.html">OpenGL.GL.ATI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DFX.html">OpenGL.GL.DFX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.DMP.html">OpenGL.GL.DMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.EXT.html">OpenGL.GL.EXT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.FJ.html">OpenGL.GL.FJ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.GREMEDY.html">OpenGL.GL.GREMEDY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.HP.html">OpenGL.GL.HP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IBM.html">OpenGL.GL.IBM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.IMG.html">OpenGL.GL.IMG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INGR.html">OpenGL.GL.INGR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.INTEL.html">OpenGL.GL.INTEL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.KHR.html">OpenGL.GL.KHR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESA.html">OpenGL.GL.MESA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.MESAX.html">OpenGL.GL.MESAX</a></li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="OpenGL.GL.NV.html">OpenGL.GL.NV</a><input aria-label="Toggle navigation of OpenGL.GL.NV" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.alpha_to_coverage_dither_control.html">OpenGL.GL.NV.alpha_to_coverage_dither_control</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.bindless_multi_draw_indirect.html">OpenGL.GL.NV.bindless_multi_draw_indirect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.bindless_multi_draw_indirect_count.html">OpenGL.GL.NV.bindless_multi_draw_indirect_count</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.bindless_texture.html">OpenGL.GL.NV.bindless_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.blend_equation_advanced.html">OpenGL.GL.NV.blend_equation_advanced</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.blend_equation_advanced_coherent.html">OpenGL.GL.NV.blend_equation_advanced_coherent</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.blend_minmax_factor.html">OpenGL.GL.NV.blend_minmax_factor</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.blend_square.html">OpenGL.GL.NV.blend_square</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.clip_space_w_scaling.html">OpenGL.GL.NV.clip_space_w_scaling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.command_list.html">OpenGL.GL.NV.command_list</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.compute_program5.html">OpenGL.GL.NV.compute_program5</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.compute_shader_derivatives.html">OpenGL.GL.NV.compute_shader_derivatives</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conditional_render.html">OpenGL.GL.NV.conditional_render</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conservative_raster.html">OpenGL.GL.NV.conservative_raster</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conservative_raster_dilate.html">OpenGL.GL.NV.conservative_raster_dilate</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conservative_raster_pre_snap.html">OpenGL.GL.NV.conservative_raster_pre_snap</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conservative_raster_pre_snap_triangles.html">OpenGL.GL.NV.conservative_raster_pre_snap_triangles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.conservative_raster_underestimation.html">OpenGL.GL.NV.conservative_raster_underestimation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.copy_depth_to_color.html">OpenGL.GL.NV.copy_depth_to_color</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.copy_image.html">OpenGL.GL.NV.copy_image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.deep_texture3D.html">OpenGL.GL.NV.deep_texture3D</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.depth_buffer_float.html">OpenGL.GL.NV.depth_buffer_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.depth_clamp.html">OpenGL.GL.NV.depth_clamp</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.draw_texture.html">OpenGL.GL.NV.draw_texture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.draw_vulkan_image.html">OpenGL.GL.NV.draw_vulkan_image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.evaluators.html">OpenGL.GL.NV.evaluators</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.explicit_multisample.html">OpenGL.GL.NV.explicit_multisample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fence.html">OpenGL.GL.NV.fence</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fill_rectangle.html">OpenGL.GL.NV.fill_rectangle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.float_buffer.html">OpenGL.GL.NV.float_buffer</a></li>
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">OpenGL.GL.NV.fog_distance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_coverage_to_color.html">OpenGL.GL.NV.fragment_coverage_to_color</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_program.html">OpenGL.GL.NV.fragment_program</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_program2.html">OpenGL.GL.NV.fragment_program2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_program4.html">OpenGL.GL.NV.fragment_program4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_program_option.html">OpenGL.GL.NV.fragment_program_option</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_shader_barycentric.html">OpenGL.GL.NV.fragment_shader_barycentric</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.fragment_shader_interlock.html">OpenGL.GL.NV.fragment_shader_interlock</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.framebuffer_mixed_samples.html">OpenGL.GL.NV.framebuffer_mixed_samples</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.framebuffer_multisample_coverage.html">OpenGL.GL.NV.framebuffer_multisample_coverage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.geometry_program4.html">OpenGL.GL.NV.geometry_program4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.geometry_shader4.html">OpenGL.GL.NV.geometry_shader4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.geometry_shader_passthrough.html">OpenGL.GL.NV.geometry_shader_passthrough</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.gpu_multicast.html">OpenGL.GL.NV.gpu_multicast</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.gpu_program4.html">OpenGL.GL.NV.gpu_program4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.gpu_program5.html">OpenGL.GL.NV.gpu_program5</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.gpu_program5_mem_extended.html">OpenGL.GL.NV.gpu_program5_mem_extended</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.gpu_shader5.html">OpenGL.GL.NV.gpu_shader5</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.half_float.html">OpenGL.GL.NV.half_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.internalformat_sample_query.html">OpenGL.GL.NV.internalformat_sample_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.light_max_exponent.html">OpenGL.GL.NV.light_max_exponent</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.memory_attachment.html">OpenGL.GL.NV.memory_attachment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.memory_object_sparse.html">OpenGL.GL.NV.memory_object_sparse</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.mesh_shader.html">OpenGL.GL.NV.mesh_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.multisample_coverage.html">OpenGL.GL.NV.multisample_coverage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.multisample_filter_hint.html">OpenGL.GL.NV.multisample_filter_hint</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.occlusion_query.html">OpenGL.GL.NV.occlusion_query</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.packed_depth_stencil.html">OpenGL.GL.NV.packed_depth_stencil</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.parameter_buffer_object.html">OpenGL.GL.NV.parameter_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.parameter_buffer_object2.html">OpenGL.GL.NV.parameter_buffer_object2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.path_rendering.html">OpenGL.GL.NV.path_rendering</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.path_rendering_shared_edge.html">OpenGL.GL.NV.path_rendering_shared_edge</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.pixel_data_range.html">OpenGL.GL.NV.pixel_data_range</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.point_sprite.html">OpenGL.GL.NV.point_sprite</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.present_video.html">OpenGL.GL.NV.present_video</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.primitive_restart.html">OpenGL.GL.NV.primitive_restart</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.primitive_shading_rate.html">OpenGL.GL.NV.primitive_shading_rate</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.query_resource.html">OpenGL.GL.NV.query_resource</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.query_resource_tag.html">OpenGL.GL.NV.query_resource_tag</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.register_combiners.html">OpenGL.GL.NV.register_combiners</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.register_combiners2.html">OpenGL.GL.NV.register_combiners2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.representative_fragment_test.html">OpenGL.GL.NV.representative_fragment_test</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.robustness_video_memory_purge.html">OpenGL.GL.NV.robustness_video_memory_purge</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.sample_locations.html">OpenGL.GL.NV.sample_locations</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.sample_mask_override_coverage.html">OpenGL.GL.NV.sample_mask_override_coverage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.scissor_exclusive.html">OpenGL.GL.NV.scissor_exclusive</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_atomic_counters.html">OpenGL.GL.NV.shader_atomic_counters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_atomic_float.html">OpenGL.GL.NV.shader_atomic_float</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_atomic_float64.html">OpenGL.GL.NV.shader_atomic_float64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_atomic_fp16_vector.html">OpenGL.GL.NV.shader_atomic_fp16_vector</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_atomic_int64.html">OpenGL.GL.NV.shader_atomic_int64</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_buffer_load.html">OpenGL.GL.NV.shader_buffer_load</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_buffer_store.html">OpenGL.GL.NV.shader_buffer_store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_storage_buffer_object.html">OpenGL.GL.NV.shader_storage_buffer_object</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_subgroup_partitioned.html">OpenGL.GL.NV.shader_subgroup_partitioned</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_texture_footprint.html">OpenGL.GL.NV.shader_texture_footprint</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_thread_group.html">OpenGL.GL.NV.shader_thread_group</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shader_thread_shuffle.html">OpenGL.GL.NV.shader_thread_shuffle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.shading_rate_image.html">OpenGL.GL.NV.shading_rate_image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.stereo_view_rendering.html">OpenGL.GL.NV.stereo_view_rendering</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.tessellation_program5.html">OpenGL.GL.NV.tessellation_program5</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texgen_emboss.html">OpenGL.GL.NV.texgen_emboss</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texgen_reflection.html">OpenGL.GL.NV.texgen_reflection</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_barrier.html">OpenGL.GL.NV.texture_barrier</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_compression_vtc.html">OpenGL.GL.NV.texture_compression_vtc</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_env_combine4.html">OpenGL.GL.NV.texture_env_combine4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_expand_normal.html">OpenGL.GL.NV.texture_expand_normal</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_multisample.html">OpenGL.GL.NV.texture_multisample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_rectangle.html">OpenGL.GL.NV.texture_rectangle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_rectangle_compressed.html">OpenGL.GL.NV.texture_rectangle_compressed</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_shader.html">OpenGL.GL.NV.texture_shader</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_shader2.html">OpenGL.GL.NV.texture_shader2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.texture_shader3.html">OpenGL.GL.NV.texture_shader3</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.timeline_semaphore.html">OpenGL.GL.NV.timeline_semaphore</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.transform_feedback.html">OpenGL.GL.NV.transform_feedback</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.transform_feedback2.html">OpenGL.GL.NV.transform_feedback2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.uniform_buffer_std430_layout.html">OpenGL.GL.NV.uniform_buffer_std430_layout</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.uniform_buffer_unified_memory.html">OpenGL.GL.NV.uniform_buffer_unified_memory</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vdpau_interop.html">OpenGL.GL.NV.vdpau_interop</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vdpau_interop2.html">OpenGL.GL.NV.vdpau_interop2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_array_range.html">OpenGL.GL.NV.vertex_array_range</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_array_range2.html">OpenGL.GL.NV.vertex_array_range2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_attrib_integer_64bit.html">OpenGL.GL.NV.vertex_attrib_integer_64bit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_buffer_unified_memory.html">OpenGL.GL.NV.vertex_buffer_unified_memory</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program.html">OpenGL.GL.NV.vertex_program</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program1_1.html">OpenGL.GL.NV.vertex_program1_1</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program2.html">OpenGL.GL.NV.vertex_program2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program2_option.html">OpenGL.GL.NV.vertex_program2_option</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program3.html">OpenGL.GL.NV.vertex_program3</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.vertex_program4.html">OpenGL.GL.NV.vertex_program4</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.video_capture.html">OpenGL.GL.NV.video_capture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.viewport_array2.html">OpenGL.GL.NV.viewport_array2</a></li>
+<li class="toctree-l5"><a class="reference internal" href="OpenGL.GL.NV.viewport_swizzle.html">OpenGL.GL.NV.viewport_swizzle</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.NVX.html">OpenGL.GL.NVX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OES.html">OpenGL.GL.OES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OML.html">OpenGL.GL.OML</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.OVR.html">OpenGL.GL.OVR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.PGI.html">OpenGL.GL.PGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.QCOM.html">OpenGL.GL.QCOM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.REND.html">OpenGL.GL.REND</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.S3.html">OpenGL.GL.S3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGI.html">OpenGL.GL.SGI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIS.html">OpenGL.GL.SGIS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SGIX.html">OpenGL.GL.SGIX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUN.html">OpenGL.GL.SUN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.SUNX.html">OpenGL.GL.SUNX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VERSION.html">OpenGL.GL.VERSION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.VIV.html">OpenGL.GL.VIV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.WIN.html">OpenGL.GL.WIN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.exceptional.html">OpenGL.GL.exceptional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.feedback.html">OpenGL.GL.feedback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.framebufferobjects.html">OpenGL.GL.framebufferobjects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.glget.html">OpenGL.GL.glget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.images.html">OpenGL.GL.images</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.pointers.html">OpenGL.GL.pointers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.selection.html">OpenGL.GL.selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.shaders.html">OpenGL.GL.shaders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="OpenGL.GL.vboimplementation.html">OpenGL.GL.vboimplementation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLE.html">OpenGL.GLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES1.html">OpenGL.GLES1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES2.html">OpenGL.GLES2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLES3.html">OpenGL.GLES3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLSC2.html">OpenGL.GLSC2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLU.html">OpenGL.GLU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLUT.html">OpenGL.GLUT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.GLX.html">OpenGL.GLX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.Tk.html">OpenGL.Tk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.WGL.html">OpenGL.WGL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.__pyinstaller.html">OpenGL.__pyinstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._bytes.html">OpenGL._bytes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._configflags.html">OpenGL._configflags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._declarations.html">OpenGL._declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._dispatch.html">OpenGL._dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._null.html">OpenGL._null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._opaque.html">OpenGL._opaque</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._rawfinder.html">OpenGL._rawfinder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._scalar.html">OpenGL._scalar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._string_array.html">OpenGL._string_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL._uniform_indices.html">OpenGL._uniform_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.acceleratesupport.html">OpenGL.acceleratesupport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.arrays.html">OpenGL.arrays</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constant.html">OpenGL.constant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.constants.html">OpenGL.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.contextdata.html">OpenGL.contextdata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.converters.html">OpenGL.converters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.dispatch.html">OpenGL.dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.error.html">OpenGL.error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.extensions.html">OpenGL.extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.images.html">OpenGL.images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.latebind.html">OpenGL.latebind</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.lazywrapper.html">OpenGL.lazywrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.logs.html">OpenGL.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.osmesa.html">OpenGL.osmesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.platform.html">OpenGL.platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.plugins.html">OpenGL.plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.version.html">OpenGL.version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpenGL.wrapper.html">OpenGL.wrapper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="OpenGL_accelerate.html">OpenGL_accelerate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="opengl-gl-nv-fog-distance">
+<span id="module-OpenGL.GL.NV.fog_distance"></span><h1>OpenGL.GL.NV.fog_distance<a class="headerlink" href="#opengl-gl-nv-fog-distance" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="OpenGL.html"><span class="doc">OpenGL</span></a> / <a class="reference internal" href="OpenGL.GL.html"><span class="doc">OpenGL.GL</span></a> / <a class="reference internal" href="OpenGL.GL.NV.html"><span class="doc">OpenGL.GL.NV</span></a> / <strong>fog_distance</strong></p>
+<p>OpenGL extension NV.fog_distance</p>
+<p>This module customises the behaviour of the OpenGL.raw.GL.NV.fog_distance to
+provide a more Python-friendly API</p>
+<p>Overview (from the spec)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ideally, the fog distance (used to compute the fog factor as
+described in Section 3.10) should be computed as the per-fragment
+Euclidean distance to the fragment center from the eye.  In practice,
+implementations "may choose to approximate the eye-coordinate
+distance from the eye to each fragment center by abs(ze).  Further,
+[the fog factor] f need not be computed at each fragment, but may
+be computed at each vertex and interpolated as other data are."
+
+This extension provides the application specific control over how
+OpenGL computes the distance used in computing the fog factor.
+
+The extension supports three fog distance modes: "eye plane absolute",
+where the fog distance is the absolute planar distance from the eye
+plane (i.e., OpenGL's standard implementation allowance as cited above);
+"eye plane", where the fog distance is the signed planar distance
+from the eye plane; and "eye radial", where the fog distance is
+computed as a Euclidean distance.  In the case of the eye radial
+fog distance mode, the distance may be computed per-vertex and then
+interpolated per-fragment.
+
+The intent of this extension is to provide applications with better
+control over the tradeoff between performance and fog quality.
+The "eye planar" modes (signed or absolute) are straightforward
+to implement with good performance, but scenes are consistently
+under-fogged at the edges of the field of view.  The "eye radial"
+mode can provide for more accurate fog at the edges of the field of
+view, but this assumes that either the eye radial fog distance is
+computed per-fragment, or if the fog distance is computed per-vertex
+and then interpolated per-fragment, then the scene must be
+sufficiently tessellated.
+</pre></div>
+</div>
+<p>The official definition of this extension is available here:
+<a class="reference external" href="http://www.opengl.org/registry/specs/NV/fog_distance.txt">http://www.opengl.org/registry/specs/NV/fog_distance.txt</a></p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="OpenGL.GL.NV.fog_distance.glInitFogDistanceNV">
+<span class="sig-name descname"><span class="pre">glInitFogDistanceNV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#OpenGL.GL.NV.fog_distance.glInitFogDistanceNV" title="Link to this definition">¶</a></dt>
+<dd><p>Return boolean indicating whether this extension is available</p>
+</dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.NV.fog_distance.GL_EYE_PLANE">
+<span class="sig-name descname"><span class="pre">GL_EYE_PLANE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x2502</span></span><a class="headerlink" href="#OpenGL.GL.NV.fog_distance.GL_EYE_PLANE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.NV.fog_distance.GL_EYE_PLANE_ABSOLUTE_NV">
+<span class="sig-name descname"><span class="pre">GL_EYE_PLANE_ABSOLUTE_NV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x855C</span></span><a class="headerlink" href="#OpenGL.GL.NV.fog_distance.GL_EYE_PLANE_ABSOLUTE_NV" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.NV.fog_distance.GL_EYE_RADIAL_NV">
+<span class="sig-name descname"><span class="pre">GL_EYE_RADIAL_NV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x855B</span></span><a class="headerlink" href="#OpenGL.GL.NV.fog_distance.GL_EYE_RADIAL_NV" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="OpenGL.GL.NV.fog_distance.GL_FOG_DISTANCE_MODE_NV">
+<span class="sig-name descname"><span class="pre">GL_FOG_DISTANCE_MODE_NV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0x855A</span></span><a class="headerlink" href="#OpenGL.GL.NV.fog_distance.GL_FOG_DISTANCE_MODE_NV" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">¶</a></h2>
+<p>These names are available from this module and documented on the module that
+declares each:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="OpenGL.GL.html#module-OpenGL.GL" title="OpenGL.GL"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GL</span></code></a> (41 names)</p></li>
+<li><p><a class="reference internal" href="OpenGL._bytes.html#module-OpenGL._bytes" title="OpenGL._bytes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL._bytes</span></code></a> (1 name)</p></li>
+<li><p><a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a> (1 name)</p></li>
+</ul>
+</section>
+<section id="imported-modules">
+<h2>Imported modules<a class="headerlink" href="#imported-modules" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="OpenGL.arrays.html#module-OpenGL.arrays" title="OpenGL.arrays"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.arrays</span></code></a>, <a class="reference internal" href="OpenGL.constant.html#module-OpenGL.constant" title="OpenGL.constant"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.constant</span></code></a>,
+<a class="reference internal" href="OpenGL.extensions.html#module-OpenGL.extensions" title="OpenGL.extensions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.extensions</span></code></a>, <a class="reference internal" href="OpenGL.platform.html#module-OpenGL.platform" title="OpenGL.platform"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.platform</span></code></a>,
+<a class="reference internal" href="OpenGL.wrapper.html#module-OpenGL.wrapper" title="OpenGL.wrapper"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.wrapper</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/ctypes.html#module-ctypes" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ctypes</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OpenGL.GL.NV.fragment_coverage_to_color.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">OpenGL.GL.NV.fragment_coverage_to_color</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OpenGL.GL.NV.float_buffer.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">OpenGL.GL.NV.float_buffer</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">OpenGL.GL.NV.fog_distance</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.NV.fog_distance.glInitFogDistanceNV"><code class="docutils literal notranslate"><span class="pre">glInitFogDistanceNV()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#constants">Constants</a><ul>
+<li><a class="reference internal" href="#OpenGL.GL.NV.fog_distance.GL_EYE_PLANE"><code class="docutils literal notranslate"><span class="pre">GL_EYE_PLANE</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.NV.fog_distance.GL_EYE_PLANE_ABSOLUTE_NV"><code class="docutils literal notranslate"><span class="pre">GL_EYE_PLANE_ABSOLUTE_NV</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.NV.fog_distance.GL_EYE_RADIAL_NV"><code class="docutils literal notranslate"><span class="pre">GL_EYE_RADIAL_NV</span></code></a></li>
+<li><a class="reference internal" href="#OpenGL.GL.NV.fog_distance.GL_FOG_DISTANCE_MODE_NV"><code class="docutils literal notranslate"><span class="pre">GL_FOG_DISTANCE_MODE_NV</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#re-exported-names">Re-exported names</a></li>
+<li><a class="reference internal" href="#imported-modules">Imported modules</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>

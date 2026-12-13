@@ -1,0 +1,775 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="glutAddMenuEntry" href="glutAddMenuEntry.html"><link rel="prev" title="gluUnProject4" href="../glu/gluUnProject4.html">
+        <link rel="prefetch" href="../../_static/pyopengl_icon.jpg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/pyopengl_icon.jpg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>GLUT - PyOpenGL 4.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pyopengl.css?v=71373335" />
+    <link rel="stylesheet" type="text/css" href="../../_static/carousel.css?v=afb19525" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">PyOpenGL 4.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/pyopengl_icon.jpg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">PyOpenGL 4.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../using.html">Using OpenGL in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../opengl-programmers.html">PyOpenGL for OpenGL programmers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tk-widget.html">OpenGL in a Tkinter widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reading.html">Learning OpenGL</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../offscreen.html">Offscreen rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-linux.html">OpenGL on Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-macos.html">OpenGL on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform-windows.html">OpenGL on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../angle-gles.html">OpenGL ES through ANGLE</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../gl/index.html">OpenGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles1/index.html">OpenGL ES 1.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles2/index.html">OpenGL ES 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../gles3/index.html">OpenGL ES 3.x</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glu/index.html">GLU</a></li>
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">GLUT</a><input aria-label="Toggle navigation of GLUT" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="glutAddMenuEntry.html">glutAddMenuEntry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutAddSubMenu.html">glutAddSubMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutAttachMenu.html">glutAttachMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutBitmapCharacter.html">glutBitmapCharacter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutBitmapWidth.html">glutBitmapWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutButtonBoxFunc.html">glutButtonBoxFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutChangeToMenuEntry.html">glutChangeToMenuEntry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutChangeToSubMenu.html">glutChangeToSubMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutCopyColormap.html">glutCopyColormap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutCreateMenu.html">glutCreateMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutCreateSubWindow.html">glutCreateSubWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutCreateWindow.html">glutCreateWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutDestroyMenu.html">glutDestroyMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutDestroyWindow.html">glutDestroyWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutDeviceGet.html">glutDeviceGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutDialsFunc.html">glutDialsFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutDisplayFunc.html">glutDisplayFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutEnterGameMode.html">glutEnterGameMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutEntryFunc.html">glutEntryFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutEstablishOverlay.html">glutEstablishOverlay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutExtensionSupported.html">glutExtensionSupported</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutForceJoystickFunc.html">glutForceJoystickFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutFullScreen.html">glutFullScreen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutGameModeGet.html">glutGameModeGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutGameModeString.html">glutGameModeString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutGet.html">glutGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutGetColor.html">glutGetColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutGetModifiers.html">glutGetModifiers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutIdleFunc.html">glutIdleFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutIgnoreKeyRepeat.html">glutIgnoreKeyRepeat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutInit.html">glutInit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutInitDisplayMode.html">glutInitDisplayMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutInitDisplayString.html">glutInitDisplayString</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutInitWindowPosition.html">glutInitWindowPosition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutJoystickFunc.html">glutJoystickFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutKeyboardFunc.html">glutKeyboardFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutKeyboardUpFunc.html">glutKeyboardUpFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutLayerGet.html">glutLayerGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutMainLoop.html">glutMainLoop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutMenuStatusFunc.html">glutMenuStatusFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutMotionFunc.html">glutMotionFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutMouseFunc.html">glutMouseFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutOverlayDisplayFunc.html">glutOverlayDisplayFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutPopWindow.html">glutPopWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutPositionWindow.html">glutPositionWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutPostOverlayRedisplay.html">glutPostOverlayRedisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutPostRedisplay.html">glutPostRedisplay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutRemoveMenuItem.html">glutRemoveMenuItem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutRemoveOverlay.html">glutRemoveOverlay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutReportErrors.html">glutReportErrors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutReshapeFunc.html">glutReshapeFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutReshapeWindow.html">glutReshapeWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetColor.html">glutSetColor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetCursor.html">glutSetCursor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetKeyRepeat.html">glutSetKeyRepeat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetMenu.html">glutSetMenu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetWindow.html">glutSetWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSetWindowTitle.html">glutSetWindowTitle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutShowOverlay.html">glutShowOverlay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutShowWindow.html">glutShowWindow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidCone.html">glutSolidCone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidCube.html">glutSolidCube</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidDodecahedron.html">glutSolidDodecahedron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidIcosahedron.html">glutSolidIcosahedron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidOctahedron.html">glutSolidOctahedron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidSphere.html">glutSolidSphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidTeapot.html">glutSolidTeapot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidTetrahedron.html">glutSolidTetrahedron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSolidTorus.html">glutSolidTorus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSpaceballButtonFunc.html">glutSpaceballButtonFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSpaceballMotionFunc.html">glutSpaceballMotionFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSpaceballRotateFunc.html">glutSpaceballRotateFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSpecialFunc.html">glutSpecialFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSpecialUpFunc.html">glutSpecialUpFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutStrokeCharacter.html">glutStrokeCharacter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutStrokeWidth.html">glutStrokeWidth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutSwapBuffers.html">glutSwapBuffers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutTabletButtonFunc.html">glutTabletButtonFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutTabletMotionFunc.html">glutTabletMotionFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutTimerFunc.html">glutTimerFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutUseLayer.html">glutUseLayer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutVideoResizeGet.html">glutVideoResizeGet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutVisibilityFunc.html">glutVisibilityFunc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutWarpPointer.html">glutWarpPointer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glutWindowStatusFunc.html">glutWindowStatusFunc</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../gle/index.html">GLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../egl/index.html">EGL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../glx/index.html">GLX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../wgl/index.html">WGL</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working on PyOpenGL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Contributing to PyOpenGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../wrapping.html">How an OpenGL entry point becomes a Python function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../c-dispatch.html">The C dispatch layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../building-docs.html">Building the documentation</a></li>
+</ul>
+
+</div>
+</div>
+<div class="project-badges">
+  
+  <a href="https://pypi.org/project/PyOpenGL/" rel="external" title="PyOpenGL on PyPI">
+    <img src="https://img.shields.io/pypi/v/PyOpenGL" alt="PyOpenGL on PyPI" loading="lazy">
+  </a>
+  
+  <a href="https://pypistats.org/packages/pyopengl" rel="external" title="Downloads from PyPI in the last month">
+    <img src="https://img.shields.io/pypi/dm/PyOpenGL" alt="Downloads from PyPI in the last month" loading="lazy">
+  </a>
+  
+  <a href="https://github.com/mcfletch/pyopengl/actions/workflows/test.yml" rel="external" title="The test suite on develop">
+    <img src="https://img.shields.io/github/actions/workflow/status/mcfletch/pyopengl/test.yml?branch=develop&label=tests" alt="The test suite on develop" loading="lazy">
+  </a>
+  
+</div>
+
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/mcfletch/pyopengl" rel="external"
+     title="PyOpenGL on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47
+        7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+        1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+        0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42
+        7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+        1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54
+        1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span class="visually-hidden">PyOpenGL on GitHub</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="glut">
+<h1>GLUT<a class="headerlink" href="#glut" title="Link to this heading">¶</a></h1>
+<p>Windows, input and a main loop, for a program that wants no other GUI toolkit.</p>
+<p>Exported from <a class="reference internal" href="../../api/OpenGL.GLUT.html#module-OpenGL.GLUT" title="OpenGL.GLUT"><code class="xref py py-mod docutils literal notranslate"><span class="pre">OpenGL.GLUT</span></code></a>.  <a class="reference internal" href="../index.html"><span class="doc">Back to the reference</span></a>.</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="reference-pages">
+<h2>Reference pages<a class="headerlink" href="#reference-pages" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto entry-point-index docutils container">
+<table class="entry-point-index docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry point</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="glutAddMenuEntry.html"><span class="doc">glutAddMenuEntry</span></a></p></td>
+<td><p>adds a menu entry to the bottom of the current menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutAddSubMenu.html"><span class="doc">glutAddSubMenu</span></a></p></td>
+<td><p>adds a sub-menu trigger to the bottom of the current menu.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutAttachMenu.html"><span class="doc">glutAttachMenu</span></a></p></td>
+<td><p>attaches/detaches a mouse button for the current window to the identifier of the current menu</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutBitmapCharacter.html"><span class="doc">glutBitmapCharacter</span></a></p></td>
+<td><p>renders a bitmap character using OpenGL.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutBitmapWidth.html"><span class="doc">glutBitmapWidth</span></a></p></td>
+<td><p>returns the width/length of a bitmap character/string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutButtonBoxFunc.html"><span class="doc">glutButtonBoxFunc</span></a></p></td>
+<td><p>sets the dial &amp; button box button callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutChangeToMenuEntry.html"><span class="doc">glutChangeToMenuEntry</span></a></p></td>
+<td><p>changes the specified menu item in the current menu into a menu entry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutChangeToSubMenu.html"><span class="doc">glutChangeToSubMenu</span></a></p></td>
+<td><p>changes the specified menu item in the current menu into a sub-menu trigger.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutCopyColormap.html"><span class="doc">glutCopyColormap</span></a></p></td>
+<td><p>copies the logical colormap for the layer in use from a specified window to the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutCreateMenu.html"><span class="doc">glutCreateMenu</span></a></p></td>
+<td><p>creates a new pop-up menu.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutCreateSubWindow.html"><span class="doc">glutCreateSubWindow</span></a></p></td>
+<td><p>creates a subwindow.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutCreateWindow.html"><span class="doc">glutCreateWindow</span></a></p></td>
+<td><p>creates a top-level window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutDestroyMenu.html"><span class="doc">glutDestroyMenu</span></a></p></td>
+<td><p>destroys the specified menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutDestroyWindow.html"><span class="doc">glutDestroyWindow</span></a></p></td>
+<td><p>destroys the specified window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutDeviceGet.html"><span class="doc">glutDeviceGet</span></a></p></td>
+<td><p>retrieves GLUT device information represented by integers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutDialsFunc.html"><span class="doc">glutDialsFunc</span></a></p></td>
+<td><p>sets the dial &amp; button box dials callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutDisplayFunc.html"><span class="doc">glutDisplayFunc</span></a></p></td>
+<td><p>sets the display callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutEnterGameMode.html"><span class="doc">glutEnterGameMode</span></a></p></td>
+<td><p>enters and leaves GLUT’s game mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutEntryFunc.html"><span class="doc">glutEntryFunc</span></a></p></td>
+<td><p>sets the mouse enter/leave callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutEstablishOverlay.html"><span class="doc">glutEstablishOverlay</span></a></p></td>
+<td><p>establishes an overlay (if possible) for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutExtensionSupported.html"><span class="doc">glutExtensionSupported</span></a></p></td>
+<td><p>helps to easily determine whether a given OpenGL extension is supported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutForceJoystickFunc.html"><span class="doc">glutForceJoystickFunc</span></a></p></td>
+<td><p>forces current window’s joystick callback to be called.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutFullScreen.html"><span class="doc">glutFullScreen</span></a></p></td>
+<td><p>requests that the current window be made full screen.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutGameModeGet.html"><span class="doc">glutGameModeGet</span></a></p></td>
+<td><p>retrieves GLUT game mode information represented by integers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutGameModeString.html"><span class="doc">glutGameModeString</span></a></p></td>
+<td><p>sets the game mode configuration via a string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutGet.html"><span class="doc">glutGet</span></a></p></td>
+<td><p>retrieves simple GLUT state represented by integers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutGetColor.html"><span class="doc">glutGetColor</span></a></p></td>
+<td><p>retrieves a red, green, or blue component for a given color index colormap entry for the layer in use’s logical colormap for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutGetModifiers.html"><span class="doc">glutGetModifiers</span></a></p></td>
+<td><p>returns the modifier key state when certain callbacks were generated.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutIdleFunc.html"><span class="doc">glutIdleFunc</span></a></p></td>
+<td><p>sets the global idle callback.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutIgnoreKeyRepeat.html"><span class="doc">glutIgnoreKeyRepeat</span></a></p></td>
+<td><p>determines if auto repeat keystrokes are reported to the current window</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutInit.html"><span class="doc">glutInit</span></a></p></td>
+<td><p>initialize the GLUT library.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutInitDisplayMode.html"><span class="doc">glutInitDisplayMode</span></a></p></td>
+<td><p>sets the initial display mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutInitDisplayString.html"><span class="doc">glutInitDisplayString</span></a></p></td>
+<td><p>sets the initial display mode via a string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutInitWindowPosition.html"><span class="doc">glutInitWindowPosition</span></a></p></td>
+<td><p>set the initial window position and size respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutJoystickFunc.html"><span class="doc">glutJoystickFunc</span></a></p></td>
+<td><p>sets the joystick callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutKeyboardFunc.html"><span class="doc">glutKeyboardFunc</span></a></p></td>
+<td><p>sets the keyboard callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutKeyboardUpFunc.html"><span class="doc">glutKeyboardUpFunc</span></a></p></td>
+<td><p>sets the keyboard up (key release) callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutLayerGet.html"><span class="doc">glutLayerGet</span></a></p></td>
+<td><p>retrieves GLUT state pertaining to the layers of the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutMainLoop.html"><span class="doc">glutMainLoop</span></a></p></td>
+<td><p>enters the GLUT event processing loop.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutMenuStatusFunc.html"><span class="doc">glutMenuStatusFunc</span></a></p></td>
+<td><p>sets the global menu status callback.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutMotionFunc.html"><span class="doc">glutMotionFunc</span></a></p></td>
+<td><p>set the motion and passive motion callbacks respectively for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutMouseFunc.html"><span class="doc">glutMouseFunc</span></a></p></td>
+<td><p>sets the mouse callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutOverlayDisplayFunc.html"><span class="doc">glutOverlayDisplayFunc</span></a></p></td>
+<td><p>sets the overlay display callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutPopWindow.html"><span class="doc">glutPopWindow</span></a></p></td>
+<td><p>change the stacking order of the current window relative to its siblings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutPositionWindow.html"><span class="doc">glutPositionWindow</span></a></p></td>
+<td><p>requests a change to the position of the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutPostOverlayRedisplay.html"><span class="doc">glutPostOverlayRedisplay</span></a></p></td>
+<td><p>marks the overlay of the current or specified window as needing to be redisplayed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutPostRedisplay.html"><span class="doc">glutPostRedisplay</span></a></p></td>
+<td><p>marks the current or specified window as needing to be redisplayed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutRemoveMenuItem.html"><span class="doc">glutRemoveMenuItem</span></a></p></td>
+<td><p>remove the specified menu item.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutRemoveOverlay.html"><span class="doc">glutRemoveOverlay</span></a></p></td>
+<td><p>removes the overlay (if one exists) from the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutReportErrors.html"><span class="doc">glutReportErrors</span></a></p></td>
+<td><p>for debugging purposes; prints out OpenGL run-time errors.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutReshapeFunc.html"><span class="doc">glutReshapeFunc</span></a></p></td>
+<td><p>sets the reshape callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutReshapeWindow.html"><span class="doc">glutReshapeWindow</span></a></p></td>
+<td><p>requests a change to the size of the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSetColor.html"><span class="doc">glutSetColor</span></a></p></td>
+<td><p>sets the color of a colormap entry in the layer of use for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSetCursor.html"><span class="doc">glutSetCursor</span></a></p></td>
+<td><p>changes the cursor image of the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSetKeyRepeat.html"><span class="doc">glutSetKeyRepeat</span></a></p></td>
+<td><p>sets the key repeat mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSetMenu.html"><span class="doc">glutSetMenu</span></a></p></td>
+<td><p>set/get the current menu</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSetWindow.html"><span class="doc">glutSetWindow</span></a></p></td>
+<td><p>set/get the current window</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSetWindowTitle.html"><span class="doc">glutSetWindowTitle</span></a></p></td>
+<td><p>change the window or icon title respectively of the current top-level window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutShowOverlay.html"><span class="doc">glutShowOverlay</span></a></p></td>
+<td><p>shows or hides the overlay of the current window</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutShowWindow.html"><span class="doc">glutShowWindow</span></a></p></td>
+<td><p>change the display status of the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSolidCone.html"><span class="doc">glutSolidCone</span></a></p></td>
+<td><p>render a solid or wireframe cone respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSolidCube.html"><span class="doc">glutSolidCube</span></a></p></td>
+<td><p>render a solid or wireframe cube respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSolidDodecahedron.html"><span class="doc">glutSolidDodecahedron</span></a></p></td>
+<td><p>render a solid or wireframe dodecahedron (12-sided regular solid) respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSolidIcosahedron.html"><span class="doc">glutSolidIcosahedron</span></a></p></td>
+<td><p>render a solid or wireframe icosahedron (20-sided regular solid) respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSolidOctahedron.html"><span class="doc">glutSolidOctahedron</span></a></p></td>
+<td><p>render a solid or wireframe octahedron (8-sided regular solid) respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSolidSphere.html"><span class="doc">glutSolidSphere</span></a></p></td>
+<td><p>render a solid or wireframe sphere respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSolidTeapot.html"><span class="doc">glutSolidTeapot</span></a></p></td>
+<td><p>render a solid or wireframe teapot respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSolidTetrahedron.html"><span class="doc">glutSolidTetrahedron</span></a></p></td>
+<td><p>render a solid or wireframe tetrahedron (4-sided regular solid) respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSolidTorus.html"><span class="doc">glutSolidTorus</span></a></p></td>
+<td><p>render a solid or wireframe torus (doughnut) respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSpaceballButtonFunc.html"><span class="doc">glutSpaceballButtonFunc</span></a></p></td>
+<td><p>sets the Spaceball button callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSpaceballMotionFunc.html"><span class="doc">glutSpaceballMotionFunc</span></a></p></td>
+<td><p>sets the Spaceball motion callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSpaceballRotateFunc.html"><span class="doc">glutSpaceballRotateFunc</span></a></p></td>
+<td><p>sets the Spaceball rotation callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSpecialFunc.html"><span class="doc">glutSpecialFunc</span></a></p></td>
+<td><p>sets the special keyboard callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutSpecialUpFunc.html"><span class="doc">glutSpecialUpFunc</span></a></p></td>
+<td><p>sets the special keyboard up (key release) callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutStrokeCharacter.html"><span class="doc">glutStrokeCharacter</span></a></p></td>
+<td><p>renders a stroke character using OpenGL.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutStrokeWidth.html"><span class="doc">glutStrokeWidth</span></a></p></td>
+<td><p>returns the width/length of a stroke character/string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutSwapBuffers.html"><span class="doc">glutSwapBuffers</span></a></p></td>
+<td><p>swaps the buffers of the current window if double buffered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutTabletButtonFunc.html"><span class="doc">glutTabletButtonFunc</span></a></p></td>
+<td><p>sets the special keyboard callback for the current window.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutTabletMotionFunc.html"><span class="doc">glutTabletMotionFunc</span></a></p></td>
+<td><p>sets the special keyboard callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutTimerFunc.html"><span class="doc">glutTimerFunc</span></a></p></td>
+<td><p>registers a timer callback to be triggered in a specified number of milliseconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutUseLayer.html"><span class="doc">glutUseLayer</span></a></p></td>
+<td><p>changes the layer in use for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutVideoResizeGet.html"><span class="doc">glutVideoResizeGet</span></a></p></td>
+<td><p>retrieves GLUT video resize information represented by integers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutVisibilityFunc.html"><span class="doc">glutVisibilityFunc</span></a></p></td>
+<td><p>sets the visibility callback for the current window.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="glutWarpPointer.html"><span class="doc">glutWarpPointer</span></a></p></td>
+<td><p>glutWarpPointer warps the pointer’s location.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="glutWindowStatusFunc.html"><span class="doc">glutWindowStatusFunc</span></a></p></td>
+<td><p>sets the window status callback for the current window.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="entry-points-with-no-reference-page">
+<h2>Entry points with no reference page<a class="headerlink" href="#entry-points-with-no-reference-page" title="Link to this heading">¶</a></h2>
+<p>Extensions, and whatever else Khronos publishes no reference page for.  Each
+links to its declaration on the module that exports it.</p>
+<p><a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutBitmapHeight" title="OpenGL.GLUT.freeglut.glutBitmapHeight"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutBitmapHeight()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutBitmapString" title="OpenGL.GLUT.freeglut.glutBitmapString"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutBitmapString()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.osx.html#OpenGL.GLUT.osx.glutCheckLoop" title="OpenGL.GLUT.osx.glutCheckLoop"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutCheckLoop()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutCloseFunc" title="OpenGL.GLUT.glutCloseFunc"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutCloseFunc()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutFullScreenToggle" title="OpenGL.GLUT.freeglut.glutFullScreenToggle"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutFullScreenToggle()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutGetMenuData" title="OpenGL.GLUT.freeglut.glutGetMenuData"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutGetMenuData()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutGetModeValues" title="OpenGL.GLUT.freeglut.glutGetModeValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutGetModeValues()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutGetProcAddress" title="OpenGL.GLUT.freeglut.glutGetProcAddress"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutGetProcAddress()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutGetWindowData" title="OpenGL.GLUT.freeglut.glutGetWindowData"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutGetWindowData()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutInitContextFlags" title="OpenGL.GLUT.freeglut.glutInitContextFlags"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutInitContextFlags()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutInitContextProfile" title="OpenGL.GLUT.freeglut.glutInitContextProfile"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutInitContextProfile()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutInitContextVersion" title="OpenGL.GLUT.freeglut.glutInitContextVersion"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutInitContextVersion()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutLeaveMainLoop" title="OpenGL.GLUT.freeglut.glutLeaveMainLoop"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutLeaveMainLoop()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutMainLoopEvent" title="OpenGL.GLUT.freeglut.glutMainLoopEvent"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutMainLoopEvent()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutMenuDestroyFunc" title="OpenGL.GLUT.glutMenuDestroyFunc"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutMenuDestroyFunc()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutMouseWheelFunc" title="OpenGL.GLUT.glutMouseWheelFunc"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutMouseWheelFunc()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSetMenuData" title="OpenGL.GLUT.freeglut.glutSetMenuData"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSetMenuData()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSetOption" title="OpenGL.GLUT.freeglut.glutSetOption"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSetOption()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSetWindowData" title="OpenGL.GLUT.freeglut.glutSetWindowData"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSetWindowData()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutSetupVideoResizing" title="OpenGL.GLUT.glutSetupVideoResizing"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSetupVideoResizing()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSolidCylinder" title="OpenGL.GLUT.freeglut.glutSolidCylinder"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSolidCylinder()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSolidRhombicDodecahedron" title="OpenGL.GLUT.freeglut.glutSolidRhombicDodecahedron"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSolidRhombicDodecahedron()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutSolidSierpinskiSponge" title="OpenGL.GLUT.freeglut.glutSolidSierpinskiSponge"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutSolidSierpinskiSponge()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutStopVideoResizing" title="OpenGL.GLUT.glutStopVideoResizing"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutStopVideoResizing()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutStrokeHeight" title="OpenGL.GLUT.freeglut.glutStrokeHeight"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutStrokeHeight()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutStrokeString" title="OpenGL.GLUT.freeglut.glutStrokeString"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutStrokeString()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutVideoPan" title="OpenGL.GLUT.glutVideoPan"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutVideoPan()</span></code></a>, <a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutVideoResize" title="OpenGL.GLUT.glutVideoResize"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutVideoResize()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.html#OpenGL.GLUT.glutWMCloseFunc" title="OpenGL.GLUT.glutWMCloseFunc"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutWMCloseFunc()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutWireCylinder" title="OpenGL.GLUT.freeglut.glutWireCylinder"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutWireCylinder()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutWireRhombicDodecahedron" title="OpenGL.GLUT.freeglut.glutWireRhombicDodecahedron"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutWireRhombicDodecahedron()</span></code></a>,
+<a class="reference internal" href="../../api/OpenGL.GLUT.freeglut.html#OpenGL.GLUT.freeglut.glutWireSierpinskiSponge" title="OpenGL.GLUT.freeglut.glutWireSierpinskiSponge"><code class="xref py py-func docutils literal notranslate"><span class="pre">glutWireSierpinskiSponge()</span></code></a></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="glutAddMenuEntry.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">glutAddMenuEntry</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../glu/gluUnProject4.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">gluUnProject4</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2005-2026, Mike C. Fletcher and Contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">GLUT</a><ul>
+<li><a class="reference internal" href="#reference-pages">Reference pages</a></li>
+<li><a class="reference internal" href="#entry-points-with-no-reference-page">Entry points with no reference page</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2ef5f906"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/carousel.js?v=130f580b"></script>
+    </body>
+</html>
