@@ -27,6 +27,41 @@ REPORTS = (
 )
 
 
+def report_environment(environ=None):
+    """The environment a report runs in: the caller's, with the suite directories first.
+
+    ``PYTHONPATH`` is extended, not replaced.  A run that reaches PyOpenGL
+    through it would otherwise have its report import whichever copy is
+    installed.
+    """
+    environ = os.environ if environ is None else environ
+    directories = [
+        paths.TESTS,
+        os.path.join(paths.TESTS, 'gl'),
+        os.path.join(paths.TESTS, 'gles'),
+        os.path.join(paths.TESTS, 'glu'),
+    ]
+    inherited = environ.get('PYTHONPATH')
+    if inherited:
+        directories.append(inherited)
+    return dict(environ, PYTHONPATH=os.pathsep.join(directories))
+
+
+class TestTheReportEnvironment:
+    def test_the_callers_python_path_is_kept(self):
+        env = report_environment({'PYTHONPATH': os.path.join('somewhere', 'checkout')})
+        assert os.path.join('somewhere', 'checkout') in env['PYTHONPATH'].split(os.pathsep)
+
+    def test_the_suite_directories_come_first(self):
+        env = report_environment({'PYTHONPATH': 'elsewhere'})
+        assert env['PYTHONPATH'].split(os.pathsep)[0] == paths.TESTS
+
+    def test_no_python_path_gives_only_the_suite_directories(self):
+        env = report_environment({})
+        assert 'elsewhere' not in env['PYTHONPATH']
+        assert len(env['PYTHONPATH'].split(os.pathsep)) == 4
+
+
 class TestTheScanFindsWhatIsThere:
     def test_it_reads_the_suite_and_not_a_pattern(self):
         """Every ``.py`` in the directory, so a new file counts by existing."""
@@ -52,12 +87,7 @@ class TestEachReportRuns:
         return subprocess.run(
             [sys.executable, os.path.join(paths.TESTS, script)],
             capture_output=True, text=True, cwd=paths.ROOT, timeout=300,
-            env=dict(os.environ, PYTHONPATH=os.pathsep.join([
-                paths.TESTS,
-                os.path.join(paths.TESTS, 'gl'),
-                os.path.join(paths.TESTS, 'gles'),
-                os.path.join(paths.TESTS, 'glu'),
-            ])),
+            env=report_environment(),
         )
 
     def test_it_exits_cleanly(self, api, script):
