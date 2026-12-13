@@ -1,5 +1,5 @@
 #! /usr/bin/env python3
-"""What a built wheel actually carries, beyond the ``.py`` files.
+"""What built distributions carry, beyond the installed ``.py`` files.
 
 Two kinds of file in this package are not Python and reach an installation
 only because ``[tool.setuptools.package-data]`` says so: the declaration
@@ -26,6 +26,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 
 import paths
@@ -153,3 +154,19 @@ class TestTheDataThePurePythonPathReads:
 
     def test_the_stubs_are_there(self, wheel):
         assert [name for name in wheel if name.endswith('.pyi')]
+
+@pytest.mark.slow
+def test_sdist_ships_downstream_test_configuration(tmp_path):
+    source = _source_tree(tmp_path / 'source')
+    into = tmp_path / 'sdist'
+    completed = subprocess.run(
+        [sys.executable, 'setup.py', 'sdist', '--dist-dir', str(into), '-q'],
+        cwd=str(source), capture_output=True, text=True, timeout=600,
+    )
+    assert completed.returncode == 0, completed.stderr[-2000:]
+    built = list(into.glob('*.tar.gz'))
+    assert len(built) == 1, built
+    with tarfile.open(built[0], 'r:gz') as archive:
+        members = {member.name.partition('/')[2] for member in archive
+                   if member.isfile()}
+    assert {'tox.ini', 'numpy-requirements.txt'} <= members
