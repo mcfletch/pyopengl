@@ -12,8 +12,6 @@ table, as ``glGetVertexAttribLdv`` is.
 
 import pytest
 
-from arraycompat import np
-
 from gltestcase import GLTestCase
 from OpenGL import _declarations
 from OpenGL.GL import *
@@ -33,6 +31,14 @@ CURRENT_VALUE_QUERIES = [
 ]
 
 
+def components(value):
+    """The numbers in an answer, whatever array type the run is returning"""
+    try:
+        return [int(item) for item in value]
+    except TypeError:
+        return [int(value)]
+
+
 class TestWhatIsDeclared:
     """Needs no driver, so it reaches the extensions and APIs none here has."""
 
@@ -49,13 +55,13 @@ class TestCurrentVertexAttrib(GLTestCase):
     def test_integer_value_has_four_components(self):
         glVertexAttribI4i(2, 1, -2, 3, -4)
         value = glGetVertexAttribIiv(2, GL_CURRENT_VERTEX_ATTRIB)
-        assert list(np.asarray(value).ravel()) == [1, -2, 3, -4]
+        assert components(value) == [1, -2, 3, -4]
 
     def test_unsigned_value_has_four_components(self):
         glVertexAttribI4ui(2, 1, 2, 3, 4)
         value = glGetVertexAttribIuiv(2, GL_CURRENT_VERTEX_ATTRIB)
-        assert list(np.asarray(value).ravel()) == [1, 2, 3, 4]
+        assert components(value) == [1, 2, 3, 4]
 
     def test_a_single_valued_query_still_answers_one_number(self):
         size = glGetVertexAttribIiv(2, GL_VERTEX_ATTRIB_ARRAY_SIZE)
-        assert np.asarray(size).size == 1
+        assert len(components(size)) == 1
