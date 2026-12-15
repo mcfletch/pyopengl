@@ -43,7 +43,7 @@ class TestItRunsWhereThereIsNoWindow:
     #: hangs after its last line of output says nothing about what went wrong.
     CHILD_TIMEOUT = 900
 
-    def _run(self, windowing):
+    def _run(self, windowing, *options):
         environment = dict(os.environ)
         environment['TEST_WINDOWING'] = windowing
         environment['TEST_VISIBLE'] = '0'
@@ -54,6 +54,8 @@ class TestItRunsWhereThereIsNoWindow:
                 # and nothing else -- which costs a whole run to learn.
                 [sys.executable, '-m', 'pytest', '-q', '--no-header',
                  '--tb=short', '-p', 'no:randomly',
+                 # As tox.ini deselects them for the run this one is part of.
+                 '-m', 'not performance and not resources', *options,
                  os.path.join('tests', 'gl')],
                 cwd=ROOT, env=environment, capture_output=True, text=True,
                 check=False, timeout=self.CHILD_TIMEOUT)
@@ -93,6 +95,13 @@ class TestItRunsWhereThereIsNoWindow:
         assert 'unavailable under the headless' not in completed.stdout, (
             'tests/gl still skips under %s: %s'
             % (self.HEADLESS, completed.stdout[-2000:]))
+
+    def test_it_leaves_the_timing_budgets_out(self):
+        """A budget measures the machine and the interpreter, and this run
+        is beside the rest of the suite, on whichever of both it was given."""
+        completed = self._run(self.HEADLESS, '--collect-only')
+        assert 'tests/gl/test_call_cost.py' not in completed.stdout, (
+            completed.stdout[-2000:])
 
     def test_and_it_actually_passes_there(self):
         completed = self._run(self.HEADLESS)
