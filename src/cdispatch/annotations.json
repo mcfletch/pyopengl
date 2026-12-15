@@ -6758,8 +6758,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6769,8 +6769,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6780,8 +6780,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6791,8 +6791,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6901,8 +6901,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6934,8 +6934,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -6967,8 +6967,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -21284,8 +21284,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }
@@ -21295,8 +21295,8 @@
    "params": {
     "out": true,
     "size": {
-     "count": 1,
-     "kind": "fixed"
+     "kind": "glget-table",
+     "pname": "pname"
     }
    }
   }

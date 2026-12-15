@@ -1,6 +1,6 @@
 # PyOpenGL 4.0 release notes
 
-Changes since the 3.x series. The current development version is `4.0.0a5`.
+Changes since the 3.x series.
 
 ## Python 3.9+ Only
 
@@ -58,12 +58,23 @@ Changes since the 3.x series. The current development version is `4.0.0a5`.
 
 ## Memory safety and crash fixes
 
+- `PyOpenGL_accelerate` no longer aborts on a CPython built with assertions
+  when passed a `bytearray` (issue #105).
+- A non-contiguous `memoryview` passed to the accelerated array handler raises
+  `BufferError`, as it does without the accelerators. The driver was given the
+  view's start address and read or wrote consecutive bytes from it, which for a
+  reversed view are outside the buffer.
 - Several `glGet` output sizes were recorded too short, so the driver wrote past
   the end of the array PyOpenGL had allocated. No error was raised, and the
   damage appeared later as an unrelated crash. The sizes for
   `GL_PATCH_DEFAULT_INNER_LEVEL`, `GL_PATCH_DEFAULT_OUTER_LEVEL`, the NV
   coverage modes and a bounding-box query are corrected. Every test run now
   checks the whole shipped size table against the live driver.
+- `glGetVertexAttribIiv`, `glGetVertexAttribIuiv`, their `EXT` forms, the three
+  NV vertex-attribute queries and the OpenGL ES 3 forms size their result from
+  `pname`. `GL_CURRENT_VERTEX_ATTRIB` answers four values, and a one-element
+  result array let the driver write twelve bytes past its end. Windows reported
+  that as a heap corruption when the process exited.
 - Fixed: segfaults on exit under GLFW; VBO deletion attempted with no current
   context; and `OpenGL.GL.ARB.vertex_array_object` wrapping the output of
   `glGenVertexArrays` twice, once from the generator and once by hand.

@@ -210,6 +210,12 @@ The largest avoidable cost in array-based PyOpenGL code comes from passing
 Either one makes PyOpenGL copy the array on every call.  The copy happens in
 C, but for data passed every frame it is still a large cost.
 
+A non-contiguous ``memoryview``, such as ``view[::2]`` or ``view[::-1]``, is
+not copied: it may be where the call writes its results.  Passing one raises
+:py:exc:`BufferError` under the C dispatch layer, and
+:py:exc:`ctypes.ArgumentError` under the ctypes bindings.  For an input, pass
+``view.tobytes()``.
+
 PyOpenGL copies by default so that a mismatch between ``float`` and
 ``double`` still runs, instead of raising a confusing error.  To find where
 copies happen, ask for an error instead:

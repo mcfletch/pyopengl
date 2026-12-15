@@ -1059,16 +1059,16 @@
     "params": "Int32 out array [pname]"
   }, 
   "glGetVertexAttribIiv": {
-    "params": "Int32 out array [1]"
+    "params": "Int32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribIivEXT": {
-    "params": "Int32 out array [1]"
+    "params": "Int32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribIuiv": {
-    "params": "UInt32 out array [1]"
+    "params": "UInt32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribIuivEXT": {
-    "params": "UInt32 out array [1]"
+    "params": "UInt32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribLdv": {
     "params": "Float64 out array [COMPSIZE(pname)]"
@@ -1098,7 +1098,7 @@
     "params": "Float64 out array [4]"
   }, 
   "glGetVertexAttribdvNV": {
-    "params": "Float64 out array [1]"
+    "params": "Float64 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribfv": {
     "params": "Float32 out array [4]"
@@ -1107,7 +1107,7 @@
     "params": "Float32 out array [4]"
   }, 
   "glGetVertexAttribfvNV": {
-    "params": "Float32 out array [1]"
+    "params": "Float32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVertexAttribiv": {
     "params": "Int32 out array [4]"
@@ -1116,7 +1116,7 @@
     "params": "Int32 out array [4]"
   }, 
   "glGetVertexAttribivNV": {
-    "params": "Int32 out array [1]"
+    "params": "Int32 out array [COMPSIZE(pname)]"
   }, 
   "glGetVideoCaptureStreamdvNV": {
     "params": "Float64 out array [COMPSIZE(pname)]"

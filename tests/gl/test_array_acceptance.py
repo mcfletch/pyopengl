@@ -8,6 +8,7 @@ of exception.  These cases run under whichever implementation is selected, so
 the same file asserts the contract for both.
 """
 
+import array
 import ctypes
 import struct
 import sys
@@ -270,6 +271,12 @@ class TestArraysReachingTheEntryPoints(GLTestCase):
         color = bytearray(b'\000' * 12)
         mem = memoryview(color)
         glColor3fv(mem)
+
+    def test_a_non_contiguous_memoryview_is_refused(self):
+        """Its address is not that of three consecutive floats"""
+        colors = memoryview(array.array('f', [0.5] * 6))[::2]
+        with pytest.raises((BufferError, ArgumentError)):
+            glColor3fv(colors)
 
     def test_params_python3_strings(self):
         try:

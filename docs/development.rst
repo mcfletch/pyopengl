@@ -431,5 +431,8 @@ Running the tests and the gates
    $ tox -e errorpaths
 
 ``tox.ini`` declares the environments CI runs, including the linting and
-typing gates.  ``tests/`` has the suite.  The backends in :doc:`offscreen`
+typing gates.  The ``debugpython`` environments run the suite with
+PyOpenGL_accelerate on a CPython built with assertions, which checks the
+preconditions of the C API calls the extension makes.  A release build of
+CPython compiles those checks out.  ``tests/`` has the suite.  The backends in :doc:`offscreen`
 give it a context without a display.
