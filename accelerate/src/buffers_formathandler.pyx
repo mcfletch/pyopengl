@@ -29,8 +29,6 @@ cdef extern from "Python.h":
         PyBUF_RECORDS_RO,
         PyBUF_FULL,
         PyBUF_FULL_RO,
-        PyBUF_READ,
-        PyBUF_WRITE,
         PyBUF_SHADOW
 
     bint PyObject_CheckBuffer(object obj)
@@ -44,8 +42,6 @@ cdef extern from "Python.h":
     object PyMemoryView_FromObject(object obj)
     object PyMemoryView_FromBuffer(Py_buffer *view)
 
-    object PyMemoryView_GetContiguous(object obj, int buffertype, char order)
-    
     bint PyMemoryView_Check(object obj)
     Py_buffer *PyMemoryView_GET_BUFFER(object obj)
 
@@ -68,14 +64,9 @@ cdef class MemoryviewHandler(FormatHandler):
         self.array_to_gl_constant = a_to_gl
 
     cdef object c_as_memoryview( self, object instance ):
-        """Ensure instance is a memory view instance or make it one"""
+        """Return instance as a memoryview of the same memory"""
         if not PyMemoryView_Check( instance ):
-            # TODO: respect no-copy flag!
-            instance = PyMemoryView_GetContiguous( 
-                instance, 
-                PyBUF_STRIDES|PyBUF_FORMAT|PyBUF_C_CONTIGUOUS,
-                'C'
-            )
+            instance = PyMemoryView_FromObject( instance )
         return instance
     cdef c_from_param( self, object instance, object typeCode ):
         """simple function-based from_param"""
@@ -83,8 +74,19 @@ cdef class MemoryviewHandler(FormatHandler):
             raise TypeError( '''Need a MemoryView instance in from_param (call asArray first)''' )
         return c_void_p( self.c_dataPointer( instance ) )
     cdef c_dataPointer( self, object instance ):
-        """Retrieve data-pointer directly"""
-        return <size_t> PyMemoryView_GET_BUFFER( self.c_as_memoryview( instance )).buf
+        """Return the address of the data
+
+        Raises BufferError for a view which is not C-contiguous.  The GL reads
+        and writes consecutive bytes from this address, which are not the
+        items of a stepped view, and run past the buffer of a reversed one.
+        """
+        cdef Py_buffer * buffer
+        # `view` keeps the memoryview alive; see `c_arraySize`.
+        view = self.c_as_memoryview( instance )
+        buffer = PyMemoryView_GET_BUFFER( view )
+        if not PyBuffer_IsContiguous( buffer, b'C' ):
+            raise BufferError( 'memoryview: underlying buffer is not C-contiguous' )
+        return <size_t> buffer.buf
     cdef c_zeros( self, object dims, object typeCode ):
         """Create an array initialized to zeros"""
         raise NotImplementedError( "Need to use a subclass to get zeros support" )

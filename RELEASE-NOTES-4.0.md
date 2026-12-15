@@ -58,6 +58,12 @@ Changes since the 3.x series.
 
 ## Memory safety and crash fixes
 
+- `PyOpenGL_accelerate` no longer aborts on a CPython built with assertions
+  when passed a `bytearray` (issue #105).
+- A non-contiguous `memoryview` passed to the accelerated array handler raises
+  `BufferError`, as it does without the accelerators. The driver was given the
+  view's start address and read or wrote consecutive bytes from it, which for a
+  reversed view are outside the buffer.
 - Several `glGet` output sizes were recorded too short, so the driver wrote past
   the end of the array PyOpenGL had allocated. No error was raised, and the
   damage appeared later as an unrelated crash. The sizes for

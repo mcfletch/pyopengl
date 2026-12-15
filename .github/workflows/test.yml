@@ -135,6 +135,13 @@ jobs:
           # can catch a guard that decides by trying the import.
           - {python: '3.14', toxenv: py314-num1-accel1-dispctypes-useaccel0,
              paths: 'tests/ accelerate/tests'}
+          # The compiled extension on an interpreter with CPython's assertions
+          # enabled, which is how distributions run a package's tests.  tox
+          # fetches that interpreter; the one named here only runs tox.
+          - {python: '3.14', toxenv: debugpython-num1-accel1-dispc,
+             paths: 'tests/ accelerate/tests'}
+          - {python: '3.14', toxenv: debugpython-num1-accel1-dispctypes,
+             paths: 'tests/ accelerate/tests'}
           # Without numpy, which is an optional dependency and so a supported
           # way to have PyOpenGL installed.
           - {python: '3.12', toxenv: py312-num0-accel0-dispctypes}
