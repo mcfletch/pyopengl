@@ -47,6 +47,10 @@ class TestItRunsWhereThereIsNoWindow:
         environment = dict(os.environ)
         environment['TEST_WINDOWING'] = windowing
         environment['TEST_VISIBLE'] = '0'
+        # conftest sets the platform the child's backend needs, and leaves one
+        # it inherits: under a job testing OSMesa, a child drawing through EGL
+        # then imports nothing.
+        environment.pop('PYOPENGL_PLATFORM', None)
         try:
             return subprocess.run(
                 # `--tb=short`: what this case reports is the child's output,
@@ -96,11 +100,17 @@ class TestItRunsWhereThereIsNoWindow:
             'tests/gl still skips under %s: %s'
             % (self.HEADLESS, completed.stdout[-2000:]))
 
-    def test_it_leaves_the_timing_budgets_out(self):
+    def test_it_leaves_the_timing_budgets_out(self, monkeypatch):
         """A budget measures the machine and the interpreter, and this run
-        is beside the rest of the suite, on whichever of both it was given."""
+        is beside the rest of the suite, on whichever of both it was given.
+
+        The parent's platform is set to one the child's backend does not use,
+        as a job testing OSMesa has it: the child is to collect there too.
+        """
+        monkeypatch.setenv('PYOPENGL_PLATFORM', 'osmesa')
         completed = self._run(self.HEADLESS, '--collect-only')
-        assert 'tests/gl/test_call_cost.py' not in completed.stdout, (
+        assert completed.returncode == 0, self._why(completed)
+        assert 'test_call_cost.py::' not in completed.stdout, (
             completed.stdout[-2000:])
 
     def test_and_it_actually_passes_there(self):
