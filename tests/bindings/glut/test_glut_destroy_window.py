@@ -79,3 +79,50 @@ def test_the_report_carries_the_traceback(store, monkeypatch, caplog):
     with caplog.at_level(logging.ERROR, logger=special._log.name):
         special.cleanupWindowContext(7)
     assert caplog.records[-1].exc_info is not None
+
+
+class Callback:
+    """Stands in for a C callback, which a weak reference can follow."""
+
+
+@pytest.fixture
+def stored(monkeypatch):
+    """The callbacks stored against the window's context, by key"""
+    held = {}
+    monkeypatch.setattr(contextdata, 'getValue', held.get)
+    monkeypatch.setattr(special, '_retired', type(special._retired)(maxlen=8))
+    return held
+
+
+def test_the_close_callbacks_outlive_the_cleanup_of_their_window(store, stored):
+    """freeglut runs a destroyed window's close callback after the main loop's pass,
+    and the cleanup drops every callback stored for the window."""
+    import weakref
+    close = Callback()
+    stored['glutCloseFunc'] = close
+    seen = weakref.ref(close)
+    assert special.retireCloseCallbacks(7) is True
+    del close
+    stored.clear()
+    assert seen() is not None
+
+
+def test_a_window_with_no_close_callback_keeps_nothing(store, stored):
+    assert special.retireCloseCallbacks(7) is True
+    assert len(special._retired) == 0
+
+
+def test_the_number_of_windows_whose_callbacks_are_kept_is_bounded(store, stored):
+    for window in range(20):
+        stored['glutCloseFunc'] = Callback()
+        special.retireCloseCallbacks(window)
+    assert len(special._retired) == 8
+
+
+def test_a_failed_lookup_is_reported_not_raised(store, stored, monkeypatch, caplog):
+    def raiser(key):
+        raise RuntimeError('no valid context')
+    monkeypatch.setattr(contextdata, 'getValue', raiser)
+    with caplog.at_level(logging.ERROR, logger=special._log.name):
+        assert special.retireCloseCallbacks(7) is False
+    assert 'no valid context' in caplog.text

@@ -26,7 +26,7 @@ from OpenGL import contextdata, error, platform, logs
 from OpenGL.raw import GLUT as _simple
 from OpenGL.lazywrapper import lazy
 from OpenGL._bytes import bytes, unicode,as_8_bit
-import ctypes, os, sys, traceback
+import collections, ctypes, os, sys, traceback
 PLATFORM = platform.PLATFORM
 FUNCTION_TYPE = _simple.CALLBACK_FUNCTION_TYPE
 from OpenGL._bytes import long, integer_types
@@ -377,8 +377,48 @@ def cleanupWindowContext( window ):
     _log.info( """Cleaning up context data for window %s: %s""", window, result )
     return True
 
+#: The close callbacks freeglut runs as it destroys a window.
+CLOSE_CALLBACK_KEYS = ('glutCloseFunc', 'glutWMCloseFunc')
+
+#: The C callbacks of windows that were destroyed, newest last.  freeglut finishes destroying a window after
+#: ``glutDestroyWindow`` returns (when the main loop or the window's own callback made the call, at the loop's next
+#: pass or when the library is shut down) and runs the window's close callback then, so the callback has to be alive
+#: until the loop has passed.  The count bounds what is held.
+_retired: 'collections.deque[list[object]]' = collections.deque(maxlen=8)
+
+def retireCloseCallbacks( window ):
+    """Keep the close callbacks of ``window`` alive past the cleanup of its context data.
+
+    The cleanup drops every callback stored for the window, and freeglut runs the close callback as it
+    destroys the window, which for a window destroyed from the main loop is after the cleanup.  A callback
+    freed by then is a call through freed memory.
+
+    Returns True if the callbacks were found, or there were none.  A failure is logged and returns False,
+    because the window is destroyed either way.
+    """
+    try:
+        GLUT.glutSetWindow(window)
+        held = [
+            callback for callback in (
+                contextdata.getValue(key) for key in CLOSE_CALLBACK_KEYS
+            ) if callback is not None
+        ]
+    except Exception as err:  # noqa: BLE001 the window is destroyed whatever the lookup raised, and the report carries its traceback
+        _log.exception(
+            """Error attempting to find the close callbacks of GLUT window %s: %s""",
+            window, err,
+        )
+        return False
+    if held:
+        _retired.append(held)
+    return True
+
 @lazy( _base_glutDestroyWindow )
 def glutDestroyWindow( baseOperation, window ):
-    """Destroy the window, after cleaning up its context data."""
+    """Destroy the window, after cleaning up its context data.
+
+    The window's close callbacks stay valid until freeglut has run them.
+    """
+    retireCloseCallbacks( window )
     cleanupWindowContext( window )
     return baseOperation( window )
