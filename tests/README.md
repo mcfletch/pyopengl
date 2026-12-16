@@ -72,6 +72,11 @@ tests/
 │   ├── glu_coverage.py
 │   └── test_*.py
 │
+├── vk/                     OpenGL.vk suite, see "The Vulkan tests"
+│   ├── vkharness.py          Api, Device, require_device(), shader()
+│   ├── vk_coverage.py        entry-point coverage report
+│   └── test_*.py
+│
 ├── cdispatch/              the build-time code generator, which reads the
 │                             Khronos registry out of `src/` and emits the
 │                             C, the stubs and the tables `OpenGL/raw` is
@@ -449,6 +454,73 @@ error or checks the context version first.
 
 ```
 python gl/enum_age_audit.py
+```
+
+## The Vulkan tests
+
+`vk/` tests `OpenGL.vk`. The tests are plain pytest classes. They open no
+window: each draws or computes into an image or buffer of its own and reads it
+back. A test is skipped where the loader, the device, the version or the
+extension it needs is missing.
+
+A device test takes its commands from the `api` fixture, which runs it once
+under each implementation present (the C extension and ctypes):
+
+```python
+@pytest.fixture(params=IMPLEMENTATIONS)
+def api(request):
+    require_device()
+    return Api(request.param)
+
+
+@pytest.fixture
+def device(api):
+    made = Device(api)
+    yield made
+    made.close()
+```
+
+`Device(api, extensions=(), features=None, vulkan12=None, vulkan13=None,
+version=None, vulkan14=None)` makes an instance and a device with one graphics
+and compute queue. `version` is the API version asked for, 1.3 unless given.
+The dictionaries name further features to enable. It also has:
+
+- `buffer(size, usage, data=None)` and `image(width, height, usage)`, each
+  returning the object and, for a buffer, its memory, for an image, its view;
+- `write()` and `read()` on that memory;
+- `run(record)`, which records with `record(command_buffer)`, submits and waits;
+- `transition()` and `copy_to_buffer()` for image layouts and read-back;
+- `own(destroy, handle)`, for `close()` to destroy the object.
+
+Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
+`close()` fails the test on any error it reported. An error from the layer is a
+fault in the test or in the binding, so no test filters the messages.
+
+Call the command under test with valid arguments and assert what it did: the
+bytes it copied, the pixels it drew, the value it returned. A handle that is not
+valid, or a null pointer where the specification requires an array, is undefined
+behaviour in the driver and usually ends the process.
+
+Shader sources are in `data/vk/`, with the compiled `.spv` files beside them.
+`data/vk/compile.py` rebuilds those and needs `glslangValidator`.
+
+`VK_DRIVER_FILES` selects the driver. Run both a hardware driver and lavapipe
+where the machine has them, since each accepts things the other does not:
+
+```
+python -m pytest tests/vk
+VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json python -m pytest tests/vk
+```
+
+`vk/vk_coverage.py` counts the commands this machine offers, by core version and
+extension, and how many of them a run called. `VK_CALL_LOG` names the file the
+run records its calls in. Only calls made through `api` that returned without
+raising are recorded.
+
+```
+VK_CALL_LOG=/tmp/vk-calls.log python -m pytest tests/vk
+python tests/vk/vk_coverage.py /tmp/vk-calls.log             # summary
+python tests/vk/vk_coverage.py /tmp/vk-calls.log --uncalled  # what is left
 ```
 
 ## The static gates
