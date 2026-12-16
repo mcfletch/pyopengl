@@ -95,9 +95,11 @@ class Device:
     :meth:`close` destroys them in the reverse order of their making, then the
     device and the instance, and raises where the validation layer reported an
     error.
+    ``vulkan12`` and ``vulkan13`` name more features of those versions to
+    enable, and ``features`` is chained after them.
     """
 
-    def __init__(self, api, extensions=(), features=None):
+    def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None):
         self.api = api
         self.owned = []
         layers = [debug.VALIDATION_LAYER] if debug.validation_available() else []
@@ -125,7 +127,7 @@ class Device:
             self.messenger_info = info
             self.messenger = api.vkCreateDebugUtilsMessengerEXT(self.instance, info)
         try:
-            self._create_device(extensions, features)
+            self._create_device(extensions, features, vulkan12 or {}, vulkan13 or {})
         except BaseException:
             self._destroy_instance()
             raise
@@ -135,7 +137,7 @@ class Device:
         self.messages.append(record.pMessage.decode('utf-8', 'replace'))
         return 0
 
-    def _create_device(self, extensions, features):
+    def _create_device(self, extensions, features, wanted12, wanted13):
         api = self.api
         candidates = api.vkEnumeratePhysicalDevices(self.instance)
         for physical in candidates:
@@ -151,8 +153,10 @@ class Device:
         wanted = api.VK_QUEUE_GRAPHICS_BIT | api.VK_QUEUE_COMPUTE_BIT
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(physical)
         self.family = next(i for i, f in enumerate(families) if f.queueFlags & wanted == wanted)
-        vulkan13 = api.VkPhysicalDeviceVulkan13Features(dynamicRendering=True, synchronization2=True)
-        vulkan12 = api.VkPhysicalDeviceVulkan12Features(bufferDeviceAddress=True, pNext=vulkan13)
+        vulkan13 = api.VkPhysicalDeviceVulkan13Features(
+            **{'dynamicRendering': True, 'synchronization2': True, **wanted13})
+        vulkan12 = api.VkPhysicalDeviceVulkan12Features(
+            pNext=vulkan13, **{'bufferDeviceAddress': True, **wanted12})
         if features is not None:
             vulkan13.pNext = features
         self.handle = api.vkCreateDevice(physical, api.VkDeviceCreateInfo(
