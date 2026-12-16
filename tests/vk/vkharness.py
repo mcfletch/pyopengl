@@ -95,11 +95,13 @@ class Device:
     :meth:`close` destroys them in the reverse order of their making, then the
     device and the instance, and raises where the validation layer reported an
     error.
-    ``vulkan12`` and ``vulkan13`` name more features of those versions to
-    enable, and ``features`` is chained after them.
+    ``vulkan12``, ``vulkan13`` and ``vulkan14`` name more features of those
+    versions to enable, and ``features`` is chained after them.  ``version`` is
+    the API version asked for, 1.3 unless given; ``vulkan14`` needs 1.4.
     """
 
-    def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None):
+    def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None,
+                 version=None, vulkan14=None):
         self.api = api
         self.owned = []
         layers = [debug.VALIDATION_LAYER] if debug.validation_available() else []
@@ -107,11 +109,13 @@ class Device:
         offered = [e.extensionName for e in api.vkEnumerateInstanceExtensionProperties(None)]
         if b'VK_EXT_debug_utils' in offered:
             instance_extensions.append('VK_EXT_debug_utils')
+        self.version = version = version or api.VK_API_VERSION_1_3
+        # A loader of 1.1 or later takes a newer apiVersion; the device must offer it.
         if api.instance_version() < api.VK_API_VERSION_1_3:
             pytest.skip('the loader provides Vulkan %s' % api.version_string(api.instance_version()))
         self.instance = api.vkCreateInstance(api.VkInstanceCreateInfo(
             pApplicationInfo=api.VkApplicationInfo(
-                pApplicationName='PyOpenGL tests', apiVersion=api.VK_API_VERSION_1_3
+                pApplicationName='PyOpenGL tests', apiVersion=version
             ),
             ppEnabledLayerNames=layers,
             ppEnabledExtensionNames=instance_extensions,
@@ -127,26 +131,31 @@ class Device:
             self.messenger_info = info
             self.messenger = api.vkCreateDebugUtilsMessengerEXT(self.instance, info)
         try:
-            self._create_device(extensions, features, vulkan12 or {}, vulkan13 or {})
+            self._create_device(extensions, features, vulkan12 or {}, vulkan13 or {}, version, vulkan14 or {})
         except BaseException:
             self._destroy_instance()
             raise
 
     def _message(self, severity, types, data, _user):
         record = vk.VkDebugUtilsMessengerCallbackDataEXT.from_address(data)
-        self.messages.append(record.pMessage.decode('utf-8', 'replace'))
+        message = record.pMessage.decode('utf-8', 'replace')
+        # A validation layer older than a 1.4 device reports the structures of
+        # 1.4 as unknown; what it does know it still checks.
+        if not (self.version >= vk.VK_API_VERSION_1_4 and 'unknown VkStructureType' in message):
+            self.messages.append(message)
         return 0
 
-    def _create_device(self, extensions, features, wanted12, wanted13):
+    def _create_device(self, extensions, features, wanted12, wanted13, version, wanted14):
         api = self.api
         candidates = api.vkEnumeratePhysicalDevices(self.instance)
         for physical in candidates:
             offered = {e.extensionName.decode() for e in api.vkEnumerateDeviceExtensionProperties(physical, None)}
             properties = api.vkGetPhysicalDeviceProperties(physical)
-            if set(extensions) <= offered and properties.apiVersion >= api.VK_API_VERSION_1_3:
+            if set(extensions) <= offered and properties.apiVersion >= version:
                 break
         else:
-            pytest.skip('no Vulkan 1.3 device offering %s' % (', '.join(extensions) or 'what is needed'))
+            pytest.skip('no Vulkan %s device offering %s'
+                        % (api.version_string(version), ', '.join(extensions) or 'what is needed'))
         self.physical = physical
         self.properties = properties
         self.memory = api.vkGetPhysicalDeviceMemoryProperties(physical)
@@ -157,8 +166,11 @@ class Device:
             **{'dynamicRendering': True, 'synchronization2': True, **wanted13})
         vulkan12 = api.VkPhysicalDeviceVulkan12Features(
             pNext=vulkan13, **{'bufferDeviceAddress': True, **wanted12})
+        last = vulkan13
+        if version >= api.VK_API_VERSION_1_4:
+            vulkan13.pNext = last = api.VkPhysicalDeviceVulkan14Features(**wanted14)
         if features is not None:
-            vulkan13.pNext = features
+            last.pNext = features
         self.handle = api.vkCreateDevice(physical, api.VkDeviceCreateInfo(
             pNext=vulkan12,
             pQueueCreateInfos=[api.VkDeviceQueueCreateInfo(queueFamilyIndex=self.family, pQueuePriorities=[1.0])],
