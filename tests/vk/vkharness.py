@@ -16,6 +16,9 @@ from OpenGL.vk import debug
 
 __all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'shader', 'require_device']
 
+#: Where ``vk_coverage.py`` reads the commands a run called; unset, nothing is recorded.
+CALL_LOG = os.environ.get('VK_CALL_LOG')
+
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'vk')
 
 
@@ -44,8 +47,25 @@ class Api:
 
     def __getattr__(self, name):
         if name in self._commands:
-            return self.module.command(name)
+            command = self.module.command(name)
+            return _recorded(name, command) if CALL_LOG else command
         return getattr(vk, name)
+
+
+class _recorded:
+    """``command``, writing its name to :data:`CALL_LOG` each time it returns."""
+
+    def __init__(self, name, command):
+        self._name, self._command = name, command
+
+    def __call__(self, *args, **named):
+        result = self._command(*args, **named)
+        with open(CALL_LOG, 'a') as handle:
+            handle.write(self._name + '\n')
+        return result
+
+    def __getattr__(self, attribute):
+        return getattr(self._command, attribute)
 
 
 def require_device():
