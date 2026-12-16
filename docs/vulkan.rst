@@ -65,6 +65,10 @@ names; keyword arguments work.  On top of that:
   ``ctypes.c_uint32``) makes the single C call and returns its ``VkResult``.
 * ``pAllocator`` may be left out where only outputs follow it:
   ``vkDestroyBuffer(device, buffer)``.
+* The members of ``VkAllocationCallbacks`` are ``vk.PFN_vk*`` objects around
+  Python functions.  An allocation or reallocation function returns the block's
+  address as an ``int``; for any other value ctypes reports a ``TypeError`` and
+  the driver receives an undefined pointer.
 * A ``VkResult`` error raises :py:exc:`OpenGL.vk.VkError`, or the subclass for
   the code: ``vk.VkErrorOutOfDateKHR``, ``vk.VkErrorDeviceLost``.  Success
   codes are returned.  A command whose success codes qualify its outputs
