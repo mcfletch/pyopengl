@@ -797,6 +797,19 @@ static int pyvk_count_check(const PyVkCommand *command, const char *name, Py_ssi
     return 0;
 }
 
+/* The address an int stands for.  A handle is an int too, and names an object
+ * rather than memory, so it is refused. */
+static int pyvk_int_address(const PyVkCommand *command, const char *name, PyObject *object, void **out)
+{
+    if (PyObject_TypeCheck(object, (PyTypeObject *)handle_base)) {
+        pyvk_fail(command, PyExc_TypeError, "%s takes an array or memory, not a single %s", name,
+                  Py_TYPE(object)->tp_name);
+        return -1;
+    }
+    *out = PyLong_AsVoidPtr(object);
+    return PyErr_Occurred() ? -1 : 0;
+}
+
 /* The address of memory the driver writes, held by `object`. */
 static int pyvk_writable(PyVkCall *call, const char *name, PyObject *object, unsigned long long needed, void **out)
 {
@@ -807,8 +820,7 @@ static int pyvk_writable(PyVkCall *call, const char *name, PyObject *object, uns
         return 0;
     }
     if (PyLong_Check(object)) {
-        *out = PyLong_AsVoidPtr(object);
-        return PyErr_Occurred() ? -1 : 0;
+        return pyvk_int_address(call->command, name, object, out);
     }
     address = pyvk_is_address(object);
     if (address < 0) {
@@ -831,6 +843,18 @@ static int pyvk_writable(PyVkCall *call, const char *name, PyObject *object, uns
     return 0;
 }
 
+/* A single output the driver writes through: NULL is no place to put it. */
+static int pyvk_required_output(const PyVkCommand *command, const char *name, const void *address)
+{
+    if (address == NULL) {
+        pyvk_fail(command, PyExc_ValueError,
+                  "%s is a null pointer; leave it out to have the value returned, or pass ctypes.byref() of the variable",
+                  name);
+        return -1;
+    }
+    return 0;
+}
+
 /* The address of input bytes. */
 static int pyvk_readable(PyVkCall *call, const char *name, PyObject *object, unsigned long long needed,
                          const void **out)
@@ -838,8 +862,7 @@ static int pyvk_readable(PyVkCall *call, const char *name, PyObject *object, uns
     Py_buffer *view;
     int address;
     if (PyLong_Check(object)) {
-        *out = PyLong_AsVoidPtr(object);
-        return PyErr_Occurred() ? -1 : 0;
+        return pyvk_int_address(call->command, name, object, out);
     }
     address = pyvk_is_address(object);
     if (address < 0) {
@@ -930,8 +953,7 @@ static int pyvk_struct_pointer(PyVkCall *call, const PyVkParam *param, PyObject 
         return pyvk_absent_value(call->command, param, 1, out);
     }
     if (PyLong_Check(object)) {
-        *out = PyLong_AsVoidPtr(object);
-        return PyErr_Occurred() ? -1 : 0;
+        return pyvk_int_address(call->command, param->name, object, out);
     }
     if (param->type_index >= 0 && strncmp(pyvk_type_names[param->type_index], "VkBase", 6) != 0) {
         cls = pyvk_class(param->type_index, 0);
@@ -1092,8 +1114,7 @@ static int pyvk_array(PyVkCall *call, const PyVkParam *param, PyObject *object, 
         return pyvk_absent_value(call->command, param, needed, out);
     }
     if (PyLong_Check(object)) {
-        *out = PyLong_AsVoidPtr(object);
-        return PyErr_Occurred() ? -1 : 0;
+        return pyvk_int_address(call->command, param->name, object, out);
     }
     if (param->type == PYVK_T_STRUCT) {
         return pyvk_struct_array(call, param, object, known, needed, out);
@@ -1183,8 +1204,7 @@ static int pyvk_string_arrays(PyVkCall *call, const PyVkParam *param, PyObject *
         return pyvk_absent_value(call->command, param, needed, out);
     }
     if (PyLong_Check(object)) {
-        *out = PyLong_AsVoidPtr(object);
-        return PyErr_Occurred() ? -1 : 0;
+        return pyvk_int_address(call->command, param->name, object, out);
     }
     is_array = PyObject_IsInstance(object, ctypes_array);
     if (is_array < 0) {
@@ -1346,7 +1366,10 @@ static int pyvk_output(PyVkCall *call, int index, PyVkOutput *output, PyVkValue 
         output->object = given;
         switch (param->op) {
         case PYVK_OP_OUT_STRUCT:
-            return pyvk_struct_pointer(call, param, given, &value->ptr);
+            if (pyvk_struct_pointer(call, param, given, &value->ptr) < 0) {
+                return -1;
+            }
+            return pyvk_required_output(call->command, param->name, value->ptr);
         case PYVK_OP_OUT_BYTES:
             return pyvk_writable(call, param->name, given, needed, &value->ptr);
         case PYVK_OP_OUT_ARRAY: {
@@ -1356,10 +1379,16 @@ static int pyvk_output(PyVkCall *call, int index, PyVkOutput *output, PyVkValue 
                                                  &value->ptr);
         }
         case PYVK_OP_OUT_POINTER:
-            return pyvk_writable(call, param->name, given, sizeof(void *), &value->ptr);
+            if (pyvk_writable(call, param->name, given, sizeof(void *), &value->ptr) < 0) {
+                return -1;
+            }
+            break;
         default:
-            return pyvk_writable(call, param->name, given, pyvk_size(param->type), &value->ptr);
+            if (pyvk_writable(call, param->name, given, pyvk_size(param->type), &value->ptr) < 0) {
+                return -1;
+            }
         }
+        return pyvk_required_output(call->command, param->name, value->ptr);
     }
     switch (param->op) {
     case PYVK_OP_OUT_STRUCT: {
@@ -1738,6 +1767,10 @@ static PyObject *pyvk_perform(PyVkCall *call, void *function, PyVkTable *table, 
             values[index].ptr = dispatch;
         } else if (managed && index >= command->count) {
             if (pyvk_writable(call, param->name, object ? object : Py_None, 0, &values[index].ptr) < 0) {
+                return NULL;
+            }
+            /* The count is written even when only counting; the array may be NULL. */
+            if (index == command->count && pyvk_required_output(call->command, param->name, values[index].ptr) < 0) {
                 return NULL;
             }
         } else if (param->op >= PYVK_OP_OUT) {

@@ -75,6 +75,10 @@ names; keyword arguments work.  On top of that:
   ``ValueError``; ``OpenGL.ARRAY_SIZE_CHECKING = False`` turns that off.
 * ``None`` for a pointer the specification requires is refused, as is a handle
   or structure of the wrong type.
+* A handle where an array or memory is expected raises ``TypeError``:
+  ``vkResetFences(device, 1, [fence])`` takes a list.  Passing an output of your
+  own, pass the memory the call writes, such as ``ctypes.byref(value)``; a null
+  pointer there raises ``ValueError``.
 * A command of an extension the instance or device was not created with raises
   ``OpenGL.error.NullFunctionError``.  ``vkCmdTraceRaysKHR.available(device)``
   asks first.

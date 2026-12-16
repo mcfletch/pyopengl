@@ -338,6 +338,15 @@ def _typed_array(element, value):
     return kind.from_buffer(view.cast('B'))
 
 
+def int_address(value):
+    """The address an int stands for in a pointer field; a handle, an int too, is refused."""
+    from OpenGL.raw.vk._types import VkHandle
+
+    if isinstance(value, VkHandle):
+        raise TypeError('a pointer takes an array or memory, not a single %s' % type(value).__name__)
+    return value
+
+
 def _pointer_to(element, value):
     """A ``POINTER(element)`` value for ``value``."""
     if value is None:
@@ -349,7 +358,7 @@ def _pointer_to(element, value):
     if isinstance(value, ctypes._Pointer):
         return value
     if isinstance(value, int):
-        return ctypes.cast(ctypes.c_void_p(value), ctypes.POINTER(element))
+        return ctypes.cast(ctypes.c_void_p(int_address(value)), ctypes.POINTER(element))
     return _typed_array(element, value)
 
 

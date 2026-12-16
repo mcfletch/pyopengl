@@ -67,7 +67,7 @@ def pointers(base, values):
         if value is None:
             continue
         if isinstance(value, int):
-            array[index] = value
+            array[index] = structs.int_address(value)
         elif is_address(value):
             keep.append(value)
             array[index] = address(value)

@@ -157,12 +157,25 @@ class _Call:
                 return int(value)
         return self.number(name, 'u64' if base.startswith('H:') else 'ptr', value)
 
+    def int_address(self, name, value):
+        """The address an int stands for; a handle, an int too, is refused."""
+        if isinstance(value, VkHandle):
+            self.fail(TypeError, '%s takes an array or memory, not a single %s', name, type(value).__name__)
+        return value
+
+    def required_output(self, name, address):
+        """``address``, refused where it is NULL: a single output is always written."""
+        if not address:
+            self.fail(ValueError, '%s is a null pointer; leave it out to have the value returned, '
+                      'or pass ctypes.byref() of the variable', name)
+        return address
+
     def writable(self, name, value, needed):
         """The address of memory the driver writes, held by ``value``."""
         if value is None:
             return 0
         if isinstance(value, int):
-            return value
+            return self.int_address(name, value)
         if support.is_address(value):
             self.keep.append(value)
             return support.address(value)
@@ -187,7 +200,7 @@ class _Call:
     def readable(self, name, value, needed):
         """The address of input bytes."""
         if isinstance(value, int):
-            return value
+            return self.int_address(name, value)
         if support.is_address(value):
             self.keep.append(value)
             return support.address(value)
@@ -235,7 +248,7 @@ class _Call:
         if value is None:
             return self.absent(parameter, 1)
         if isinstance(value, int):
-            return value
+            return self.int_address(parameter.name, value)
         if parameter.base.startswith('S:VkBase'):
             accepted = (ctypes.Structure, ctypes.Union)
         else:
@@ -253,7 +266,7 @@ class _Call:
         if value is None:
             return self.absent(parameter, needed or 0)
         if isinstance(value, int):
-            return value
+            return self.int_address(parameter.name, value)
         base = parameter.base
         if base.startswith('S:'):
             return self._struct_array(parameter, value, needed)
@@ -347,7 +360,7 @@ class _Call:
             if value is None:
                 return self.absent(parameter, needed or 0)
             if isinstance(value, int):
-                return value
+                return self.int_address(parameter.name, value)
             if not isinstance(value, ctypes.Array):
                 value = list(value)
                 self._count(parameter, len(value), needed)
@@ -389,7 +402,8 @@ def _output(call, parameter, given):
     if op == 'out':
         element = structs.ctype_for(base)
         if given is not None:
-            return _Output(call.writable(parameter.name, given, ctypes.sizeof(element)), lambda: given)
+            address = call.writable(parameter.name, given, ctypes.sizeof(element))
+            return _Output(call.required_output(parameter.name, address), lambda: given)
         holder = element()
         call.keep.append(holder)
         wrap = _wrapper(base)
@@ -397,13 +411,15 @@ def _output(call, parameter, given):
         return _Output(ctypes.addressof(holder), lambda: wrap(holder.value), written)
     if op == 'out_pointer':
         if given is not None:
-            return _Output(call.writable(parameter.name, given, ctypes.sizeof(ctypes.c_void_p)), lambda: given)
+            address = call.writable(parameter.name, given, ctypes.sizeof(ctypes.c_void_p))
+            return _Output(call.required_output(parameter.name, address), lambda: given)
         holder = ctypes.c_void_p()
         call.keep.append(holder)
         return _Output(ctypes.addressof(holder), lambda: holder.value or 0)
     if op == 'out_struct':
         if given is not None:
-            return _Output(call.struct_pointer(parameter, given), lambda: given)
+            address = call.struct_pointer(parameter, given)
+            return _Output(call.required_output(parameter.name, address), lambda: given)
         value = structs.new(base[2:])
         call.keep.append(value)
         return _Output(ctypes.addressof(value), lambda: value)
@@ -562,6 +578,9 @@ class Command:
                 values[index] = output.address
             elif parameter.op in ('count', 'items', 'blob') or (managed and index > self._count):
                 values[index] = call.writable(parameter.name, value, 0)
+                if index == self._count:
+                    # Written even when only counting; the array may be NULL.
+                    call.required_output(parameter.name, values[index])
             elif index >= given:
                 values[index] = 0
             else:
