@@ -25,7 +25,7 @@ def offered(api, *names):
     """The 1.0 features named, as far as the devices here offer them."""
     instance = api.vkCreateInstance(api.VkInstanceCreateInfo())
     try:
-        [physical] = api.vkEnumeratePhysicalDevices(instance)
+        physical = api.vkEnumeratePhysicalDevices(instance)[0]  # the device Device() takes
         wanted = api.VkPhysicalDeviceFeatures(**{name: True for name in names})
         return api.VkPhysicalDeviceFeatures2(features=api.vkGetPhysicalDeviceFeatures(physical, wanted))
     finally:
