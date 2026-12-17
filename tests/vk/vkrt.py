@@ -2,6 +2,8 @@
 triangle, the ray tracing pipeline that traces it and its shader binding table."""
 
 import array
+import ctypes
+import struct
 
 from vkharness import Device
 
@@ -97,7 +99,11 @@ def scene(device, flags=0):
         flags=api.VK_GEOMETRY_OPAQUE_BIT_KHR), 1, flags)
 
 
-def ray_pipeline(device, layout):
+def ray_pipeline(device, layout, flags=0, dynamic_states=(), replay=None, own=True):
+    """The ray tracing pipeline of ``trace.rgen``, ``trace.rmiss`` and ``trace.rchit``, made with the
+    pipeline create ``flags`` and the ``dynamic_states`` given.  ``replay`` is the capture replay handle
+    of each group, concatenated, of the pipeline being replayed.  The device destroys the pipeline
+    when it closes unless ``own`` is false."""
     api = device.api
     stages = [
         device.stage('trace.rgen', api.VK_SHADER_STAGE_RAYGEN_BIT_KHR),
@@ -115,9 +121,17 @@ def ray_pipeline(device, layout):
         group(api.VK_RAY_TRACING_SHADER_GROUP_TYPE_GENERAL_KHR, general=1),
         group(api.VK_RAY_TRACING_SHADER_GROUP_TYPE_TRIANGLES_HIT_GROUP_KHR, hit=2),
     ]
+    handles = None
+    if replay is not None:
+        handles = ctypes.create_string_buffer(bytes(replay), len(replay))
+        size = len(replay) // len(groups)
+        for index, entry in enumerate(groups):
+            entry.pShaderGroupCaptureReplayHandle = ctypes.addressof(handles) + index * size
+    dynamic = api.VkPipelineDynamicStateCreateInfo(pDynamicStates=list(dynamic_states)) if dynamic_states else None
     [pipeline] = api.vkCreateRayTracingPipelinesKHR(device.handle, 0, 0, 1, [api.VkRayTracingPipelineCreateInfoKHR(
-        pStages=stages, pGroups=groups, maxPipelineRayRecursionDepth=1, layout=layout)])
-    return device.own(api.vkDestroyPipeline, pipeline)
+        flags=flags, pStages=stages, pGroups=groups, maxPipelineRayRecursionDepth=1, pDynamicState=dynamic,
+        layout=layout)])
+    return device.own(api.vkDestroyPipeline, pipeline) if own else pipeline
 
 
 def binding_table(device, pipeline):
@@ -144,12 +158,10 @@ def binding_table(device, pipeline):
     ]
 
 
-def trace_pixels(device, structure):
-    """The RGBA8 pixels of the ray tracing pipeline run over ``structure``, a top level structure."""
+def ray_layout(device):
+    """The descriptor set layout and pipeline layout of the ray tracing pipeline: the top level
+    structure at binding 0 and the storage image at binding 1."""
     api = device.api
-    image, view = device.image(
-        SIZE, SIZE, api.VK_IMAGE_USAGE_STORAGE_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-    readback, readback_memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
     stages = api.VK_SHADER_STAGE_RAYGEN_BIT_KHR
     set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
         device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
@@ -162,8 +174,36 @@ def trace_pixels(device, structure):
         ])))
     layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
         device.handle, api.VkPipelineLayoutCreateInfo(pSetLayouts=[set_layout])))
-    pipeline = ray_pipeline(device, layout)
+    return set_layout, layout
+
+
+def trace_pixels(device, structure, pipeline_flags=0, dynamic_states=(), setup=None, indirect=False):
+    """The RGBA8 pixels of the ray tracing pipeline run over ``structure``, a top level structure.
+    The pipeline is made with ``pipeline_flags`` and ``dynamic_states``; ``setup(command_buffer,
+    pipeline)`` records commands after the pipeline is bound; ``indirect`` has the dimensions
+    read from a buffer by vkCmdTraceRaysIndirectKHR, or with 2 the tables as well by
+    vkCmdTraceRaysIndirect2KHR."""
+    api = device.api
+    image, view = device.image(
+        SIZE, SIZE, api.VK_IMAGE_USAGE_STORAGE_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+    readback, readback_memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+    set_layout, layout = ray_layout(device)
+    pipeline = ray_pipeline(device, layout, pipeline_flags, dynamic_states)
     raygen, miss, hit = binding_table(device, pipeline)
+    if indirect == 2:
+        command, _ = device.buffer(
+            ctypes.sizeof(api.VkTraceRaysIndirectCommand2KHR), api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
+            data=api.VkTraceRaysIndirectCommand2KHR(
+                raygenShaderRecordAddress=raygen.deviceAddress, raygenShaderRecordSize=raygen.size,
+                missShaderBindingTableAddress=miss.deviceAddress, missShaderBindingTableSize=miss.size,
+                missShaderBindingTableStride=miss.stride,
+                hitShaderBindingTableAddress=hit.deviceAddress, hitShaderBindingTableSize=hit.size,
+                hitShaderBindingTableStride=hit.stride, width=SIZE, height=SIZE, depth=1),
+            device_address=True)
+    elif indirect:
+        command, _ = device.buffer(
+            12, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT, data=struct.pack('<III', SIZE, SIZE, 1),
+            device_address=True)
     pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
         device.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[
             api.VkDescriptorPoolSize(type=api.VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR, descriptorCount=1),
@@ -186,8 +226,16 @@ def trace_pixels(device, structure):
         api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_RAY_TRACING_KHR, pipeline)
         api.vkCmdBindDescriptorSets(
             command_buffer, api.VK_PIPELINE_BIND_POINT_RAY_TRACING_KHR, layout, 0, 1, [descriptors], 0, None)
-        api.vkCmdTraceRaysKHR(
-            command_buffer, raygen, miss, hit, api.VkStridedDeviceAddressRegionKHR(), SIZE, SIZE, 1)
+        if setup:
+            setup(command_buffer, pipeline)
+        if indirect == 2:
+            api.vkCmdTraceRaysIndirect2KHR(command_buffer, device.address(command))
+        elif indirect:
+            api.vkCmdTraceRaysIndirectKHR(
+                command_buffer, raygen, miss, hit, api.VkStridedDeviceAddressRegionKHR(), device.address(command))
+        else:
+            api.vkCmdTraceRaysKHR(
+                command_buffer, raygen, miss, hit, api.VkStridedDeviceAddressRegionKHR(), SIZE, SIZE, 1)
         device.transition(
             command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
         device.copy_to_buffer(command_buffer, image, SIZE, SIZE, readback)
