@@ -3,12 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Api, Device, silent
-
-#: The harness chains a VkPhysicalDeviceVulkan12Features of its own, so a second one for
-#: timelineSemaphore is reported as a duplicate structure type.  That report is about the
-#: device creation, not about any command of this file, and is dropped before close().
-DUPLICATE = 'VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES appears multiple times'
+from vkharness import Api, Device, silent, timeline_semaphore
 
 
 @pytest.fixture
@@ -73,12 +68,8 @@ class TestSignalSemaphore:
     def test_signalling_moves_the_counter_of_each_semaphore_on_its_own(self, timeline: Device, api: Api):
         """A timeline semaphore counts what it has been signalled to: vkSignalSemaphore
         moves the counter the host can read back, and signalling one leaves the other."""
-        counter = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
-            pNext=api.VkSemaphoreTypeCreateInfo(
-                semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=0)))
-        other = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
-            pNext=api.VkSemaphoreTypeCreateInfo(
-                semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=4)))
+        counter = timeline_semaphore(api, timeline, 0)
+        other = timeline_semaphore(api, timeline, 4)
         try:
             assert api.vkGetSemaphoreCounterValue(timeline.handle, counter) == 0
             assert api.vkGetSemaphoreCounterValue(timeline.handle, other) == 4
@@ -101,12 +92,8 @@ class TestWaitSemaphores:
         """A host wait of zero nanoseconds times out while any listed semaphore is short
         of its value, succeeds once all are there, does not consume the signal, and with
         the ANY flag needs only one of them."""
-        first = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
-            pNext=api.VkSemaphoreTypeCreateInfo(
-                semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=0)))
-        second = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
-            pNext=api.VkSemaphoreTypeCreateInfo(
-                semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=0)))
+        first = timeline_semaphore(api, timeline, 0)
+        second = timeline_semaphore(api, timeline, 0)
         try:
             wait = api.VkSemaphoreWaitInfo(
                 semaphoreCount=2, pSemaphores=[first, second], pValues=[1, 5])

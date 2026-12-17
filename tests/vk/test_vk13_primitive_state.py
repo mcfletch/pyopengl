@@ -3,27 +3,9 @@
 import array
 import struct
 
-from vkdraw import pipeline_layout, triangle
-from vkharness import silent
-
-
-def render_pass(device, api):
-    """One graphics subpass over a colour attachment, cleared and left in the general layout."""
-    return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
-            colorAttachmentCount=1,
-            pColorAttachments=[api.VkAttachmentReference(
-                attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-        )],
-    )))
+from vkdraw import (CORNERS, TRIANGLE_VERTICES, colour_pixels, framebuffer_for, pipeline_layout,
+                    single_attachment_render_pass, triangle)
+from vkharness import Api, Device, silent
 
 
 def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), cull=None, front=None, topology=None):
@@ -59,15 +41,13 @@ def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), cull=None, fron
 
 
 def read_colour(device, memory, size):
-    """The pixels of the read back attachment that hold the colour the fragment shader writes."""
-    drawn = b'\xff\x00\x00\xff'
-    data = device.read(memory, size * size * 4)
-    return [index for index in range(size * size)
-            if bytes(data[index * 4:index * 4 + 4]) == drawn]
+    """The positions of the read back attachment's pixels that hold the red the fragment
+    shader is pushed with, in ascending order."""
+    return sorted(colour_pixels(device, memory, size, b'\xff\x00\x00\xff'))
 
 
 class TestCmdSetEvent2:
-    def test_the_command_sets_the_event_and_the_barriers_it_names(self, device, api):
+    def test_the_command_sets_the_event_and_the_barriers_it_names(self, device: Device, api: Api):
         """The event reads reset before the command buffer runs and set after it, and reset again
         after a second command buffer resets it. The dependency info holds a barrier on the buffer
         the draw is copied to."""
@@ -76,13 +56,11 @@ class TestCmdSetEvent2:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        pass_ = render_pass(device, api)
+        pass_ = single_attachment_render_pass(device)
         layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout)
         vertices = triangle(device)
-        framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
-            api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                         width=size, height=size, layers=1)))
+        framebuffer = framebuffer_for(device, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
         dependency = api.VkDependencyInfo(
             bufferMemoryBarrierCount=1,
@@ -128,47 +106,18 @@ class TestCmdSetEvent2:
 
 
 class TestCmdSetFrontFace:
-    def test_the_front_face_chooses_which_winding_is_front(self, device, api):
+    def test_the_front_face_chooses_which_winding_is_front(self, device: Device, api: Api):
         """The pipeline culls the back facing primitives, so the example triangle survives only
         when the winding the command names makes it front facing."""
         size = 16
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        pass_ = render_pass(device, api)
-        layout = pipeline_layout(device)
-        drawn = drawn_pipeline(device, api, size, pass_, layout,
-                               dynamic=[api.VK_DYNAMIC_STATE_FRONT_FACE],
-                               cull=api.VK_CULL_MODE_BACK_BIT)
-        vertices = triangle(device)
-        framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
-            api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                         width=size, height=size, layers=1)))
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
-        def covered(front_face):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetFrontFace(command_buffer, front_face)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
-                    api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
+        def draw(command_buffer, front_face):
+            api.vkCmdSetFrontFace(command_buffer, front_face)
+            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
 
-            device.run(record)
-            return read_colour(device, memory, size)
-
+        covered = quad_drawn(device, api, size, [api.VK_DYNAMIC_STATE_FRONT_FACE],
+                             api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST, TRIANGLE_VERTICES, draw,
+                             cull=api.VK_CULL_MODE_BACK_BIT)
         # The example triangle is back facing when the counter clockwise winding is the front one:
         # culling the back removes all of it, and the clockwise winding keeps it.
         assert covered(api.VK_FRONT_FACE_COUNTER_CLOCKWISE) == []
@@ -178,7 +127,7 @@ class TestCmdSetFrontFace:
         silent(device)
 
 
-def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw):
+def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw, cull=None):
     """Draw ``vertices`` through a pipeline of ``topology`` with ``dynamic`` state.
 
     Returns a function which records ``record_draw(command_buffer, *arguments)``
@@ -187,14 +136,12 @@ def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw):
     image, view = device.image(
         size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
     readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-    pass_ = render_pass(device, api)
+    pass_ = single_attachment_render_pass(device)
     layout = pipeline_layout(device)
-    drawn = drawn_pipeline(device, api, size, pass_, layout, dynamic=dynamic, topology=topology)
+    drawn = drawn_pipeline(device, api, size, pass_, layout, dynamic=dynamic, topology=topology, cull=cull)
     corners = array.array('f', vertices)
     buffer, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-    framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(
-        device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1)))
+    framebuffer = framebuffer_for(device, pass_, [view], size)
     area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
     def covered(*arguments):
@@ -220,12 +167,8 @@ def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw):
     return covered
 
 
-#: The corners of the viewport, in the order a triangle strip fills it.
-CORNERS = [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0]
-
-
 class TestCmdSetPrimitiveTopology:
-    def test_the_topology_decides_how_many_triangles_four_vertices_make(self, device, api):
+    def test_the_topology_decides_how_many_triangles_four_vertices_make(self, device: Device, api: Api):
         """Four corners drawn as a list make one triangle and drop the fourth vertex; drawn as a
         strip they make two, which fill the attachment."""
         size = 8
@@ -242,7 +185,7 @@ class TestCmdSetPrimitiveTopology:
 
 
 class TestCmdSetPrimitiveRestartEnable:
-    def test_the_enable_ends_the_strip_at_the_restart_index(self, device, api):
+    def test_the_enable_ends_the_strip_at_the_restart_index(self, device: Device, api: Api):
         """A strip indexed 0, 1, 2, 0xFFFF, 3. With restart enabled 0xFFFF ends the strip after
         one triangle; with it disabled 0xFFFF is the vertex of that number, here the fourth
         corner, and the strip fills the attachment."""
@@ -266,7 +209,7 @@ class TestCmdSetPrimitiveRestartEnable:
 
 
 class TestCmdSetRasterizerDiscardEnable:
-    def test_the_enable_stops_the_primitives_before_rasterisation(self, device, api):
+    def test_the_enable_stops_the_primitives_before_rasterisation(self, device: Device, api: Api):
         """The same strip colours nothing with the enable set and the whole attachment without."""
         size = 8
 

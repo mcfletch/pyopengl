@@ -4,16 +4,13 @@ import array
 import struct
 
 import pytest
-from vkdraw import (
-    flat_pipeline,
-    framebuffer_for,
-    single_attachment_render_pass,
-)
-from vkharness import silent
+from vkdraw import (colour_layers, colour_pixels, copy_usage, drawn_pixels, flat_pipeline,
+                    framebuffer_for, single_attachment_render_pass)
+from vkharness import Api, Device, silent
 
 
 class TestCmdCopyBuffer2:
-    def test_each_region_copies_its_own_bytes_between_the_offsets_it_names(self, device, api):
+    def test_each_region_copies_its_own_bytes_between_the_offsets_it_names(self, device: Device, api: Api):
         """Two regions of one command: the first moves bytes 16..48 of the source to the
         start of the destination, the second moves bytes 48..64 to the end. The bytes no
         region names stay as the host left them."""
@@ -38,7 +35,7 @@ class TestCmdCopyBuffer2:
 
 class TestCmdCopyBufferToImage2:
     def test_the_region_lands_at_the_image_offset_and_the_buffer_offset_skips_what_it_names(
-            self, device, api):
+            self, device: Device, api: Api):
         """An image cleared opaque red takes a 4x4 block of bytes from the middle of a buffer,
         placed at image offset (2, 2); every other pixel of the image still reads red."""
         size = 8
@@ -48,24 +45,21 @@ class TestCmdCopyBufferToImage2:
         source, _ = device.buffer(len(source_data), api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                   data=source_data)
         image, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+
         def record(command_buffer):
             device.transition(command_buffer, image, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
             api.vkCmdClearColorImage(command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                      api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
-                                     [api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                                                levelCount=1, layerCount=1)])
+                                     [device.color_range()])
             api.vkCmdCopyBufferToImage2(command_buffer, api.VkCopyBufferToImageInfo2(
                 srcBuffer=source, dstImage=image,
                 dstImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, regionCount=1, pRegions=[
                     api.VkBufferImageCopy2(
                         bufferOffset=len(pattern),
-                        imageSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        imageSubresource=colour_layers(api),
                         imageOffset=api.VkOffset3D(2, 2, 0),
                         imageExtent=api.VkExtent3D(side, side, 1),
                     )]))
@@ -91,7 +85,7 @@ class TestCmdCopyBufferToImage2:
 
 
 class TestCmdCopyImage2:
-    def test_two_regions_move_their_own_pixels_to_their_own_offsets(self, device, api):
+    def test_two_regions_move_their_own_pixels_to_their_own_offsets(self, device: Device, api: Api):
         """A source image cleared green and a destination cleared red; one command copies the
         top-left 4x4 of the source to the bottom-right 4x4 of the destination, and the
         bottom-right 4x4 to the top-left. Every pixel that no region names still reads red."""
@@ -99,19 +93,17 @@ class TestCmdCopyImage2:
         side = 4
         green = b'\x00\xff\x00\xff'
         source, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         destination, memory = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         readback, read_memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+
         def record(command_buffer):
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
             api.vkCmdClearColorImage(command_buffer, source, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                      api.VkClearColorValue(float32=(0.0, 1.0, 0.0, 1.0)), 1,
-                                     [api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                                                levelCount=1, layerCount=1)])
+                                     [device.color_range()])
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                               api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             device.transition(command_buffer, destination, api.VK_IMAGE_LAYOUT_UNDEFINED,
@@ -119,31 +111,22 @@ class TestCmdCopyImage2:
             api.vkCmdClearColorImage(command_buffer, destination,
                                      api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                      api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
-                                     [api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                                                levelCount=1, layerCount=1)])
+                                     [device.color_range()])
             api.vkCmdCopyImage2(command_buffer, api.VkCopyImageInfo2(
                 srcImage=source, srcImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                 dstImage=destination, dstImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                 regionCount=2, pRegions=[
                     api.VkImageCopy2(
-                        srcSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        srcSubresource=colour_layers(api),
                         srcOffset=api.VkOffset3D(0, 0, 0),
-                        dstSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        dstSubresource=colour_layers(api),
                         dstOffset=api.VkOffset3D(4, 4, 0),
                         extent=api.VkExtent3D(side, side, 1),
                     ),
                     api.VkImageCopy2(
-                        srcSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        srcSubresource=colour_layers(api),
                         srcOffset=api.VkOffset3D(4, 4, 0),
-                        dstSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        dstSubresource=colour_layers(api),
                         dstOffset=api.VkOffset3D(0, 0, 0),
                         extent=api.VkExtent3D(side, side, 1),
                     ),
@@ -153,9 +136,7 @@ class TestCmdCopyImage2:
             device.copy_to_buffer(command_buffer, destination, size, size, readback)
 
         device.run(record)
-        pixels = device.read(read_memory, size * size * 4)
-        green_pixels = {index for index in range(size * size)
-                        if pixels[index * 4:index * 4 + 4] == green}
+        green_pixels = colour_pixels(device, read_memory, size, green)
         # The first region fills the bottom-right 4x4, the second the top-left; the band
         # between them was never written and still reads red.
         assert green_pixels == {row * size + column for row in range(size)
@@ -165,17 +146,17 @@ class TestCmdCopyImage2:
         silent(device)
 
 
-def blit_supported(device, api):
+def blit_supported(device: Device, api: Api) -> bool:
     """Whether this device can blit the format the harness images use."""
     properties = api.vkGetPhysicalDeviceFormatProperties(
         device.physical, api.VK_FORMAT_R8G8B8A8_UNORM)
-    return (properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_BLIT_SRC_BIT
-            and properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_BLIT_DST_BIT)
+    return bool(properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_BLIT_SRC_BIT
+                and properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_BLIT_DST_BIT)
 
 
 class TestCmdBlitImage2:
     def test_the_filter_field_decides_whether_the_regions_between_the_offsets_are_resampled(
-            self, device, api):
+            self, device: Device, api: Api):
         """A checkerboard source is blitted twice into images cleared red: once with
         VK_FILTER_NEAREST, which duplicates whole texels, and once with VK_FILTER_LINEAR,
         which blends them. The nearest blit writes only the two source colours; the linear
@@ -187,14 +168,11 @@ class TestCmdBlitImage2:
         white = b'\xff\xff\xff\xff'
         red = b'\xff\x00\x00\xff'
         source, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         nearest, nearest_memory = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         linear, linear_memory = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         nearest_readback, read_memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         linear_readback, linear_read_memory = device.buffer(
             size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
@@ -202,6 +180,7 @@ class TestCmdBlitImage2:
             black if (row + column) % 2 == 0 else white
             for row in range(size) for column in range(size))
         pattern, _ = device.buffer(len(checker), api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=checker)
+
         def record(command_buffer):
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
@@ -209,9 +188,7 @@ class TestCmdBlitImage2:
                 srcBuffer=pattern, dstImage=source,
                 dstImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, regionCount=1, pRegions=[
                     api.VkBufferImageCopy2(
-                        imageSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        imageSubresource=colour_layers(api),
                         imageExtent=api.VkExtent3D(size, size, 1),
                     )]))
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
@@ -221,19 +198,14 @@ class TestCmdBlitImage2:
                                   api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
                 api.vkCmdClearColorImage(command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                          api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
-                                         [api.VkImageSubresourceRange(
-                                             aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                             levelCount=1, layerCount=1)])
+                                         [device.color_range()])
 
             def regions(src_lo, src_hi, dst_lo, dst_hi):
+                """One VkImageBlit2 region from the source box to the destination box."""
                 return api.VkImageBlit2(
-                    srcSubresource=api.VkImageSubresourceLayers(
-                        aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                        layerCount=1),
+                    srcSubresource=colour_layers(api),
                     srcOffsets=[api.VkOffset3D(src_lo, src_lo, 0), api.VkOffset3D(src_hi, src_hi, 1)],
-                    dstSubresource=api.VkImageSubresourceLayers(
-                        aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                        layerCount=1),
+                    dstSubresource=colour_layers(api),
                     dstOffsets=[api.VkOffset3D(dst_lo, dst_lo, 0), api.VkOffset3D(dst_hi, dst_hi, 1)],
                 )
 
@@ -274,7 +246,7 @@ class TestCmdBlitImage2:
 
 
 class TestCmdBindVertexBuffers2:
-    def test_the_offset_of_each_binding_moves_the_vertices_the_draw_reads(self, device, api):
+    def test_the_offset_of_each_binding_moves_the_vertices_the_draw_reads(self, device: Device, api: Api):
         """One vertex buffer holding two triangles; binding 0 of the pipeline reads them at
         offset 0 and then at offset 24, and the framebuffer shows a different half each time."""
         size = 8
@@ -311,9 +283,7 @@ class TestCmdBindVertexBuffers2:
                     device.copy_to_buffer(command_buffer, image, size, size, readback)
 
                 device.run(record)
-                pixels = device.read(memory, size * size * 4)
-                return {index for index in range(size * size)
-                        if pixels[index * 4:index * 4 + 4] == b'\xff\xff\xff\xff'}
+                return drawn_pixels(device, memory, size)
 
             from_the_start = drawn([0])
             from_the_offset = drawn([24])

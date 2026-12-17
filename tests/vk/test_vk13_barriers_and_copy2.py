@@ -1,5 +1,6 @@
 """The Vulkan 1.3 commands of the transfer, dependency and dynamic-state family."""
 
+from vkdraw import colour_layers, colour_pixels, copy_usage
 from vkharness import Api, Device, silent
 
 
@@ -10,16 +11,15 @@ class TestCmdCopyImageToBuffer2:
         size = 8
         green = b'\x00\xff\x00\xff'
         source, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         destination, memory = device.buffer(64, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT, data=bytes(64))
+
         def record(command_buffer):
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
             api.vkCmdClearColorImage(command_buffer, source, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                      api.VkClearColorValue(float32=(0.0, 1.0, 0.0, 1.0)), 1,
-                                     [api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                                                levelCount=1, layerCount=1)])
+                                     [device.color_range()])
             device.transition(command_buffer, source, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                               api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             api.vkCmdCopyImageToBuffer2(command_buffer, api.VkCopyImageToBufferInfo2(
@@ -27,17 +27,13 @@ class TestCmdCopyImageToBuffer2:
                 dstBuffer=destination, regionCount=2, pRegions=[
                     api.VkBufferImageCopy2(
                         bufferOffset=32,
-                        imageSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        imageSubresource=colour_layers(api),
                         imageOffset=api.VkOffset3D(0, 0, 0),
                         imageExtent=api.VkExtent3D(2, 2, 1),
                     ),
                     api.VkBufferImageCopy2(
                         bufferOffset=0,
-                        imageSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                            layerCount=1),
+                        imageSubresource=colour_layers(api),
                         imageOffset=api.VkOffset3D(6, 6, 0),
                         imageExtent=api.VkExtent3D(2, 2, 1),
                     ),
@@ -61,12 +57,9 @@ class TestCmdPipelineBarrier2:
         size = 8
         green = b'\x00\xff\x00\xff'
         source, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT,
                                          data=bytes(size * size * 4))
-        range_ = api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                             levelCount=1, layerCount=1)
 
         def image_barrier(old, new):
             return api.VkImageMemoryBarrier2(
@@ -77,7 +70,7 @@ class TestCmdPipelineBarrier2:
                 oldLayout=old, newLayout=new,
                 srcQueueFamilyIndex=api.VK_QUEUE_FAMILY_IGNORED,
                 dstQueueFamilyIndex=api.VK_QUEUE_FAMILY_IGNORED,
-                image=source, subresourceRange=range_,
+                image=source, subresourceRange=device.color_range(),
             )
 
         def record(command_buffer):
@@ -101,7 +94,8 @@ class TestCmdPipelineBarrier2:
             ))
             api.vkCmdClearColorImage(command_buffer, source,
                                      api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                     api.VkClearColorValue(float32=(0.0, 1.0, 0.0, 1.0)), 1, [range_])
+                                     api.VkClearColorValue(float32=(0.0, 1.0, 0.0, 1.0)), 1,
+                                     [device.color_range()])
             api.vkCmdPipelineBarrier2(command_buffer, api.VkDependencyInfo(
                 imageMemoryBarrierCount=1, pImageMemoryBarriers=[image_barrier(
                     api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
@@ -110,9 +104,7 @@ class TestCmdPipelineBarrier2:
             api.vkCmdCopyImageToBuffer2(command_buffer, api.VkCopyImageToBufferInfo2(
                 srcImage=source, srcImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                 dstBuffer=readback, regionCount=1, pRegions=[api.VkBufferImageCopy2(
-                    imageSubresource=api.VkImageSubresourceLayers(
-                        aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, baseArrayLayer=0,
-                        layerCount=1),
+                    imageSubresource=colour_layers(api),
                     imageExtent=api.VkExtent3D(size, size, 1))]))
 
         device.run(record)
@@ -161,41 +153,36 @@ class TestCmdResolveImage2:
             api.vkGetImageMemoryRequirements(device.handle, msaa),
             api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT), 0)
         resolved, _ = device.image(
-            size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+            size, size, copy_usage(api))
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        range_ = api.VkImageSubresourceRange(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                             levelCount=1, layerCount=1)
-        layers = api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                              mipLevel=0, baseArrayLayer=0, layerCount=1)
+
         def record(command_buffer):
             device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
             api.vkCmdClearColorImage(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                     api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)), 1, [range_])
+                                     api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)), 1,
+                                     [device.color_range()])
             device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                               api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_UNDEFINED,
                               api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
             api.vkCmdClearColorImage(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                     api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1, [range_])
+                                     api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
+                                     [device.color_range()])
             api.vkCmdResolveImage2(command_buffer, api.VkResolveImageInfo2(
                 srcImage=msaa, srcImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                 dstImage=resolved, dstImageLayout=api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                 regionCount=1, pRegions=[api.VkImageResolve2(
-                    srcSubresource=layers, srcOffset=api.VkOffset3D(0, 0, 0),
-                    dstSubresource=layers, dstOffset=api.VkOffset3D(quadrant, quadrant, 0),
+                    srcSubresource=colour_layers(api), srcOffset=api.VkOffset3D(0, 0, 0),
+                    dstSubresource=colour_layers(api), dstOffset=api.VkOffset3D(quadrant, quadrant, 0),
                     extent=api.VkExtent3D(quadrant, quadrant, 1))]))
             device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                               api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             device.copy_to_buffer(command_buffer, resolved, size, size, readback)
 
         device.run(record)
-        pixels = device.read(memory, size * size * 4)
-        white_pixels = {index for index in range(size * size)
-                        if pixels[index * 4:index * 4 + 4] == white}
-        red_pixels = {index for index in range(size * size)
-                      if pixels[index * 4:index * 4 + 4] == red}
+        white_pixels = colour_pixels(device, memory, size, white)
+        red_pixels = colour_pixels(device, memory, size, red)
         assert white_pixels | red_pixels == set(range(size * size))
         assert white_pixels == {row * size + column for row in range(size) for column in range(size)
                                 if row >= quadrant and column >= quadrant}

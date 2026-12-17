@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import framebuffer_for, pipeline_layout, triangle
-from vkharness import Device, require_device, silent
+from vkharness import Api, Device, require_device, silent
 
 
 def render_pass(device, api, color=False, depth=None):
@@ -123,8 +123,39 @@ def copy_depth(device, command_buffer, image, size, buffer, api):
             imageExtent=api.VkExtent3D(size, size, 1))])
 
 
+def to_transfer_src(device, command_buffer, image, size, buffer):
+    """Move ``image`` from the general layout to the transfer-source layout and copy it
+    into ``buffer``."""
+    api = device.api
+    device.transition(command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
+                      api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+    device.copy_to_buffer(command_buffer, image, size, size, buffer)
+
+
+def draw(device, api, pass_, framebuffer, pipeline, vertices, layout, area, clears, states, finish):
+    """Submit a command buffer that draws the example triangle: it clears the attachments to
+    ``clears``, binds ``pipeline`` and ``vertices``, runs ``states`` to set the dynamic states
+    under test, draws, ends the pass and reads the attachment back with ``finish``."""
+    def record(command_buffer):
+        api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+            renderPass=pass_, framebuffer=framebuffer, renderArea=area,
+            clearValueCount=len(clears), pClearValues=clears),
+            api.VK_SUBPASS_CONTENTS_INLINE)
+        api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+        api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+        api.vkCmdPushConstants(
+            command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+            struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+        states(command_buffer)
+        api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+        api.vkCmdEndRenderPass(command_buffer)
+        finish(command_buffer)
+
+    device.run(record)
+
+
 class TestCmdSetCullMode:
-    def test_the_cull_mode_removes_the_facing_it_names(self, device, api):
+    def test_the_cull_mode_removes_the_facing_it_names(self, device: Device, api: Api):
         """The example triangle is drawn once with each cull mode: culling removes every fragment
         of one facing and none of the other, and culling nothing keeps it."""
         size = 16
@@ -140,27 +171,12 @@ class TestCmdSetCullMode:
         drawn_colour = b'\xff\x00\x00\xff'
 
         def covered(cull_mode):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetCullMode(command_buffer, cull_mode)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
-            return [index for index in range(size * size)
-                    if read_pixels(device, memory, size)[index] == drawn_colour]
+            draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                 [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0)))],
+                 lambda command_buffer: api.vkCmdSetCullMode(command_buffer, cull_mode),
+                 lambda command_buffer: to_transfer_src(device, command_buffer, image, size, readback))
+            pixels = read_pixels(device, memory, size)
+            return [index for index in range(size * size) if pixels[index] == drawn_colour]
 
         front = covered(api.VK_CULL_MODE_FRONT_BIT)
         back = covered(api.VK_CULL_MODE_BACK_BIT)
@@ -186,7 +202,7 @@ def depth_state(api, test=1, write=1, compare=None):
 
 
 class TestCmdSetDepthBiasEnable:
-    def test_the_enable_lets_the_constant_bias_move_the_depth(self, device, api):
+    def test_the_enable_lets_the_constant_bias_move_the_depth(self, device: Device, api: Api):
         """The constant bias is added to the fragment's depth only where the enable is set: with
         it clear the covered texels hold the fragment's depth of 0, and with it set they hold the
         bias, a quarter of the range in a 16 bit attachment."""
@@ -207,24 +223,13 @@ class TestCmdSetDepthBiasEnable:
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def written(enable):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(
-                        depth=0.5, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+            def states(command_buffer):
                 api.vkCmdSetDepthBiasEnable(command_buffer, enable)
                 api.vkCmdSetDepthBias(command_buffer, constant, 0.0, 0.0)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                copy_depth(device, command_buffer, image, size, readback, api)
 
-            device.run(record)
+            draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                 [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))],
+                 states, lambda command_buffer: copy_depth(device, command_buffer, image, size, readback, api))
             return set(array.array('H', device.read(memory, size * size * 2)))
 
         cleared = 32768  # 0.5, to the nearest step of the format
@@ -237,7 +242,7 @@ class TestCmdSetDepthBiasEnable:
 
 
 class TestCmdSetDepthBoundsTestEnable:
-    def test_the_enable_turns_the_depth_bounds_test_on_and_off(self, api):
+    def test_the_enable_turns_the_depth_bounds_test_on_and_off(self, api: Api):
         """The test discards a fragment where the depth already in the attachment lies outside the
         bounds, and only where the enable is set. The attachment is cleared to 0.5."""
         require_device()
@@ -277,31 +282,16 @@ class TestCmdSetDepthBoundsTestEnable:
             drawn_colour = b'\xff\x00\x00\xff'
 
             def covered(enable, minimum, maximum):
-                def record(command_buffer):
-                    api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                        renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=2,
-                        pClearValues=[
-                            api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
-                            api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0)),
-                        ],
-                    ), api.VK_SUBPASS_CONTENTS_INLINE)
-                    api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                    api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                    api.vkCmdPushConstants(
-                        command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                        struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+                def states(command_buffer):
                     api.vkCmdSetDepthBoundsTestEnable(command_buffer, enable)
                     api.vkCmdSetDepthBounds(command_buffer, minimum, maximum)
-                    api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                    api.vkCmdEndRenderPass(command_buffer)
-                    device.transition(
-                        command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
-                        api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                    device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-                device.run(record)
-                return [index for index in range(size * size)
-                        if read_pixels(device, memory, size)[index] == drawn_colour]
+                draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                     [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
+                      api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))],
+                     states, lambda command_buffer: to_transfer_src(device, command_buffer, image, size, readback))
+                pixels = read_pixels(device, memory, size)
+                return [index for index in range(size * size) if pixels[index] == drawn_colour]
 
             every = covered(1, 0.0, 1.0)
             assert every, 'no fragment survived the widest bounds'
@@ -313,7 +303,7 @@ class TestCmdSetDepthBoundsTestEnable:
 
 
 class TestCmdSetDepthCompareOp:
-    def test_the_compare_op_chooses_which_fragments_pass_the_depth_test(self, device, api):
+    def test_the_compare_op_chooses_which_fragments_pass_the_depth_test(self, device: Device, api: Api):
         """The attachment is cleared to 0.5 and every fragment lies at depth 0: LESS,
         LESS_OR_EQUAL and ALWAYS write them, and the other ops leave the clear."""
         size = 16
@@ -331,23 +321,10 @@ class TestCmdSetDepthCompareOp:
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def written(compare):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(
-                        depth=0.5, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetDepthCompareOp(command_buffer, compare)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                copy_depth(device, command_buffer, image, size, readback, api)
-
-            device.run(record)
+            draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                 [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))],
+                 lambda command_buffer: api.vkCmdSetDepthCompareOp(command_buffer, compare),
+                 lambda command_buffer: copy_depth(device, command_buffer, image, size, readback, api))
             return read_depths(device, memory, size)
 
         def written_by(compare):
@@ -368,7 +345,7 @@ class TestCmdSetDepthCompareOp:
 
 
 class TestCmdSetDepthTestEnable:
-    def test_the_enable_lets_the_depth_test_discard_the_fragments_it_fails(self, device, api):
+    def test_the_enable_lets_the_depth_test_discard_the_fragments_it_fails(self, device: Device, api: Api):
         """The depth attachment is cleared to 0.5 and every fragment lies at 0. With the test
         enabled, the fragments an op fails are discarded and write no colour; with the test disabled
         every fragment of the triangle writes its colour, whatever the op would have compared."""
@@ -389,29 +366,14 @@ class TestCmdSetDepthTestEnable:
         drawn_colour = b'\xff\x00\x00\xff'
 
         def coloured(test, compare):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=2,
-                    pClearValues=[
-                        api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
-                        api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0)),
-                    ],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+            def states(command_buffer):
                 api.vkCmdSetDepthTestEnable(command_buffer, test)
                 api.vkCmdSetDepthCompareOp(command_buffer, compare)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
-                    api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
+            draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                 [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
+                  api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))],
+                 states, lambda command_buffer: to_transfer_src(device, command_buffer, image, size, readback))
             return read_pixels(device, memory, size).count(drawn_colour)
 
         # 0 is less than the 0.5 the attachment holds, so LESS admits the fragments and the others do not.
@@ -428,7 +390,7 @@ class TestCmdSetDepthTestEnable:
 
 
 class TestCmdSetDepthWriteEnable:
-    def test_the_enable_lets_the_fragments_write_their_depth(self, device, api):
+    def test_the_enable_lets_the_fragments_write_their_depth(self, device: Device, api: Api):
         """The attachment is cleared to 1.0 and the depth test always passes: with the write
         enable clear the attachment keeps 1.0, and with it set the covered texels hold 0."""
         size = 16
@@ -446,23 +408,10 @@ class TestCmdSetDepthWriteEnable:
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def depths(write):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(
-                        depth=1.0, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetDepthWriteEnable(command_buffer, write)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                copy_depth(device, command_buffer, image, size, readback, api)
-
-            device.run(record)
+            draw(device, api, pass_, framebuffer, drawn, vertices, layout, area,
+                 [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=1.0, stencil=0))],
+                 lambda command_buffer: api.vkCmdSetDepthWriteEnable(command_buffer, write),
+                 lambda command_buffer: copy_depth(device, command_buffer, image, size, readback, api))
             return read_depths(device, memory, size)
 
         # The depth test is enabled and always passes, so only the write enable moves the attachment.
