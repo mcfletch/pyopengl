@@ -4,7 +4,8 @@ import array
 import ctypes
 import struct
 
-from vkdraw import triangle
+import pytest
+from vkdraw import compute_setup, triangle
 
 
 class TestCopyQueryPoolResults:
@@ -65,18 +66,7 @@ class TestDispatchIndirect:
             48, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT, data=bytes(48))
         values, values_memory = device.buffer(
             self.COUNT * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, data=bytes(self.COUNT * 4))
-        set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-            device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
-                api.VkDescriptorSetLayoutBinding(binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                                                descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-        layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-            device.handle, api.VkPipelineLayoutCreateInfo(
-                pSetLayouts=[set_layout],
-                pPushConstantRanges=[api.VkPushConstantRange(
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-        [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-            stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-        device.own(api.vkDestroyPipeline, pipeline)
+        set_layout, layout, pipeline = compute_setup(device)
         pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
             device.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[
                 api.VkDescriptorPoolSize(type=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1)])))
@@ -196,10 +186,27 @@ def stencil_pipeline(device, api, size, pass_):
 class TestSetStencilCompareMask:
     SIZE = 16
 
-    def test_the_compare_mask_masks_what_the_stencil_test_compares(self, device, api):
-        """The stencil attachment is cleared to 0 and the reference is 0xF0, so an EQUAL test
-        passes exactly when the mask leaves nothing of the reference to compare: the mask
-        chooses which fragments write, and the face mask chooses which faces obey it."""
+    #: Each case: the compare mask, the face constant it names, and the stencil values
+    #: written.  The attachment is cleared to 0 and the reference is 0xF0, so an EQUAL
+    #: test passes exactly when the mask leaves nothing of the reference to compare.
+    CASES = [
+        # A mask of nothing compares 0 against 0 and every fragment passes, writing the
+        # reference; a mask holding any of the reference's bits fails them all.
+        (0x00, 'VK_STENCIL_FACE_FRONT_AND_BACK', {0x00, 0xF0}),
+        (0x0F, 'VK_STENCIL_FACE_FRONT_AND_BACK', {0x00, 0xF0}),
+        (0xF0, 'VK_STENCIL_FACE_FRONT_AND_BACK', {0x00}),
+        (0xFF, 'VK_STENCIL_FACE_FRONT_AND_BACK', {0x00}),
+        # Naming only the front faces leaves the back-facing triangle comparing under 0xFF.
+        (0x00, 'VK_STENCIL_FACE_FRONT_BIT', {0x00}),
+        (0x00, 'VK_STENCIL_FACE_BACK_BIT', {0x00, 0xF0}),
+    ]
+
+    @pytest.mark.parametrize('compare_mask, face, expected', CASES,
+                             ids=['mask-%02x-%s' % (mask, face) for mask, face, _ in CASES])
+    def test_the_compare_mask_masks_what_the_stencil_test_compares(
+            self, device, api, compare_mask, face, expected):
+        """The mask chooses which fragments write the reference, and the face mask which
+        faces obey it."""
         size = self.SIZE
         image, view = stencil_image(device, api, size)
         readback, memory = device.buffer(size * size, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
@@ -210,40 +217,30 @@ class TestSetStencilCompareMask:
             renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        face_mask = getattr(api, face)
 
-        def written(compare_mask, face_mask=api.VK_STENCIL_FACE_FRONT_AND_BACK):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(
-                        depth=0, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, bytes(16))
-                # Both faces start at 0xFF, then the faces named take the mask under test.
-                api.vkCmdSetStencilCompareMask(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, 0xFF)
-                api.vkCmdSetStencilCompareMask(command_buffer, face_mask, compare_mask)
-                api.vkCmdSetStencilReference(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, 0xF0)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                api.vkCmdCopyImageToBuffer(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, readback, 1,
-                    [api.VkBufferImageCopy(
-                        imageSubresource=api.VkImageSubresourceLayers(
-                            aspectMask=api.VK_IMAGE_ASPECT_STENCIL_BIT, layerCount=1),
-                        imageExtent=api.VkExtent3D(size, size, 1))])
+        def record(command_buffer):
+            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+                renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
+                pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(
+                    depth=0, stencil=0))],
+            ), api.VK_SUBPASS_CONTENTS_INLINE)
+            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
+            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+            api.vkCmdPushConstants(
+                command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, bytes(16))
+            # Both faces start at 0xFF, then the faces named take the mask under test.
+            api.vkCmdSetStencilCompareMask(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, 0xFF)
+            api.vkCmdSetStencilCompareMask(command_buffer, face_mask, compare_mask)
+            api.vkCmdSetStencilReference(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, 0xF0)
+            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+            api.vkCmdEndRenderPass(command_buffer)
+            api.vkCmdCopyImageToBuffer(
+                command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, readback, 1,
+                [api.VkBufferImageCopy(
+                    imageSubresource=api.VkImageSubresourceLayers(
+                        aspectMask=api.VK_IMAGE_ASPECT_STENCIL_BIT, layerCount=1),
+                    imageExtent=api.VkExtent3D(size, size, 1))])
 
-            device.run(record)
-            return array.array('B', device.read(memory, size * size))
-
-        # A mask of nothing compares 0 against 0 and every fragment passes, writing the
-        # reference; a mask holding any of the reference's bits fails them all.
-        for compare_mask in (0x00, 0x0F):
-            assert set(written(compare_mask)) == {0x00, 0xF0}
-        for compare_mask in (0xF0, 0xFF):
-            assert set(written(compare_mask)) == {0x00}
-        # Naming only the front faces leaves the back-facing triangle comparing under 0xFF.
-        assert set(written(0x00, api.VK_STENCIL_FACE_FRONT_BIT)) == {0x00}
-        assert set(written(0x00, api.VK_STENCIL_FACE_BACK_BIT)) == {0x00, 0xF0}
+        device.run(record)
+        assert set(array.array('B', device.read(memory, size * size))) == expected

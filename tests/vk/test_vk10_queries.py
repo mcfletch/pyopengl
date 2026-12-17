@@ -22,31 +22,28 @@ class TestPhysicalDeviceFeatures:
         ]
         # A feature the query names as supported is a feature a device made on this physical
         # device takes: asking for anisotropy at device creation and using it is quiet.
+        def anisotropic_sampler(handle):
+            return api.vkCreateSampler(handle, api.VkSamplerCreateInfo(
+                magFilter=api.VK_FILTER_LINEAR, minFilter=api.VK_FILTER_LINEAR,
+                addressModeU=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+                addressModeV=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+                addressModeW=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+                anisotropyEnable=1, maxAnisotropy=16.0,
+            ))
+
         if features.samplerAnisotropy:
             anisotropic = Device(api, features=api.VkPhysicalDeviceFeatures2(
                 features=api.VkPhysicalDeviceFeatures(samplerAnisotropy=1)))
             try:
                 assert api.vkGetPhysicalDeviceFeatures(anisotropic.physical).samplerAnisotropy
-                sampler = api.vkCreateSampler(anisotropic.handle, api.VkSamplerCreateInfo(
-                    magFilter=api.VK_FILTER_LINEAR, minFilter=api.VK_FILTER_LINEAR,
-                    addressModeU=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    addressModeV=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    addressModeW=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    anisotropyEnable=1, maxAnisotropy=16.0,
-                ))
+                sampler = anisotropic_sampler(anisotropic.handle)
                 api.vkDestroySampler(anisotropic.handle, sampler)
             finally:
                 anisotropic.close()
         else:
             # Without the feature the device refuses a sampler that asks for it.
             with pytest.raises(api.VkError):
-                api.vkCreateSampler(device.handle, api.VkSamplerCreateInfo(
-                    magFilter=api.VK_FILTER_LINEAR, minFilter=api.VK_FILTER_LINEAR,
-                    addressModeU=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    addressModeV=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    addressModeW=api.VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-                    anisotropyEnable=1, maxAnisotropy=16.0,
-                ))
+                anisotropic_sampler(device.handle)
 
 
 class TestFormatProperties:

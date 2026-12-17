@@ -3,6 +3,9 @@
 import array
 import struct
 
+from vkharness import silent
+from vkdraw import compute_setup, flat_pipeline, framebuffer_for, single_attachment_render_pass, triangle
+
 
 class TestRenderPasses:
     def test_a_render_pass_made_of_one_attachment(self, device, api):
@@ -11,53 +14,10 @@ class TestRenderPasses:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-            attachmentCount=1,
-            pAttachments=[api.VkAttachmentDescription(
-                format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-                loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-                stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-                stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-                initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-            )],
-            subpassCount=1,
-            pSubpasses=[api.VkSubpassDescription(
-                pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-                pColorAttachments=[api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-            )],
-        ))
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1,
-        ))
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-            device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-        [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-            layout=layout,
-            pStages=[
-                device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-                device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-            ],
-            pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-                pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                    stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-                pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                    format=api.VK_FORMAT_R32G32_SFLOAT)]),
-            pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-                topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-            pViewportState=api.VkPipelineViewportStateCreateInfo(
-                pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-                pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-            pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-            pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-                rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-            pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-                pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-            renderPass=render_pass,
-        )])
-        device.own(api.vkDestroyPipeline, pipeline)
+        render_pass = single_attachment_render_pass(device, owned=False)
+        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
+        vertices = triangle(device)
+        pipeline, layout = flat_pipeline(device, size, render_pass)
         try:
             def record(command_buffer):
                 api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
@@ -91,21 +51,7 @@ class TestRenderPasses:
 
     def test_the_render_area_granularity_is_a_pair_of_extents(self, device, api):
         """The granularity comes back as extents, the same however it is asked for."""
-        render_pass = api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-            attachmentCount=1,
-            pAttachments=[api.VkAttachmentDescription(
-                format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-                loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-                stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-                stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-                initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-            )],
-            subpassCount=1,
-            pSubpasses=[api.VkSubpassDescription(
-                pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-                pColorAttachments=[api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-            )],
-        ))
+        render_pass = single_attachment_render_pass(device, owned=False)
         try:
             returned = api.vkGetRenderAreaGranularity(device.handle, render_pass)
             assert isinstance(returned, api.VkExtent2D)
@@ -118,14 +64,12 @@ class TestRenderPasses:
 
     def test_destroying_a_render_pass_leaves_its_neighbours_working(self, device, api):
         """One render pass is destroyed while another, made beside it, still renders."""
-        first = simple_render_pass(device, api)
-        second = simple_render_pass(device, api)
+        first = single_attachment_render_pass(device, owned=False)
+        second = single_attachment_render_pass(device, owned=False)
         image, view = device.image(
             8, 8, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(8 * 8 * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=second, attachmentCount=1, pAttachments=[view], width=8, height=8, layers=1,
-        ))
+        framebuffer = framebuffer_for(device, second, [view], 8, owned=False)
 
         def record(command_buffer):
             api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
@@ -144,7 +88,7 @@ class TestRenderPasses:
         api.vkDestroyRenderPass(device.handle, first)
         assert api.vkDestroyRenderPass(device.handle, second) is None
         api.vkDestroyFramebuffer(device.handle, framebuffer)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_a_framebuffer_carries_its_attachments(self, device, api):
         """A framebuffer of two attachments clears each image with its own colour."""
@@ -170,10 +114,7 @@ class TestRenderPasses:
             4, 4, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         second, second_view = device.image(
             4, 4, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=render_pass, attachmentCount=2, pAttachments=[first_view, second_view],
-            width=4, height=4, layers=1,
-        ))
+        framebuffer = framebuffer_for(device, render_pass, [first_view, second_view], 4, owned=False)
         assert isinstance(framebuffer, api.VkFramebuffer)
         assert framebuffer != 0
         first_readback, first_memory = device.buffer(4 * 4 * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
@@ -207,7 +148,7 @@ class TestRenderPasses:
 
     def test_destroying_a_framebuffer_leaves_its_render_pass_working(self, device, api):
         """A framebuffer is destroyed between two clears, and the second clear's pixels arrive."""
-        render_pass = simple_render_pass(device, api)
+        render_pass = single_attachment_render_pass(device, owned=False)
         image, view = device.image(
             4, 4, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(4 * 4 * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
@@ -224,40 +165,16 @@ class TestRenderPasses:
                 command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             device.copy_to_buffer(command_buffer, image, 4, 4, readback)
 
-        def framebuffer():
-            return api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-                renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=4, height=4, layers=1,
-            ))
-
-        first = framebuffer()
+        first = framebuffer_for(device, render_pass, [view], 4, owned=False)
         device.run(lambda command_buffer: record(command_buffer, first))
         assert device.read(memory, 4 * 4 * 4) == b'\x00\xff\x00\xff' * 16
         assert api.vkDestroyFramebuffer(device.handle, first) is None
-        second = framebuffer()
+        second = framebuffer_for(device, render_pass, [view], 4, owned=False)
         device.run(lambda command_buffer: record(command_buffer, second))
         assert device.read(memory, 4 * 4 * 4) == b'\x00\xff\x00\xff' * 16
         api.vkDestroyFramebuffer(device.handle, second)
         assert api.vkDestroyRenderPass(device.handle, render_pass) is None
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
-
-
-def simple_render_pass(device, api):
-    """A render pass with one colour attachment, cleared on load and stored."""
-    return api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        attachmentCount=1,
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        subpassCount=1,
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-            pColorAttachments=[api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-        )],
-    ))
+        silent(device)
 
 
 class TestResets:
@@ -288,25 +205,12 @@ class TestResets:
         finally:
             api.vkDestroyFence(device.handle, fence)
             api.vkFreeCommandBuffers(device.handle, device.pool, 1, [command_buffer])
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_resetting_a_descriptor_pool_returns_its_sets(self, device, api):
         """A reset pool gives out sets again, and a dispatch through them writes new values."""
         buf, memory = device.buffer(256 * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
-        set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-            device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
-                api.VkDescriptorSetLayoutBinding(
-                    binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1,
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT),
-            ])))
-        layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-            device.handle, api.VkPipelineLayoutCreateInfo(
-                pSetLayouts=[set_layout],
-                pPushConstantRanges=[api.VkPushConstantRange(
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-        [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-            stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-        device.own(api.vkDestroyPipeline, pipeline)
+        set_layout, layout, pipeline = compute_setup(device)
         pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
             device.handle, api.VkDescriptorPoolCreateInfo(
                 maxSets=1, pPoolSizes=[api.VkDescriptorPoolSize(
@@ -338,16 +242,11 @@ class TestResets:
         device.run(lambda command_buffer: fill(command_buffer, second))
         assert list(array.array('I', device.read(memory, 256 * 4))) == \
             [index * 3 + 7 for index in range(256)]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_freeing_descriptor_sets_returns_them_to_the_pool(self, device, api):
         """Freed sets are handed back: the pool, sized for two, gives two out again."""
-        set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-            device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
-                api.VkDescriptorSetLayoutBinding(
-                    binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1,
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT),
-            ])))
+        set_layout, _, _ = compute_setup(device)
         pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
             device.handle, api.VkDescriptorPoolCreateInfo(
                 flags=api.VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT,
@@ -364,17 +263,7 @@ class TestResets:
 
     def test_merging_pipeline_caches(self, device, api):
         """A pipeline made in cache A leaves data behind that merges into cache B."""
-        set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-            device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
-                api.VkDescriptorSetLayoutBinding(
-                    binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1,
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT),
-            ])))
-        layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-            device.handle, api.VkPipelineLayoutCreateInfo(
-                pSetLayouts=[set_layout],
-                pPushConstantRanges=[api.VkPushConstantRange(
-                    stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
+        set_layout, layout, _ = compute_setup(device)
         cache_a = device.own(api.vkDestroyPipelineCache, api.vkCreatePipelineCache(
             device.handle, api.VkPipelineCacheCreateInfo()))
         cache_b = device.own(api.vkDestroyPipelineCache, api.vkCreatePipelineCache(
