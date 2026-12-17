@@ -14,7 +14,7 @@ from OpenGL import _vk, vk
 from OpenGL._vk import tables
 from OpenGL.vk import debug
 
-__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'shader', 'require_device']
+__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'generated_commands_device', 'shader', 'require_device']
 
 #: Where ``vk_coverage.py`` reads the commands a run called; unset, nothing is recorded.
 CALL_LOG = os.environ.get('VK_CALL_LOG')
@@ -89,6 +89,22 @@ def feature_device(api, **features):
         return Device(api, version=api.VK_API_VERSION_1_4, vulkan14=features)
     except api.VkErrorFeatureNotPresent:
         pytest.skip('no device offers %s' % ', '.join(sorted(features)))
+
+
+def generated_commands_device(api, extensions=(), features=()):
+    """A Vulkan 1.4 device with VK_EXT_device_generated_commands, its feature and maintenance5.
+
+    ``extensions`` names more device extensions and ``features`` more feature structures,
+    chained after the generated commands feature; a skip where no device offers them.
+    """
+    structures = [api.VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT(deviceGeneratedCommands=True),
+                  *features]
+    try:
+        return Device(api, extensions=('VK_EXT_device_generated_commands', *extensions),
+                      version=api.VK_API_VERSION_1_4, vulkan14={'maintenance5': True},
+                      features=api.chain(*structures))
+    except api.VkErrorFeatureNotPresent:
+        pytest.skip('no device offers deviceGeneratedCommands')
 
 
 def validation_layer_serves(api, version):
@@ -223,14 +239,18 @@ class Device:
                 return index
         raise AssertionError('no memory type with flags 0x%x among 0x%x' % (flags, bits))
 
-    def allocate(self, requirements, flags, device_address=False):
+    def allocate(self, requirements, flags, device_address=False, memory_flags=0):
+        """Memory of the type ``flags`` names; ``device_address`` makes it addressable and
+        ``memory_flags`` adds more VkMemoryAllocateFlags."""
         api = self.api
         info = api.VkMemoryAllocateInfo(
             allocationSize=requirements.size,
             memoryTypeIndex=self.memory_type(requirements.memoryTypeBits, flags),
         )
         if device_address:
-            info.pNext = api.VkMemoryAllocateFlagsInfo(flags=api.VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT)
+            memory_flags |= api.VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT
+        if memory_flags:
+            info.pNext = api.VkMemoryAllocateFlagsInfo(flags=memory_flags)
         return self.own(api.vkFreeMemory, api.vkAllocateMemory(self.handle, info))
 
     def buffer(self, size, usage, data=None, device_address=False):
