@@ -1,5 +1,6 @@
-"""vkCmdBindDescriptorBufferEmbeddedSamplersEXT: a sampler fixed in a descriptor set layout is
-bound without a descriptor buffer of its own, and a dispatch samples a texture through it."""
+"""vkCmdBindDescriptorBufferEmbeddedSamplersEXT and vkCmdBindDescriptorBufferEmbeddedSamplers2EXT:
+a sampler fixed in a descriptor set layout is bound without a descriptor buffer of its own, and a
+dispatch samples a texture through it."""
 
 import struct
 
@@ -17,13 +18,19 @@ def api(request):
     return Api(request.param)
 
 
-@pytest.fixture
-def device(api):
+@pytest.fixture(params=('maintenance6', 'plain'))
+def device(api, request):
+    """A device with descriptor buffers, and with VK_KHR_maintenance6 for the 2 form of the commands."""
+    features = [api.VkPhysicalDeviceDescriptorBufferFeaturesEXT(descriptorBuffer=True)]
+    extensions = [EXTENSION]
+    if request.param == 'maintenance6':
+        features.append(api.VkPhysicalDeviceMaintenance6FeaturesKHR(maintenance6=True))
+        extensions.append('VK_KHR_maintenance6')
     try:
-        made = Device(api, extensions=(EXTENSION,), features=api.VkPhysicalDeviceDescriptorBufferFeaturesEXT(
-            descriptorBuffer=True))
+        made = Device(api, extensions=extensions, features=api.chain(*features))
     except api.VkErrorFeatureNotPresent:
-        pytest.skip('no device offers descriptor buffers')
+        pytest.skip('no device offers descriptor buffers%s' % (' and maintenance6' if len(features) > 1 else ''))
+    made.second_form = request.param == 'maintenance6'
     yield made
     made.close()
 
@@ -56,7 +63,9 @@ class TestCmdBindDescriptorBufferEmbeddedSamplersEXT:
         """Set 0 of the pipeline layout holds one sampler fixed in the layout, nearest and
         clamped; set 1 lives in a descriptor buffer and holds the texture and the output
         buffer.  The sampler is bound with vkCmdBindDescriptorBufferEmbeddedSamplersEXT and
-        the dispatch writes the four texel colours.  On llvmpipe the same dispatch dumps core in the
+        the dispatch writes the four texel colours.  The 2 forms of the bind and of the offsets
+        command, which take their arguments in a structure, run on a device with VK_KHR_maintenance6.
+        On llvmpipe the same dispatch dumps core in the
         shader it compiles, with a sampler in a descriptor buffer instead working, so the test
         runs on other drivers."""
         driver = api.VkPhysicalDeviceDriverProperties()
@@ -119,10 +128,17 @@ class TestCmdBindDescriptorBufferEmbeddedSamplersEXT:
                 address=device.address(descriptors),
                 usage=api.VK_BUFFER_USAGE_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT
                 | api.VK_BUFFER_USAGE_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT)])
-            api.vkCmdBindDescriptorBufferEmbeddedSamplersEXT(
-                command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0)
-            api.vkCmdSetDescriptorBufferOffsetsEXT(
-                command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 1, 1, [0], [0])
+            if device.second_form:
+                api.vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(
+                    command_buffer, api.VkBindDescriptorBufferEmbeddedSamplersInfoEXT(
+                        stageFlags=stage, layout=layout, set=0))
+                api.vkCmdSetDescriptorBufferOffsets2EXT(command_buffer, api.VkSetDescriptorBufferOffsetsInfoEXT(
+                    stageFlags=stage, layout=layout, firstSet=1, setCount=1, pBufferIndices=[0], pOffsets=[0]))
+            else:
+                api.vkCmdBindDescriptorBufferEmbeddedSamplersEXT(
+                    command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0)
+                api.vkCmdSetDescriptorBufferOffsetsEXT(
+                    command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 1, 1, [0], [0])
             api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, pipeline)
             api.vkCmdDispatch(command_buffer, 1, 1, 1)
 
