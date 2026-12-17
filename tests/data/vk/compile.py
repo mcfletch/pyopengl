@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = (
     'fill.comp', 'xfb.vert', 'flat.vert', 'flat.frag', 'pair.frag', 'trace.rgen', 'trace.rmiss', 'trace.rchit',
-    'count.mesh',
+    'count.mesh', 'embed.comp',
 )
 
 

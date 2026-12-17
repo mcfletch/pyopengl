@@ -535,6 +535,9 @@ call that does not involve PyOpenGL:
   both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
   on RADV (llvmpipe offers no present wait), so the tests check that they
   resolve and do not call them;
+- llvmpipe dumps core in a dispatch that samples through an embedded immutable
+  sampler of a descriptor buffer layout (a sampler in a descriptor buffer works),
+  so that test skips there;
 - RADV reports a one byte capture replay size for acceleration structures and
   similar objects and writes nothing, so those tests check distinct replay data
   only where the size is more than one byte;
