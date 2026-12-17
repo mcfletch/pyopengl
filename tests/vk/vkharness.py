@@ -255,9 +255,10 @@ class Device:
                 return index
         raise AssertionError('no memory type with flags 0x%x among 0x%x' % (flags, bits))
 
-    def allocate(self, requirements, flags, device_address=False, memory_flags=0):
-        """Memory of the type ``flags`` names; ``device_address`` makes it addressable and
-        ``memory_flags`` adds more VkMemoryAllocateFlags."""
+    def allocate(self, requirements, flags, device_address=False, memory_flags=0, chain=None):
+        """Memory of the type ``flags`` names; ``device_address`` makes it addressable,
+        ``memory_flags`` adds more VkMemoryAllocateFlags and ``chain`` is a structure, such as an
+        export or import description, chained to the allocate info."""
         api = self.api
         info = api.VkMemoryAllocateInfo(
             allocationSize=requirements.size,
@@ -266,7 +267,9 @@ class Device:
         if device_address:
             memory_flags |= api.VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT
         if memory_flags:
-            info.pNext = api.VkMemoryAllocateFlagsInfo(flags=memory_flags)
+            info.pNext = api.VkMemoryAllocateFlagsInfo(flags=memory_flags, pNext=chain)
+        elif chain is not None:
+            info.pNext = chain
         return self.own(api.vkFreeMemory, api.vkAllocateMemory(self.handle, info))
 
     def buffer(self, size, usage, data=None, device_address=False, usage2=0):
