@@ -5,7 +5,7 @@ import struct
 
 import pytest
 
-from vkdraw import pipeline_layout, triangle
+from vkdraw import depth_stencil_image, pipeline_layout, triangle
 
 
 
@@ -193,25 +193,6 @@ def depth_stencil_render_pass(device, api, format):
                 attachment=0, layout=api.VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL),
         )],
     )))
-
-
-def depth_stencil_image(device, api, size, format):
-    """A device-local depth-stencil image and a view of both its aspects."""
-    image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-        imageType=api.VK_IMAGE_TYPE_2D, format=format, extent=api.VkExtent3D(size, size, 1),
-        mipLevels=1, arrayLayers=1, samples=api.VK_SAMPLE_COUNT_1_BIT,
-        tiling=api.VK_IMAGE_TILING_OPTIMAL,
-        usage=api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT))
-    device.own(api.vkDestroyImage, image)
-    memory = device.allocate(api.vkGetImageMemoryRequirements(device.handle, image),
-                             api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
-    api.vkBindImageMemory(device.handle, image, memory, 0)
-    view = device.own(api.vkDestroyImageView, api.vkCreateImageView(device.handle, api.VkImageViewCreateInfo(
-        image=image, viewType=api.VK_IMAGE_VIEW_TYPE_2D, format=format,
-        subresourceRange=api.VkImageSubresourceRange(
-            aspectMask=api.VK_IMAGE_ASPECT_DEPTH_BIT | api.VK_IMAGE_ASPECT_STENCIL_BIT,
-            levelCount=1, layerCount=1))))
-    return image, view
 
 
 def stencil_setup(device, api, size, format):

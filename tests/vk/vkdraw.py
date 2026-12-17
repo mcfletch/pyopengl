@@ -10,8 +10,8 @@ destroys it, or ``False`` leaves the test to destroy it itself.
 
 import array
 
-__all__ = ['compute_setup', 'flat_pipeline', 'framebuffer_for', 'pipeline_layout',
-           'single_attachment_render_pass', 'triangle']
+__all__ = ['compute_setup', 'depth_stencil_image', 'flat_pipeline', 'framebuffer_for',
+           'pipeline_layout', 'single_attachment_render_pass', 'triangle']
 
 
 def compute_setup(device, set_count=1, push=False):
@@ -137,3 +137,28 @@ def framebuffer_for(device, render_pass, views, size, owned=True):
     if owned:
         device.own(api.vkDestroyFramebuffer, framebuffer)
     return framebuffer
+
+
+def depth_stencil_image(device, api, size, format=None, usage=None, aspect=None, view=True):
+    """A device-local depth-stencil image of ``usage`` bound to device-local memory and, where
+    ``view`` is set, a view of its ``aspects``; the image alone otherwise."""
+    api = device.api
+    format = api.VK_FORMAT_D32_SFLOAT_S8_UINT if format is None else format
+    usage = (api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+             if usage is None else usage)
+    aspect = api.VK_IMAGE_ASPECT_DEPTH_BIT | api.VK_IMAGE_ASPECT_STENCIL_BIT if aspect is None else aspect
+    image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
+        imageType=api.VK_IMAGE_TYPE_2D, format=format, extent=api.VkExtent3D(size, size, 1),
+        mipLevels=1, arrayLayers=1, samples=api.VK_SAMPLE_COUNT_1_BIT,
+        tiling=api.VK_IMAGE_TILING_OPTIMAL, usage=usage))
+    memory = device.allocate(api.vkGetImageMemoryRequirements(device.handle, image),
+                             api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
+    device.own(api.vkDestroyImage, image)
+    api.vkBindImageMemory(device.handle, image, memory, 0)
+    made = None
+    if view:
+        made = device.own(api.vkDestroyImageView, api.vkCreateImageView(device.handle, api.VkImageViewCreateInfo(
+            image=image, viewType=api.VK_IMAGE_VIEW_TYPE_2D, format=format,
+            subresourceRange=api.VkImageSubresourceRange(
+                aspectMask=aspect, levelCount=1, layerCount=1))))
+    return image, made

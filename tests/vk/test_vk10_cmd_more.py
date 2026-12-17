@@ -6,8 +6,7 @@ import struct
 import pytest
 from vkharness import Device, require_device
 
-from vkdraw import pipeline_layout, triangle
-
+from vkdraw import depth_stencil_image, framebuffer_for, pipeline_layout, triangle
 
 
 @pytest.fixture
@@ -116,24 +115,54 @@ def color_write(api, mask=0xF):
         api.VkPipelineColorBlendAttachmentState(colorWriteMask=mask)])
 
 
-def depth_stencil_image(device, api, size, format=None, usage=None, aspect=None):
-    """A device-local depth image and a view of its aspects."""
-    format = format or api.VK_FORMAT_D32_SFLOAT_S8_UINT
-    usage = api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT if usage is None else usage
-    aspect = api.VK_IMAGE_ASPECT_DEPTH_BIT | api.VK_IMAGE_ASPECT_STENCIL_BIT if aspect is None else aspect
-    image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-        imageType=api.VK_IMAGE_TYPE_2D, format=format, extent=api.VkExtent3D(size, size, 1),
-        mipLevels=1, arrayLayers=1, samples=api.VK_SAMPLE_COUNT_1_BIT,
-        tiling=api.VK_IMAGE_TILING_OPTIMAL, usage=usage))
-    memory = device.allocate(api.vkGetImageMemoryRequirements(device.handle, image),
-                             api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
-    device.own(api.vkDestroyImage, image)
-    api.vkBindImageMemory(device.handle, image, memory, 0)
-    view = device.own(api.vkDestroyImageView, api.vkCreateImageView(device.handle, api.VkImageViewCreateInfo(
-        image=image, viewType=api.VK_IMAGE_VIEW_TYPE_2D, format=format,
-        subresourceRange=api.VkImageSubresourceRange(
-            aspectMask=aspect, levelCount=1, layerCount=1))))
-    return image, view
+def copy_aspect(command_buffer, image, aspect, size, buffer, api):
+    """One layer of ``image``'s ``aspect`` into ``buffer``."""
+    api.vkCmdCopyImageToBuffer(
+        command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1,
+        [api.VkBufferImageCopy(
+            imageSubresource=api.VkImageSubresourceLayers(aspectMask=aspect, layerCount=1),
+            imageExtent=api.VkExtent3D(size, size, 1))])
+
+
+def color_readback(device, image, size, buffer):
+    """A callback that moves ``image`` to the transfer source layout and copies it to ``buffer``."""
+    api = device.api
+
+    def readback(command_buffer):
+        device.transition(command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
+                          api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+        device.copy_to_buffer(command_buffer, image, size, size, buffer)
+
+    return readback
+
+
+def draw(device, pass_, framebuffer, layout, pipeline, vertices, size,
+         clears=(), constants=(1.0, 0.0, 0.0, 1.0), state=None, draws=3, readback=None):
+    """Record and run one submission over ``pass_``: the render pass clears with ``clears``,
+    the fragment shader is given ``constants``, ``state(command_buffer)`` sets the dynamic
+    state before ``draws`` draws of ``vertices``, and ``readback(command_buffer)`` copies out
+    what was drawn."""
+    api = device.api
+    area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+
+    def record(command_buffer):
+        api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+            renderPass=pass_, framebuffer=framebuffer, renderArea=area,
+            clearValueCount=len(clears), pClearValues=list(clears) if clears else None,
+        ), api.VK_SUBPASS_CONTENTS_INLINE)
+        api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+        api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+        api.vkCmdPushConstants(
+            command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+            struct.pack('ffff', *constants))
+        if state is not None:
+            state(command_buffer)
+        api.vkCmdDraw(command_buffer, draws, 1, 0, 0)
+        api.vkCmdEndRenderPass(command_buffer)
+        if readback is not None:
+            readback(command_buffer)
+
+    device.run(record)
 
 
 class TestBlendConstants:
@@ -156,30 +185,12 @@ class TestBlendConstants:
         drawn = pipeline(device, api, size, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_BLEND_CONSTANTS], blend=blending)
         vertices = triangle(device)
-
-        def record(command_buffer):
-            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                renderPass=pass_, framebuffer=framebuffer,
-                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                clearValueCount=1,
-                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)))],
-            ), api.VK_SUBPASS_CONTENTS_INLINE)
-            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-            api.vkCmdPushConstants(
-                command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-            api.vkCmdSetBlendConstants(command_buffer, (0.25, 0.5, 0.75, 1.0))
-            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-            api.vkCmdEndRenderPass(command_buffer)
-            device.transition(
-                command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-            device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
-        device.run(record)
+        framebuffer = framebuffer_for(device, pass_, [view], size)
+        draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+             clears=[api.VkClearValue(color=api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)))],
+             constants=(1.0, 1.0, 1.0, 1.0),
+             state=lambda command_buffer: api.vkCmdSetBlendConstants(command_buffer, (0.25, 0.5, 0.75, 1.0)),
+             readback=color_readback(device, image, size, readback))
         # src (1, 1, 1, 1) times the constants, over the cleared (1, 1, 1, 1).
         expected = bytes(round(c * 255) for c in (0.25, 0.5, 0.75, 1.0))
         covered = read_pixels(device, memory, size)
@@ -210,42 +221,26 @@ class TestDepthBias:
                          dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BIAS], depth_stencil=depth_state,
                          depth_bias=True)
         vertices = triangle(device)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        framebuffer = framebuffer_for(device, pass_, [view], size)
+        clears = [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))]
+
+        def copy_depth(command_buffer):
+            copy_aspect(command_buffer, image, api.VK_IMAGE_ASPECT_DEPTH_BIT, size, readback, api)
 
         def written(constant):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(
-                        depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetDepthBias(command_buffer, constant, 0.0, 0.0)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                api.vkCmdCopyImageToBuffer(command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                                           readback, 1, [api.VkBufferImageCopy(
-                                               imageSubresource=api.VkImageSubresourceLayers(
-                                                   aspectMask=api.VK_IMAGE_ASPECT_DEPTH_BIT, layerCount=1),
-                                               imageExtent=api.VkExtent3D(size, size, 1))])
-
-            device.run(record)
-            return array.array('H', device.read(memory, size * size * 2))
+            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+                 clears=clears,
+                 state=lambda command_buffer: api.vkCmdSetDepthBias(command_buffer, constant, 0.0, 0.0),
+                 readback=copy_depth)
+            return set(array.array('H', device.read(memory, size * size * 2)))
 
         # The triangle lies at depth 0 and the clear leaves 0.5 around it. A bias
         # unit of a 16-bit depth buffer is about 1/65536.
         half = {32767, 32768}
         for constant, expected in ((0.0, 0), (1.0e6, 65535), (-1.0e6, 0)):
-            values = set(written(constant))
+            values = written(constant)
             assert expected in values and values - {expected} <= half, (constant, values)
-        [quarter] = set(written(16384.0)) - half
+        [quarter] = written(16384.0) - half
         assert 8000 < quarter < 33000
 
 
@@ -253,20 +248,14 @@ class TestDepthBounds:
     def test_the_depth_bounds_discard_where_the_attachment_lies_outside_them(self, api):
         """Depth bounds compare the depth already in the attachment: 0.5 here, from the clear."""
         require_device()
-        instance = api.vkCreateInstance(api.VkInstanceCreateInfo())
-        try:
-            offered = [api.vkGetPhysicalDeviceFeatures(each).depthBounds
-                       for each in api.vkEnumeratePhysicalDevices(instance)]
-        finally:
-            api.vkDestroyInstance(instance)
-        if not offered[0]:
+        features = offered(api, 'depthBounds')
+        if not features.features.depthBounds:
             pytest.skip('the first device has no depthBounds feature')
-        device = Device(api, features=api.VkPhysicalDeviceFeatures2(
-            features=api.VkPhysicalDeviceFeatures(depthBounds=1)))
+        made = Device(api, features=features)
         try:
-            self.bounds(device, api)
+            self.bounds(made, api)
         finally:
-            device.close()
+            made.close()
 
     def bounds(self, device, api):
         size = 16
@@ -291,32 +280,15 @@ class TestDepthBounds:
         drawn = pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BOUNDS],
                          depth_stencil=depth_state, blend=color_write(api))
         vertices = triangle(device)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=2, pAttachments=[view, depth], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        framebuffer = framebuffer_for(device, pass_, [view, depth], size)
+        clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
+                  api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))]
 
         def covered(minimum, maximum):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=2,
-                    pClearValues=[
-                        api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
-                        api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0)),
-                    ]), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetDepthBounds(command_buffer, minimum, maximum)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
+            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+                 clears=clears,
+                 state=lambda command_buffer: api.vkCmdSetDepthBounds(command_buffer, minimum, maximum),
+                 readback=color_readback(device, image, size, readback))
             return read_pixels(device, memory, size)
 
         drawn_colour = b'\xff\x00\x00\xff'
@@ -366,46 +338,21 @@ class TestSetLineWidth:
                          blend=color_write(api), topology=api.VK_PRIMITIVE_TOPOLOGY_LINE_LIST)
         corners = array.array('f', [-1.0, 0.0, 1.0, 0.0])
         vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        framebuffer = framebuffer_for(device, pass_, [view], size)
+        clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0)))]
 
         def covered(width):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetLineWidth(command_buffer, width)
-                api.vkCmdDraw(command_buffer, 2, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
+            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+                 clears=clears, draws=2,
+                 state=lambda command_buffer: api.vkCmdSetLineWidth(command_buffer, width),
+                 readback=color_readback(device, image, size, readback))
             return read_pixels(device, memory, size)
 
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
         drawn_colour = b'\xff\x00\x00\xff'
         thin = covered(1.0).count(drawn_colour)
         wide = covered(min(8.0, maximum)).count(drawn_colour)
         assert thin == size
         assert wide == 8 * size
-
-
-def copy_aspect(command_buffer, image, aspect, size, buffer, api):
-    """One layer of ``image``'s ``aspect`` into ``buffer``."""
-    api.vkCmdCopyImageToBuffer(
-        command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1,
-        [api.VkBufferImageCopy(
-            imageSubresource=api.VkImageSubresourceLayers(aspectMask=aspect, layerCount=1),
-            imageExtent=api.VkExtent3D(size, size, 1))])
 
 
 class TestStencilWriteMask:
@@ -433,29 +380,18 @@ class TestStencilWriteMask:
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_WRITE_MASK, api.VK_DYNAMIC_STATE_STENCIL_REFERENCE],
                          depth_stencil=stencil_state)
         vertices = triangle(device)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        framebuffer = framebuffer_for(device, pass_, [view], size)
+        clears = [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0))]
 
         def written(write_mask, reference):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+            def state(command_buffer):
                 api.vkCmdSetStencilWriteMask(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, write_mask)
                 api.vkCmdSetStencilReference(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, reference)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                copy_aspect(command_buffer, image, api.VK_IMAGE_ASPECT_STENCIL_BIT, size, readback, api)
 
-            device.run(record)
+            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+                 clears=clears, state=state,
+                 readback=lambda command_buffer: copy_aspect(
+                     command_buffer, image, api.VK_IMAGE_ASPECT_STENCIL_BIT, size, readback, api))
             return device.read(memory, size * size)
 
         cleared = {0}
@@ -490,32 +426,16 @@ class TestStencilReference:
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_REFERENCE], depth_stencil=stencil_state,
                          blend=color_write(api))
         vertices = triangle(device)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=pass_, attachmentCount=2, pAttachments=[view, stencil], width=size, height=size, layers=1))
-        device.own(api.vkDestroyFramebuffer, framebuffer)
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
+        framebuffer = framebuffer_for(device, pass_, [view, stencil], size)
+        clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
+                  api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0))]
 
         def covered(reference):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=2,
-                    pClearValues=[
-                        api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
-                        api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0)),
-                    ]), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetStencilReference(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, reference)
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
+            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+                 clears=clears,
+                 state=lambda command_buffer: api.vkCmdSetStencilReference(
+                     command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, reference),
+                 readback=color_readback(device, image, size, readback))
             return read_pixels(device, memory, size)
 
         drawn_colour = b'\xff\x00\x00\xff'

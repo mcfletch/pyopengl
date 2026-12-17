@@ -5,7 +5,7 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+from vkdraw import depth_stencil_image, flat_pipeline, framebuffer_for, single_attachment_render_pass
 
 
 
@@ -16,54 +16,49 @@ class TestBeginQuery:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
+        render_pass = single_attachment_render_pass(device)
         pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-            renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
+        framebuffer = framebuffer_for(device, render_pass, [view], size)
         vertices, _ = device.buffer(24, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=array.array(
             'f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0]))
-        pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
-            queryType=api.VK_QUERY_TYPE_OCCLUSION, queryCount=2))
-        try:
-            def record(command_buffer):
-                api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
-                api.vkCmdBeginQuery(command_buffer, pool, 0, 0)
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                api.vkCmdEndQuery(command_buffer, pool, 0)
-                # The second query is begun and ended round no draws at all.
-                api.vkCmdBeginQuery(command_buffer, pool, 1, 0)
-                api.vkCmdEndQuery(command_buffer, pool, 1)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
+        pool = device.own(api.vkDestroyQueryPool, api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
+            queryType=api.VK_QUERY_TYPE_OCCLUSION, queryCount=2)))
 
-            device.run(record)
-            results = (ctypes.c_uint64 * 2)()
-            assert api.vkGetQueryPoolResults(
-                device.handle, pool, 0, 2, ctypes.sizeof(results), results,
-                ctypes.sizeof(ctypes.c_uint64), api.VK_QUERY_RESULT_64_BIT) == api.VK_SUCCESS
-            assert results[0] > 0
-            assert results[1] == 0
-            pixels = device.read(memory, size * size * 4)
-            drawn = sum(pixels[i:i + 4] == b'\xff\xff\xff\xff' for i in range(0, len(pixels), 4))
-            assert 0 < drawn < size * size
-        finally:
-            api.vkDestroyQueryPool(device.handle, pool)
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
+        def record(command_buffer):
+            api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
+            api.vkCmdBeginQuery(command_buffer, pool, 0, 0)
+            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+                renderPass=render_pass, framebuffer=framebuffer,
+                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
+                clearValueCount=1,
+                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
+                    float32=(0.0, 0.0, 0.0, 0.0)))],
+            ), api.VK_SUBPASS_CONTENTS_INLINE)
+            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+            api.vkCmdPushConstants(
+                command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+            api.vkCmdEndRenderPass(command_buffer)
+            api.vkCmdEndQuery(command_buffer, pool, 0)
+            # The second query is begun and ended round no draws at all.
+            api.vkCmdBeginQuery(command_buffer, pool, 1, 0)
+            api.vkCmdEndQuery(command_buffer, pool, 1)
+            device.transition(
+                command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            device.copy_to_buffer(command_buffer, image, size, size, readback)
+
+        device.run(record)
+        results = (ctypes.c_uint64 * 2)()
+        assert api.vkGetQueryPoolResults(
+            device.handle, pool, 0, 2, ctypes.sizeof(results), results,
+            ctypes.sizeof(ctypes.c_uint64), api.VK_QUERY_RESULT_64_BIT) == api.VK_SUCCESS
+        assert results[0] > 0
+        assert results[1] == 0
+        pixels = device.read(memory, size * size * 4)
+        drawn = sum(pixels[i:i + 4] == b'\xff\xff\xff\xff' for i in range(0, len(pixels), 4))
+        assert 0 < drawn < size * size
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 
@@ -75,13 +70,12 @@ class TestBeginRenderPass:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        clearing = single_attachment_render_pass(device, owned=False,
-                                                 load_op=api.VK_ATTACHMENT_LOAD_OP_CLEAR)
+        clearing = single_attachment_render_pass(device, load_op=api.VK_ATTACHMENT_LOAD_OP_CLEAR)
         loading = single_attachment_render_pass(
-            device, owned=False, load_op=api.VK_ATTACHMENT_LOAD_OP_LOAD,
+            device, load_op=api.VK_ATTACHMENT_LOAD_OP_LOAD,
             initial=api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-        clear_framebuffer = framebuffer_for(device, clearing, [view], size, owned=False)
-        load_framebuffer = framebuffer_for(device, loading, [view], size, owned=False)
+        clear_framebuffer = framebuffer_for(device, clearing, [view], size)
+        load_framebuffer = framebuffer_for(device, loading, [view], size)
 
         def submit(render_pass, framebuffer, colour, clear):
             def record(command_buffer):
@@ -99,17 +93,11 @@ class TestBeginRenderPass:
 
             device.run(record)
 
-        try:
-            submit(clearing, clear_framebuffer, (0.0, 1.0, 0.0, 1.0), True)
-            assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
-            # The second pass loads rather than clears: the colour of the first survives it.
-            submit(loading, load_framebuffer, (1.0, 0.0, 0.0, 1.0), False)
-            assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
-        finally:
-            api.vkDestroyFramebuffer(device.handle, clear_framebuffer)
-            api.vkDestroyFramebuffer(device.handle, load_framebuffer)
-            api.vkDestroyRenderPass(device.handle, clearing)
-            api.vkDestroyRenderPass(device.handle, loading)
+        submit(clearing, clear_framebuffer, (0.0, 1.0, 0.0, 1.0), True)
+        assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
+        # The second pass loads rather than clears: the colour of the first survives it.
+        submit(loading, load_framebuffer, (1.0, 0.0, 0.0, 1.0), False)
+        assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 
@@ -121,9 +109,9 @@ class TestBindIndexBuffer:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
+        render_pass = single_attachment_render_pass(device)
         pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
+        framebuffer = framebuffer_for(device, render_pass, [view], size)
         corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
         vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
         wide = array.array('I', [0, 1, 2, 1, 3, 2])
@@ -157,19 +145,15 @@ class TestBindIndexBuffer:
             return {index for index in range(size * size)
                     if pixels[index * 4:index * 4 + 4] == b'\xff\xff\xff\xff'}
 
-        try:
-            first = draw(wide_buffer, api.VK_INDEX_TYPE_UINT32, 0)
-            second = draw(wide_buffer, api.VK_INDEX_TYPE_UINT32, 12)
-            third = draw(narrow_buffer, api.VK_INDEX_TYPE_UINT16, 0)
-            assert first and second
-            assert first != second
-            assert first == third
-            # The two triangles are the two halves of the framebuffer, split along its diagonal.
-            assert first | second == set(range(size * size))
-            assert not first & second
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
+        first = draw(wide_buffer, api.VK_INDEX_TYPE_UINT32, 0)
+        second = draw(wide_buffer, api.VK_INDEX_TYPE_UINT32, 12)
+        third = draw(narrow_buffer, api.VK_INDEX_TYPE_UINT16, 0)
+        assert first and second
+        assert first != second
+        assert first == third
+        # The two triangles are the two halves of the framebuffer, split along its diagonal.
+        assert first | second == set(range(size * size))
+        assert not first & second
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 
@@ -248,9 +232,9 @@ class TestClearAttachments:
         source, source_memory = device.buffer(len(pattern), api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=pattern)
         # The pass loads rather than clears, so that the pattern copied in below survives it.
         render_pass = single_attachment_render_pass(
-            device, owned=False, load_op=api.VK_ATTACHMENT_LOAD_OP_LOAD,
+            device, load_op=api.VK_ATTACHMENT_LOAD_OP_LOAD,
             initial=api.VK_IMAGE_LAYOUT_GENERAL)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
+        framebuffer = framebuffer_for(device, render_pass, [view], size)
 
         def record(command_buffer):
             device.transition(command_buffer, image, api.VK_IMAGE_LAYOUT_UNDEFINED,
@@ -282,12 +266,9 @@ class TestClearAttachments:
                               api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
             device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-        try:
-            device.run(record)
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
+        device.run(record)
         pixels = device.read(memory, size * size * 4)
+
         def pixel(row, column):
             return pixels[(row * size + column) * 4:(row * size + column) * 4 + 4]
 
@@ -379,7 +360,9 @@ class TestClearDepthStencilImage:
         offered = api.vkGetPhysicalDeviceFormatProperties(device.physical, depth_format)
         if not offered.optimalTilingFeatures & api.VK_FORMAT_FEATURE_TRANSFER_SRC_BIT:
             pytest.skip('the device cannot transfer from %s' % depth_format)
-        image = depth_stencil_image(device, api, size, size, depth_format)
+        image, _ = depth_stencil_image(
+            device, api, size, depth_format,
+            api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT, view=False)
         depth_readback, depth_memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         stencil_readback, stencil_memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
 
@@ -412,21 +395,6 @@ class TestClearDepthStencilImage:
         # The stencil aspect copies as one byte per texel.
         assert set(device.read(stencil_memory, size * size)) == {0xA5}
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
-
-
-def depth_stencil_image(device, api, width, height, format):
-    """A device-local depth-stencil image bound to device-local memory."""
-    image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-        imageType=api.VK_IMAGE_TYPE_2D, format=format,
-        extent=api.VkExtent3D(width, height, 1), mipLevels=1, arrayLayers=1,
-        samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL,
-        usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT,
-    ))
-    device.own(api.vkDestroyImage, image)
-    memory = device.allocate(api.vkGetImageMemoryRequirements(device.handle, image),
-                             api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
-    api.vkBindImageMemory(device.handle, image, memory, 0)
-    return image
 
 
 class TestCopyBufferToImage:
