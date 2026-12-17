@@ -2,17 +2,20 @@
 
 The tables :mod:`emit_data` builds say what every command takes and returns,
 what every structure holds and which names each version and extension
-declares, so the stubs are derived from them.  Three kinds of file come out:
+declares, so the stubs are derived from them.  Five kinds of file come out:
 
 =============================================  =========================================
 ``OpenGL/raw/vk/_types.pyi``                   handles, structures, unions, scalar types
 ``OpenGL/raw/vk/_errors.pyi``                  ``VkError`` and the class of each result
 ``OpenGL/vk/__init__.pyi``                     every constant and command by its C name
 ``OpenGL/vk/<AUTHOR>/<name>.pyi``              what one version or extension declares
+``OpenGL/_vk/namespace.pyi``                   the type of the ``OpenGL.vk`` namespace
 =============================================  =========================================
 
 The names reach a checker the way they reach a program: ``OpenGL.vk`` has the
 whole surface, and each version and extension module re-exports its part.
+``OpenGL._vk.namespace.Namespace`` gives the same surface as a class, for code
+that passes the namespace of one implementation around as an object.
 """
 
 import keyword
@@ -351,6 +354,60 @@ def _errors(tables):
     return _ERRORS_PREAMBLE + ''.join('\nclass %s(VkError): ...\n' % name for name in _error_names(tables))
 
 
+# ---- the namespace ---------------------------------------------------------
+
+_NAMESPACE_PREAMBLE = '''"""The type of the ``OpenGL.vk`` namespace, as an object.
+
+Generated; regenerate with src/regenerate_vk.py.  A stub-only module: nothing
+imports it at run time.  The attributes are the names of ``OpenGL.vk``, so a
+class that presents the commands of one implementation beside the types and
+constants can be checked as the module is.
+"""
+
+from typing import Any
+
+import OpenGL.vk as v
+from OpenGL.raw.vk import _errors as e
+from OpenGL.raw.vk import _types as t
+'''
+
+
+#: The functions of ``OpenGL.vk`` that are not commands: the helpers and the version arithmetic.
+_HELPERS = (
+    'error_class', 'result_name', 'adopt', 'chain', 'forget', 'implementation', 'instance_version',
+    'loader_available', 'map_memory', 'memory_view', 'version_string', 'make_version', 'make_api_version',
+    'api_version_variant', 'api_version_major', 'api_version_minor', 'api_version_patch',
+    'VK_MAKE_VERSION', 'VK_MAKE_API_VERSION', 'VK_VERSION_MAJOR', 'VK_VERSION_MINOR', 'VK_VERSION_PATCH',
+    'VK_API_VERSION_VARIANT', 'VK_API_VERSION_MAJOR', 'VK_API_VERSION_MINOR', 'VK_API_VERSION_PATCH',
+)
+
+
+def _namespace(tables):
+    """The text of ``OpenGL/_vk/namespace.pyi``."""
+    commands = sorted(tables['commands'])
+    lines = [_NAMESPACE_PREAMBLE]
+    lines.append('class Namespace:')
+    for name in commands:
+        lines.append('    %s: v._%s' % (name, name))
+    for name in sorted(tables['constants']):
+        lines.append('    ' + _constant(name, tables['constants'][name]).replace('VkConstant', 't.VkConstant'))
+    for name in sorted(set(tables['structs']) | set(tables['handles'])):
+        lines.append('    %s: type[t.%s]' % (name, name))
+    for name in sorted(tables['funcpointers']):
+        lines.append('    %s: Any' % name)
+    for name in sorted(tables['scalars']):
+        lines.append('    %s: Any' % name)
+    for name in sorted(tables['aliases']):
+        lines.append('    %s: Any' % name)
+    for name in _error_names(tables) + ['VkError']:
+        lines.append('    %s: type[e.%s]' % (name, name))
+    lines.append('    VkHandle: type[t.VkHandle]')
+    lines.append('    VkConstant: type[t.VkConstant]')
+    for name in _HELPERS:
+        lines.append('    %s: Any' % name)
+    return '\n'.join(lines) + '\n'
+
+
 # ---- the modules -----------------------------------------------------------
 
 
@@ -379,6 +436,7 @@ def files(registry, tables):
     found = {
         'OpenGL/raw/vk/_types.pyi': _types(tables),
         'OpenGL/raw/vk/_errors.pyi': _errors(tables),
+        'OpenGL/_vk/namespace.pyi': _namespace(tables),
     }
     init = [_INIT_PREAMBLE]
     init.append('\n'.join(_constant(name, value) for name, value in sorted(tables['constants'].items())))

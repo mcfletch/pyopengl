@@ -212,6 +212,10 @@ the commands run from.  A checker sees:
 * each error result as an exception class: ``VkErrorDeviceLost`` is a
   ``VkError``.
 
+``OpenGL._vk.namespace.Namespace`` is a stub-only class with the same names as
+attributes, for code that passes the namespace of one implementation around as an
+object; ``tests/vk`` types its ``Api`` with it.
+
 ``from OpenGL.vk.KHR.swapchain import vkCreateSwapchainKHR`` resolves to the
 same declaration as ``vk.vkCreateSwapchainKHR``.  ``py.typed`` ships with the
 package.

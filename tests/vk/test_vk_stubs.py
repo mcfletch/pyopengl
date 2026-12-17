@@ -9,6 +9,7 @@ refuses the calls that are wrong.
 
 import ast
 import importlib
+import inspect
 import os
 import re
 
@@ -163,6 +164,20 @@ class TestTypes:
         assert set(data['scalars']) | set(data['aliases']) <= names
 
 
+class TestNamespace:
+    def test_the_class_has_every_name_of_the_module(self):
+        from OpenGL import vk
+
+        tree = _stub('_vk/namespace.pyi')
+        declared = {
+            node.target.id for node in _classes(tree)['Namespace'].body
+            if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
+        }
+        names = {name for name in dir(vk) if not name.startswith('_') and not inspect.ismodule(getattr(vk, name))}
+        missing = names - declared
+        assert not missing, sorted(missing)[:10]
+
+
 class TestErrors:
     def test_each_error_result_has_a_class(self):
         classes = _classes(_stub('raw/vk/_errors.pyi'))
@@ -237,10 +252,12 @@ class TestTypeChecker:
 
     def test_the_calls_that_are_wrong_are_refused_and_nothing_else_is(self):
         with open(os.path.join(SAMPLES, 'misuse.py'), encoding='utf-8') as handle:
-            expected = [
-                (number, re.search(r'# error: \[([a-z-]+)\]', line).group(1))
+            marked = [
+                (number, re.search(r'# error: \[([a-z-]+)\]', line))
                 for number, line in enumerate(handle, 1)
                 if '# error:' in line
             ]
+        assert all(match for _, match in marked)
+        expected = [(number, match.group(1)) for number, match in marked if match]
         found, output = _check('misuse.py')
         assert sorted(found) == expected, output
