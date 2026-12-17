@@ -529,9 +529,14 @@ there is a one-frame H.264 stream (the command that made it is in
 `compile.py`) that the video decode test decodes and the encode test compares
 against.
 
-`test_vkext_NN.py` files test the commands of the extensions, a few extensions
-to a file, and `test_vk10_*`, `test_vk1112*`, `test_vk13_*` and `test_vk14_*`
-test the core versions. Where a command cannot be run in the container the test
+Each file is named for what it tests: `test_vk10_*`, `test_vk11_*`, `test_vk12_*`,
+`test_vk13_*` and `test_vk14_*` for the commands of those core versions,
+`test_vk_alias_*` for the KHR and EXT names of commands that reached core
+(called through the extension that names them), `test_vk_khr_*` and
+`test_vk_ext_*` for the commands of extensions that are not in core, and
+`test_vk_device.py`, `test_vk_headers.py`, `test_vk_modules.py` and
+`test_vk_raytracing.py` for the rest.
+Where a command cannot be run in the container the test
 says why in its docstring and checks that the command resolves on a device that
 enabled its extension.
 
