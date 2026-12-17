@@ -140,11 +140,13 @@ class Device:
     required: the test is skipped where they are not offered.
     ``vulkan12``, ``vulkan13`` and ``vulkan14`` name more features of those
     versions to enable, and ``features`` is chained after them.  ``version`` is
-    the API version asked for, 1.3 unless given; ``vulkan14`` needs 1.4.
+    the API version asked for, 1.3 unless given; ``vulkan14`` needs 1.4.  ``validation=False`` leaves
+    the validation layer out: a layer older than an extension passes the handles of its commands to
+    the driver as the fake values it made, and the driver faults on them.
     """
 
     def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None,
-                 version=None, vulkan14=None, instance_extensions=(), extra_queues=()):
+                 version=None, vulkan14=None, instance_extensions=(), extra_queues=(), validation=True):
         self.api = api
         self.owned = []
         offered = [e.extensionName.decode() for e in api.vkEnumerateInstanceExtensionProperties(None)]
@@ -155,7 +157,7 @@ class Device:
         if 'VK_EXT_debug_utils' in offered and 'VK_EXT_debug_utils' not in instance_extensions:
             instance_extensions.append('VK_EXT_debug_utils')
         self.version = version = version or api.VK_API_VERSION_1_3
-        layers = [debug.VALIDATION_LAYER] if validation_layer_serves(api, version) else []
+        layers = [debug.VALIDATION_LAYER] if validation and validation_layer_serves(api, version) else []
         # A loader of 1.1 or later takes a newer apiVersion; the device must offer it.
         if api.instance_version() < api.VK_API_VERSION_1_3:
             pytest.skip('the loader provides Vulkan %s' % api.version_string(api.instance_version()))

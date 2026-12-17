@@ -506,7 +506,7 @@ files that test several commands build one scene.
 
 Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
 `close()` fails the test on any error it reported. An error from the layer is a
-fault in the test or in the binding, so no test filters the messages. The one
+fault in the test or in the binding, so no test filters the messages. One
 exception is a test of an extension newer than the installed layer, where the
 layer reports the extension's structures and flags as unknown; that test names
 the text it passes over and the layer still checks the rest.
@@ -535,6 +535,9 @@ call that does not involve PyOpenGL:
   both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
   on RADV (llvmpipe offers no present wait), so the tests check that they
   resolve and do not call them;
+- a validation layer older than an extension hands the driver the handles it
+  wrapped for the commands it does not know, and the driver dumps core on them, so
+  the pipeline binary test makes its device with `validation=False`;
 - llvmpipe dumps core in a dispatch that samples through an embedded immutable
   sampler of a descriptor buffer layout (a sampler in a descriptor buffer works),
   so that test skips there;
