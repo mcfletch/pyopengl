@@ -5,13 +5,29 @@ a render pass, a framebuffer, a pipeline layout, a graphics or a compute pipelin
 a depth-stencil image, the vertices of a triangle, the pixels read back from a
 drawn image.  Where a function makes an object the device can destroy, ``owned``
 says whether :meth:`vkharness.Device.own` registers it, so that ``close()``
-destroys it, or ``False`` leaves the test to destroy it itself.
+destroys it, or ``False`` leaves the test to destroy it itself.  ``colour_layers``
+and ``copy_usage`` take the ``api`` and name the subresource and the usage bits
+the copy commands are given.
 """
 
 import array
 
-__all__ = ['colour_pixels', 'compute_setup', 'depth_stencil_image', 'drawn_pixels', 'flat_pipeline',
-           'framebuffer_for', 'pipeline_layout', 'single_attachment_render_pass', 'triangle']
+__all__ = ['colour_layers', 'colour_pixels', 'compute_setup', 'copy_usage', 'depth_stencil_image',
+           'drawn_pixels', 'flat_pipeline', 'framebuffer_for', 'pipeline_layout',
+           'single_attachment_render_pass', 'triangle']
+
+
+def colour_layers(api):
+    """The subresource of the one colour layer of a 2D image: level 0, layer 0."""
+    return api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
+                                        mipLevel=0, baseArrayLayer=0, layerCount=1)
+
+
+def copy_usage(api):
+    """The usage bits of an image the copy commands read and write: transfer source,
+    transfer destination and sampled."""
+    return (api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
+            | api.VK_IMAGE_USAGE_SAMPLED_BIT)
 
 
 def colour_pixels(device, memory, size, colour):
