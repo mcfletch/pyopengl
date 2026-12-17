@@ -1,7 +1,7 @@
 """The extension commands of VK_KHR_timeline_semaphore and VK_KHR_copy_commands2."""
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 @pytest.fixture
@@ -54,7 +54,7 @@ class TestWaitSemaphoresKHR:
         finally:
             api.vkDestroySemaphore(timeline.handle, first)
             api.vkDestroySemaphore(timeline.handle, second)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)
 
 class TestCmdCopyBuffer2KHR:
     def test_each_region_copies_its_own_bytes_between_the_offsets_it_names(self, copy2: Device, api):
@@ -78,7 +78,7 @@ class TestCmdCopyBuffer2KHR:
         assert copied[:32] == source_data[16:48]
         assert copied[48:64] == source_data[48:64]
         assert copied[32:48] == bytes(16)
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)
 
 
 class TestCmdCopyBufferToImage2KHR:
@@ -133,7 +133,7 @@ class TestCmdCopyBufferToImage2KHR:
                 if 2 <= row < 6 and 2 <= column < 6:
                     expected = source_data[len(pattern) + ((row - 2) * side + (column - 2)) * 4:][:4]
                     assert pixels[index * 4:index * 4 + 4] == expected
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)
 
 
 class TestCmdCopyImage2KHR:
@@ -210,7 +210,7 @@ class TestCmdCopyImage2KHR:
                                 for column in range(size)
                                 if (row < side and column < side)
                                 or (row >= size - side and column >= size - side)}
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)
 
 
 class TestCmdCopyImageToBuffer2KHR:
@@ -260,7 +260,7 @@ class TestCmdCopyImageToBuffer2KHR:
         assert copied[32:48] == green * 4
         assert copied[16:32] == bytes(16)
         assert copied[48:64] == bytes(16)
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)
 
 
 def blit_supported(device, api):
@@ -368,4 +368,4 @@ class TestCmdBlitImage2KHR:
         inner = {linear_pixels[(row * size + column) * 4:(row * size + column) * 4 + 4]
                  for row in range(1, 3) for column in range(1, 3)}
         assert inner - {black, white}
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)

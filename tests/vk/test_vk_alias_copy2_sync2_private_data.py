@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import pipeline_layout, triangle
-from vkharness import Device, Heap
+from vkharness import Device, Heap, silent
 
 
 @pytest.fixture
@@ -90,7 +90,7 @@ class TestCmdResolveImage2KHR:
         assert white_pixels | red_pixels == set(range(size * size))
         assert white_pixels == {row * size + column for row in range(size) for column in range(size)
                                 if row >= quadrant and column >= quadrant}
-        assert not copy2.messages, 'the validation layer reported:\n%s' % '\n'.join(copy2.messages)
+        silent(copy2)
 
 
 class TestCmdPipelineBarrier2KHR:
@@ -158,7 +158,7 @@ class TestCmdPipelineBarrier2KHR:
 
         sync2.run(record)
         assert sync2.read(memory, size * size * 4) == green * (size * size)
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 
 class TestCmdResetEvent2KHR:
@@ -180,7 +180,7 @@ class TestCmdResetEvent2KHR:
         finally:
             api.vkDestroyEvent(sync2.handle, first)
             api.vkDestroyEvent(sync2.handle, second)
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 
 def render_pass(device, api):
@@ -294,7 +294,7 @@ class TestCmdSetEvent2KHR:
 
         sync2.run(reset)
         assert api.vkGetEventStatus(sync2.handle, event) == api.VK_EVENT_RESET
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 
 class TestCmdWaitEvents2KHR:
@@ -345,7 +345,7 @@ class TestCmdWaitEvents2KHR:
         sync2.run(record)
         assert sync2.read(read_memory, len(pattern)) == pattern
         assert all(api.vkGetEventStatus(sync2.handle, event) == api.VK_EVENT_SET for event in events)
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 
 class TestCreatePrivateDataSlotEXT:
@@ -368,4 +368,4 @@ class TestCreatePrivateDataSlotEXT:
             api.vkDestroyPrivateDataSlotEXT(private.handle, first, heap.callbacks)
             api.vkDestroyPrivateDataSlotEXT(private.handle, second, heap.callbacks)
         assert not heap.blocks
-        assert not private.messages, 'the validation layer reported:\n%s' % '\n'.join(private.messages)
+        silent(private)

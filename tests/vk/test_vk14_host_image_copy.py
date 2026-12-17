@@ -3,7 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Device, feature_device
+from vkharness import Device, feature_device, silent
 
 SIZE = 16
 PIXELS = SIZE * SIZE * 4
@@ -85,7 +85,7 @@ class TestCopyMemoryToImage:
         image = host_image(host_device, api)
         host_write(api, host_device, image, pattern())
         assert queue_read(api, host_device, image) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 class TestCopyImageToMemory:
@@ -101,7 +101,7 @@ class TestCopyImageToMemory:
 
         host_device.run(record)
         assert host_read(api, host_device, image) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 class TestCopyImageToImage:
@@ -117,7 +117,7 @@ class TestCopyImageToImage:
                 api.VkImageCopy2(srcSubresource=layers(api), dstSubresource=layers(api),
                                  extent=api.VkExtent3D(SIZE, SIZE, 1))]))
         assert host_read(api, host_device, second) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 def linear_image_info(api):
@@ -151,7 +151,7 @@ class TestImageSubresourceLayout2:
         assert api.vkGetImageSubresourceLayout2(
             device.handle, image, api.VkImageSubresource2(imageSubresource=subresource(api)), into) is into
         assert numbers(into.subresourceLayout) == numbers(plain)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestDeviceImageSubresourceLayout:
@@ -166,4 +166,4 @@ class TestDeviceImageSubresourceLayout:
             pCreateInfo=info, pSubresource=api.VkImageSubresource2(imageSubresource=subresource(api))))
         assert isinstance(asked, api.VkSubresourceLayout2)
         assert numbers(asked.subresourceLayout) == numbers(actual)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

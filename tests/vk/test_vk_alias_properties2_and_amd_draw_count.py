@@ -11,7 +11,7 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-from vkharness import Device
+from vkharness import Device, silent
 
 
 @pytest.fixture
@@ -182,7 +182,7 @@ class TestDrawIndirectCountAMD:
         assert three - two
         # A count above maxDrawCount runs no more than maxDrawCount commands.
         assert clamped == two
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestDrawIndexedIndirectCountAMD:
@@ -252,4 +252,4 @@ class TestDrawIndexedIndirectCountAMD:
         assert three - two
         # A count above maxDrawCount runs no more than maxDrawCount commands.
         assert clamped == two
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

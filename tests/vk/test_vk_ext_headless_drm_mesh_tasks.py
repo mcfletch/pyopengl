@@ -11,7 +11,7 @@ by a storage buffer the mesh shader counts its invocations in.
 import ctypes
 
 import pytest
-from vkharness import Device, Heap
+from vkharness import Device, Heap, silent
 
 HEADLESS = 'VK_EXT_headless_surface'
 DRM = 'VK_EXT_image_drm_format_modifier'
@@ -151,6 +151,6 @@ class TestGetImageDrmFormatModifierPropertiesEXT:
 
             made.run(record)
             assert made.read(readback_memory, 32 * 32 * 4) == bytes([0, 255, 0, 255] * (32 * 32))
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

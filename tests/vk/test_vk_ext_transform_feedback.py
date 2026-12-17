@@ -6,7 +6,7 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 VERTICES = [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0, 1.0, 1.0, -1.0]
 STRIDE = 16
@@ -115,4 +115,4 @@ class TestTransformFeedback:
             api.VK_QUERY_RESULT_64_BIT | api.VK_QUERY_RESULT_WAIT_BIT) == api.VK_SUCCESS
         # Each capture wrote two triangles and needed two.
         assert list(results) == [2, 2, 2, 2]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

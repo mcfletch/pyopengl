@@ -7,7 +7,7 @@ layer says nothing about the call sequence.
 """
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 def pattern(size=64):
@@ -40,7 +40,7 @@ class TestCmdEndDebugUtilsLabelEXT:
 
         device.run(record)
         assert device.read(dst_memory, len(data)) == data
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdInsertDebugUtilsLabelEXT:
@@ -70,7 +70,7 @@ class TestCmdInsertDebugUtilsLabelEXT:
 
         device.run(record)
         assert device.read(dst_memory, len(data)) == data
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestQueueBeginDebugUtilsLabelEXT:
@@ -99,7 +99,7 @@ class TestQueueBeginDebugUtilsLabelEXT:
         finally:
             assert api.vkQueueEndDebugUtilsLabelEXT(device.queue) is None
         assert device.read(dst_memory, len(data)) == data
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestQueueEndDebugUtilsLabelEXT:
@@ -126,7 +126,7 @@ class TestQueueEndDebugUtilsLabelEXT:
         assert api.vkQueueEndDebugUtilsLabelEXT(device.queue) is None
         device.run(record)
         assert device.read(dst_memory, len(data)) == data
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestQueueInsertDebugUtilsLabelEXT:
@@ -158,4 +158,4 @@ class TestQueueInsertDebugUtilsLabelEXT:
         finally:
             assert api.vkQueueEndDebugUtilsLabelEXT(device.queue) is None
         assert device.read(dst_memory, len(data)) == data
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

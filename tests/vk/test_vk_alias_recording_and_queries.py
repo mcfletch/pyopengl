@@ -10,7 +10,7 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-from vkharness import Device, require_device
+from vkharness import Device, require_device, silent
 
 
 @pytest.fixture
@@ -123,7 +123,7 @@ class TestBeginRenderPass2KHR:
             assert drawn < set(range(size * size))
             cleared = colour_pixels(device, buffer, size, b'\x00\x00\x00\xff')
             assert cleared == set(range(size * size)) - drawn
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestEndRenderPass2KHR:
@@ -188,7 +188,7 @@ class TestEndRenderPass2KHR:
         assert drawn and other_drawn
         assert drawn == other_drawn
         assert drawn < set(range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestDrawIndirectCountKHR:
@@ -256,7 +256,7 @@ class TestDrawIndirectCountKHR:
         assert three - two
         # A count above maxDrawCount runs no more than maxDrawCount commands.
         assert clamped == two
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestDrawIndexedIndirectCountKHR:
@@ -330,7 +330,7 @@ class TestDrawIndexedIndirectCountKHR:
         assert three - two
         # A count above maxDrawCount runs no more than maxDrawCount commands.
         assert clamped == two
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestTrimCommandPoolKHR:
@@ -396,7 +396,7 @@ class TestTrimCommandPoolKHR:
         # Each of these drew the same triangle out of the same, twice trimmed, pool.
         assert before == after == trimmed
         assert before
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 @pytest.fixture
@@ -446,4 +446,4 @@ class TestGetBufferOpaqueCaptureAddressKHR:
         addresses = [api.vkGetBufferOpaqueCaptureAddressKHR(device.handle, info) for info in infos]
         assert all(addresses) and len(set(addresses)) == 3, addresses
         assert api.vkGetBufferOpaqueCaptureAddressKHR(device.handle, infos[1]) == addresses[1]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

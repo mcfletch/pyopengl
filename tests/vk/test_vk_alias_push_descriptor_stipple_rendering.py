@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup
-from vkharness import Device, filled
+from vkharness import Device, filled, silent
 
 
 def storage_write(api, buffer):
@@ -110,7 +110,7 @@ class TestCmdPushDescriptorSet2KHR:
         pushed(storage_write(api, buffers[0][0]), 2, 9)
         assert device.read(buffers[0][1], 64 * 4) == filled(2, 9)
         assert device.read(buffers[1][1], 64 * 4) == filled(11, 5)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushDescriptorSetKHR:
@@ -148,7 +148,7 @@ class TestCmdPushDescriptorSetKHR:
         pushed(storage_write(api, buffers[0][0]), 100, 3)
         assert device.read(buffers[0][1], 64 * 4) == filled(100, 3)
         assert device.read(buffers[1][1], 64 * 4) == filled(7, 2)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetLineStippleEXT:
@@ -217,7 +217,7 @@ class TestCmdSetLineStippleEXT:
         assert short <= every
         assert 0 < len(long) < len(every)
         assert short != long
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdBeginRenderingKHR:
@@ -263,7 +263,7 @@ class TestCmdBeginRenderingKHR:
         assert 0 < len(covered) < size * size
         assert all(data[index * 4:index * 4 + 4] in (b'\xff\xff\xff\xff', b'\x00\x00\x00\x00')
                    for index in range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdEndRenderingKHR:
@@ -309,7 +309,7 @@ class TestCmdEndRenderingKHR:
         assert 0 < len(covered) < size * size
         assert all(data[index * 4:index * 4 + 4] in (b'\xff\xff\xff\xff', b'\x00\x00\x00\x00')
                    for index in range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetRenderingAttachmentLocationsKHR:
@@ -376,4 +376,4 @@ class TestCmdSetRenderingAttachmentLocationsKHR:
 
         assert drawn(default[0], default[1], set_locations=False) == [red, blue]
         assert drawn(remapped[0], remapped[1], set_locations=True) == [blue, red]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

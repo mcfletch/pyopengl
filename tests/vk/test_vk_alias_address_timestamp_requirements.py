@@ -3,7 +3,7 @@ swapchain maintenance and memory requirements families."""
 
 import time
 
-from vkharness import Device
+from vkharness import Device, silent
 
 
 class TestGetBufferDeviceAddressEXT:
@@ -24,7 +24,7 @@ class TestGetBufferDeviceAddressEXT:
             assert again == address
             assert api.vkGetBufferDeviceAddressEXT(
                 made.handle, api.VkBufferDeviceAddressInfo(buffer=other)) != address
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 

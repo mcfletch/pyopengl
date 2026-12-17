@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import depth_stencil_image, framebuffer_for, pipeline_layout, triangle
-from vkharness import Api, Device, require_device
+from vkharness import Api, Device, require_device, silent
 
 
 @pytest.fixture
@@ -318,7 +318,7 @@ class TestSetEvent:
         finally:
             for event in events:
                 api.vkDestroyEvent(device.handle, event)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestSetLineWidth:

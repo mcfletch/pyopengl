@@ -4,7 +4,7 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 def _c_str(value):
@@ -98,7 +98,7 @@ class TestCmdEndConditionalRenderingEXT:
         device.write(predicate_memory, struct.pack('<I', 1))
         device.run(record)
         assert device.read(readback_memory, size * size * 4) == b'\xff\x00\x00\xff' * (size * size)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class DebugReportBase:
@@ -274,4 +274,4 @@ class TestCmdBeginDebugUtilsLabelEXT:
 
         device.run(record)
         assert device.read(readback_memory, size * size * 4) == b'\xff\x00\x00\xff' * (size * size)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

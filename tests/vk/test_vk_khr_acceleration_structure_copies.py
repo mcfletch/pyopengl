@@ -6,6 +6,7 @@ vkGetDeviceAccelerationStructureCompatibilityKHR."""
 import ctypes
 
 import pytest
+from vkharness import silent
 from vkrt import (
     aligned,
     empty_structure,
@@ -54,7 +55,7 @@ class TestAccelerationStructureCopies:
             device, [original], api.VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR)
         assert 0 < compacted <= structure_size(device, original)
         assert serialized >= 2 * api.VK_UUID_SIZE
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_a_compacted_copy_traces_as_the_original_does(self, device, api):
         """vkCmdCopyAccelerationStructureKHR in compact mode copies a structure into the
@@ -74,7 +75,7 @@ class TestAccelerationStructureCopies:
             device.run(lambda command_buffer, info=info: api.vkCmdCopyAccelerationStructureKHR(command_buffer, info))
             assert trace_pixels(device, copy) == expected
         assert any(pixel for pixel in expected)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_a_serialized_structure_is_read_back_into_a_structure_that_traces_alike(self, device, api):
         """vkCmdCopyAccelerationStructureToMemoryKHR writes the serialized form of a structure
@@ -107,7 +108,7 @@ class TestAccelerationStructureCopies:
             mode=api.VK_COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR)
         device.run(lambda command_buffer: api.vkCmdCopyMemoryToAccelerationStructureKHR(command_buffer, from_memory))
         assert trace_pixels(device, copy) == trace_pixels(device, original)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_a_version_of_another_driver_is_incompatible(self, device, api):
         """vkGetDeviceAccelerationStructureCompatibilityKHR says the serialization of another

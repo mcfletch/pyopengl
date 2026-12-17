@@ -4,7 +4,7 @@ private data set and get, and queue submit 2."""
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 class TestDeviceImageSparseMemoryRequirements:
@@ -135,7 +135,7 @@ class TestPrivateData:
             api.vkDestroyEvent(device.handle, event)
             api.vkDestroySemaphore(device.handle, semaphore)
             api.vkDestroyPrivateDataSlot(device.handle, slot)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_getting_private_data_reads_what_was_set_by_either_call_form(self, device, api):
         """The value a slot holds on one object is not the value it holds on another,
@@ -178,7 +178,7 @@ class TestPrivateData:
             api.vkDestroySemaphore(device.handle, semaphore)
         finally:
             api.vkDestroyPrivateDataSlot(device.handle, slot)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestQueueSubmit2:
@@ -252,4 +252,4 @@ class TestQueueSubmit2:
             api.vkDestroySemaphore(device.handle, semaphore)
             api.vkDestroyQueryPool(device.handle, pool)
             api.vkFreeCommandBuffers(device.handle, device.pool, 2, command_buffers)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

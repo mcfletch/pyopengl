@@ -6,7 +6,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup
-from vkharness import Device, filled
+from vkharness import Device, filled, silent
 
 
 def push_template(device, api, set_layout, layout):
@@ -139,7 +139,7 @@ class TestCmdSetRenderingInputAttachmentIndicesKHR:
         device.run(record)
         assert [device.read(memory, size * size * 4) for _, memory in readbacks] == [
             b'\xff\x00\x00\xff' * (size * size), b'\x00\x00\xff\xff' * (size * size)]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetLineStippleKHR:
@@ -209,7 +209,7 @@ class TestCmdSetLineStippleKHR:
         assert short <= every
         assert 0 < len(long) < len(every)
         assert short != long
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushDescriptorSetWithTemplate2KHR:
@@ -252,7 +252,7 @@ class TestCmdPushDescriptorSetWithTemplate2KHR:
                                               range=api.VK_WHOLE_SIZE))
         assert device.read(buffers[0][1], 64 * 4) == filled(2, 9)
         assert device.read(buffers[1][1], 64 * 4) == filled(11, 5)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 SIZE = 16
 PIXELS = SIZE * SIZE * 4
@@ -341,7 +341,7 @@ class TestCopyImageToImageEXT:
                                  extent=api.VkExtent3D(SIZE, SIZE, 1))]))
         assert result == api.VK_SUCCESS
         assert host_read(api, host_device, second) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 class TestCopyImageToMemoryEXT:
@@ -357,7 +357,7 @@ class TestCopyImageToMemoryEXT:
 
         host_device.run(record)
         assert host_read(api, host_device, image) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 class TestCopyMemoryToImageEXT:
@@ -367,4 +367,4 @@ class TestCopyMemoryToImageEXT:
         image = host_image(host_device, api)
         host_write(api, host_device, image, pattern())
         assert queue_read(api, host_device, image) == pattern()
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)

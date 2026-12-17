@@ -5,6 +5,7 @@ import struct
 
 import pytest
 from vkdraw import depth_stencil_image, pipeline_layout, triangle
+from vkharness import silent
 
 
 def render_pass(device, api):
@@ -116,7 +117,7 @@ class TestCmdSetScissorWithCount:
         top_right = covered(api.VkRect2D(offset=api.VkOffset2D(4, 0), extent=api.VkExtent2D(4, 4)))
         assert top_left == [row * size + column for row in range(4) for column in range(4)]
         assert top_right and all(index // size < 4 and index % size >= 4 for index in top_right)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetViewportWithCount:
@@ -172,7 +173,7 @@ class TestCmdSetViewportWithCount:
         assert any(index // size < 4 or index % size < 4 for index in whole)
         assert all(index // size >= 4 and index % size >= 4 for index in narrowed)
         assert len(whole) > len(narrowed) > 0
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def depth_stencil_render_pass(device, api, format):
@@ -275,7 +276,7 @@ class TestCmdSetStencilOp:
         # The failed test wrote the fail op over the cleared 0xAA, the passed test the pass op.
         assert failed == {0xAA, 0xAB}
         assert passed == {0xAA, 0x55}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetStencilTestEnable:
@@ -297,7 +298,7 @@ class TestCmdSetStencilTestEnable:
                                  api.VK_STENCIL_OP_KEEP, api.VK_COMPARE_OP_NEVER)
         assert enabled == {0xAA, 0xAB}
         assert disabled == {0xAA}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdWaitEvents2:
@@ -348,4 +349,4 @@ class TestCmdWaitEvents2:
         device.run(record)
         assert device.read(read_memory, len(pattern)) == pattern
         assert all(api.vkGetEventStatus(device.handle, event) == api.VK_EVENT_SET for event in events)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

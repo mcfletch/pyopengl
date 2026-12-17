@@ -3,7 +3,7 @@ VK_EXT_device_generated_commands: the indirect commands layout and the indirect 
 set are made, filled and used to run commands the device generates itself."""
 
 
-from vkharness import Device, generated_commands_device
+from vkharness import Device, generated_commands_device, silent
 
 FAULT = 'VK_EXT_device_fault'
 
@@ -55,7 +55,7 @@ class TestCreateIndirectCommandsLayoutEXT:
                 api.vkDestroyIndirectCommandsLayoutEXT(made.handle, again)
             finally:
                 api.vkDestroyIndirectCommandsLayoutEXT(made.handle, layout)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -71,6 +71,6 @@ class TestGetDeviceFaultInfoEXT:
             assert (counts.addressInfoCount, counts.vendorInfoCount, counts.vendorBinarySize) == (0, 0, 0)
             assert not bytes(info.description)
             assert not info.pAddressInfos and not info.pVendorInfos and not info.pVendorBinaryData
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

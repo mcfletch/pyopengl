@@ -4,7 +4,7 @@ each read back from what it does."""
 import ctypes
 
 import pytest
-from vkharness import Device, Heap
+from vkharness import Device, Heap, silent
 
 
 @pytest.fixture
@@ -61,7 +61,7 @@ class TestCmdWriteTimestamp2KHR:
                 api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
         finally:
             api.vkDestroyQueryPool(sync2.handle, pool)
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 
 class TestGetDeviceBufferMemoryRequirementsKHR:
@@ -165,7 +165,7 @@ class TestDestroyPrivateDataSlotEXT:
             api.vkDestroyPrivateDataSlotEXT(private.handle, first, heap.callbacks)
             api.vkDestroyPrivateDataSlotEXT(private.handle, second, heap.callbacks)
         assert not heap.blocks
-        assert not private.messages, 'the validation layer reported:\n%s' % '\n'.join(private.messages)
+        silent(private)
 
 
 class TestSetPrivateDataEXT:
@@ -201,7 +201,7 @@ class TestSetPrivateDataEXT:
             api.vkDestroyEvent(private.handle, event)
             api.vkDestroySemaphore(private.handle, semaphore)
             api.vkDestroyPrivateDataSlot(private.handle, slot)
-        assert not private.messages, 'the validation layer reported:\n%s' % '\n'.join(private.messages)
+        silent(private)
 
 
 class TestGetPrivateDataEXT:
@@ -246,4 +246,4 @@ class TestGetPrivateDataEXT:
             api.vkDestroySemaphore(private.handle, semaphore)
         finally:
             api.vkDestroyPrivateDataSlot(private.handle, slot)
-        assert not private.messages, 'the validation layer reported:\n%s' % '\n'.join(private.messages)
+        silent(private)

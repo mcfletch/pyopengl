@@ -9,7 +9,7 @@ without a video encode queue skips them.
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 from vkvideo import Decoder, decode_frame
 
 EXTENSIONS = ('VK_KHR_video_queue', 'VK_KHR_video_encode_queue', 'VK_KHR_video_encode_h264')
@@ -159,7 +159,7 @@ class TestEncodedSessionParameters:
         assert feedback_h264.hasStdSPSOverrides in (0, 1)
         _, again = api.vkGetEncodedVideoSessionParametersKHR(made.handle, info)
         assert bytes(again) == bytes(data)
-        assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+        silent(made)
 
 
 def encode_image(encoder, usage, shared=()):
@@ -320,4 +320,4 @@ class TestEncodeVideo:
         assert all(abs(value - YCBCR[0]) <= 3 for value in luma)
         assert all(abs(value - YCBCR[1]) <= 3 for value in chroma[0::2])
         assert all(abs(value - YCBCR[2]) <= 3 for value in chroma[1::2])
-        assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+        silent(made)

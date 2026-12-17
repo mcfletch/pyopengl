@@ -5,7 +5,7 @@ dispatch samples a texture through it."""
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 EXTENSION = 'VK_EXT_descriptor_buffer'
 #: The RGBA8 texels of the 2x2 texture, row by row.
@@ -138,4 +138,4 @@ class TestCmdBindDescriptorBufferEmbeddedSamplersEXT:
 
         device.run(record)
         assert struct.unpack('<4I', device.read(output_memory, 16)) == tuple(packed(texel) for texel in TEXELS)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

@@ -7,7 +7,7 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-from vkharness import Device
+from vkharness import Device, silent
 
 
 @pytest.fixture
@@ -103,7 +103,7 @@ class TestCmdDrawMultiEXT:
         finally:
             api.vkDestroyFramebuffer(multi_draw.handle, framebuffer)
             api.vkDestroyRenderPass(multi_draw.handle, render_pass)
-        assert not multi_draw.messages, 'the validation layer reported:\n%s' % '\n'.join(multi_draw.messages)
+        silent(multi_draw)
 
 
 class TestCmdDrawMultiIndexedEXT:
@@ -160,7 +160,7 @@ class TestCmdDrawMultiIndexedEXT:
         finally:
             api.vkDestroyFramebuffer(multi_draw.handle, framebuffer)
             api.vkDestroyRenderPass(multi_draw.handle, render_pass)
-        assert not multi_draw.messages, 'the validation layer reported:\n%s' % '\n'.join(multi_draw.messages)
+        silent(multi_draw)
 
 
 class TestSetDeviceMemoryPriorityEXT:
@@ -178,7 +178,7 @@ class TestSetDeviceMemoryPriorityEXT:
         api.vkSetDeviceMemoryPriorityEXT(pageable.handle, memories[0], 0.5)
         for memory, pattern in zip(memories, patterns):
             assert pageable.read(memory, 64) == pattern
-        assert not pageable.messages, 'the validation layer reported:\n%s' % '\n'.join(pageable.messages)
+        silent(pageable)
 
 
 class TestCmdSetSampleLocationsEXT:
@@ -274,7 +274,7 @@ class TestCmdSetSampleLocationsEXT:
         finally:
             api.vkDestroyFramebuffer(sample_locations.handle, framebuffer)
             api.vkDestroyRenderPass(sample_locations.handle, render_pass)
-        assert not sample_locations.messages, 'the validation layer reported:\n%s' % '\n'.join(sample_locations.messages)
+        silent(sample_locations)
 
 
 class TestGetPhysicalDeviceMultisamplePropertiesEXT:
@@ -288,4 +288,4 @@ class TestGetPhysicalDeviceMultisamplePropertiesEXT:
             grid = properties.maxSampleLocationGridSize
             assert grid.width >= 1 and grid.height >= 1
             assert grid.width * grid.height >= count
-        assert not sample_locations.messages, 'the validation layer reported:\n%s' % '\n'.join(sample_locations.messages)
+        silent(sample_locations)

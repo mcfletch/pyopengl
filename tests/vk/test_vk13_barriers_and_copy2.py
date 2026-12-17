@@ -1,6 +1,6 @@
 """The Vulkan 1.3 commands of the transfer, dependency and dynamic-state family."""
 
-from vkharness import Api, Device
+from vkharness import Api, Device, silent
 
 
 class TestCmdCopyImageToBuffer2:
@@ -49,7 +49,7 @@ class TestCmdCopyImageToBuffer2:
         assert copied[32:48] == green * 4
         assert copied[16:32] == bytes(16)
         assert copied[48:64] == bytes(16)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPipelineBarrier2:
@@ -117,7 +117,7 @@ class TestCmdPipelineBarrier2:
 
         device.run(record)
         assert device.read(memory, size * size * 4) == green * (size * size)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdResetEvent2:
@@ -139,7 +139,7 @@ class TestCmdResetEvent2:
         finally:
             api.vkDestroyEvent(device.handle, first)
             api.vkDestroyEvent(device.handle, second)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdResolveImage2:
@@ -199,4 +199,4 @@ class TestCmdResolveImage2:
         assert white_pixels | red_pixels == set(range(size * size))
         assert white_pixels == {row * size + column for row in range(size) for column in range(size)
                                 if row >= quadrant and column >= quadrant}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

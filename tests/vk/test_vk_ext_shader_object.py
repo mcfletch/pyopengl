@@ -5,7 +5,7 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device, filled, shader
+from vkharness import Device, filled, shader, silent
 
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
@@ -91,7 +91,7 @@ class TestShaderObjects:
 
             assert dispatched(first, OFFSET, SCALE) == filled(OFFSET, SCALE)
             assert dispatched(second, 100, 2) == filled(100, 2)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -169,7 +169,7 @@ class TestShaderObjects:
 
             made.run(record)
             assert made.read(memory, WORDS * 4) == filled(OFFSET, SCALE)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -210,4 +210,4 @@ class TestShaderModuleIdentifierEXT:
             assert from_info.identifierSize == module_identifier.identifierSize
             assert bytes(from_info.identifier[:from_info.identifierSize]) \
                 == bytes(module_identifier.identifier[:module_identifier.identifierSize])
-        assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+        silent(made)

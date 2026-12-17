@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup
-from vkharness import Device, feature_device, filled
+from vkharness import Device, feature_device, filled, silent
 
 
 @pytest.fixture
@@ -125,7 +125,7 @@ class TestCmdPushDescriptorSetWithTemplate:
                                                range=api.VK_WHOLE_SIZE))
         assert device.read(buffers[0][1], 64 * 4) == filled(100, 3)
         assert device.read(buffers[1][1], 64 * 4) == filled(7, 2)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushDescriptorSetWithTemplate2:
@@ -161,7 +161,7 @@ class TestCmdPushDescriptorSetWithTemplate2:
                                              range=api.VK_WHOLE_SIZE))
         assert device.read(buffers[0][1], 64 * 4) == filled(2, 9)
         assert device.read(buffers[1][1], 64 * 4) == filled(11, 5)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetLineStipple:
@@ -222,7 +222,7 @@ class TestCmdSetLineStipple:
         assert short <= every
         assert 0 < len(long) < len(every)
         assert short != long
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetRenderingAttachmentLocations:
@@ -281,7 +281,7 @@ class TestCmdSetRenderingAttachmentLocations:
 
         assert drawn(default[0], default[1], set_locations=False) == [red, blue]
         assert drawn(remapped[0], remapped[1], set_locations=True) == [blue, red]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetRenderingInputAttachmentIndices:
@@ -333,4 +333,4 @@ class TestCmdSetRenderingInputAttachmentIndices:
         device.run(record)
         assert [device.read(memory, size * size * 4) for _, memory in readbacks] == [
             b'\xff\x00\x00\xff' * (size * size), b'\x00\x00\xff\xff' * (size * size)]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

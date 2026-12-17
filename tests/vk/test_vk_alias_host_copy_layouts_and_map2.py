@@ -9,7 +9,7 @@ value back that would differ if PyOpenGL passed or returned the wrong thing.
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 SIZE = 16
 PIXELS = SIZE * SIZE * 4
@@ -101,7 +101,7 @@ class TestTransitionImageLayoutEXT:
 
         host_device.run(copy_out)
         assert host_device.read(memory, PIXELS) == bytes([64, 128, 191, 255] * SIZE * SIZE)
-        assert not host_device.messages, 'the validation layer reported:\n%s' % '\n'.join(host_device.messages)
+        silent(host_device)
 
 
 class TestGetImageSubresourceLayout2KHR:
@@ -121,8 +121,7 @@ class TestGetImageSubresourceLayout2KHR:
             maintenance_device.handle, image, api.VkImageSubresource2(imageSubresource=subresource(api)),
             into) is into
         assert numbers(into.subresourceLayout) == numbers(plain)
-        assert not maintenance_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(maintenance_device.messages)
+        silent(maintenance_device)
 
 
 class TestGetDeviceImageSubresourceLayoutKHR:
@@ -137,8 +136,7 @@ class TestGetDeviceImageSubresourceLayoutKHR:
             pCreateInfo=info, pSubresource=api.VkImageSubresource2(imageSubresource=subresource(api))))
         assert isinstance(asked, api.VkSubresourceLayout2)
         assert numbers(asked.subresourceLayout) == numbers(actual)
-        assert not maintenance_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(maintenance_device.messages)
+        silent(maintenance_device)
 
 
 class TestGetRenderingAreaGranularityKHR:
@@ -161,8 +159,7 @@ class TestGetRenderingAreaGranularityKHR:
         into = api.VkExtent2D()
         assert api.vkGetRenderingAreaGranularityKHR(maintenance_device.handle, area, into) is into
         assert (into.width, into.height) == (granularity.width, granularity.height)
-        assert not maintenance_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(maintenance_device.messages)
+        silent(maintenance_device)
 
 
 class TestMapMemory2KHR:
@@ -180,7 +177,7 @@ class TestMapMemory2KHR:
         api.memory_view(address, 16)[:] = second
         api.vkUnmapMemory(map_device.handle, memory)
         assert map_device.read(memory, 64) == first[:16] + second + first[32:]
-        assert not map_device.messages, 'the validation layer reported:\n%s' % '\n'.join(map_device.messages)
+        silent(map_device)
 
 
 class TestUnmapMemory2KHR:
@@ -196,4 +193,4 @@ class TestUnmapMemory2KHR:
             sType=api.VK_STRUCTURE_TYPE_MEMORY_UNMAP_INFO, memory=memory, flags=0,
         )) == api.VK_SUCCESS
         assert map_device.read(memory, 32) == second
-        assert not map_device.messages, 'the validation layer reported:\n%s' % '\n'.join(map_device.messages)
+        silent(map_device)

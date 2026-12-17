@@ -6,7 +6,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup, flat_pipeline, single_attachment_render_pass
-from vkharness import Device, filled
+from vkharness import Device, filled, silent
 
 
 @pytest.fixture
@@ -96,7 +96,7 @@ class TestGetPhysicalDeviceToolPropertiesEXT:
             assert isinstance(name, bytes)
             assert not name or name.decode('utf-8')
             assert each.purposes & ~purposes == 0
-        assert not tooling.messages, 'the validation layer reported:\n%s' % '\n'.join(tooling.messages)
+        silent(tooling)
 
 
 class TestGetDeviceImageSparseMemoryRequirementsKHR:
@@ -147,7 +147,7 @@ class TestGetDeviceImageSparseMemoryRequirementsKHR:
         assert [numbers(each.memoryRequirements) for each in caller] == [
             numbers(each.memoryRequirements) for each in requirements
         ]
-        assert not sparse.messages, 'the validation layer reported:\n%s' % '\n'.join(sparse.messages)
+        silent(sparse)
 
 
 class TestQueueSubmit2KHR:
@@ -219,7 +219,7 @@ class TestQueueSubmit2KHR:
             api.vkDestroySemaphore(sync2.handle, semaphore)
             api.vkDestroyQueryPool(sync2.handle, pool)
             api.vkFreeCommandBuffers(sync2.handle, sync2.pool, 2, command_buffers)
-        assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
+        silent(sync2)
 
 class TestCmdBindIndexBuffer2KHR:
     def test_the_index_type_and_offset_choose_the_triangle_the_draw_covers(self, maintenance5: Device, api):
@@ -286,7 +286,7 @@ class TestCmdBindIndexBuffer2KHR:
         finally:
             api.vkDestroyFramebuffer(maintenance5.handle, framebuffer)
             api.vkDestroyRenderPass(maintenance5.handle, render_pass)
-        assert not maintenance5.messages, 'the validation layer reported:\n%s' % '\n'.join(maintenance5.messages)
+        silent(maintenance5)
 
 
 class TestCmdBindDescriptorSets2KHR:
@@ -332,7 +332,7 @@ class TestCmdBindDescriptorSets2KHR:
         # the second buffer still holds the values of the first run.
         assert maintenance6.read(buffers[0][1], 64 * 4) == filled(100, 3)
         assert maintenance6.read(buffers[1][1], 64 * 4) == filled(7, 2)
-        assert not maintenance6.messages, 'the validation layer reported:\n%s' % '\n'.join(maintenance6.messages)
+        silent(maintenance6)
 
 
 class TestCmdPushConstants2KHR:
@@ -368,4 +368,4 @@ class TestCmdPushConstants2KHR:
         assert maintenance6.read(memory, 64 * 4) == filled(1000, 7)
         pushed(5, 1)
         assert maintenance6.read(memory, 64 * 4) == filled(5, 1)
-        assert not maintenance6.messages, 'the validation layer reported:\n%s' % '\n'.join(maintenance6.messages)
+        silent(maintenance6)

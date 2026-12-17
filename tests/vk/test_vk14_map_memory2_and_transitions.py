@@ -9,7 +9,7 @@ value back that would differ if PyOpenGL passed or returned the wrong thing.
 import ctypes
 
 import pytest
-from vkharness import Device, feature_device
+from vkharness import Device, feature_device, silent
 
 
 @pytest.fixture
@@ -39,7 +39,7 @@ class TestGetRenderingAreaGranularity:
         into = api.VkExtent2D()
         assert api.vkGetRenderingAreaGranularity(device.handle, area, into) is into
         assert (into.width, into.height) == (granularity.width, granularity.height)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestTransitionImageLayout:
@@ -90,7 +90,7 @@ class TestTransitionImageLayout:
 
         device.run(copy_out)
         assert device.read(memory, 16 * 16 * 4) == bytes([64, 128, 191, 255] * 16 * 16)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestUnmapMemory2:
@@ -106,7 +106,7 @@ class TestUnmapMemory2:
             sType=api.VK_STRUCTURE_TYPE_MEMORY_UNMAP_INFO, memory=memory, flags=0,
         )) == api.VK_SUCCESS
         assert device.read(memory, 32) == second
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestMapMemory2:
@@ -124,4 +124,4 @@ class TestMapMemory2:
         api.memory_view(address, 16)[:] = second
         api.vkUnmapMemory(device.handle, memory)
         assert device.read(memory, 64) == first[:16] + second + first[32:]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

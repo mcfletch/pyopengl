@@ -11,7 +11,7 @@ from vkdraw import (
     framebuffer_for,
     single_attachment_render_pass,
 )
-from vkharness import Api, Device
+from vkharness import Api, Device, silent
 
 
 class TestBeginQuery:
@@ -64,7 +64,7 @@ class TestBeginQuery:
         pixels = device.read(memory, size * size * 4)
         drawn = sum(pixels[i:i + 4] == b'\xff\xff\xff\xff' for i in range(0, len(pixels), 4))
         assert 0 < drawn < size * size
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestBeginRenderPass:
@@ -103,7 +103,7 @@ class TestBeginRenderPass:
         # The second pass loads rather than clears: the colour of the first survives it.
         submit(loading, load_framebuffer, (1.0, 0.0, 0.0, 1.0), False)
         assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestBindIndexBuffer:
@@ -159,7 +159,7 @@ class TestBindIndexBuffer:
         # The two triangles are the two halves of the framebuffer, split along its diagonal.
         assert first | second == set(range(size * size))
         assert not first & second
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestBlitImage:
@@ -220,7 +220,7 @@ class TestBlitImage:
         assert {nearest[i:i + 4] for i in range(0, len(nearest), 4)} <= source_pixels
         assert {linear[i:i + 4] for i in range(0, len(linear), 4)} != source_pixels
         assert nearest != linear
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestClearAttachments:
@@ -285,7 +285,7 @@ class TestClearAttachments:
         assert [pixel(row, column) for row in range(4, size) for column in range(size)] == \
             [pattern[(row * size + column) * 4:(row * size + column) * 4 + 4]
              for row in range(4, size) for column in range(size)]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestClearColorImage:
@@ -323,7 +323,7 @@ class TestClearColorImage:
         device.run(record)
         assert device.read(memory, size * size * 4) == b'\x00\xff\x00\xff' * size ** 2
         assert device.read(memory, size * size * 4, offset=size * size * 4) == b'\xff\x00\x00\xff' * size ** 2
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def all_layers(device: Device, api: Api, command_buffer, image, old, new, aspect=None, layers=1):
@@ -399,7 +399,7 @@ class TestClearDepthStencilImage:
         assert all(value == pytest.approx(0.5) for value in depths)
         # The stencil aspect copies as one byte per texel.
         assert set(device.read(stencil_memory, size * size)) == {0xA5}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCopyBufferToImage:
@@ -439,7 +439,7 @@ class TestCopyBufferToImage:
         pixels = device.read(memory, size * size * 4)
         assert pixels[:size * 4 * 4] == first
         assert pixels[size * 4 * 4:] == second
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCopyImage:
@@ -515,4 +515,4 @@ class TestCopyImage:
                      for row in range(size) for column in range(size)
                      if row < 4 or column < 4]
         assert set(untouched) == {b'\xff\x00\x00\xff'}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

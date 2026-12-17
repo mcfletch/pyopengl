@@ -6,7 +6,7 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 def compute(device, api, count):
@@ -105,7 +105,7 @@ class TestCmdDispatchBaseKHR:
             # writes the first group again.
             dispatch_base(made, api, layout, pipeline, descriptors, 1, 3, 7, (0, 1, 1))
             assert written()[:per_group] == array.array('I', expected[:per_group])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -133,7 +133,7 @@ class TestCmdSetDeviceMaskKHR:
             made.run(record)
             assert array.array('I', made.read(memory, count * 4)) == array.array(
                 'I', [index * 3 + 7 for index in range(count)])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -170,7 +170,7 @@ class TestGetDescriptorSetLayoutSupportKHR:
             [descriptors] = api.vkAllocateDescriptorSets(made.handle, api.VkDescriptorSetAllocateInfo(
                 descriptorPool=pool, pSetLayouts=[layout]))
             assert descriptors != 0
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -207,7 +207,7 @@ class TestCreateSamplerYcbcrConversionKHR:
                 for conversion in conversions]
             assert all(isinstance(each, api.VkSampler) and each != 0 for each in samplers)
             assert samplers[0] != samplers[1]
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -244,7 +244,7 @@ class TestDestroySamplerYcbcrConversionKHR:
             made.run(record)
             assert array.array('I', made.read(memory, count * 4)) == array.array(
                 'I', [index * 3 + 7 for index in range(count)])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -268,6 +268,6 @@ class TestGetDeviceGroupPeerMemoryFeaturesKHR:
                 assert returned & ~known == 0
                 answers.append(returned)
             assert len(answers) == properties.memoryHeapCount
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

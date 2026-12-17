@@ -3,7 +3,7 @@ the intermediate forms a driver keeps of a compiled pipeline."""
 
 import ctypes
 
-from vkharness import Device
+from vkharness import Device, silent
 
 
 class TestPipelineExecutableInternalRepresentationsKHR:
@@ -48,6 +48,6 @@ class TestPipelineExecutableInternalRepresentationsKHR:
                         assert buffer.raw.rstrip(b'\0').decode('utf-8').strip(), 'a text form holds no text'
                     else:
                         assert any(buffer.raw)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

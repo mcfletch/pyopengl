@@ -5,7 +5,7 @@ descriptor update template family."""
 import array
 import struct
 
-from vkharness import Device
+from vkharness import Device, silent
 
 
 def compute(device, api, count):
@@ -247,7 +247,7 @@ class TestDestroyDescriptorUpdateTemplateKHR:
             dispatch(made, api, layout, pipeline, descriptors, count // 64, 3, 7)
             assert array.array('I', made.read(memory, count * 4)) == array.array(
                 'I', [index * 3 + 7 for index in range(count)])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 

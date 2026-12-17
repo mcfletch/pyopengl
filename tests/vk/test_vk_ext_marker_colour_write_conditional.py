@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup
-from vkharness import Device
+from vkharness import Device, silent
 
 
 def dispatched(device, api, record):
@@ -140,7 +140,7 @@ class TestCmdWriteBufferMarkerAMD:
         run()
         assert device.read(marker_memory, 64) == struct.pack('<16I', *([0] * 4 + [marker] + [0] * 11))
         assert device.read(memory, 64 * 4) == struct.pack('<64I', *[5 * index + 3 for index in range(64)])
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdWriteBufferMarker2AMD:
@@ -171,7 +171,7 @@ class TestCmdWriteBufferMarker2AMD:
         run(0x55667788, 32)
         assert device.read(memory, 64) == (struct.pack('<I', 0x11223344) + bytes(28)
                                            + struct.pack('<I', 0x55667788) + bytes(28))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetColorWriteEnableEXT:
@@ -205,7 +205,7 @@ class TestCmdSetColorWriteEnableEXT:
         assert render((ctypes.c_uint32 * 2)(1, 1)) == [red, blue]
         assert render((ctypes.c_uint32 * 2)(1, 0)) == [red, black]
         assert render((ctypes.c_uint32 * 2)(0, 1)) == [black, blue]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdBeginConditionalRenderingEXT:
@@ -255,7 +255,7 @@ class TestCmdBeginConditionalRenderingEXT:
         device.write(predicate_memory, struct.pack('<I', 1))
         device.run(record)
         assert device.read(readback_memory, size * size * 4) == b'\xff\x00\x00\xff' * (size * size)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetAttachmentFeedbackLoopEnableEXT:
@@ -288,4 +288,4 @@ class TestCmdSetAttachmentFeedbackLoopEnableEXT:
             inside=lambda command_buffer: api.vkCmdSetAttachmentFeedbackLoopEnableEXT(
                 command_buffer, api.VK_IMAGE_ASPECT_COLOR_BIT))
         assert drawn_bytes == [b'\xff\x00\x00\xff' * (size * size)]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

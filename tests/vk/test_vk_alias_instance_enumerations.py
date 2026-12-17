@@ -8,7 +8,7 @@ value back that would differ if PyOpenGL passed or returned the wrong thing.
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 @pytest.fixture
@@ -43,8 +43,7 @@ class TestEnumeratePhysicalDeviceGroupsKHR:
         physical = from_groups[0].physicalDevices[0]
         assert physical
         assert api.vkGetPhysicalDeviceProperties(physical).deviceName
-        assert not group_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(group_device.messages)
+        silent(group_device)
 
     def test_a_caller_managed_enumeration_fills_the_callers_array(self, group_device: Device, api):
         """Passing the count and the array makes the single C call; the array is filled
@@ -59,8 +58,7 @@ class TestEnumeratePhysicalDeviceGroupsKHR:
             assert filled.physicalDeviceCount == asked.physicalDeviceCount
             assert [int(each) for each in filled.physicalDevices[:filled.physicalDeviceCount]] == \
                 [int(each) for each in asked.physicalDevices[:asked.physicalDeviceCount]]
-        assert not group_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(group_device.messages)
+        silent(group_device)
 
 
 class TestGetPhysicalDeviceProperties2KHR:
@@ -80,8 +78,7 @@ class TestGetPhysicalDeviceProperties2KHR:
         assert properties.properties.deviceName == plain.deviceName
         assert properties.properties.limits.maxMemoryAllocationCount == plain.limits.maxMemoryAllocationCount
         assert any(identity.deviceUUID)
-        assert not properties_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(properties_device.messages)
+        silent(properties_device)
 
     def test_the_count_only_call_writes_the_callers_count(self, properties_device: Device, api):
         """The output structure given by the caller is the one filled, and the
@@ -92,5 +89,4 @@ class TestGetPhysicalDeviceProperties2KHR:
         assert int(into.pNext) == ctypes.addressof(identity)
         assert into.properties.deviceName
         assert any(identity.deviceUUID)
-        assert not properties_device.messages, \
-            'the validation layer reported:\n%s' % '\n'.join(properties_device.messages)
+        silent(properties_device)

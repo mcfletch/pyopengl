@@ -4,7 +4,7 @@ no driver in this container supports."""
 import time
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 from vkrt import ray_tracing_device
 
 #: The slack, in nanoseconds, the monotonic timestamp is allowed beyond the host clock readings around it.
@@ -43,7 +43,7 @@ class TestCalibratedTimestampsKHR:
             later, _ = api.vkGetCalibratedTimestampsKHR(made.handle, 2, infos)
             assert later[0] >= timestamps[0]
             assert later[1] >= timestamps[1]
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 

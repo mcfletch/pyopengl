@@ -4,7 +4,7 @@ counters of VK_EXT_display_surface_counter.
 A container has no display, so the display lists are empty there and the loops over modes and
 planes do not run; a machine with a display runs every command the lists lead to."""
 
-from vkharness import Device
+from vkharness import Device, silent
 
 DISPLAY = ('VK_KHR_display', 'VK_KHR_surface')
 
@@ -40,7 +40,7 @@ class TestDisplayQueries:
                         capabilities2 = api.vkGetDisplayPlaneCapabilities2KHR(
                             made.physical, api.VkDisplayPlaneInfo2KHR(mode=modes[0].displayMode, planeIndex=index))
                         assert capabilities2.capabilities.supportedAlpha == capabilities.supportedAlpha
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -64,6 +64,6 @@ class TestSurfaceCapabilities2EXT:
                 assert counters.supportedSurfaceCounters & ~api.VK_SURFACE_COUNTER_VBLANK_BIT_EXT == 0
             finally:
                 api.vkDestroySurfaceKHR(made.instance, surface)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

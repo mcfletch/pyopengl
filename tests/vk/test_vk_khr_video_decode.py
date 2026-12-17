@@ -9,7 +9,7 @@ device without a video decode queue skips them.
 import os
 
 import pytest
-from vkharness import DATA
+from vkharness import DATA, silent
 from vkvideo import (
     SIZE,
     Decoder,
@@ -111,7 +111,7 @@ class TestVideoSession:
             stdSPSCount=1, pStdSPSs=[second_sps], stdPPSCount=1, pStdPPSs=[second_pps])
         api.vkUpdateVideoSessionParametersKHR(
             made.handle, parameters, api.VkVideoSessionParametersUpdateInfoKHR(pNext=added, updateSequenceCount=1))
-        assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+        silent(made)
 
 
 class TestVideoCoding:

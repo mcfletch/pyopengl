@@ -9,7 +9,7 @@ import struct
 
 import pytest
 from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, triangle
-from vkharness import Api, Device, require_device
+from vkharness import Api, Device, require_device, silent
 
 
 def draw_triangle(api: Api, command_buffer, pipeline, layout, vertices, colour):
@@ -93,7 +93,7 @@ class TestCreateRenderPass2:
             assert cleared == set(range(size * size)) - pixels
             drawn.append(pixels)
         assert drawn[0] == drawn[1]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdNextSubpass2:
@@ -177,7 +177,7 @@ class TestCmdNextSubpass2:
             assert cleared == set(range(size * size)) - pixels
             drawn.append(pixels)
         assert drawn[0] == drawn[1]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 @pytest.fixture
@@ -265,4 +265,4 @@ class TestGetSemaphoreCounterValue:
         finally:
             api.vkDestroySemaphore(timeline.handle, first)
             api.vkDestroySemaphore(timeline.handle, second)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)

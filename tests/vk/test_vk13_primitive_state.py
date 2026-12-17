@@ -4,6 +4,7 @@ import array
 import struct
 
 from vkdraw import pipeline_layout, triangle
+from vkharness import silent
 
 
 def render_pass(device, api):
@@ -123,7 +124,7 @@ class TestCmdSetEvent2:
 
         device.run(reset)
         assert api.vkGetEventStatus(device.handle, event) == api.VK_EVENT_RESET
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetFrontFace:
@@ -174,7 +175,7 @@ class TestCmdSetFrontFace:
         clockwise = covered(api.VK_FRONT_FACE_CLOCKWISE)
         assert len(clockwise) == size * (size - 1) // 2
         assert all((index // size) + (index % size) < size for index in clockwise)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw):
@@ -237,7 +238,7 @@ class TestCmdSetPrimitiveTopology:
                              api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST, CORNERS, draw)
         assert len(covered(api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST)) == size * (size - 1) // 2
         assert covered(api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP) == list(range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetPrimitiveRestartEnable:
@@ -261,7 +262,7 @@ class TestCmdSetPrimitiveRestartEnable:
                              api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP, vertices, draw)
         assert len(covered(api.VK_TRUE)) == size * (size - 1) // 2
         assert covered(api.VK_FALSE) == list(range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetRasterizerDiscardEnable:
@@ -277,4 +278,4 @@ class TestCmdSetRasterizerDiscardEnable:
                              api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP, CORNERS, draw)
         assert covered(api.VK_TRUE) == []
         assert covered(api.VK_FALSE) == list(range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

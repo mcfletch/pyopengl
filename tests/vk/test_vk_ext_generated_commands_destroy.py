@@ -11,6 +11,7 @@ from vkharness import (
     Heap,
     generated_commands_device,
     shader,
+    silent,
 )
 
 GENERATED = 'VK_EXT_device_generated_commands'
@@ -155,7 +156,7 @@ class TestDestroyIndirectCommandsLayoutEXT:
                 tokenCount=1, pTokens=[dispatch_token(api, 0)]), heap.callbacks)
             assert taken >= len(heap.blocks)
             api.vkDestroyIndirectCommandsLayoutEXT(made.handle, again, heap.callbacks)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -189,7 +190,7 @@ class TestGetGeneratedCommandsMemoryRequirementsEXT:
                     into_the_callers_structure.memoryRequirements.memoryTypeBits) == (
                 found.size, found.alignment, found.memoryTypeBits)
             host_memory_holds_what_is_written(api, made, found)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             api.vkDestroyIndirectExecutionSetEXT(made.handle, execution_set, heap.callbacks)
             api.vkDestroyIndirectCommandsLayoutEXT(made.handle, commands_layout, heap.callbacks)
@@ -222,7 +223,7 @@ class TestUpdateIndirectExecutionSetPipelineEXT:
                 api.VkWriteIndirectExecutionSetPipelineEXT(index=0, pipeline=second)])
             requirements_of(api, made, another, commands_layout)
             host_memory_holds_what_is_written(api, made, found)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -250,7 +251,7 @@ class TestDestroyIndirectExecutionSetEXT:
                 api.VkWriteIndirectExecutionSetPipelineEXT(index=0, pipeline=pipeline)])
             found = requirements_of(api, made, after, commands_layout)
             host_memory_holds_what_is_written(api, made, found)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -275,6 +276,6 @@ class TestUpdateIndirectExecutionSetShaderEXT:
                 api.VkWriteIndirectExecutionSetShaderEXT(index=1, shader=shaders[1])])
             found = requirements_of(api, made, execution_set, commands_layout)
             host_memory_holds_what_is_written(api, made, found)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

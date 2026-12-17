@@ -4,7 +4,7 @@ device reads from a buffer, with and without a preprocess step."""
 
 import struct
 
-from vkharness import Device, filled, generated_commands_device
+from vkharness import Device, filled, generated_commands_device, silent
 
 WORDS = 64
 #: Per sequence: two push constant words (offset, scale) and the three words of a dispatch command.
@@ -111,7 +111,7 @@ class TestExecuteGeneratedCommandsEXT:
         made = generated_commands_device(api)
         try:
             assert Generated(api, made, explicit=False).run() == filled(*SEQUENCES[0])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -124,6 +124,6 @@ class TestPreprocessGeneratedCommandsEXT:
         made = generated_commands_device(api)
         try:
             assert Generated(api, made, explicit=True).run() == filled(*SEQUENCES[0])
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

@@ -10,7 +10,7 @@ HDR metadata from the swapchain that keeps answering after it is set.
 import ctypes
 import struct
 
-from vkharness import Device
+from vkharness import Device, silent
 
 DISCARD = 'VK_EXT_discard_rectangles'
 HOST = 'VK_EXT_external_memory_host'
@@ -260,7 +260,7 @@ class TestMemoryHostPointerProperties:
 
             made.run(record)
             assert ctypes.string_at(address, 16) == struct.pack('<4I', 1, 2, 3, 4)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 

@@ -3,7 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Api, Device
+from vkharness import Api, Device, silent
 
 #: The harness chains a VkPhysicalDeviceVulkan12Features of its own, so a second one for
 #: timelineSemaphore is reported as a duplicate structure type.  That report is about the
@@ -66,7 +66,7 @@ class TestResetQueryPool:
                 api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestSignalSemaphore:
@@ -93,7 +93,7 @@ class TestSignalSemaphore:
         finally:
             api.vkDestroySemaphore(timeline.handle, counter)
             api.vkDestroySemaphore(timeline.handle, other)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)
 
 
 class TestWaitSemaphores:
@@ -129,4 +129,4 @@ class TestWaitSemaphores:
         finally:
             api.vkDestroySemaphore(timeline.handle, first)
             api.vkDestroySemaphore(timeline.handle, second)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)

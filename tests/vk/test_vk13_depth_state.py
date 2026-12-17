@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import framebuffer_for, pipeline_layout, triangle
-from vkharness import Device, require_device
+from vkharness import Device, require_device, silent
 
 
 def render_pass(device, api, color=False, depth=None):
@@ -171,7 +171,7 @@ class TestCmdSetCullMode:
         assert front == none
         assert len(front) == size * (size - 1) // 2
         assert all((index // size) + (index % size) < size for index in front)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def depth_state(api, test=1, write=1, compare=None):
@@ -233,7 +233,7 @@ class TestCmdSetDepthBiasEnable:
         biased = written(1)
         assert min(biased) != 0
         assert abs(min(biased) - 16384) <= 1
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetDepthBoundsTestEnable:
@@ -307,7 +307,7 @@ class TestCmdSetDepthBoundsTestEnable:
             assert every, 'no fragment survived the widest bounds'
             assert covered(1, 0.75, 1.0) == []
             assert covered(0, 0.75, 1.0) == every
-            assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+            silent(device)
         finally:
             device.close()
 
@@ -364,7 +364,7 @@ class TestCmdSetDepthCompareOp:
         for compare in (api.VK_COMPARE_OP_GREATER, api.VK_COMPARE_OP_GREATER_OR_EQUAL,
                         api.VK_COMPARE_OP_EQUAL, api.VK_COMPARE_OP_NEVER):
             assert written_by(compare) == (0, {0.5})
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetDepthTestEnable:
@@ -424,7 +424,7 @@ class TestCmdSetDepthTestEnable:
         # With the test disabled no fragment is discarded, whatever the op compares.
         assert coloured(0, api.VK_COMPARE_OP_NEVER) == admitted
         assert coloured(0, api.VK_COMPARE_OP_GREATER) == admitted
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdSetDepthWriteEnable:
@@ -468,4 +468,4 @@ class TestCmdSetDepthWriteEnable:
         # The depth test is enabled and always passes, so only the write enable moves the attachment.
         assert set(depths(0)) == {1.0}
         assert set(depths(1)) == {0.0, 1.0}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

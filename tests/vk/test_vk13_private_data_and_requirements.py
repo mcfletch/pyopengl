@@ -3,7 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Device, Heap
+from vkharness import Device, Heap, silent
 
 
 class TestWriteTimestamp2:
@@ -36,7 +36,7 @@ class TestWriteTimestamp2:
                 api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestPrivateDataSlots:
@@ -57,7 +57,7 @@ class TestPrivateDataSlots:
         finally:
             api.vkDestroyPrivateDataSlot(device.handle, first)
             api.vkDestroyPrivateDataSlot(device.handle, second)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_a_slot_takes_its_memory_from_the_callbacks_given(self, device, api):
         """The driver allocates the slot through pfnAllocation and returns every block
@@ -68,7 +68,7 @@ class TestPrivateDataSlots:
         assert heap.blocks, 'the driver did not call pfnAllocation'
         api.vkDestroyPrivateDataSlot(device.handle, slot, heap.callbacks)
         assert not heap.blocks
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestDeviceBufferMemoryRequirements:

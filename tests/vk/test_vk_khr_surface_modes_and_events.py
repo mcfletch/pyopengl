@@ -5,7 +5,7 @@ commitment of lazily allocated memory."""
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 
 class TestSurfaceQueries:
@@ -25,7 +25,7 @@ class TestSurfaceQueries:
                 assert len(modes) == len(set(modes))
             finally:
                 api.vkDestroySurfaceKHR(made.instance, surface)
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -56,7 +56,7 @@ class TestCmdWaitEvents:
             made.run(record)
             assert made.read(memory, 256) == struct.pack('<I', 0x01020304) * 64
             assert api.vkGetEventStatus(made.handle, event) == api.VK_EVENT_SET
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()
 
@@ -75,6 +75,6 @@ class TestGetDeviceMemoryCommitment:
                 allocationSize=65536, memoryTypeIndex=lazy[0])))
             committed = api.vkGetDeviceMemoryCommitment(made.handle, memory)
             assert 0 <= committed <= 65536
-            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+            silent(made)
         finally:
             made.close()

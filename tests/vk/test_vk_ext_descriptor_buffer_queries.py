@@ -2,7 +2,7 @@
 opaque capture descriptor data the device hands out for images, image views and samplers."""
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
 
 EXTENSION = 'VK_EXT_descriptor_buffer'
 
@@ -113,7 +113,7 @@ class TestGetDescriptorSetLayoutSizeEXT:
         size_four = api.vkGetDescriptorSetLayoutSizeEXT(device.handle, four)
         assert size_one > 0
         assert size_four >= size_one
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestGetDescriptorSetLayoutBindingOffsetEXT:
@@ -128,7 +128,7 @@ class TestGetDescriptorSetLayoutBindingOffsetEXT:
         offset_one = api.vkGetDescriptorSetLayoutBindingOffsetEXT(device.handle, layout, 1)
         assert offset_zero == 0
         assert offset_one > offset_zero
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestGetImageOpaqueCaptureDescriptorDataEXT:

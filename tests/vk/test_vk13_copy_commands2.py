@@ -9,6 +9,7 @@ from vkdraw import (
     framebuffer_for,
     single_attachment_render_pass,
 )
+from vkharness import silent
 
 
 class TestCmdCopyBuffer2:
@@ -32,7 +33,7 @@ class TestCmdCopyBuffer2:
         assert copied[:32] == source_data[16:48]
         assert copied[48:64] == source_data[48:64]
         assert copied[32:48] == bytes(16)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdCopyBufferToImage2:
@@ -86,7 +87,7 @@ class TestCmdCopyBufferToImage2:
                 if 2 <= row < 6 and 2 <= column < 6:
                     expected = source_data[len(pattern) + ((row - 2) * side + (column - 2)) * 4:][:4]
                     assert pixels[index * 4:index * 4 + 4] == expected
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdCopyImage2:
@@ -161,7 +162,7 @@ class TestCmdCopyImage2:
                                 for column in range(size)
                                 if (row < side and column < side)
                                 or (row >= size - side and column >= size - side)}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def blit_supported(device, api):
@@ -269,7 +270,7 @@ class TestCmdBlitImage2:
         inner = {linear_pixels[(row * size + column) * 4:(row * size + column) * 4 + 4]
                  for row in range(1, 3) for column in range(1, 3)}
         assert inner - {black, white}
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdBindVertexBuffers2:
@@ -324,4 +325,4 @@ class TestCmdBindVertexBuffers2:
         finally:
             api.vkDestroyFramebuffer(device.handle, framebuffer)
             api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

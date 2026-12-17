@@ -12,7 +12,7 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for
-from vkharness import Device, require_device
+from vkharness import Device, require_device, silent
 
 
 def corners():
@@ -88,7 +88,7 @@ def check_two_subpasses(device, api, size, images, readbacks, colours):
         assert cleared == set(range(size * size)) - pixels
         drawn.append(pixels)
     assert drawn[0] == drawn[1]
-    assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+    silent(device)
 
 
 @pytest.fixture
@@ -226,7 +226,7 @@ class TestOpaqueCaptureAddressesKHR:
         addresses = [api.vkGetDeviceMemoryOpaqueCaptureAddressKHR(replay.handle, info) for info in infos]
         assert all(addresses) and len(set(addresses)) == 2, addresses
         assert api.vkGetDeviceMemoryOpaqueCaptureAddressKHR(replay.handle, infos[0]) == addresses[0]
-        assert not replay.messages, 'the validation layer reported:\n%s' % '\n'.join(replay.messages)
+        silent(replay)
 
 
 @pytest.fixture
@@ -262,7 +262,7 @@ class TestGetSemaphoreCounterValueKHR:
         finally:
             api.vkDestroySemaphore(timeline.handle, first)
             api.vkDestroySemaphore(timeline.handle, second)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)
 
 
 class TestSignalSemaphoreKHR:
@@ -289,7 +289,7 @@ class TestSignalSemaphoreKHR:
         finally:
             api.vkDestroySemaphore(timeline.handle, counter)
             api.vkDestroySemaphore(timeline.handle, other)
-        assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
+        silent(timeline)
 
 
 @pytest.fixture
@@ -341,4 +341,4 @@ class TestResetQueryPoolEXT:
                 api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

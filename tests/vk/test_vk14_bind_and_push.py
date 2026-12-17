@@ -5,7 +5,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup, flat_pipeline, single_attachment_render_pass
-from vkharness import Device, filled
+from vkharness import Device, filled, silent
 
 
 @pytest.fixture
@@ -66,7 +66,7 @@ class TestCmdBindDescriptorSets2:
         # the second buffer still holds the values of the first run.
         assert device.read(buffers[0][1], 64 * 4) == filled(100, 3)
         assert device.read(buffers[1][1], 64 * 4) == filled(7, 2)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdBindIndexBuffer2:
@@ -134,7 +134,7 @@ class TestCmdBindIndexBuffer2:
         finally:
             api.vkDestroyFramebuffer(device.handle, framebuffer)
             api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushConstants2:
@@ -169,7 +169,7 @@ class TestCmdPushConstants2:
         assert device.read(memory, 64 * 4) == filled(1000, 7)
         pushed(5, 1)
         assert device.read(memory, 64 * 4) == filled(5, 1)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushDescriptorSet:
@@ -207,7 +207,7 @@ class TestCmdPushDescriptorSet:
         pushed(storage_write(api, buffers[0][0]), 100, 3)
         assert device.read(buffers[0][1], 64 * 4) == filled(100, 3)
         assert device.read(buffers[1][1], 64 * 4) == filled(7, 2)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestCmdPushDescriptorSet2:
@@ -246,4 +246,4 @@ class TestCmdPushDescriptorSet2:
         pushed(storage_write(api, buffers[0][0]), 2, 9)
         assert device.read(buffers[0][1], 64 * 4) == filled(2, 9)
         assert device.read(buffers[1][1], 64 * 4) == filled(11, 5)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
