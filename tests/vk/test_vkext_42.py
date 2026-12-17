@@ -9,7 +9,7 @@ without a video encode queue skips them.
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 from vkvideo import Decoder, decode_frame
 
 EXTENSIONS = ('VK_KHR_video_queue', 'VK_KHR_video_encode_queue', 'VK_KHR_video_encode_h264')
@@ -17,12 +17,6 @@ EXTENSIONS = ('VK_KHR_video_queue', 'VK_KHR_video_encode_queue', 'VK_KHR_video_e
 SIZE = 128
 #: The Y, Cb and Cr samples of the frame: a dark red.
 YCBCR = (85, 104, 198)
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 class Encoder:

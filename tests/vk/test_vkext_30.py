@@ -4,17 +4,11 @@ no driver in this container supports."""
 import time
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 from vkrt import ray_tracing_device
 
 #: The slack, in nanoseconds, the monotonic timestamp is allowed beyond the host clock readings around it.
 MARGIN = 5 * 10 ** 6
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 class TestCalibratedTimestampsKHR:

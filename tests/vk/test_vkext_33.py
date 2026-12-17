@@ -4,15 +4,9 @@ VK_KHR_external_memory_fd: a payload exported as a descriptor and imported again
 import os
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 TIMEOUT = 10 ** 10
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def silent(made):

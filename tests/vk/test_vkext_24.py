@@ -10,8 +10,7 @@ HDR metadata from the swapchain that keeps answering after it is set.
 import ctypes
 import struct
 
-import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 DISCARD = 'VK_EXT_discard_rectangles'
 HOST = 'VK_EXT_external_memory_host'
@@ -21,12 +20,6 @@ SIZE = 32
 WHITE = struct.pack('ffff', 1.0, 1.0, 1.0, 1.0)
 BLACK = (0, 0, 0, 255)
 FULL = (255, 255, 255, 255)
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def scene(api, extensions=(), instance_extensions=(), dynamic_states=(), rectangles=1):

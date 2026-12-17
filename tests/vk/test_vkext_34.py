@@ -4,16 +4,10 @@ offers and a draw made at one of them, and the surface queries that take a surfa
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 SIZE = 8
 FORMAT = 'VK_FORMAT_R32G32_UINT'
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def silent(made):

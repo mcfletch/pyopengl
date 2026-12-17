@@ -1,19 +1,12 @@
 """Surface and presentation commands on a headless surface: vkDestroySurfaceKHR,
 vkGetPhysicalDeviceSurfaceCapabilitiesKHR, vkWaitForPresentKHR and vkWaitForPresent2KHR."""
 
-import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 HEADLESS = 'VK_EXT_headless_surface'
 SURFACE = 'VK_KHR_surface'
 SWAPCHAIN = 'VK_KHR_swapchain'
 TIMEOUT = 10 ** 10
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def silent(made, unknown=()):

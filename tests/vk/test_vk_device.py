@@ -6,22 +6,9 @@ import struct
 import threading
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 from OpenGL import error, vk
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
 
 
 class TestEnumeration:

@@ -11,19 +11,13 @@ by a storage buffer the mesh shader counts its invocations in.
 import ctypes
 
 import pytest
-from vkharness import Api, Device, Heap, IMPLEMENTATIONS, require_device
+from vkharness import Device, Heap
 
 HEADLESS = 'VK_EXT_headless_surface'
 DRM = 'VK_EXT_image_drm_format_modifier'
 MESH = 'VK_EXT_mesh_shader'
 SURFACE = 'VK_KHR_surface'
 SWAPCHAIN = 'VK_KHR_swapchain'
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 class TestCreateHeadlessSurfaceEXT:

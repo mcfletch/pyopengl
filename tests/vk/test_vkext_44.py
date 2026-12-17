@@ -4,19 +4,12 @@ device reads from a buffer, with and without a preprocess step."""
 
 import struct
 
-import pytest
-from vkharness import IMPLEMENTATIONS, Api, generated_commands_device, require_device
+from vkharness import generated_commands_device
 
 WORDS = 64
 #: Per sequence: two push constant words (offset, scale) and the three words of a dispatch command.
 STRIDE = 32
 SEQUENCES = ((7, 3), (100, 2))
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def filled(offset, scale):

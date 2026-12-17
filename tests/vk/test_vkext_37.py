@@ -4,14 +4,8 @@ executables."""
 
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 from vkrt import ray_layout, ray_pipeline, ray_tracing_device, scene, trace_pixels
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

@@ -9,16 +9,10 @@ value back that would differ if PyOpenGL passed or returned the wrong thing.
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 SIZE = 16
 PIXELS = SIZE * SIZE * 4
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

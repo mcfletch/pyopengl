@@ -9,14 +9,7 @@ import array
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
+from vkharness import Device
 
 #: The harness chains a VkPhysicalDeviceVulkan12Features of its own, so a second one for
 #: drawIndirectCount is reported as a duplicate structure type.  That report is about the

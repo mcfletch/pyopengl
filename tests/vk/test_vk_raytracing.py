@@ -1,14 +1,7 @@
 """Ray tracing end to end: acceleration structures, a pipeline, a shader binding table, an image."""
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, require_device
 from vkrt import SIZE, ray_tracing_device, scene, trace_pixels
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

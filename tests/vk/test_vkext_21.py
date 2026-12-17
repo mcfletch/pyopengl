@@ -2,15 +2,9 @@
 opaque capture descriptor data the device hands out for images, image views and samplers."""
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 EXTENSION = 'VK_EXT_descriptor_buffer'
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

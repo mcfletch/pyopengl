@@ -5,18 +5,12 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 WORDS = 64
 STRIDE = 64
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def silent(made):

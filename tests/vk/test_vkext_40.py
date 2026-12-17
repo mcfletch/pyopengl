@@ -5,17 +5,11 @@ index into a storage buffer."""
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 WORDS = 8
 #: The bytes of one VkDrawMeshTasksIndirectCommandEXT: the group counts in x, y and z.
 COMMAND = 12
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

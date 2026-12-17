@@ -9,14 +9,15 @@ device without a video decode queue skips them.
 import os
 
 import pytest
-from vkharness import DATA, IMPLEMENTATIONS, Api, require_device
-from vkvideo import SIZE, Decoder, decode_frame, output_usage, parameters_of, picture_format, session_of
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
+from vkharness import DATA
+from vkvideo import (
+    SIZE,
+    Decoder,
+    decode_frame,
+    output_usage,
+    parameters_of,
+    session_of,
+)
 
 
 def stream():

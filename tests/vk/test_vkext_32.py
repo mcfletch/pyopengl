@@ -2,16 +2,10 @@
 shapes a device lists, and deferred operations that a ray tracing pipeline creation runs under."""
 
 import pytest
-from OpenGL import vk
-from vkharness import IMPLEMENTATIONS, Api, Device, Heap, require_device
+from vkharness import Device, Heap
 from vkrt import ray_layout, ray_tracing_device
 
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
+from OpenGL import vk
 
 
 @pytest.fixture

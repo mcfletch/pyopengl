@@ -5,7 +5,7 @@ import array
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 EXTENSION = 'VK_EXT_descriptor_buffer'
 
@@ -23,12 +23,6 @@ def descriptor_device(api, **features):
     return Device(
         api, extensions=(EXTENSION,),
         features=api.VkPhysicalDeviceDescriptorBufferFeaturesEXT(**{'descriptorBuffer': True, **features}))
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def capture_device(api, extensions=(), extra=None):

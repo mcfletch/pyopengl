@@ -5,17 +5,11 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device, shader
+from vkharness import Device, shader
 
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
 WORDS = 64
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def shader_object_device(api):

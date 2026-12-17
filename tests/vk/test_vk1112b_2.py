@@ -6,20 +6,6 @@ wrong fields, fails on a value rather than on a handle.
 """
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
 
 
 def test_format_properties_2_reports_the_same_features_as_format_properties(device, api):

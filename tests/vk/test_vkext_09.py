@@ -2,17 +2,10 @@
 each read back from what it does."""
 
 import array
-import ctypes
 import struct
 
 import pytest
-from vkharness import Api, Device, Heap, IMPLEMENTATIONS, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
+from vkharness import Device, Heap
 
 
 @pytest.fixture

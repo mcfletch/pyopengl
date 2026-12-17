@@ -4,16 +4,9 @@ counters of VK_EXT_display_surface_counter.
 A container has no display, so the display lists are empty there and the loops over modes and
 planes do not run; a machine with a display runs every command the lists lead to."""
 
-import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 DISPLAY = ('VK_KHR_display', 'VK_KHR_surface')
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 class TestDisplayQueries:

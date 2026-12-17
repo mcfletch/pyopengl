@@ -6,17 +6,14 @@ asked for.
 
 import ctypes
 
-import pytest
-from vkharness import Api, Heap, IMPLEMENTATIONS, generated_commands_device, require_device, shader
+from vkharness import (
+    Heap,
+    generated_commands_device,
+    shader,
+)
 
 GENERATED = 'VK_EXT_device_generated_commands'
 SHADER_OBJECT = 'VK_EXT_shader_object'
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 def generated_device(api, extensions=(), features=()):

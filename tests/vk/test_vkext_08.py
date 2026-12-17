@@ -1,20 +1,7 @@
 """The extension commands of VK_KHR_timeline_semaphore and VK_KHR_copy_commands2."""
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
+from vkharness import Device
 
 
 @pytest.fixture

@@ -3,20 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Api, Device, Heap, IMPLEMENTATIONS, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
+from vkharness import Device, Heap
 
 
 class TestWriteTimestamp2:

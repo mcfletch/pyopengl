@@ -4,20 +4,7 @@ private data set and get, and queue submit 2."""
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
+from vkharness import Device
 
 
 class TestDeviceImageSparseMemoryRequirements:

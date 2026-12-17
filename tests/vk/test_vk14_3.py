@@ -3,16 +3,10 @@
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, feature_device, require_device
+from vkharness import Device, feature_device
 
 SIZE = 16
 PIXELS = SIZE * SIZE * 4
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
 
 
 @pytest.fixture

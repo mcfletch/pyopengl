@@ -6,14 +6,14 @@ vkGetDeviceAccelerationStructureCompatibilityKHR."""
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, require_device
-from vkrt import aligned, empty_structure, ray_tracing_device, scene, structure_size, trace_pixels
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
+from vkrt import (
+    aligned,
+    empty_structure,
+    ray_tracing_device,
+    scene,
+    structure_size,
+    trace_pixels,
+)
 
 
 @pytest.fixture
