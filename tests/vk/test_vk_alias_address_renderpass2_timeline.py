@@ -11,7 +11,7 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import flat_pipeline, framebuffer_for
+from vkdraw import draw_triangle, flat_pipeline, framebuffer_for
 from vkharness import Device, require_device, silent
 
 
@@ -20,13 +20,6 @@ def corners():
     return array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
 
 
-def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
-    """One triangle in the pushed colour."""
-    api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-    api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-    api.vkCmdPushConstants(
-        command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, struct.pack('4f', *colour))
-    api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
 
 
 def colour_pixels(device, memory, size, colour):

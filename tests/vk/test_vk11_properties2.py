@@ -27,28 +27,26 @@ def test_format_properties_2_reports_the_same_features_as_format_properties(devi
     assert given.formatProperties.bufferFeatures == returned.formatProperties.bufferFeatures
 
 
-def test_image_format_properties_2_reports_the_limits_of_a_query(device: Device, api: Api):
-    """A colour format queried as it is used reports real extents, mips and sizes."""
-    def query(tiling):
-        info = api.VkPhysicalDeviceImageFormatInfo2(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, type=api.VK_IMAGE_TYPE_2D, tiling=tiling,
-            usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_SAMPLED_BIT | api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT,
-        )
-        given = api.VkImageFormatProperties2()
-        returned = api.vkGetPhysicalDeviceImageFormatProperties2(device.physical, info)
-        filled = api.vkGetPhysicalDeviceImageFormatProperties2(device.physical, info, given)
-        assert returned.imageFormatProperties.maxExtent.width > 0
-        assert returned.imageFormatProperties.maxExtent.height > 0
-        assert returned.imageFormatProperties.maxExtent.depth == 1
-        assert returned.imageFormatProperties.maxMipLevels >= 1
-        assert returned.imageFormatProperties.sampleCounts & api.VK_SAMPLE_COUNT_1_BIT
-        assert returned.imageFormatProperties.maxResourceSize > 0
-        assert filled.imageFormatProperties.maxExtent.width == returned.imageFormatProperties.maxExtent.width
-        assert given.imageFormatProperties.maxResourceSize == returned.imageFormatProperties.maxResourceSize
-
-    query(api.VK_IMAGE_TILING_OPTIMAL)
-    query(api.VK_IMAGE_TILING_LINEAR)
+@pytest.mark.parametrize('tiling', ['VK_IMAGE_TILING_OPTIMAL', 'VK_IMAGE_TILING_LINEAR'])
+def test_image_format_properties_2_reports_the_limits_of_a_query(device: Device, api: Api, tiling: str):
+    """A colour format queried as it is used reports real extents, mips and sizes, in the
+    tiling ``tiling`` names."""
+    info = api.VkPhysicalDeviceImageFormatInfo2(
+        format=api.VK_FORMAT_R8G8B8A8_UNORM, type=api.VK_IMAGE_TYPE_2D, tiling=getattr(api, tiling),
+        usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
+        | api.VK_IMAGE_USAGE_SAMPLED_BIT | api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT,
+    )
+    given = api.VkImageFormatProperties2()
+    returned = api.vkGetPhysicalDeviceImageFormatProperties2(device.physical, info)
+    filled = api.vkGetPhysicalDeviceImageFormatProperties2(device.physical, info, given)
+    assert returned.imageFormatProperties.maxExtent.width > 0
+    assert returned.imageFormatProperties.maxExtent.height > 0
+    assert returned.imageFormatProperties.maxExtent.depth == 1
+    assert returned.imageFormatProperties.maxMipLevels >= 1
+    assert returned.imageFormatProperties.sampleCounts & api.VK_SAMPLE_COUNT_1_BIT
+    assert returned.imageFormatProperties.maxResourceSize > 0
+    assert filled.imageFormatProperties.maxExtent.width == returned.imageFormatProperties.maxExtent.width
+    assert given.imageFormatProperties.maxResourceSize == returned.imageFormatProperties.maxResourceSize
 
 
 def test_memory_properties_2_agrees_with_memory_properties(device: Device, api: Api):

@@ -18,8 +18,8 @@ class TestGetDeviceGroupPeerMemoryFeatures:
             returned = api.vkGetDeviceGroupPeerMemoryFeatures(device.handle, heap, 0, 0)
             written = ctypes.c_uint(0xDEAD)
             api.vkGetDeviceGroupPeerMemoryFeatures(device.handle, heap, 0, 0, written)
-            assert written.value == returned
-            assert returned & ~known == 0
+            assert written.value == returned, 'heap %d' % heap
+            assert returned & ~known == 0, 'heap %d answers 0x%x' % (heap, returned)
             answers.append(returned)
         assert len(answers) == properties.memoryHeapCount
 

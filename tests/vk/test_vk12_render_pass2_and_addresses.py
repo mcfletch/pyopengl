@@ -5,20 +5,53 @@ out of an image, a buffer or a counter, so a struct PyOpenGL filled with the wro
 field fails on a value rather than on a handle.
 """
 
-import struct
-
 import pytest
-from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, triangle
-from vkharness import Api, Device, require_device, silent
+from vkdraw import colour_pixels, draw_triangle, flat_pipeline, framebuffer_for, triangle
+from vkharness import Api, Device, require_device, silent, timeline_semaphore
 
 
-def draw_triangle(api: Api, command_buffer, pipeline, layout, vertices, colour):
-    """One triangle in the pushed colour."""
-    api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-    api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-    api.vkCmdPushConstants(
-        command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, struct.pack('4f', *colour))
-    api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+def two_subpass_render_pass(device: Device, api: Api):
+    """A render pass made with vkCreateRenderPass2: two colour attachments, each one drawn
+    by its own subpass, the second run after the first."""
+    return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass2(device.handle, api.VkRenderPassCreateInfo2(
+        attachmentCount=2,
+        pAttachments=[api.VkAttachmentDescription2(
+            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
+            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
+            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
+            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
+            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
+        ) for _ in range(2)],
+        subpassCount=2,
+        pSubpasses=[api.VkSubpassDescription2(
+            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
+            colorAttachmentCount=1,
+            pColorAttachments=[api.VkAttachmentReference2(
+                attachment=index, layout=api.VK_IMAGE_LAYOUT_GENERAL, aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT)],
+        ) for index in range(2)],
+        dependencyCount=1,
+        pDependencies=[api.VkSubpassDependency2(
+            srcSubpass=0, dstSubpass=1,
+            srcStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
+            dstStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
+            srcAccessMask=api.VK_ACCESS_MEMORY_WRITE_BIT,
+            dstAccessMask=api.VK_ACCESS_MEMORY_READ_BIT | api.VK_ACCESS_MEMORY_WRITE_BIT,
+        )],
+    )))
+
+
+def check_each_attachment(device: Device, memories, size, colours):
+    """Each readback of a subpass's attachment holds ``colours[index]`` where the triangle was
+    drawn and the clear value everywhere else, and both subpasses drew the same positions."""
+    drawn = []
+    for index, memory in enumerate(memories):
+        pixels = colour_pixels(device, memory, size, colours[index])
+        assert pixels, 'attachment %d holds no %r' % (index, colours[index])
+        assert pixels < set(range(size * size))
+        cleared = colour_pixels(device, memory, size, b'\x00\x00\x00\xff')
+        assert cleared == set(range(size * size)) - pixels
+        drawn.append(pixels)
+    assert drawn[0] == drawn[1]
 
 
 class TestCreateRenderPass2:
@@ -34,33 +67,7 @@ class TestCreateRenderPass2:
             readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
             views.append(view)
             memories.append((image, readback, memory))
-        def subpass(index):
-            return api.VkSubpassDescription2(
-                pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
-                colorAttachmentCount=1,
-                pColorAttachments=[api.VkAttachmentReference2(
-                    attachment=index, layout=api.VK_IMAGE_LAYOUT_GENERAL, aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT)],
-            )
-        render_pass = device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass2(device.handle, api.VkRenderPassCreateInfo2(
-            attachmentCount=2,
-            pAttachments=[api.VkAttachmentDescription2(
-                format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-                loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-                stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-                stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-                initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-            ) for _ in range(2)],
-            subpassCount=2, pSubpasses=[subpass(0), subpass(1)],
-            dependencyCount=1,
-            pDependencies=[api.VkSubpassDependency2(
-                srcSubpass=0, dstSubpass=1,
-                srcStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
-                dstStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
-                srcAccessMask=api.VK_ACCESS_MEMORY_WRITE_BIT,
-                dstAccessMask=api.VK_ACCESS_MEMORY_READ_BIT | api.VK_ACCESS_MEMORY_WRITE_BIT,
-            )],
-            correlatedViewMaskCount=0,
-        )))
+        render_pass = two_subpass_render_pass(device, api)
         first, first_layout = flat_pipeline(device, size, render_pass, subpass=0)
         second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
         framebuffer = framebuffer_for(device, render_pass, views, size)
@@ -83,16 +90,8 @@ class TestCreateRenderPass2:
                 device.copy_to_buffer(command_buffer, image, size, size, readback)
 
         device.run(record)
-        drawn = []
-        for index, (_image, _readback, memory) in enumerate(memories):
-            colour = (b'\xff\x00\x00\xff', b'\x00\xff\x00\xff')[index]
-            pixels = colour_pixels(device, memory, size, colour)
-            assert pixels, 'attachment %d holds no %r' % (index, colour)
-            assert pixels < set(range(size * size))
-            cleared = colour_pixels(device, memory, size, b'\x00\x00\x00\xff')
-            assert cleared == set(range(size * size)) - pixels
-            drawn.append(pixels)
-        assert drawn[0] == drawn[1]
+        check_each_attachment(device, [memory for _image, _readback, memory in memories], size,
+                              (b'\xff\x00\x00\xff', b'\x00\xff\x00\xff'))
         silent(device)
 
 
@@ -110,31 +109,7 @@ class TestCmdNextSubpass2:
             readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
             images.append((image, view))
             readbacks.append((readback, memory))
-        render_pass = device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass2(device.handle, api.VkRenderPassCreateInfo2(
-            attachmentCount=2,
-            pAttachments=[api.VkAttachmentDescription2(
-                format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-                loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-                stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-                stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-                initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-            ) for _ in range(2)],
-            subpassCount=2,
-            pSubpasses=[api.VkSubpassDescription2(
-                pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
-                colorAttachmentCount=1,
-                pColorAttachments=[api.VkAttachmentReference2(
-                    attachment=index, layout=api.VK_IMAGE_LAYOUT_GENERAL, aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT)],
-            ) for index in range(2)],
-            dependencyCount=1,
-            pDependencies=[api.VkSubpassDependency2(
-                srcSubpass=0, dstSubpass=1,
-                srcStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
-                dstStageMask=api.VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT,
-                srcAccessMask=api.VK_ACCESS_MEMORY_WRITE_BIT,
-                dstAccessMask=api.VK_ACCESS_MEMORY_READ_BIT | api.VK_ACCESS_MEMORY_WRITE_BIT,
-            )],
-        )))
+        render_pass = two_subpass_render_pass(device, api)
         pipeline, layout = flat_pipeline(device, size, render_pass, subpass=0)
         second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
         framebuffer = framebuffer_for(device, render_pass, [view for _image, view in images], size)
@@ -167,16 +142,8 @@ class TestCmdNextSubpass2:
                 device.copy_to_buffer(command_buffer, image, size, size, readback)
 
         device.run(record)
-        drawn = []
-        for index, ((_image, _view), (_readback, memory)) in enumerate(zip(images, readbacks)):
-            colour = (b'\xff\x00\x00\xff', b'\x00\x00\xff\xff')[index]
-            pixels = colour_pixels(device, memory, size, colour)
-            assert pixels, 'attachment %d holds no %r' % (index, colour)
-            assert pixels < set(range(size * size))
-            cleared = colour_pixels(device, memory, size, b'\x00\x00\x00\xff')
-            assert cleared == set(range(size * size)) - pixels
-            drawn.append(pixels)
-        assert drawn[0] == drawn[1]
+        check_each_attachment(device, [memory for _readback, memory in readbacks], size,
+                              (b'\xff\x00\x00\xff', b'\x00\x00\xff\xff'))
         silent(device)
 
 
@@ -242,17 +209,12 @@ def timeline(api: Api):
 
 class TestGetSemaphoreCounterValue:
     def test_a_timeline_semaphore_counts_what_it_has_been_signalled(self, timeline: Device, api: Api):
-        """A timeline semaphore made with an initial value counts from there: vkGetSemaphore
-        CounterValue reads the initial value before anything is signalled, the value each
-        submission signals after a submission has been waited for, and the two semaphores
-        count independently."""
-        def made(initial):
-            kind = api.VkSemaphoreTypeCreateInfo(
-                semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=initial)
-            return api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(pNext=kind))
-
-        first = made(0)
-        second = made(3)
+        """A timeline semaphore made with an initial value counts from there:
+        vkGetSemaphoreCounterValue reads the initial value before anything is signalled, the
+        value each submission signals after a submission has been waited for, and the two
+        semaphores count independently."""
+        first = timeline_semaphore(api, timeline, 0)
+        second = timeline_semaphore(api, timeline, 3)
         try:
             assert api.vkGetSemaphoreCounterValue(timeline.handle, first) == 0
             assert api.vkGetSemaphoreCounterValue(timeline.handle, second) == 3

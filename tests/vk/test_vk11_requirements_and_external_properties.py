@@ -5,6 +5,24 @@ import ctypes
 from vkharness import Api, Device
 
 
+def check_handle_type_answers(ask, make_answer, handle_types, known_features, known_types):
+    """Every handle type in ``handle_types`` answers with the same three numbers however often
+    it is asked: ``ask(handle_type, into)`` gives the export-from-imported handle types, the
+    compatible handle types and the feature bits of the answer for ``handle_type``, written into
+    ``into`` when it is given.  Each answer names only the bits ``known_types`` and
+    ``known_features`` allow, a structure the caller made holds what the call returns, and an
+    answer naming a capability names the handle type it was asked about."""
+    for handle_type in handle_types:
+        numbers = ask(handle_type)
+        assert ask(handle_type, make_answer()) == numbers
+        assert ask(handle_type) == numbers
+        assert numbers[0] & ~known_types == 0
+        assert numbers[1] & ~known_types == 0
+        assert numbers[2] & ~known_features == 0
+        if numbers[2] or numbers[1]:
+            assert numbers[1] & handle_type
+
+
 class TestImageMemoryRequirements2:
     def test_the_image_it_names_gives_the_requirements_that_can_host_it(self, device: Device, api: Api):
         """The requirements vkGetImageMemoryRequirements2 answers for one image are the
@@ -139,24 +157,6 @@ class TestImageSparseMemoryRequirements2:
                 sparse.handle, api.VkImageSparseMemoryRequirementsInfo2(image=plain))
         finally:
             sparse.close()
-
-
-def check_handle_type_answers(ask, make_answer, handle_types, known_features, known_types):
-    """Every handle type in ``handle_types`` answers with the same three numbers however often
-    it is asked: ``ask(handle_type, into)`` gives the export-from-imported handle types, the
-    compatible handle types and the feature bits of the answer for ``handle_type``, written into
-    ``into`` when it is given.  Each answer names only the bits ``known_types`` and
-    ``known_features`` allow, a structure the caller made holds what the call returns, and an
-    answer naming a capability names the handle type it was asked about."""
-    for handle_type in handle_types:
-        numbers = ask(handle_type)
-        assert ask(handle_type, make_answer()) == numbers
-        assert ask(handle_type) == numbers
-        assert numbers[0] & ~known_types == 0
-        assert numbers[1] & ~known_types == 0
-        assert numbers[2] & ~known_features == 0
-        if numbers[2] or numbers[1]:
-            assert numbers[1] & handle_type
 
 
 class TestExternalBufferProperties:

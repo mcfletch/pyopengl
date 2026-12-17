@@ -18,9 +18,10 @@ from typing import Any
 
 from vkharness import Api, Device
 
-__all__ = ['CORNERS', 'INDICES', 'Scene', 'colour_layers', 'colour_pixels', 'compute_setup',
-           'copy_usage', 'depth_stencil_image', 'drawn_pixels', 'flat_pipeline', 'framebuffer_for',
-           'pipeline_layout', 'single_attachment_render_pass', 'triangle']
+__all__ = ['CORNERS', 'INDICES', 'TRIANGLE_VERTICES', 'Scene', 'colour_layers', 'colour_pixels',
+           'compute_setup', 'copy_usage', 'depth_stencil_image', 'draw_triangle', 'drawn_pixels',
+           'flat_pipeline', 'framebuffer_for', 'pipeline_layout', 'single_attachment_render_pass',
+           'triangle']
 
 #: The vertices the drawing tests bind, two floats each: (-1, -1), (1, -1), (-1, 1) and (1, 1),
 #: the four corners of a square image.
@@ -29,6 +30,10 @@ CORNERS = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
 #: The indices of the two triangles of a square image: the lower left one is 0, 1 and 2,
 #: the upper right one 1, 3 and 2.
 INDICES = array.array('I', [0, 1, 2, 1, 3, 2])
+
+#: The three vertices that cover the lower left half of a viewport: (-1, -1), (1, -1) and
+#: (-1, 1), two floats each.
+TRIANGLE_VERTICES = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
 
 
 def colour_layers(api: Api):
@@ -57,16 +62,17 @@ def drawn_pixels(device: Device, memory, size):
     return colour_pixels(device, memory, size, b'\xff\xff\xff\xff')
 
 
-def compute_setup(device: Device, set_count=1, push=False):
+def compute_setup(device: Device, set_count=1, push=False, flags=0):
     """The compute pipeline of fill.comp, the pipeline layout it is made with, and the
     set layout of that layout: fill.comp writes ``values[i] = i * scale + offset``, from
     its push constants, into the storage buffer of set 0, binding 0.  ``set_count`` copies
-    of the set layout go into the layout, one per descriptor set the test binds, and
-    ``push`` makes each of them a push descriptor set."""
+    of the set layout go into the layout, one per descriptor set the test binds,
+    ``push`` makes each of them a push descriptor set, and ``flags`` are the
+    VkPipelineCreateFlags of the pipeline."""
     api = device.api
-    flags = api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT if push else 0
+    layout_flags = api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT if push else 0
     set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(flags=flags, pBindings=[
+        device.handle, api.VkDescriptorSetLayoutCreateInfo(flags=layout_flags, pBindings=[
             api.VkDescriptorSetLayoutBinding(binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
                                             descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
     layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
@@ -75,6 +81,7 @@ def compute_setup(device: Device, set_count=1, push=False):
             pPushConstantRanges=[api.VkPushConstantRange(
                 stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
     [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
+        flags=flags,
         stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
     device.own(api.vkDestroyPipeline, pipeline)
     return set_layout, layout, pipeline
@@ -93,11 +100,20 @@ def pipeline_layout(device: Device, stages=None, size=16):
 
 
 def triangle(device: Device):
-    """A vertex buffer holding the three vertices that cover the lower left half of a
-    viewport: (-1, -1), (1, -1) and (-1, 1), two floats each."""
+    """A vertex buffer holding :data:`TRIANGLE_VERTICES`."""
     api = device.api
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
+    return device.buffer(len(TRIANGLE_VERTICES) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+                         data=TRIANGLE_VERTICES)[0]
+
+
+def draw_triangle(api: Api, command_buffer: int, pipeline: int, layout: int, vertices: int, colour) -> None:
+    """Bind ``pipeline`` and ``vertices`` and draw one triangle of three vertices, in the
+    four floats of ``colour`` pushed to the fragment stage."""
+    api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+    api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+    api.vkCmdPushConstants(
+        command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, struct.pack('4f', *colour))
+    api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
 
 
 def flat_pipeline(device: Device, size, render_pass, subpass=0, samples=None, multisample_chain=None, dynamic=()):

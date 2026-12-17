@@ -4,6 +4,7 @@ import array
 import struct
 
 import pytest
+from vkdraw import compute_setup
 from vkharness import Api, Device, filled, silent
 
 
@@ -15,35 +16,28 @@ def device(api: Api):
     made.close()
 
 
+def write_storage_buffer(device: Device, api: Api, descriptors, buffer):
+    """Point binding 0 of the compute ``descriptors`` at ``buffer``, for their whole length."""
+    api.vkUpdateDescriptorSets(device.handle, 1, [api.VkWriteDescriptorSet(
+        dstSet=descriptors, dstBinding=0, descriptorCount=1,
+        descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+        pBufferInfo=[api.VkDescriptorBufferInfo(buffer=buffer, offset=0,
+                                                range=api.VK_WHOLE_SIZE)])], 0, None)
+
+
 def compute(device: Device, api: Api, count):
     """A storage buffer of ``count`` dwords, the pipeline that writes into it, and the
-    descriptor set that points the pipeline at that buffer."""
+    descriptor set that points the pipeline at that buffer.  The pipeline is made with
+    DISPATCH_BASE, which is what lets a dispatch name base groups."""
     values, memory = device.buffer(count * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
                                    data=bytes(count * 4))
-    set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
-            api.VkDescriptorSetLayoutBinding(binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                                            descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pSetLayouts=[set_layout],
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-    # The pipeline is made with DISPATCH_BASE, which is what lets a dispatch name base groups.
-    [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-        flags=api.VK_PIPELINE_CREATE_DISPATCH_BASE,
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-    device.own(api.vkDestroyPipeline, pipeline)
+    set_layout, layout, pipeline = compute_setup(device, flags=api.VK_PIPELINE_CREATE_DISPATCH_BASE)
     pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
         device.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[
             api.VkDescriptorPoolSize(type=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1)])))
     [descriptors] = api.vkAllocateDescriptorSets(device.handle, api.VkDescriptorSetAllocateInfo(
         descriptorPool=pool, pSetLayouts=[set_layout]))
-    api.vkUpdateDescriptorSets(device.handle, 1, [api.VkWriteDescriptorSet(
-        dstSet=descriptors, dstBinding=0, descriptorCount=1,
-        descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-        pBufferInfo=[api.VkDescriptorBufferInfo(buffer=values, offset=0,
-                                                range=api.VK_WHOLE_SIZE)])], 0, None)
+    write_storage_buffer(device, api, descriptors, values)
     return set_layout, layout, pipeline, descriptors, values, memory
 
 
@@ -169,11 +163,7 @@ class TestDescriptorUpdateTemplate:
         kept = device.own(api.vkDestroyDescriptorUpdateTemplate, template_for(sampler_layout))
         destroyed = template_for(set_layout)
         assert kept != 0 and destroyed != 0
-        api.vkUpdateDescriptorSets(device.handle, 1, [api.VkWriteDescriptorSet(
-            dstSet=descriptors, dstBinding=0, descriptorCount=1,
-            descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-            pBufferInfo=[api.VkDescriptorBufferInfo(buffer=values, offset=0,
-                                                    range=api.VK_WHOLE_SIZE)])], 0, None)
+        write_storage_buffer(device, api, descriptors, values)
         api.vkDestroyDescriptorUpdateTemplate(device.handle, destroyed)
         dispatch(device, api, layout, pipeline, descriptors, count // 64, 3, 7)
         assert shader_values(device, memory, count) == array.array('I', filled(7, 3, count))
@@ -205,11 +195,7 @@ class TestBindBufferMemory2:
         # The bindings are the ones the device uses: a dispatch writes through the buffer the
         # descriptor set names and leaves the other three where the host put them.
         set_layout, layout, pipeline, descriptors, values, values_memory = compute(device, api, words)
-        api.vkUpdateDescriptorSets(device.handle, 1, [api.VkWriteDescriptorSet(
-            dstSet=descriptors, dstBinding=0, descriptorCount=1,
-            descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-            pBufferInfo=[api.VkDescriptorBufferInfo(buffer=buffers[1], offset=0,
-                                                    range=api.VK_WHOLE_SIZE)])], 0, None)
+        write_storage_buffer(device, api, descriptors, buffers[1])
         dispatch(device, api, layout, pipeline, descriptors, 1, 3, 7)
         assert shader_values(device, memory, words, offset=stride) == array.array('I', filled(7, 3, words))
         for index in (0, 2, 3):
