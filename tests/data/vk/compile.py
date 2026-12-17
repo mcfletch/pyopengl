@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = ('fill.comp', 'flat.vert', 'flat.frag', 'trace.rgen', 'trace.rmiss', 'trace.rchit')
+SOURCES = ('fill.comp', 'flat.vert', 'flat.frag', 'pair.frag', 'trace.rgen', 'trace.rmiss', 'trace.rchit')
 
 
 def main():

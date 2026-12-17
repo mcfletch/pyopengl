@@ -14,7 +14,7 @@ from OpenGL import _vk, vk
 from OpenGL._vk import tables
 from OpenGL.vk import debug
 
-__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'shader', 'require_device']
+__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'shader', 'require_device']
 
 #: Where ``vk_coverage.py`` reads the commands a run called; unset, nothing is recorded.
 CALL_LOG = os.environ.get('VK_CALL_LOG')
@@ -81,6 +81,14 @@ def require_device():
             pytest.skip('no Vulkan device')
     finally:
         vk.vkDestroyInstance(instance)
+
+
+def feature_device(api, **features):
+    """A Vulkan 1.4 device with the named Vulkan 1.4 features, or a skip where no device has them."""
+    try:
+        return Device(api, version=api.VK_API_VERSION_1_4, vulkan14=features)
+    except api.VkErrorFeatureNotPresent:
+        pytest.skip('no device offers %s' % ', '.join(sorted(features)))
 
 
 def validation_layer_serves(api, version):
