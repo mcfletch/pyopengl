@@ -4,7 +4,10 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device, feature_device
+from vkharness import Device, feature_device, filled
+
+from vkdraw import compute_setup
+
 
 
 @pytest.fixture
@@ -12,26 +15,6 @@ def device(api):
     made = Device(api, version=api.VK_API_VERSION_1_4)
     yield made
     made.close()
-
-
-def compute_setup(device, api):
-    """The fill.comp pipeline over one push-descriptor set layout, and the layout
-    itself.  fill.comp writes values[i] = i * scale + offset, where offset and
-    scale are the push constants, into the storage buffer of set 0, binding 0."""
-    set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(
-            flags=api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT, pBindings=[
-                api.VkDescriptorSetLayoutBinding(binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                                                descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pSetLayouts=[set_layout],
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-    [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return set_layout, layout, pipeline
 
 
 def push_template(device, api, set_layout, layout):
@@ -49,11 +32,6 @@ def push_template(device, api, set_layout, layout):
                 descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
                 offset=0, stride=ctypes.sizeof(api.VkDescriptorBufferInfo))],
         )))
-
-
-def filled(offset, scale, count=64):
-    """The bytes fill.comp leaves in a buffer of ``count`` dwords: value i * scale + offset."""
-    return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
 
 
 def two_buffers(device, api, fills):
@@ -123,7 +101,7 @@ class TestCmdPushDescriptorSetWithTemplate:
         template; each run's pData names a different storage buffer, and after each
         run that buffer holds the values the shader computed while the other still
         holds what the host put into it."""
-        set_layout, layout, pipeline = compute_setup(device, api)
+        set_layout, layout, pipeline = compute_setup(device, 1, push=True)
         template = push_template(device, api, set_layout, layout)
         buffers = two_buffers(device, api, (0x11111111, 0x22222222))
         pushed = []
@@ -158,7 +136,7 @@ class TestCmdPushDescriptorSetWithTemplate2:
         the template, the layout, the set and the data travel in one
         VkPushDescriptorSetWithTemplateInfo; each run's buffer holds the computed
         values of that run and the other keeps its own."""
-        set_layout, layout, pipeline = compute_setup(device, api)
+        set_layout, layout, pipeline = compute_setup(device, 1, push=True)
         template = push_template(device, api, set_layout, layout)
         buffers = two_buffers(device, api, (0x33333333, 0x44444444))
         pushed = []

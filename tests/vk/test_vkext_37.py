@@ -4,7 +4,8 @@ executables."""
 
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
+
 from vkrt import ray_layout, ray_pipeline, ray_tracing_device, scene, trace_pixels
 
 
@@ -13,10 +14,6 @@ def device(api):
     made = ray_tracing_device(api)
     yield made
     made.close()
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 class TestTraceRaysIndirectKHR:

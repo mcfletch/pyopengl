@@ -3,6 +3,9 @@
 import array
 import struct
 
+from vkdraw import pipeline_layout, triangle
+
+
 
 def render_pass(device, api):
     """One graphics subpass over a colour attachment, cleared and left in the general layout."""
@@ -21,13 +24,6 @@ def render_pass(device, api):
                 attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
         )],
     )))
-
-
-def pipeline_layout(device, api):
-    """A layout with one 16 byte push constant range for the fragment stage."""
-    return device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[
-            api.VkPushConstantRange(stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
 
 
 def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), cull=None, front=None, topology=None):
@@ -62,12 +58,6 @@ def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), cull=None, fron
     return device.own(api.vkDestroyPipeline, made)
 
 
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-
-
 def read_colour(device, memory, size):
     """The pixels of the read back attachment that hold the colour the fragment shader writes."""
     drawn = b'\xff\x00\x00\xff'
@@ -87,9 +77,9 @@ class TestCmdSetEvent2:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
             api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                          width=size, height=size, layers=1)))
@@ -146,11 +136,11 @@ class TestCmdSetFrontFace:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_FRONT_FACE],
                                cull=api.VK_CULL_MODE_BACK_BIT)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
             api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                          width=size, height=size, layers=1)))
@@ -198,7 +188,7 @@ def quad_drawn(device, api, size, dynamic, topology, vertices, record_draw):
         size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
     readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
     pass_ = render_pass(device, api)
-    layout = pipeline_layout(device, api)
+    layout = pipeline_layout(device)
     drawn = drawn_pipeline(device, api, size, pass_, layout, dynamic=dynamic, topology=topology)
     corners = array.array('f', vertices)
     buffer, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)

@@ -4,14 +4,11 @@ offers and a draw made at one of them, and the surface queries that take a surfa
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
+
 
 SIZE = 8
 FORMAT = 'VK_FORMAT_R32G32_UINT'
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 def rate_device(api):

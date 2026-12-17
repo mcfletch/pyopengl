@@ -5,7 +5,8 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device, shader
+from vkharness import Device, filled, shader
+
 
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
@@ -58,10 +59,6 @@ def descriptor_set(api, made, set_layout, buffer):
         dstSet=handle, dstBinding=0, descriptorCount=1, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
         pBufferInfo=[api.VkDescriptorBufferInfo(buffer=buffer, offset=0, range=api.VK_WHOLE_SIZE)])], 0, None)
     return handle
-
-
-def filled(offset, scale):
-    return struct.pack('<%dI' % WORDS, *[scale * index + offset for index in range(WORDS)])
 
 
 class TestShaderObjects:

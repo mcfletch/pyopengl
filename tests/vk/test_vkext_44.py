@@ -4,16 +4,13 @@ device reads from a buffer, with and without a preprocess step."""
 
 import struct
 
-from vkharness import generated_commands_device
+from vkharness import filled, generated_commands_device
+
 
 WORDS = 64
 #: Per sequence: two push constant words (offset, scale) and the three words of a dispatch command.
 STRIDE = 32
 SEQUENCES = ((7, 3), (100, 2))
-
-
-def filled(offset, scale):
-    return struct.pack('<%dI' % WORDS, *[scale * index + offset for index in range(WORDS)])
 
 
 class Generated:

@@ -4,13 +4,10 @@ VK_KHR_external_memory_fd: a payload exported as a descriptor and imported again
 import os
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
+
 
 TIMEOUT = 10 ** 10
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 def closing(descriptor):

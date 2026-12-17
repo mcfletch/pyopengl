@@ -8,6 +8,7 @@ Tests are skipped where there is no Vulkan loader or no device.
 
 import ctypes
 import os
+import struct
 
 import pytest
 
@@ -15,7 +16,8 @@ from OpenGL import _vk, vk
 from OpenGL._vk import tables
 from OpenGL.vk import debug
 
-__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'generated_commands_device', 'shader', 'require_device']
+__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'filled', 'generated_commands_device',
+           'require_device', 'shader', 'silent']
 
 #: Where ``vk_coverage.py`` reads the commands a run called; unset, nothing is recorded.
 CALL_LOG = os.environ.get('VK_CALL_LOG')
@@ -162,6 +164,22 @@ def shader(name):
     """The SPIR-V of ``tests/data/vk/<name>.spv``."""
     with open(os.path.join(DATA, name + '.spv'), 'rb') as handle:
         return handle.read()
+
+
+def filled(offset, scale, count=64):
+    """The bytes ``fill.comp`` leaves in a buffer of ``count`` dwords: at index ``i`` the
+    value ``i * scale + offset``, which is what the shader writes from its push constants."""
+    return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
+
+
+def silent(made, unknown=()):
+    """Assert that the validation layer said nothing about ``made``, apart from the
+    messages whose text ``unknown`` names: a layer older than an extension reports its
+    structures and flags as unknown, and checks the rest.  The messages it did report
+    are cleared, so that a later check of the same device sees only what follows."""
+    messages = [text for text in made.messages if not any(known in text for known in unknown)]
+    assert not messages, 'the validation layer reported:\n%s' % '\n'.join(messages)
+    made.messages.clear()
 
 
 class Device:

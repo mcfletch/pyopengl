@@ -5,16 +5,14 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, filled, silent
+
+
 
 WORDS = 64
 STRIDE = 64
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 def fill_pipeline(made, api, descriptor_buffer=False, flags=0, chain=None):
@@ -35,10 +33,6 @@ def fill_pipeline(made, api, descriptor_buffer=False, flags=0, chain=None):
     if chain is not None:
         info.pNext = chain
     return info, set_layout, layout
-
-
-def filled():
-    return struct.pack('<%dI' % WORDS, *[SCALE * index + OFFSET for index in range(WORDS)])
 
 
 class TestCmdSetDescriptorBufferOffsets2EXT:
@@ -89,12 +83,12 @@ class TestCmdSetDescriptorBufferOffsets2EXT:
 
             (first, first_memory), (second, second_memory) = targets
             dispatch(0)
-            assert made.read(first_memory, WORDS * 4) == filled()
+            assert made.read(first_memory, WORDS * 4) == filled(OFFSET, SCALE)
             assert made.read(second_memory, WORDS * 4) == pattern
             made.write(first_memory, pattern)
             dispatch(STRIDE)
             assert made.read(first_memory, WORDS * 4) == pattern
-            assert made.read(second_memory, WORDS * 4) == filled()
+            assert made.read(second_memory, WORDS * 4) == filled(OFFSET, SCALE)
             silent(made)
         finally:
             made.close()
@@ -190,7 +184,7 @@ class TestPipelineBinariesKHR:
                 binaryCount=len(rebuilt), pPipelineBinaries=rebuilt))
             [replayed] = api.vkCreateComputePipelines(made.handle, 0, 1, [made_from])
             made.own(api.vkDestroyPipeline, replayed)
-            assert dispatch_fill(made, api, replayed, set_layout, layout) == filled()
+            assert dispatch_fill(made, api, replayed, set_layout, layout) == filled(OFFSET, SCALE)
             for handle in rebuilt:
                 api.vkDestroyPipelineBinaryKHR(made.handle, handle)
             silent(made)

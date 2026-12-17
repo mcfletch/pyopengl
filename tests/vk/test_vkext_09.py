@@ -1,11 +1,13 @@
 """The extension aliases of the copy_commands2, synchronization2 and private_data commands,
 each read back from what it does."""
 
-import array
 import struct
 
 import pytest
 from vkharness import Device, Heap
+
+from vkdraw import pipeline_layout, triangle
+
 
 
 @pytest.fixture
@@ -202,13 +204,6 @@ def render_pass(device, api):
     )))
 
 
-def pipeline_layout(device, api):
-    """A layout with one 16 byte push constant range for the fragment stage."""
-    return device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[
-            api.VkPushConstantRange(stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-
-
 def drawn_pipeline(device, api, size, pass_, layout):
     """A graphics pipeline drawing the vertices it is given, over one attachment."""
     [made] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
@@ -239,12 +234,6 @@ def drawn_pipeline(device, api, size, pass_, layout):
     return device.own(api.vkDestroyPipeline, made)
 
 
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-
-
 class TestCmdSetEvent2KHR:
     def test_the_command_sets_the_event_and_the_barriers_it_names(self, sync2, api):
         """The event reads reset before the command buffer runs and set after it, and reset again
@@ -257,9 +246,9 @@ class TestCmdSetEvent2KHR:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = sync2.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(sync2, api)
-        layout = pipeline_layout(sync2, api)
+        layout = pipeline_layout(sync2)
         drawn = drawn_pipeline(sync2, api, size, pass_, layout)
-        vertices = triangle(sync2, api)
+        vertices = triangle(sync2)
         framebuffer = sync2.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(sync2.handle,
             api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                          width=size, height=size, layers=1)))

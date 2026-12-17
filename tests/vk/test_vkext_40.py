@@ -5,7 +5,8 @@ index into a storage buffer."""
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, silent
+
 
 WORDS = 8
 #: The bytes of one VkDrawMeshTasksIndirectCommandEXT: the group counts in x, y and z.
@@ -86,10 +87,6 @@ def commands(device, *counts):
     data = b''.join(struct.pack('<III', *each) for each in counts)
     buffer, _ = device.buffer(len(data), api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT, data=data)
     return buffer
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 class TestDrawMeshTasksEXT:

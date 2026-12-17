@@ -1,20 +1,13 @@
 """Surface and presentation commands on a headless surface: vkDestroySurfaceKHR,
 vkGetPhysicalDeviceSurfaceCapabilitiesKHR, vkWaitForPresentKHR and vkWaitForPresent2KHR."""
 
-from vkharness import Device
+from vkharness import Device, silent
+
 
 HEADLESS = 'VK_EXT_headless_surface'
 SURFACE = 'VK_KHR_surface'
 SWAPCHAIN = 'VK_KHR_swapchain'
 TIMEOUT = 10 ** 10
-
-
-def silent(made, unknown=()):
-    """Assert the validation layer said nothing, except what ``unknown`` names: a layer older than an
-    extension reports its structures and flags as unknown, and checks the rest."""
-    messages = [text for text in made.messages if not any(known in text for known in unknown)]
-    assert not messages, 'the validation layer reported:\n%s' % '\n'.join(messages)
-    made.messages.clear()
 
 
 def swapchain_on(api, made, surface, flags=0):
@@ -123,7 +116,7 @@ class TestWaitForPresent2KHR:
                     present_once(
                         api, made, swapchain, api.VkPresentId2KHR(swapchainCount=1, pPresentIds=[9]))
                     assert api.vkWaitForPresent2KHR.available(made.handle)
-                    silent(made, ('unknown VkStructureType', 'flag bits that are not recognized'))
+                    silent(made, unknown=('unknown VkStructureType', 'flag bits that are not recognized'))
                 finally:
                     api.vkDeviceWaitIdle(made.handle)
                     api.vkDestroySwapchainKHR(made.handle, swapchain)

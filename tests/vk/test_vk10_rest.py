@@ -4,6 +4,8 @@ import array
 import ctypes
 import struct
 
+from vkdraw import triangle
+
 
 class TestCopyQueryPoolResults:
     def test_the_results_are_copied_at_the_offset_and_stride_asked_for(self, device, api):
@@ -191,12 +193,6 @@ def stencil_pipeline(device, api, size, pass_):
     return device.own(api.vkDestroyPipeline, pipeline), layout
 
 
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-
-
 class TestSetStencilCompareMask:
     SIZE = 16
 
@@ -209,7 +205,7 @@ class TestSetStencilCompareMask:
         readback, memory = device.buffer(size * size, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = stencil_pass(device, api, size)
         drawn, layout = stencil_pipeline(device, api, size, pass_)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
             renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)

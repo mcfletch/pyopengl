@@ -6,29 +6,13 @@ import struct
 import pytest
 from vkharness import Device
 
-
-def compute_setup(device, api):
-    """fill.comp over one storage buffer of set 0, binding 0, and the layout of it."""
-    set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(
-            pBindings=[api.VkDescriptorSetLayoutBinding(
-                binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pSetLayouts=[set_layout],
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-    [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return set_layout, layout, pipeline
+from vkdraw import compute_setup
 
 
 def dispatched(device, api, record):
     """A command buffer with one dispatch of fill.comp into a storage buffer of 64 dwords,
     run through ``record(command_buffer, storage_buffer)`` before it."""
-    set_layout, layout, pipeline = compute_setup(device, api)
+    set_layout, layout, pipeline = compute_setup(device)
     pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
         device.handle, api.VkDescriptorPoolCreateInfo(
             maxSets=1, pPoolSizes=[api.VkDescriptorPoolSize(

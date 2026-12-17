@@ -5,7 +5,11 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkdraw import compute_setup, flat_pipeline, single_attachment_render_pass
+
+
+from vkharness import Device, filled
+
 
 
 @pytest.fixture
@@ -50,31 +54,6 @@ def maintenance6(api):
     made.close()
 
 
-def compute_setup(device, api, set_count, push=False):
-    """The fill.comp pipeline over ``set_count`` copies of one set layout, and the
-    layout itself.  fill.comp writes values[i] = i * scale + offset, where offset
-    and scale are the push constants, into the storage buffer of set 0, binding 0."""
-    flags = api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT if push else 0
-    set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(flags=flags, pBindings=[
-            api.VkDescriptorSetLayoutBinding(binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                                            descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pSetLayouts=[set_layout] * set_count,
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-    [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return set_layout, layout, pipeline
-
-
-def filled(offset, scale, count=64):
-    """The bytes fill.comp leaves in a buffer of ``count`` dwords: value i * scale + offset."""
-    return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
-
-
 def storage_write(api, buffer, dst_set=0):
     """One write of a whole storage buffer into binding 0."""
     return api.VkWriteDescriptorSet(
@@ -82,59 +61,6 @@ def storage_write(api, buffer, dst_set=0):
         descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
         pBufferInfo=[api.VkDescriptorBufferInfo(buffer=buffer, offset=0,
                                                 range=api.VK_WHOLE_SIZE)])
-
-
-def single_attachment_render_pass(device, api, size):
-    """A render pass of one colour attachment of ``size`` pixels."""
-    reference = api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)
-    return api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        attachmentCount=1,
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        subpassCount=1,
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-            pColorAttachments=[reference],
-        )],
-    ))
-
-
-def flat_pipeline(device, api, size, render_pass):
-    """A graphics pipeline drawing a triangle whose positions come from binding 0 and
-    whose colour comes from the push constants of the fragment stage."""
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-            stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-    [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout, subpass=0,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                binding=0, stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                binding=0, location=0, format=api.VK_FORMAT_R32G32_SFLOAT, offset=0)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-            pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        renderPass=render_pass,
-    )])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return pipeline, layout
 
 
 class TestGetPhysicalDeviceToolPropertiesEXT:
@@ -309,8 +235,8 @@ class TestCmdBindIndexBuffer2KHR:
         image, view = maintenance5.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = maintenance5.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(maintenance5, api, size)
-        pipeline, layout = flat_pipeline(maintenance5, api, size, render_pass)
+        render_pass = single_attachment_render_pass(maintenance5, owned=False)
+        pipeline, layout = flat_pipeline(maintenance5, size, render_pass)
         framebuffer = api.vkCreateFramebuffer(maintenance5.handle, api.VkFramebufferCreateInfo(
             renderPass=render_pass, attachmentCount=1, pAttachments=[view],
             width=size, height=size, layers=1))
@@ -372,7 +298,7 @@ class TestCmdBindDescriptorSets2KHR:
         vkCmdBindDescriptorSets2KHR, first in one order and then in the other.  The
         buffer of set 0 is the one the compute shader writes; the other keeps what
         the host put into it."""
-        set_layout, layout, pipeline = compute_setup(maintenance6, api, 2)
+        set_layout, layout, pipeline = compute_setup(maintenance6, 2)
         pool = maintenance6.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
             maintenance6.handle, api.VkDescriptorPoolCreateInfo(maxSets=2, pPoolSizes=[
                 api.VkDescriptorPoolSize(type=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=2)])))
@@ -417,7 +343,7 @@ class TestCmdPushConstants2KHR:
         """Two dispatches of fill.comp, each pushing its own pair of dwords through a
         VkPushConstantsInfo: the buffer after each run holds i * scale + offset for
         the pair that run pushed."""
-        set_layout, layout, pipeline = compute_setup(maintenance6, api, 1)
+        set_layout, layout, pipeline = compute_setup(maintenance6, 1)
         pool = maintenance6.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
             maintenance6.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[
                 api.VkDescriptorPoolSize(type=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=1)])))

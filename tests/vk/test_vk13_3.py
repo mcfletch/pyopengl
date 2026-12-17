@@ -4,6 +4,9 @@ import array
 import struct
 
 import pytest
+from vkdraw import framebuffer_for, pipeline_layout, triangle
+
+
 from vkharness import Device, require_device
 
 
@@ -43,13 +46,6 @@ def render_pass(device, api, color=False, depth=None):
     )))
 
 
-def pipeline_layout(device, api):
-    """A layout with one 16 byte push constant range for the fragment stage."""
-    return device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[
-            api.VkPushConstantRange(stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-
-
 def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), depth_stencil=None, depth_range=(0.0, 1.0),
                    depth_bias=False):
     """A graphics pipeline drawing the vertices it is given, over one attachment."""
@@ -82,12 +78,6 @@ def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), depth_stencil=N
         renderPass=pass_,
     )])
     return device.own(api.vkDestroyPipeline, made)
-
-
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
 
 
 def read_pixels(device, memory, size):
@@ -135,12 +125,6 @@ def copy_depth(device, command_buffer, image, size, buffer, api):
             imageExtent=api.VkExtent3D(size, size, 1))])
 
 
-def framebuffer_for(device, api, pass_, views, size):
-    return api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-        renderPass=pass_, attachmentCount=len(views), pAttachments=views,
-        width=size, height=size, layers=1))
-
-
 class TestCmdSetCullMode:
     def test_the_cull_mode_removes_the_facing_it_names(self, device, api):
         """The example triangle is drawn once with each cull mode: culling removes every fragment
@@ -150,10 +134,10 @@ class TestCmdSetCullMode:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=True)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_CULL_MODE])
-        vertices = triangle(device, api)
-        framebuffer = device.own(api.vkDestroyFramebuffer, framebuffer_for(device, api, pass_, [view], size))
+        vertices = triangle(device)
+        framebuffer = framebuffer_for(device, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
         drawn_colour = b'\xff\x00\x00\xff'
 
@@ -216,12 +200,12 @@ class TestCmdSetDepthBiasEnable:
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 2, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth=api.VK_FORMAT_D16_UNORM)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BIAS_ENABLE, api.VK_DYNAMIC_STATE_DEPTH_BIAS],
                                depth_stencil=depth_state(api), depth_bias=True)
-        vertices = triangle(device, api)
-        framebuffer = device.own(api.vkDestroyFramebuffer, framebuffer_for(device, api, pass_, [view], size))
+        vertices = triangle(device)
+        framebuffer = framebuffer_for(device, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def written(enable):
@@ -276,7 +260,7 @@ class TestCmdSetDepthBoundsTestEnable:
             _, depth = depth_image(device, api, size, api.VK_FORMAT_D32_SFLOAT)
             readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
             pass_ = render_pass(device, api, color=True, depth=api.VK_FORMAT_D32_SFLOAT)
-            layout = pipeline_layout(device, api)
+            layout = pipeline_layout(device)
             state = api.VkPipelineDepthStencilStateCreateInfo(
                 depthTestEnable=0, depthWriteEnable=0, depthCompareOp=api.VK_COMPARE_OP_ALWAYS,
                 depthBoundsTestEnable=1, stencilTestEnable=0,
@@ -289,9 +273,8 @@ class TestCmdSetDepthBoundsTestEnable:
             drawn = drawn_pipeline(device, api, size, pass_, layout, dynamic=[
                 api.VK_DYNAMIC_STATE_DEPTH_BOUNDS_TEST_ENABLE, api.VK_DYNAMIC_STATE_DEPTH_BOUNDS],
                 depth_stencil=state)
-            vertices = triangle(device, api)
-            framebuffer = device.own(api.vkDestroyFramebuffer,
-                                     framebuffer_for(device, api, pass_, [view, depth], size))
+            vertices = triangle(device)
+            framebuffer = framebuffer_for(device, pass_, [view, depth], size)
             area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
             drawn_colour = b'\xff\x00\x00\xff'
 
@@ -341,12 +324,12 @@ class TestCmdSetDepthCompareOp:
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth=api.VK_FORMAT_D32_SFLOAT)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         state = depth_state(api)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_DEPTH_COMPARE_OP], depth_stencil=state)
-        vertices = triangle(device, api)
-        framebuffer = device.own(api.vkDestroyFramebuffer, framebuffer_for(device, api, pass_, [view], size))
+        vertices = triangle(device)
+        framebuffer = framebuffer_for(device, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def written(compare):
@@ -397,14 +380,13 @@ class TestCmdSetDepthTestEnable:
         _, depth = depth_image(device, api, size, api.VK_FORMAT_D32_SFLOAT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=True, depth=api.VK_FORMAT_D32_SFLOAT)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_DEPTH_TEST_ENABLE,
                                         api.VK_DYNAMIC_STATE_DEPTH_COMPARE_OP],
                                depth_stencil=depth_state(api))
-        vertices = triangle(device, api)
-        framebuffer = device.own(api.vkDestroyFramebuffer,
-                                 framebuffer_for(device, api, pass_, [view, depth], size))
+        vertices = triangle(device)
+        framebuffer = framebuffer_for(device, pass_, [view, depth], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
         drawn_colour = b'\xff\x00\x00\xff'
 
@@ -457,12 +439,12 @@ class TestCmdSetDepthWriteEnable:
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth=api.VK_FORMAT_D32_SFLOAT)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_DEPTH_WRITE_ENABLE],
                                depth_stencil=depth_state(api, write=0))
-        vertices = triangle(device, api)
-        framebuffer = device.own(api.vkDestroyFramebuffer, framebuffer_for(device, api, pass_, [view], size))
+        vertices = triangle(device)
+        framebuffer = framebuffer_for(device, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
 
         def depths(write):

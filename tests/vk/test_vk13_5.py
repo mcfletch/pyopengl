@@ -1,10 +1,12 @@
 """The commands that set viewport, scissor, stencil and event waiting state inside a command
 buffer, each read back from what the draw left behind."""
 
-import array
 import struct
 
 import pytest
+
+from vkdraw import pipeline_layout, triangle
+
 
 
 def render_pass(device, api):
@@ -23,13 +25,6 @@ def render_pass(device, api):
             pColorAttachments=[api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
         )],
     )))
-
-
-def pipeline_layout(device, api):
-    """A layout with one 16 byte push constant range for the fragment stage."""
-    return device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[
-            api.VkPushConstantRange(stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
 
 
 def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), blend=True, depth_stencil=None):
@@ -68,12 +63,6 @@ def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), blend=True, dep
     return device.own(api.vkDestroyPipeline, made)
 
 
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-
-
 def drawn_indices(device, memory, size):
     """The indices of the pixels that hold the colour the fragment shader writes."""
     data = device.read(memory, size * size * 4)
@@ -90,11 +79,11 @@ class TestCmdSetScissorWithCount:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT,
                                         api.VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT])
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
             api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                          width=size, height=size, layers=1)))
@@ -141,11 +130,11 @@ class TestCmdSetViewportWithCount:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api)
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = drawn_pipeline(device, api, size, pass_, layout,
                                dynamic=[api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT,
                                         api.VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT])
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
             api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                          width=size, height=size, layers=1)))
@@ -228,7 +217,7 @@ def depth_stencil_image(device, api, size, format):
 def stencil_setup(device, api, size, format):
     """The render pass, pipeline, framebuffer and vertices a stencil run draws over."""
     pass_ = depth_stencil_render_pass(device, api, format)
-    layout = pipeline_layout(device, api)
+    layout = pipeline_layout(device)
     faces = api.VkStencilOpState(compareMask=0xFF, writeMask=0xFF, reference=0)
     drawn = drawn_pipeline(device, api, size, pass_, layout,
                            dynamic=[api.VK_DYNAMIC_STATE_STENCIL_TEST_ENABLE,
@@ -238,7 +227,7 @@ def stencil_setup(device, api, size, format):
     framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
         api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
                                      width=size, height=size, layers=1)))
-    return pass_, layout, drawn, framebuffer, image, triangle(device, api)
+    return pass_, layout, drawn, framebuffer, image, triangle(device)
 
 
 def stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,

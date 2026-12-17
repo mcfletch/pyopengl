@@ -4,33 +4,10 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, filled
 
+from vkdraw import compute_setup
 
-def compute_setup(device, api, push):
-    """The fill.comp pipeline over one push-descriptor set layout, and the layout
-    itself.  fill.comp writes values[i] = i * scale + offset, where offset and
-    scale are the push constants, into the storage buffer of set 0, binding 0."""
-    set_layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
-        device.handle, api.VkDescriptorSetLayoutCreateInfo(
-            flags=api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT if push else 0,
-            pBindings=[api.VkDescriptorSetLayoutBinding(
-                binding=0, descriptorType=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
-                descriptorCount=1, stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT)])))
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pSetLayouts=[set_layout],
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
-    [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return set_layout, layout, pipeline
-
-
-def filled(offset, scale, count=64):
-    """The bytes fill.comp leaves in a buffer of ``count`` dwords: value i * scale + offset."""
-    return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
 
 
 def storage_write(api, buffer):
@@ -110,7 +87,7 @@ class TestCmdPushDescriptorSet2KHR:
         """Two dispatches; each records its own vkCmdPushDescriptorSet2KHR naming a
         different storage buffer.  After each run the named buffer holds the values
         the shader computed and the other still holds what the host put into it."""
-        set_layout, layout, pipeline = compute_setup(device, api, True)
+        set_layout, layout, pipeline = compute_setup(device, 1, push=True)
         buffers = []
         for fill in (0x33333333, 0x44444444):
             buffer, memory = device.buffer(64 * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
@@ -149,7 +126,7 @@ class TestCmdPushDescriptorSetKHR:
         """Two dispatches; each records its own vkCmdPushDescriptorSetKHR naming a
         different storage buffer.  After each run the named buffer holds the values
         the shader computed and the other still holds what the host put into it."""
-        set_layout, layout, pipeline = compute_setup(device, api, True)
+        set_layout, layout, pipeline = compute_setup(device, 1, push=True)
         buffers = []
         for fill in (0x55555555, 0x66666666):
             buffer, memory = device.buffer(64 * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,

@@ -6,6 +6,9 @@ import struct
 import pytest
 from vkharness import Device, require_device
 
+from vkdraw import pipeline_layout, triangle
+
+
 
 @pytest.fixture
 def device(api):
@@ -103,21 +106,6 @@ def pipeline(device, api, size, pass_, layout, dynamic=(), blend=None, depth_ste
     return device.own(api.vkDestroyPipeline, made)
 
 
-def pipeline_layout(device, api, stages=None, size=16):
-    """A layout with one push constant range for the given stages."""
-    return device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(
-            pPushConstantRanges=[api.VkPushConstantRange(
-                stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT if stages is None else stages, size=size)]
-            if size else None)))
-
-
-def triangle(device, api):
-    """The vertices covering the lower left half of a viewport."""
-    corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-    return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-
-
 def read_pixels(device, memory, size):
     return [device.read(memory, size * size * 4)[i:i + 4] for i in range(0, size * size * 4, 4)]
 
@@ -156,7 +144,7 @@ class TestBlendConstants:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         blending = api.VkPipelineColorBlendStateCreateInfo(pAttachments=[
             api.VkPipelineColorBlendAttachmentState(
                 blendEnable=1, srcColorBlendFactor=api.VK_BLEND_FACTOR_CONSTANT_COLOR,
@@ -167,7 +155,7 @@ class TestBlendConstants:
                 alphaBlendOp=api.VK_BLEND_OP_ADD, colorWriteMask=0xF)])
         drawn = pipeline(device, api, size, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_BLEND_CONSTANTS], blend=blending)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
 
         def record(command_buffer):
             api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
@@ -217,11 +205,11 @@ class TestDepthBias:
             back=api.VkStencilOpState(
                 failOp=api.VK_STENCIL_OP_KEEP, compareOp=api.VK_COMPARE_OP_ALWAYS,
                 passOp=api.VK_STENCIL_OP_KEEP, depthFailOp=api.VK_STENCIL_OP_KEEP))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = pipeline(device, api, size, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BIAS], depth_stencil=depth_state,
                          depth_bias=True)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
             renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)
@@ -290,7 +278,7 @@ class TestDepthBounds:
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api),
                             depth_stencil=depth_stencil_attachment(api, api.VK_FORMAT_D32_SFLOAT))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         depth_state = api.VkPipelineDepthStencilStateCreateInfo(
             depthTestEnable=0, depthWriteEnable=0, depthCompareOp=api.VK_COMPARE_OP_ALWAYS,
             depthBoundsTestEnable=1,
@@ -302,7 +290,7 @@ class TestDepthBounds:
                 passOp=api.VK_STENCIL_OP_KEEP, depthFailOp=api.VK_STENCIL_OP_KEEP))
         drawn = pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BOUNDS],
                          depth_stencil=depth_state, blend=color_write(api))
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
             renderPass=pass_, attachmentCount=2, pAttachments=[view, depth], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)
@@ -373,7 +361,7 @@ class TestSetLineWidth:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         drawn = pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_LINE_WIDTH],
                          blend=color_write(api), topology=api.VK_PRIMITIVE_TOPOLOGY_LINE_LIST)
         corners = array.array('f', [-1.0, 0.0, 1.0, 0.0])
@@ -431,7 +419,7 @@ class TestStencilWriteMask:
         readback, memory = device.buffer(size * size, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth_stencil=depth_stencil_attachment(
             api, api.VK_FORMAT_S8_UINT, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         stencil_state = api.VkPipelineDepthStencilStateCreateInfo(
             depthTestEnable=0, depthWriteEnable=0, depthCompareOp=api.VK_COMPARE_OP_ALWAYS,
             stencilTestEnable=1,
@@ -444,7 +432,7 @@ class TestStencilWriteMask:
         drawn = pipeline(device, api, size, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_WRITE_MASK, api.VK_DYNAMIC_STATE_STENCIL_REFERENCE],
                          depth_stencil=stencil_state)
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
             renderPass=pass_, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)
@@ -488,7 +476,7 @@ class TestStencilReference:
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api),
                             depth_stencil=depth_stencil_attachment(api, api.VK_FORMAT_S8_UINT))
-        layout = pipeline_layout(device, api)
+        layout = pipeline_layout(device)
         stencil_state = api.VkPipelineDepthStencilStateCreateInfo(
             depthTestEnable=0, depthWriteEnable=0, depthCompareOp=api.VK_COMPARE_OP_ALWAYS,
             stencilTestEnable=1,
@@ -501,7 +489,7 @@ class TestStencilReference:
         drawn = pipeline(device, api, size, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_REFERENCE], depth_stencil=stencil_state,
                          blend=color_write(api))
-        vertices = triangle(device, api)
+        vertices = triangle(device)
         framebuffer = api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
             renderPass=pass_, attachmentCount=2, pAttachments=[view, stencil], width=size, height=size, layers=1))
         device.own(api.vkDestroyFramebuffer, framebuffer)

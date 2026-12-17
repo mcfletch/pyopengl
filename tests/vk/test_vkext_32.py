@@ -2,7 +2,8 @@
 shapes a device lists, and deferred operations that a ray tracing pipeline creation runs under."""
 
 import pytest
-from vkharness import Device, Heap
+from vkharness import Device, Heap, silent
+
 from vkrt import ray_layout, ray_tracing_device
 
 from OpenGL import vk
@@ -16,10 +17,6 @@ def device(api):
     made = ray_tracing_device(api, validation=False)
     yield made
     made.close()
-
-
-def silent(made):
-    assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
 
 
 def create_with(made, api, operation, callbacks=None):

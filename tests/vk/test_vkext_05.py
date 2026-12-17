@@ -10,6 +10,8 @@ import array
 import struct
 
 import pytest
+from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+
 from vkharness import Device
 
 
@@ -105,63 +107,6 @@ def test_sparse_image_format_properties_2_khr_reports_color_aspects(device, api)
     assert all(p.properties.imageGranularity.depth > 0 for p in props)
 
 
-def single_attachment_render_pass(device, api):
-    """One graphics subpass clearing a colour attachment and storing it."""
-    reference = api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)
-    return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        attachmentCount=1,
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        subpassCount=1,
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-            pColorAttachments=[reference],
-        )],
-    )))
-
-
-def framebuffer_for(device, api, render_pass, view, size):
-    return device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-        renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1)))
-
-
-def draw_pipeline(device, api, size, render_pass):
-    """A graphics pipeline drawing the vertices it is given, in the pushed colour."""
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-            stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-    [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout, subpass=0,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                format=api.VK_FORMAT_R32G32_SFLOAT)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-            pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        renderPass=render_pass,
-    )])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return pipeline, layout
-
-
 def drawn_pixels(device, memory, size):
     """The framebuffer positions whose colour is the opaque white the fragment shader writes."""
     pixels = device.read(memory, size * size * 4)
@@ -187,9 +132,9 @@ class TestDrawIndirectCountAMD:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, api)
-        pipeline, layout = draw_pipeline(device, api, size, render_pass)
-        framebuffer = framebuffer_for(device, api, render_pass, view, size)
+        render_pass = single_attachment_render_pass(device)
+        pipeline, layout = flat_pipeline(device, size, render_pass)
+        framebuffer = framebuffer_for(device, render_pass, [view], size)
         corners = corner_vertices()
         vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
         stride = 24
@@ -252,9 +197,9 @@ class TestDrawIndexedIndirectCountAMD:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, api)
-        pipeline, layout = draw_pipeline(device, api, size, render_pass)
-        framebuffer = framebuffer_for(device, api, render_pass, view, size)
+        render_pass = single_attachment_render_pass(device)
+        pipeline, layout = flat_pipeline(device, size, render_pass)
+        framebuffer = framebuffer_for(device, render_pass, [view], size)
         corners = corner_vertices()
         vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
         indices = array.array('I', range(9))

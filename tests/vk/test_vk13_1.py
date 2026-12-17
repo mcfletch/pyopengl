@@ -4,6 +4,8 @@ import array
 import struct
 
 import pytest
+from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+
 
 
 class TestCmdCopyBuffer2:
@@ -267,63 +269,6 @@ class TestCmdBlitImage2:
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 
-def single_attachment_render_pass(device, api, size):
-    """A render pass of one colour attachment of ``size`` pixels."""
-    reference = api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)
-    return api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        attachmentCount=1,
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        subpassCount=1,
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-            pColorAttachments=[reference],
-        )],
-    ))
-
-
-def flat_pipeline(device, api, size, render_pass):
-    """A graphics pipeline drawing a triangle whose positions come from binding 0."""
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-            stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-    [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout, subpass=0,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                binding=0, stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                binding=0, location=0, format=api.VK_FORMAT_R32G32_SFLOAT, offset=0)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-            pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        renderPass=render_pass,
-    )])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return pipeline, layout
-
-
-def framebuffer_for(device, api, render_pass, view, size):
-    return api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-        renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
-
-
 class TestCmdBindVertexBuffers2:
     def test_the_offset_of_each_binding_moves_the_vertices_the_draw_reads(self, device, api):
         """One vertex buffer holding two triangles; binding 0 of the pipeline reads them at
@@ -332,9 +277,9 @@ class TestCmdBindVertexBuffers2:
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, api, size)
-        pipeline, layout = flat_pipeline(device, api, size, render_pass)
-        framebuffer = framebuffer_for(device, api, render_pass, view, size)
+        render_pass = single_attachment_render_pass(device, owned=False)
+        pipeline, layout = flat_pipeline(device, size, render_pass)
+        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
         lower_left = [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0]
         upper_right = [1.0, -1.0, 1.0, 1.0, -1.0, 1.0]
         corners = array.array('f', lower_left + upper_right)

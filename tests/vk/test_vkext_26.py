@@ -6,6 +6,8 @@ import ctypes
 import struct
 
 import pytest
+from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+
 from vkharness import Device
 
 
@@ -31,67 +33,6 @@ def sample_locations(api):
     made = Device(api, extensions=('VK_EXT_sample_locations',))
     yield made
     made.close()
-
-
-def single_attachment_render_pass(device, api, size, samples=None):
-    """A render pass of one colour attachment of ``size`` pixels."""
-    reference = api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)
-    return api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        attachmentCount=1,
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM,
-            samples=samples or api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        subpassCount=1,
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS, colorAttachmentCount=1,
-            pColorAttachments=[reference],
-        )],
-    ))
-
-
-def flat_pipeline(device, api, size, render_pass, samples=None, multisample_chain=None, dynamic=()):
-    """A graphics pipeline drawing a triangle whose positions come from binding 0, with the
-    ``dynamic`` states left to the command buffer and ``multisample_chain`` after its
-    multisample state."""
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-            stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-    [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout, subpass=0,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                binding=0, stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                binding=0, location=0, format=api.VK_FORMAT_R32G32_SFLOAT, offset=0)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            pNext=multisample_chain, rasterizationSamples=samples or api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-            pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        pDynamicState=api.VkPipelineDynamicStateCreateInfo(pDynamicStates=list(dynamic)) if dynamic else None,
-        renderPass=render_pass,
-    )])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return pipeline, layout
-
-
-def framebuffer_for(device, api, render_pass, view, size):
-    return api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-        renderPass=render_pass, attachmentCount=1, pAttachments=[view], width=size, height=size, layers=1))
 
 
 def multisample_image(device, api, size, samples, usage):
@@ -122,9 +63,9 @@ class TestCmdDrawMultiEXT:
         image, view = multi_draw.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = multi_draw.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(multi_draw, api, size)
-        pipeline, layout = flat_pipeline(multi_draw, api, size, render_pass)
-        framebuffer = framebuffer_for(multi_draw, api, render_pass, view, size)
+        render_pass = single_attachment_render_pass(multi_draw, owned=False)
+        pipeline, layout = flat_pipeline(multi_draw, size, render_pass)
+        framebuffer = framebuffer_for(multi_draw, render_pass, [view], size, owned=False)
         lower_left = [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0]
         upper_right = [1.0, 1.0, -1.0, 1.0, 1.0, -1.0]
         corners = array.array('f', lower_left + upper_right)
@@ -177,9 +118,9 @@ class TestCmdDrawMultiIndexedEXT:
         image, view = multi_draw.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = multi_draw.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(multi_draw, api, size)
-        pipeline, layout = flat_pipeline(multi_draw, api, size, render_pass)
-        framebuffer = framebuffer_for(multi_draw, api, render_pass, view, size)
+        render_pass = single_attachment_render_pass(multi_draw, owned=False)
+        pipeline, layout = flat_pipeline(multi_draw, size, render_pass)
+        framebuffer = framebuffer_for(multi_draw, render_pass, [view], size, owned=False)
         lower_left = [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0]
         upper_right = [1.0, 1.0, -1.0, 1.0, 1.0, -1.0]
         corners = array.array('f', lower_left + upper_right)
@@ -257,7 +198,7 @@ class TestCmdSetSampleLocationsEXT:
             size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
             | api.VK_IMAGE_USAGE_SAMPLED_BIT)
         readback, memory = sample_locations.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(sample_locations, api, size, samples)
+        render_pass = single_attachment_render_pass(sample_locations, samples, owned=False)
         # Samples at the pixel centre in every cell of the grid the device reports for 4 samples.
         grid = api.vkGetPhysicalDeviceMultisamplePropertiesEXT(
             sample_locations.physical, samples).maxSampleLocationGridSize
@@ -266,11 +207,11 @@ class TestCmdSetSampleLocationsEXT:
             sampleLocationsPerPixel=samples, sampleLocationGridSize=grid,
             sampleLocationsCount=count, pSampleLocations=[api.VkSampleLocationEXT(x=0.5, y=0.5)] * count)
         pipeline, layout = flat_pipeline(
-            sample_locations, api, size, render_pass, samples,
+            sample_locations, size, render_pass, samples=samples,
             multisample_chain=api.VkPipelineSampleLocationsStateCreateInfoEXT(
                 sampleLocationsEnable=api.VK_TRUE, sampleLocationsInfo=locations),
             dynamic=[api.VK_DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT])
-        framebuffer = framebuffer_for(sample_locations, api, render_pass, view, size)
+        framebuffer = framebuffer_for(sample_locations, render_pass, [view], size, owned=False)
         # A triangle with its right angle at the top-left corner of the framebuffer, whose
         # hypotenuse is the line x + y = -0.55 in normalised device coordinates: no pixel
         # centre lies on it, since the centres' coordinates sum to multiples of a quarter.

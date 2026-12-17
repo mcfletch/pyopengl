@@ -9,6 +9,8 @@ import array
 import struct
 
 import pytest
+from vkdraw import flat_pipeline, framebuffer_for
+
 from vkharness import Device, require_device
 
 
@@ -24,44 +26,6 @@ def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
     api.vkCmdPushConstants(
         command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, struct.pack('4f', *colour))
     api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-
-
-def draw_pipeline(device, api, size, render_pass, subpass=0):
-    """A graphics pipeline drawing the vertices it is given, in the pushed colour."""
-    layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
-        device.handle, api.VkPipelineLayoutCreateInfo(pPushConstantRanges=[api.VkPushConstantRange(
-            stageFlags=api.VK_SHADER_STAGE_FRAGMENT_BIT, size=16)])))
-    [pipeline] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout, subpass=subpass,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                format=api.VK_FORMAT_R32G32_SFLOAT)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(lineWidth=1.0),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(
-            pAttachments=[api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        renderPass=render_pass,
-    )])
-    device.own(api.vkDestroyPipeline, pipeline)
-    return pipeline, layout
-
-
-def framebuffer_for(device, api, render_pass, views, size):
-    return device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle, api.VkFramebufferCreateInfo(
-        renderPass=render_pass, attachmentCount=len(views), pAttachments=list(views),
-        width=size, height=size, layers=1)))
 
 
 def colour_pixels(device, memory, size, colour):
@@ -110,9 +74,9 @@ class TestCreateRenderPass2:
             )],
             correlatedViewMaskCount=0,
         )))
-        first, first_layout = draw_pipeline(device, api, size, render_pass, subpass=0)
-        second, second_layout = draw_pipeline(device, api, size, render_pass, subpass=1)
-        framebuffer = framebuffer_for(device, api, render_pass, views, size)
+        first, first_layout = flat_pipeline(device, size, render_pass, subpass=0)
+        second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
+        framebuffer = framebuffer_for(device, render_pass, views, size)
         vertices, _ = device.buffer(len(corners()) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners())
         clear = api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 1.0)))
 
@@ -184,9 +148,9 @@ class TestCmdNextSubpass2:
                 dstAccessMask=api.VK_ACCESS_MEMORY_READ_BIT | api.VK_ACCESS_MEMORY_WRITE_BIT,
             )],
         )))
-        pipeline, layout = draw_pipeline(device, api, size, render_pass, subpass=0)
-        second, second_layout = draw_pipeline(device, api, size, render_pass, subpass=1)
-        framebuffer = framebuffer_for(device, api, render_pass, [view for _image, view in images], size)
+        pipeline, layout = flat_pipeline(device, size, render_pass, subpass=0)
+        second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
+        framebuffer = framebuffer_for(device, render_pass, [view for _image, view in images], size)
         vertices, _ = device.buffer(len(corners()) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners())
         [secondary] = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
             commandPool=device.pool, level=api.VK_COMMAND_BUFFER_LEVEL_SECONDARY, commandBufferCount=1))
