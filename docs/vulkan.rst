@@ -78,7 +78,10 @@ names; keyword arguments work.  On top of that:
   ``bytes``.  An array shorter than the count passed with it is refused with a
   ``ValueError``; ``OpenGL.ARRAY_SIZE_CHECKING = False`` turns that off.
 * ``None`` for a pointer the specification requires is refused, as is a handle
-  or structure of the wrong type.
+  or structure of the wrong type.  A pointer the specification allows to be null
+  that the registry does not mark optional is accepted: ``pCounterBuffers`` of
+  ``vkCmdBeginTransformFeedbackEXT`` and ``vkCmdEndTransformFeedbackEXT``
+  (``NULLABLE`` in ``src/vkdispatch/registry.py`` lists them).
 * A handle where an array or memory is expected raises ``TypeError``:
   ``vkResetFences(device, 1, [fence])`` takes a list.  Passing an output of your
   own, pass the memory the call writes, such as ``ctypes.byref(value)``; a null
