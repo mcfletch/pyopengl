@@ -73,7 +73,9 @@ tests/
 │   └── test_*.py
 │
 ├── vk/                     OpenGL.vk suite, see "The Vulkan tests"
+│   ├── conftest.py           the api and device fixtures
 │   ├── vkharness.py          Api, Device, require_device(), shader()
+│   ├── vkdraw.py             render pass, framebuffer, pipeline helpers
 │   ├── vk_coverage.py        entry-point coverage report
 │   └── test_*.py
 │
@@ -500,9 +502,13 @@ has:
 `feature_device()` and `generated_commands_device()` make the devices that
 Vulkan 1.4 features and device generated commands need. `vkrt.py` holds the ray
 tracing building blocks (acceleration structures over a triangle, the pipeline
-that traces it, its binding table, `trace_pixels()`), and `vkvideo.py` the
-video ones (a decoder, its session and parameters, `decode_frame()`), so the
-files that test several commands build one scene.
+that traces it, its binding table, `trace_pixels()`), `vkvideo.py` the
+video ones (a decoder, its session and parameters, `decode_frame()`) and
+`vkdraw.py` the drawing and compute ones (`single_attachment_render_pass()`,
+`framebuffer_for()`, `flat_pipeline()`, `compute_setup()`, `triangle()`), so
+the files that test several commands build one scene. `conftest.py` supplies
+the `api` fixture, which runs a test under each implementation, and a plain
+`device` fixture; a file that needs other features defines its own `device`.
 
 Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
 `close()` fails the test on any error it reported. An error from the layer is a
