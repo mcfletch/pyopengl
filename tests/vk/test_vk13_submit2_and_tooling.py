@@ -2,13 +2,14 @@
 private data set and get, and queue submit 2."""
 
 import ctypes
+import struct
 
 import pytest
-from vkharness import Device, silent
+from vkharness import Api, Device, silent
 
 
 class TestDeviceImageSparseMemoryRequirements:
-    def test_the_requirements_match_the_sparse_image_they_describe(self, api):
+    def test_the_requirements_match_the_sparse_image_they_describe(self, api: Api):
         """The command answers the sparse requirements of the create info it is given:
         the same numbers the image itself reports, and the same through the count the
         caller manages."""
@@ -64,7 +65,7 @@ class TestDeviceImageSparseMemoryRequirements:
 
 
 class TestPhysicalDeviceToolProperties:
-    def test_the_tools_are_listed_the_same_way_by_both_call_forms(self, device, api):
+    def test_the_tools_are_listed_the_same_way_by_both_call_forms(self, device: Device, api: Api):
         """The instance command lists the tools of the physical device: the list it
         returns on its own has the length the count argument says, and the array the
         caller provides holds the same names, versions, purposes, descriptions and
@@ -95,16 +96,17 @@ class TestPhysicalDeviceToolProperties:
             assert isinstance(name, bytes)
             assert not name or name.decode('utf-8')
             assert each.purposes & ~purposes == 0
+        silent(device)
 
 
 class TestPrivateData:
     @pytest.fixture
-    def device(self, api):
+    def device(self, api: Api):
         made = Device(api, vulkan13={'privateData': True})
         yield made
         made.close()
 
-    def test_setting_private_data_puts_the_value_on_the_object_it_names(self, device, api):
+    def test_setting_private_data_puts_the_value_on_the_object_it_names(self, device: Device, api: Api):
         """vkSetPrivateData answers VK_SUCCESS and the value it sets is the value the
         object holds, whatever the object type, and the last set wins."""
         slot = api.vkCreatePrivateDataSlot(device.handle, api.VkPrivateDataSlotCreateInfo())
@@ -137,7 +139,7 @@ class TestPrivateData:
             api.vkDestroyPrivateDataSlot(device.handle, slot)
         silent(device)
 
-    def test_getting_private_data_reads_what_was_set_by_either_call_form(self, device, api):
+    def test_getting_private_data_reads_what_was_set_by_either_call_form(self, device: Device, api: Api):
         """The value a slot holds on one object is not the value it holds on another,
         and the value comes back whole: 64 bits, through the returned number and
         through the buffer the caller provides."""
@@ -182,12 +184,10 @@ class TestPrivateData:
 
 
 class TestQueueSubmit2:
-    def test_the_submissions_run_in_the_order_the_semaphore_sets(self, device, api):
+    def test_the_submissions_run_in_the_order_the_semaphore_sets(self, device: Device, api: Api):
         """Two submissions joined by one semaphore complete: the fence signals, each
         buffer holds what its command buffer wrote, and the timestamps come back in
         the order the submissions ran."""
-        import struct
-
         pattern0 = struct.pack('<16I', *([0x11111111] * 16))
         pattern1 = struct.pack('<16I', *([0x22222222] * 16))
         buffer0, memory0 = device.buffer(64, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT, data=bytes(64))

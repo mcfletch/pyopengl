@@ -9,18 +9,37 @@ value back that would differ if PyOpenGL passed or returned the wrong thing.
 import ctypes
 
 import pytest
-from vkharness import Device, feature_device, silent
+from vkharness import Api, Device, feature_device, silent
+
+#: The side of the image the host transition test moves, in pixels.
+SIZE = 16
+
+#: The bytes of one RGBA8 image of ``SIZE`` square pixels.
+PIXELS = SIZE * SIZE * 4
+
+#: The colour the host transition test clears the image to, one pixel of it per texel.
+CLEARED = [64, 128, 191, 255]
 
 
 @pytest.fixture
-def device(api):
+def device(api: Api):
+    """A Vulkan 1.4 device."""
     made = Device(api, version=api.VK_API_VERSION_1_4)
     yield made
     made.close()
 
 
+@pytest.fixture
+def host_device(api: Api):
+    """A Vulkan 1.4 device with the hostImageCopy feature, which vkTransitionImageLayout
+    needs for an image the host moves between layouts."""
+    made = feature_device(api, hostImageCopy=True)
+    yield made
+    made.close()
+
+
 class TestGetRenderingAreaGranularity:
-    def test_the_device_answers_the_granularity_of_a_rendering_area(self, device, api):
+    def test_the_device_answers_the_granularity_of_a_rendering_area(self, device: Device, api: Api):
         """vkGetRenderingAreaGranularity answers with a VkExtent2D whose dimensions are
         positive, and the answer it returns is the answer written into the caller's
         structure."""
@@ -43,58 +62,43 @@ class TestGetRenderingAreaGranularity:
 
 
 class TestTransitionImageLayout:
-    @pytest.fixture
-    def device(self, api):
-        made = feature_device(api, hostImageCopy=True)
-        yield made
-        made.close()
-
-    def test_a_host_transition_moves_the_layout_and_the_pixels_follow(self, device, api):
+    def test_a_host_transition_moves_the_layout_and_the_pixels_follow(self, host_device: Device, api: Api):
         """vkTransitionImageLayout moves the image's layout from the host; a clear written
         while the image is in the new layout reaches a buffer copied out of it."""
-        image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-            imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
-            extent=api.VkExtent3D(16, 16, 1), mipLevels=1, arrayLayers=1,
-            samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL,
-            usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-            | api.VK_IMAGE_USAGE_HOST_TRANSFER_BIT,
-        ))
-        requirements = api.vkGetImageMemoryRequirements(device.handle, image)
-        memory = device.allocate(requirements, api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
-        # Owned after the memory, so that it is destroyed before the memory is freed.
-        device.own(api.vkDestroyImage, image)
-        api.vkBindImageMemory(device.handle, image, memory, 0)
+        image, _ = host_device.image(SIZE, SIZE, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+                                     | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
+                                     | api.VK_IMAGE_USAGE_HOST_TRANSFER_BIT)
         transitions = (api.VkHostImageLayoutTransitionInfo * 1)(api.VkHostImageLayoutTransitionInfo(
             sType=api.VK_STRUCTURE_TYPE_HOST_IMAGE_LAYOUT_TRANSITION_INFO, image=image,
             oldLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, newLayout=api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-            subresourceRange=device.color_range(),
+            subresourceRange=host_device.color_range(),
         ))
-        assert api.vkTransitionImageLayout(device.handle, 1, transitions) == api.VK_SUCCESS
-        api.vkQueueWaitIdle(device.queue)
+        assert api.vkTransitionImageLayout(host_device.handle, 1, transitions) == api.VK_SUCCESS
+        api.vkQueueWaitIdle(host_device.queue)
 
         def clear(command_buffer):
             api.vkCmdClearColorImage(command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                      api.VkClearColorValue(float32=[0.25, 0.5, 0.75, 1.0]), 1,
-                                     [device.color_range()])
+                                     [host_device.color_range()])
 
-        device.run(clear)
+        host_device.run(clear)
         transitions[0].oldLayout = api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
         transitions[0].newLayout = api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL
-        assert api.vkTransitionImageLayout(device.handle, 1, transitions) == api.VK_SUCCESS
-        api.vkQueueWaitIdle(device.queue)
+        assert api.vkTransitionImageLayout(host_device.handle, 1, transitions) == api.VK_SUCCESS
+        api.vkQueueWaitIdle(host_device.queue)
 
-        buffer, memory = device.buffer(16 * 16 * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        buffer, memory = host_device.buffer(PIXELS, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
 
         def copy_out(command_buffer):
-            device.copy_to_buffer(command_buffer, image, 16, 16, buffer)
+            host_device.copy_to_buffer(command_buffer, image, SIZE, SIZE, buffer)
 
-        device.run(copy_out)
-        assert device.read(memory, 16 * 16 * 4) == bytes([64, 128, 191, 255] * 16 * 16)
-        silent(device)
+        host_device.run(copy_out)
+        assert host_device.read(memory, PIXELS) == bytes(CLEARED * SIZE * SIZE)
+        silent(host_device)
 
 
 class TestUnmapMemory2:
-    def test_an_unmap_ends_the_mapping_and_the_bytes_stay(self, device, api):
+    def test_an_unmap_ends_the_mapping_and_the_bytes_stay(self, device: Device, api: Api):
         """vkUnmapMemory2 ends the mapping of the memory; the bytes written through it
         are readable afterwards, and the memory can be mapped again."""
         first = bytes(bytearray([0x10 + i % 7 for i in range(32)]))
@@ -110,7 +114,7 @@ class TestUnmapMemory2:
 
 
 class TestMapMemory2:
-    def test_a_map_at_an_offset_places_the_bytes_where_the_info_says(self, device, api):
+    def test_a_map_at_an_offset_places_the_bytes_where_the_info_says(self, device: Device, api: Api):
         """vkMapMemory2 hands back a pointer to the range the VkMemoryMapInfo names;
         the bytes written through it land at that offset of the memory, and the
         bytes outside the range are untouched."""

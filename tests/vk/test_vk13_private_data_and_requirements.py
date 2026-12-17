@@ -3,11 +3,11 @@
 import ctypes
 
 import pytest
-from vkharness import Device, Heap, silent
+from vkharness import Api, Device, Heap, silent
 
 
 class TestWriteTimestamp2:
-    def test_the_timestamps_of_stage_2_stages_are_written_and_read_back(self, device, api):
+    def test_the_timestamps_of_stage_2_stages_are_written_and_read_back(self, device: Device, api: Api):
         """Two stage-2 stages write timestamps into a pool; an unwritten query is not available."""
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=3))
@@ -41,12 +41,12 @@ class TestWriteTimestamp2:
 
 class TestPrivateDataSlots:
     @pytest.fixture
-    def device(self, api):
+    def device(self, api: Api):
         made = Device(api, vulkan13={'privateData': True})
         yield made
         made.close()
 
-    def test_two_slots_are_made_as_distinct_typed_handles(self, device, api):
+    def test_two_slots_are_made_as_distinct_typed_handles(self, device: Device, api: Api):
         first = api.vkCreatePrivateDataSlot(device.handle, api.VkPrivateDataSlotCreateInfo())
         second = api.vkCreatePrivateDataSlot(device.handle, api.VkPrivateDataSlotCreateInfo())
         try:
@@ -59,7 +59,7 @@ class TestPrivateDataSlots:
             api.vkDestroyPrivateDataSlot(device.handle, second)
         silent(device)
 
-    def test_a_slot_takes_its_memory_from_the_callbacks_given(self, device, api):
+    def test_a_slot_takes_its_memory_from_the_callbacks_given(self, device: Device, api: Api):
         """The driver allocates the slot through pfnAllocation and returns every block
         through pfnFree when the slot is destroyed."""
         heap = Heap(api)
@@ -72,7 +72,7 @@ class TestPrivateDataSlots:
 
 
 class TestDeviceBufferMemoryRequirements:
-    def test_the_requirements_match_the_buffer_and_allocate_working_memory(self, device, api):
+    def test_the_requirements_match_the_buffer_and_allocate_working_memory(self, device: Device, api: Api):
         """The command reports what vkGetBufferMemoryRequirements reports, and its memory works."""
         usage = api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT | api.VK_BUFFER_USAGE_TRANSFER_DST_BIT
         create_info = api.VkBufferCreateInfo(size=256, usage=usage)
@@ -100,7 +100,7 @@ class TestDeviceBufferMemoryRequirements:
 
 
 class TestDeviceImageMemoryRequirements:
-    def test_the_requirements_match_the_image_and_allocate_working_memory(self, device, api):
+    def test_the_requirements_match_the_image_and_allocate_working_memory(self, device: Device, api: Api):
         """The command reports what vkGetImageMemoryRequirements reports, and its memory works."""
         usage = api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
         create_info = api.VkImageCreateInfo(

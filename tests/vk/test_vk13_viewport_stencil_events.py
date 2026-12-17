@@ -4,29 +4,18 @@ buffer, each read back from what the draw left behind."""
 import struct
 
 import pytest
-from vkdraw import depth_stencil_image, pipeline_layout, triangle
-from vkharness import silent
+from vkdraw import colour_pixels, depth_stencil_image, framebuffer_for, pipeline_layout, \
+    single_attachment_render_pass, triangle
+from vkharness import Api, Device, silent
+
+#: The side of the square attachment every test in this file draws into, in pixels.
+SIZE = 8
+
+#: The colour flat.frag writes: one opaque red pixel per fragment it covers.
+RED = b'\xff\x00\x00\xff'
 
 
-def render_pass(device, api):
-    """One graphics subpass over a colour attachment, cleared and left in the general layout."""
-    return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
-            colorAttachmentCount=1,
-            pColorAttachments=[api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-        )],
-    )))
-
-
-def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), blend=True, depth_stencil=None):
+def drawn_pipeline(device: Device, api: Api, size, pass_, layout, dynamic=(), blend=True, depth_stencil=None):
     """A graphics pipeline drawing the vertices it is given, with the listed dynamic state."""
     # A viewport or scissor count that is dynamic state is zero in the pipeline.
     if api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT in dynamic:
@@ -62,121 +51,44 @@ def drawn_pipeline(device, api, size, pass_, layout, dynamic=(), blend=True, dep
     return device.own(api.vkDestroyPipeline, made)
 
 
-def drawn_indices(device, memory, size):
-    """The indices of the pixels that hold the colour the fragment shader writes."""
-    data = device.read(memory, size * size * 4)
-    return [index for index in range(size * size)
-            if bytes(data[index * 4:index * 4 + 4]) == b'\xff\x00\x00\xff']
+def covered_by(device: Device, api: Api, viewport, scissor) -> set[int]:
+    """The indices of the pixels of the ``SIZE`` square attachment that the triangle covers,
+    in one draw whose viewport and scissor are the arguments the command sets."""
+    image, view = device.image(SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+                               | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+    readback, memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+    pass_ = single_attachment_render_pass(device)
+    layout = pipeline_layout(device)
+    drawn = drawn_pipeline(device, api, SIZE, pass_, layout,
+                           dynamic=[api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT,
+                                    api.VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT])
+    vertices = triangle(device)
+    framebuffer = framebuffer_for(device, pass_, [view], SIZE)
+    area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(SIZE, SIZE))
+
+    def record(command_buffer):
+        api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+            renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
+            pClearValues=[api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0)))],
+        ), api.VK_SUBPASS_CONTENTS_INLINE)
+        api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
+        api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+        api.vkCmdPushConstants(
+            command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+            struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+        api.vkCmdSetViewportWithCount(command_buffer, 1, [viewport])
+        api.vkCmdSetScissorWithCount(command_buffer, 1, [scissor])
+        api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+        api.vkCmdEndRenderPass(command_buffer)
+        device.transition(command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
+                          api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+        device.copy_to_buffer(command_buffer, image, SIZE, SIZE, readback)
+
+    device.run(record)
+    return colour_pixels(device, memory, SIZE, RED)
 
 
-class TestCmdSetScissorWithCount:
-    def test_the_scissor_keeps_the_draw_inside_the_rect_it_names(self, device, api):
-        """The triangle covers the upper left half of the attachment. Two runs, each with one
-        scissor rect, keep only the pixels inside that rect's quarter."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        pass_ = render_pass(device, api)
-        layout = pipeline_layout(device)
-        drawn = drawn_pipeline(device, api, size, pass_, layout,
-                               dynamic=[api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT,
-                                        api.VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT])
-        vertices = triangle(device)
-        framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
-            api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                         width=size, height=size, layers=1)))
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
-        viewport = api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)
-
-        def covered(scissor):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetViewportWithCount(command_buffer, 1, [viewport])
-                api.vkCmdSetScissorWithCount(command_buffer, 1, [scissor])
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
-                    api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
-            return drawn_indices(device, memory, size)
-
-        top_left = covered(api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(4, 4)))
-        top_right = covered(api.VkRect2D(offset=api.VkOffset2D(4, 0), extent=api.VkExtent2D(4, 4)))
-        assert top_left == [row * size + column for row in range(4) for column in range(4)]
-        assert top_right and all(index // size < 4 and index % size >= 4 for index in top_right)
-        silent(device)
-
-
-class TestCmdSetViewportWithCount:
-    def test_the_viewport_maps_the_clip_coordinates_into_the_rect_it_names(self, device, api):
-        """With the whole framebuffer as the viewport the triangle fills its lower left half;
-        with the bottom right quarter as the viewport it fills only that quarter."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        pass_ = render_pass(device, api)
-        layout = pipeline_layout(device)
-        drawn = drawn_pipeline(device, api, size, pass_, layout,
-                               dynamic=[api.VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT,
-                                        api.VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT])
-        vertices = triangle(device)
-        framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
-            api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                         width=size, height=size, layers=1)))
-        area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
-        full = api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)
-        quarter = api.VkViewport(4.0, 4.0, 4.0, 4.0, 0.0, 1.0)
-        scissor = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
-
-        def covered(viewport):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=pass_, framebuffer=framebuffer, renderArea=area, clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, drawn)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdSetViewportWithCount(command_buffer, 1, [viewport])
-                api.vkCmdSetScissorWithCount(command_buffer, 1, [scissor])
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL,
-                    api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
-            return drawn_indices(device, memory, size)
-
-        whole = covered(full)
-        narrowed = covered(quarter)
-        # The whole-viewport draw reaches the upper left of the attachment, the quarter-viewport
-        # draw only the bottom right quarter of it, and the two draws hold different pixel counts.
-        assert any(index // size < 4 or index % size < 4 for index in whole)
-        assert all(index // size >= 4 and index % size >= 4 for index in narrowed)
-        assert len(whole) > len(narrowed) > 0
-        silent(device)
-
-
-def depth_stencil_render_pass(device, api, format):
+def depth_stencil_render_pass(device: Device, api: Api, format) -> int:
     """One graphics subpass over a depth-stencil attachment, cleared and stored."""
     return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
         pAttachments=[api.VkAttachmentDescription(
@@ -194,7 +106,14 @@ def depth_stencil_render_pass(device, api, format):
     )))
 
 
-def stencil_setup(device, api, size, format):
+def require_stencil_transfer(device: Device, api: Api, format) -> None:
+    """Skip where the device cannot copy out of an image of ``format``."""
+    offered = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
+    if not offered.optimalTilingFeatures & api.VK_FORMAT_FEATURE_TRANSFER_SRC_BIT:
+        pytest.skip('the device cannot transfer from the depth stencil format')
+
+
+def stencil_setup(device: Device, api: Api, size, format) -> tuple:
     """The render pass, pipeline, framebuffer and vertices a stencil run draws over."""
     pass_ = depth_stencil_render_pass(device, api, format)
     layout = pipeline_layout(device)
@@ -204,14 +123,12 @@ def stencil_setup(device, api, size, format):
                                     api.VK_DYNAMIC_STATE_STENCIL_OP], blend=False,
                            depth_stencil=api.VkPipelineDepthStencilStateCreateInfo(front=faces, back=faces))
     image, view = depth_stencil_image(device, api, size, format)
-    framebuffer = device.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(device.handle,
-        api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                     width=size, height=size, layers=1)))
+    framebuffer = framebuffer_for(device, pass_, [view], size)
     return pass_, layout, drawn, framebuffer, image, triangle(device)
 
 
-def stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,
-                  enable, fail_op, pass_op, compare_op):
+def stencil_bytes(device: Device, api: Api, size, image, pass_, layout, framebuffer, drawn, vertices,
+                  enable, fail_op, pass_op, compare_op) -> set[int]:
     """One draw with the stencil state the arguments name; the stencil aspect read back."""
     readback, memory = device.buffer(size * size, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
 
@@ -256,21 +173,47 @@ def stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, v
     return set(device.read(memory, size * size))
 
 
+class TestCmdSetScissorWithCount:
+    def test_the_scissor_keeps_the_draw_inside_the_rect_it_names(self, device, api):
+        """The triangle covers the upper left half of the attachment. Two runs, each with one
+        scissor rect, keep only the pixels inside that rect's quarter."""
+        full = api.VkViewport(0.0, 0.0, SIZE, SIZE, 0.0, 1.0)
+        top_left = covered_by(device, api, full, api.VkRect2D(
+            offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(4, 4)))
+        top_right = covered_by(device, api, full, api.VkRect2D(
+            offset=api.VkOffset2D(4, 0), extent=api.VkExtent2D(4, 4)))
+        assert top_left == {row * SIZE + column for row in range(4) for column in range(4)}
+        assert top_right and all(index // SIZE < 4 and index % SIZE >= 4 for index in top_right)
+        silent(device)
+
+
+class TestCmdSetViewportWithCount:
+    def test_the_viewport_maps_the_clip_coordinates_into_the_rect_it_names(self, device, api):
+        """With the whole framebuffer as the viewport the triangle fills its lower left half;
+        with the bottom right quarter as the viewport it fills only that quarter."""
+        whole = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(SIZE, SIZE))
+        full = covered_by(device, api, api.VkViewport(0.0, 0.0, SIZE, SIZE, 0.0, 1.0), whole)
+        narrowed = covered_by(device, api, api.VkViewport(4.0, 4.0, 4.0, 4.0, 0.0, 1.0), whole)
+        # The whole-viewport draw reaches the upper left of the attachment, the quarter-viewport
+        # draw only the bottom right quarter of it, and the two draws hold different pixel counts.
+        assert any(index // SIZE < 4 or index % SIZE < 4 for index in full)
+        assert all(index // SIZE >= 4 and index % SIZE >= 4 for index in narrowed)
+        assert len(full) > len(narrowed) > 0
+        silent(device)
+
+
 class TestCmdSetStencilOp:
     def test_the_compare_op_routes_the_draw_to_the_op_that_writes(self, device, api):
         """The stencil test compares the attachment's own value, cleared to 0xAA: with the
         compare op NEVER every fragment fails the test and the fail op writes, with the
         compare op ALWAYS every fragment passes it and the pass op writes."""
-        size = 8
         format = api.VK_FORMAT_D32_SFLOAT_S8_UINT
-        offered = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
-        if not offered.optimalTilingFeatures & api.VK_FORMAT_FEATURE_TRANSFER_SRC_BIT:
-            pytest.skip('the device cannot transfer from the depth stencil format')
-        pass_, layout, drawn, framebuffer, image, vertices = stencil_setup(device, api, size, format)
-        failed = stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,
+        require_stencil_transfer(device, api, format)
+        pass_, layout, drawn, framebuffer, image, vertices = stencil_setup(device, api, SIZE, format)
+        failed = stencil_bytes(device, api, SIZE, image, pass_, layout, framebuffer, drawn, vertices,
                                api.VK_TRUE, api.VK_STENCIL_OP_INCREMENT_AND_CLAMP,
                                api.VK_STENCIL_OP_KEEP, api.VK_COMPARE_OP_NEVER)
-        passed = stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,
+        passed = stencil_bytes(device, api, SIZE, image, pass_, layout, framebuffer, drawn, vertices,
                                api.VK_TRUE, api.VK_STENCIL_OP_KEEP,
                                api.VK_STENCIL_OP_INVERT, api.VK_COMPARE_OP_ALWAYS)
         # The failed test wrote the fail op over the cleared 0xAA, the passed test the pass op.
@@ -284,16 +227,13 @@ class TestCmdSetStencilTestEnable:
         """With the test enabled and the compare op NEVER every fragment fails it and the fail
         op increments the covered texels; with the test disabled nothing is written and the
         attachment keeps the clear value everywhere."""
-        size = 8
         format = api.VK_FORMAT_D32_SFLOAT_S8_UINT
-        offered = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
-        if not offered.optimalTilingFeatures & api.VK_FORMAT_FEATURE_TRANSFER_SRC_BIT:
-            pytest.skip('the device cannot transfer from the depth stencil format')
-        pass_, layout, drawn, framebuffer, image, vertices = stencil_setup(device, api, size, format)
-        enabled = stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,
+        require_stencil_transfer(device, api, format)
+        pass_, layout, drawn, framebuffer, image, vertices = stencil_setup(device, api, SIZE, format)
+        enabled = stencil_bytes(device, api, SIZE, image, pass_, layout, framebuffer, drawn, vertices,
                                 api.VK_TRUE, api.VK_STENCIL_OP_INCREMENT_AND_CLAMP,
                                 api.VK_STENCIL_OP_KEEP, api.VK_COMPARE_OP_NEVER)
-        disabled = stencil_bytes(device, api, size, image, pass_, layout, framebuffer, drawn, vertices,
+        disabled = stencil_bytes(device, api, SIZE, image, pass_, layout, framebuffer, drawn, vertices,
                                  api.VK_FALSE, api.VK_STENCIL_OP_INCREMENT_AND_CLAMP,
                                  api.VK_STENCIL_OP_KEEP, api.VK_COMPARE_OP_NEVER)
         assert enabled == {0xAA, 0xAB}
@@ -306,7 +246,6 @@ class TestCmdWaitEvents2:
         """Two events the host has set: the command buffer waits on both over one dependency
         info naming a buffer and an image barrier, then copies the buffer the host wrote, and
         the copy holds it byte for byte while the events stay set."""
-        size = 8
         pattern = bytes(range(64)) * 4
         events = [device.own(api.vkDestroyEvent, api.vkCreateEvent(device.handle, api.VkEventCreateInfo()))
                   for _ in range(2)]
@@ -314,7 +253,8 @@ class TestCmdWaitEvents2:
             api.vkSetEvent(device.handle, event)
         buffer, memory = device.buffer(len(pattern), api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=pattern)
         readback, read_memory = device.buffer(len(pattern), api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        image, _ = device.image(size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_SAMPLED_BIT)
+        image, _ = device.image(SIZE, SIZE, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+                                | api.VK_IMAGE_USAGE_SAMPLED_BIT)
         # The host sets the events, so the barriers of the wait name the host stage as their source.
         dependency = api.VkDependencyInfo(
             bufferMemoryBarrierCount=1,
