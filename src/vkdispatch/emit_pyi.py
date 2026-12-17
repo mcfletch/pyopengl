@@ -125,6 +125,14 @@ from OpenGL.vk.helpers import (
     memory_view as memory_view,
     version_string as version_string,
 )
+
+class _Command:
+    __name__: str
+    alias: str
+    argNames: tuple[str, ...]
+    extension: str
+    def address(self, handle: int | None = None) -> int: ...
+    def available(self, handle: int | None = None) -> bool: ...
 '''
 
 
@@ -178,6 +186,8 @@ def _member_type(base, stars, dims):
         return 'bytes' if name == 'char' and not kind else 'ctypes.Array[Any]'
     if stars:
         return 'Any'
+    if kind in ('H', 'D'):
+        return 'int'
     return _type(base)
 
 
@@ -191,13 +201,13 @@ def _member_argument(base, stars, dims, lengths):
     if not stars:
         return _incoming(base)
     if name == 'char' and not kind:
-        return ('Sequence[str | bytes] | None' if stars == 2 else 'str | bytes | None')
+        return ('Sequence[str | bytes] | int | None' if stars == 2 else 'str | bytes | int | None')
     if name == 'void' or stars > 1 or kind in ('O', 'F'):
         return 'Any'
     element = _incoming(base)
     if lengths:
-        return '%s | None' % (_ARRAY % element)
-    return '%s | %s | None' % (element, _ARRAY % element)
+        return '%s | int | None' % (_ARRAY % element)
+    return '%s | %s | int | None' % (element, _ARRAY % element)
 
 
 def _structure(name, entry):
@@ -259,7 +269,8 @@ def _argument(parameter):
         text = 'Sequence[Any]'
     else:
         return 'Any'
-    return text + ' | None' if optional else text
+    nullable = optional or op in ('array', 'bytes', 'string', 'strings', 'pointers')
+    return text + ' | None' if nullable else text
 
 
 def _produced(parameter):
@@ -305,7 +316,8 @@ def _command(name, entry):
         if annotation != 'Any' and annotation.split(' | ')[-1] != 'None':
             annotation += ' | None'
         arguments.append('%s: %s = None' % (_identifier(parameter[0]), annotation))
-    return _wrap('def %s' % name, arguments, ' -> %s: ...' % _result(entry))
+    call = _wrap('def __call__', ['self'] + arguments, ' -> %s: ...' % _result(entry))
+    return 'class _%s(_Command):\n    %s\n%s: _%s' % (name, call.replace('\n', '\n    '), name, name)
 
 
 # ---- constants -------------------------------------------------------------

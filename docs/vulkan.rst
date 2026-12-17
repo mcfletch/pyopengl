@@ -200,6 +200,9 @@ the commands run from.  A checker sees:
   info)`` is a ``VkBuffer``, ``vkEnumeratePhysicalDevices(instance)`` is a
   ``list[VkPhysicalDevice]``, and a command that reports ``VK_SUBOPTIMAL_KHR`` or
   ``VK_NOT_READY`` returns a tuple of the result and its outputs;
+* each command as an object that can be called, with ``available(handle)`` and
+  ``address(handle)`` and the ``alias``, ``argNames`` and ``extension`` it has at
+  run time;
 * each structure and union with its members, constructed by keyword or
   positionally in member order, so a misspelt member is an error;
 * each handle as its own class, accepted wherever a plain ``int`` is, as it is at

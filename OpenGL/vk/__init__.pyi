@@ -27,6 +27,14 @@ from OpenGL.vk.helpers import (
     version_string as version_string,
 )
 
+class _Command:
+    __name__: str
+    alias: str
+    argNames: tuple[str, ...]
+    extension: str
+    def address(self, handle: int | None = None) -> int: ...
+    def available(self, handle: int | None = None) -> bool: ...
+
 STD_VIDEO_AV1_CHROMA_SAMPLE_POSITION_COLOCATED: VkConstant
 STD_VIDEO_AV1_CHROMA_SAMPLE_POSITION_INVALID: VkConstant
 STD_VIDEO_AV1_CHROMA_SAMPLE_POSITION_RESERVED: VkConstant
@@ -6124,5237 +6132,7472 @@ VK_VIEWPORT_COORDINATE_SWIZZLE_POSITIVE_X_NV: VkConstant
 VK_VIEWPORT_COORDINATE_SWIZZLE_POSITIVE_Y_NV: VkConstant
 VK_VIEWPORT_COORDINATE_SWIZZLE_POSITIVE_Z_NV: VkConstant
 VK_WHOLE_SIZE: VkConstant
-def vkAcquireDrmDisplayEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    drmFd: int,
-    display: VkDisplayKHR | int,
-) -> VkResult: ...
-
-def vkAcquireFullScreenExclusiveModeEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-) -> VkResult: ...
-
-def vkAcquireNextImage2KHR(
-    device: VkDevice | int,
-    pAcquireInfo: VkAcquireNextImageInfoKHR,
-    pImageIndex: Any = None,
-) -> tuple[VkResult, int]: ...
-
-def vkAcquireNextImageKHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    timeout: int,
-    semaphore: VkSemaphore | int | None,
-    fence: VkFence | int | None,
-    pImageIndex: Any = None,
-) -> tuple[VkResult, int]: ...
-
-def vkAcquirePerformanceConfigurationINTEL(
-    device: VkDevice | int,
-    pAcquireInfo: VkPerformanceConfigurationAcquireInfoINTEL,
-    pConfiguration: Any = None,
-) -> VkPerformanceConfigurationINTEL: ...
-
-def vkAcquireProfilingLockKHR(
-    device: VkDevice | int,
-    pInfo: VkAcquireProfilingLockInfoKHR,
-) -> VkResult: ...
-
-def vkAcquireWinrtDisplayNV(
-    physicalDevice: VkPhysicalDevice | int,
-    display: VkDisplayKHR | int,
-) -> VkResult: ...
-
-def vkAcquireXlibDisplayEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    dpy: Any,
-    display: VkDisplayKHR | int,
-) -> VkResult: ...
-
-def vkAllocateCommandBuffers(
-    device: VkDevice | int,
-    pAllocateInfo: VkCommandBufferAllocateInfo,
-    pCommandBuffers: Any = None,
-) -> list[VkCommandBuffer]: ...
-
-def vkAllocateDescriptorSets(
-    device: VkDevice | int,
-    pAllocateInfo: VkDescriptorSetAllocateInfo,
-    pDescriptorSets: Any = None,
-) -> list[VkDescriptorSet]: ...
-
-def vkAllocateMemory(
-    device: VkDevice | int,
-    pAllocateInfo: VkMemoryAllocateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pMemory: Any = None,
-) -> VkDeviceMemory: ...
-
-def vkAntiLagUpdateAMD(device: VkDevice | int, pData: VkAntiLagDataAMD) -> None: ...
-
-def vkBeginCommandBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    pBeginInfo: VkCommandBufferBeginInfo,
-) -> VkResult: ...
-
-def vkBindAccelerationStructureMemoryNV(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindAccelerationStructureMemoryInfoNV] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindBufferMemory(
-    device: VkDevice | int,
-    buffer: VkBuffer | int,
-    memory: VkDeviceMemory | int,
-    memoryOffset: int,
-) -> VkResult: ...
-
-def vkBindBufferMemory2(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindBufferMemoryInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindBufferMemory2KHR(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindBufferMemoryInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindDataGraphPipelineSessionMemoryARM(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindDataGraphPipelineSessionMemoryInfoARM] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindImageMemory(
-    device: VkDevice | int,
-    image: VkImage | int,
-    memory: VkDeviceMemory | int,
-    memoryOffset: int,
-) -> VkResult: ...
-
-def vkBindImageMemory2(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindImageMemoryInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindImageMemory2KHR(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindImageMemoryInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindOpticalFlowSessionImageNV(
-    device: VkDevice | int,
-    session: VkOpticalFlowSessionNV | int,
-    bindingPoint: VkOpticalFlowSessionBindingPointNV,
-    view: VkImageView | int | None,
-    layout: VkImageLayout,
-) -> VkResult: ...
-
-def vkBindTensorMemoryARM(
-    device: VkDevice | int,
-    bindInfoCount: int,
-    pBindInfos: Sequence[VkBindTensorMemoryInfoARM] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBindVideoSessionMemoryKHR(
-    device: VkDevice | int,
-    videoSession: VkVideoSessionKHR | int,
-    bindSessionMemoryInfoCount: int,
-    pBindSessionMemoryInfos: Sequence[VkBindVideoSessionMemoryInfoKHR] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkBuildAccelerationStructuresKHR(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    infoCount: int,
-    pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any],
-    ppBuildRangeInfos: Sequence[Any],
-) -> VkResult: ...
-
-def vkBuildMicromapsEXT(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    infoCount: int,
-    pInfos: Sequence[VkMicromapBuildInfoEXT] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkClearShaderInstrumentationMetricsARM(
-    device: VkDevice | int,
-    instrumentation: VkShaderInstrumentationARM | int,
-) -> None: ...
-
-def vkCmdBeginConditionalRendering2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pConditionalRenderingBegin: VkConditionalRenderingBeginInfo2EXT,
-) -> None: ...
-
-def vkCmdBeginConditionalRenderingEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pConditionalRenderingBegin: VkConditionalRenderingBeginInfoEXT,
-) -> None: ...
-
-def vkCmdBeginCustomResolveEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pBeginCustomResolveInfo: VkBeginCustomResolveInfoEXT | None,
-) -> None: ...
-
-def vkCmdBeginDebugUtilsLabelEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pLabelInfo: VkDebugUtilsLabelEXT,
-) -> None: ...
-
-def vkCmdBeginGpaSampleAMD(
-    commandBuffer: VkCommandBuffer | int,
-    gpaSession: VkGpaSessionAMD | int,
-    pGpaSampleBeginInfo: VkGpaSampleBeginInfoAMD,
-    pSampleID: Any = None,
-) -> int: ...
-
-def vkCmdBeginGpaSessionAMD(
-    commandBuffer: VkCommandBuffer | int,
-    gpaSession: VkGpaSessionAMD | int,
-) -> VkResult: ...
-
-def vkCmdBeginPerTileExecutionQCOM(
-    commandBuffer: VkCommandBuffer | int,
-    pPerTileBeginInfo: VkPerTileBeginInfoQCOM,
-) -> None: ...
-
-def vkCmdBeginQuery(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    query: int,
-    flags: VkQueryControlFlags | None,
-) -> None: ...
-
-def vkCmdBeginQueryIndexedEXT(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    query: int,
-    flags: VkQueryControlFlags | None,
-    index: int,
-) -> None: ...
-
-def vkCmdBeginRenderPass(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderPassBegin: VkRenderPassBeginInfo,
-    contents: VkSubpassContents,
-) -> None: ...
-
-def vkCmdBeginRenderPass2(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderPassBegin: VkRenderPassBeginInfo,
-    pSubpassBeginInfo: VkSubpassBeginInfo,
-) -> None: ...
-
-def vkCmdBeginRenderPass2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderPassBegin: VkRenderPassBeginInfo,
-    pSubpassBeginInfo: VkSubpassBeginInfo,
-) -> None: ...
-
-def vkCmdBeginRendering(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderingInfo: VkRenderingInfo,
-) -> None: ...
-
-def vkCmdBeginRenderingKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderingInfo: VkRenderingInfo,
-) -> None: ...
-
-def vkCmdBeginShaderInstrumentationARM(
-    commandBuffer: VkCommandBuffer | int,
-    instrumentation: VkShaderInstrumentationARM | int,
-) -> None: ...
-
-def vkCmdBeginTransformFeedback2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstCounterRange: int,
-    counterRangeCount: int | None,
-    pCounterInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBeginTransformFeedbackEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstCounterBuffer: int,
-    counterBufferCount: int | None,
-    pCounterBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
-    pCounterBufferOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBeginVideoCodingKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pBeginInfo: VkVideoBeginCodingInfoKHR,
-) -> None: ...
-
-def vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pBindDescriptorBufferEmbeddedSamplersInfo: VkBindDescriptorBufferEmbeddedSamplersInfoEXT,
-) -> None: ...
-
-def vkCmdBindDescriptorBufferEmbeddedSamplersEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    layout: VkPipelineLayout | int,
-    set: int,
-) -> None: ...
-
-def vkCmdBindDescriptorBuffersEXT(
-    commandBuffer: VkCommandBuffer | int,
-    bufferCount: int,
-    pBindingInfos: Sequence[VkDescriptorBufferBindingInfoEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdBindDescriptorSets(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    layout: VkPipelineLayout | int,
-    firstSet: int,
-    descriptorSetCount: int,
-    pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any],
-    dynamicOffsetCount: int | None,
-    pDynamicOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdBindDescriptorSets2(
-    commandBuffer: VkCommandBuffer | int,
-    pBindDescriptorSetsInfo: VkBindDescriptorSetsInfo,
-) -> None: ...
-
-def vkCmdBindDescriptorSets2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pBindDescriptorSetsInfo: VkBindDescriptorSetsInfo,
-) -> None: ...
-
-def vkCmdBindIndexBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int | None,
-    offset: int,
-    indexType: VkIndexType,
-) -> None: ...
-
-def vkCmdBindIndexBuffer2(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int | None,
-    offset: int,
-    size: int,
-    indexType: VkIndexType,
-) -> None: ...
-
-def vkCmdBindIndexBuffer2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int | None,
-    offset: int,
-    size: int,
-    indexType: VkIndexType,
-) -> None: ...
-
-def vkCmdBindIndexBuffer3KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkBindIndexBuffer3InfoKHR,
-) -> None: ...
-
-def vkCmdBindInvocationMaskHUAWEI(
-    commandBuffer: VkCommandBuffer | int,
-    imageView: VkImageView | int | None,
-    imageLayout: VkImageLayout,
-) -> None: ...
-
-def vkCmdBindPipeline(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    pipeline: VkPipeline | int,
-) -> None: ...
-
-def vkCmdBindPipelineShaderGroupNV(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    pipeline: VkPipeline | int,
-    groupIndex: int,
-) -> None: ...
-
-def vkCmdBindResourceHeapEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pBindInfo: VkBindHeapInfoEXT,
-) -> None: ...
-
-def vkCmdBindSamplerHeapEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pBindInfo: VkBindHeapInfoEXT,
-) -> None: ...
-
-def vkCmdBindShadersEXT(
-    commandBuffer: VkCommandBuffer | int,
-    stageCount: int,
-    pStages: Sequence[VkShaderStageFlagBits] | Buffer | ctypes.Array[Any],
-    pShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBindShadingRateImageNV(
-    commandBuffer: VkCommandBuffer | int,
-    imageView: VkImageView | int | None,
-    imageLayout: VkImageLayout,
-) -> None: ...
-
-def vkCmdBindTileMemoryQCOM(
-    commandBuffer: VkCommandBuffer | int,
-    pTileMemoryBindInfo: VkTileMemoryBindInfoQCOM | None,
-) -> None: ...
-
-def vkCmdBindTransformFeedbackBuffers2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBindingInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBindTransformFeedbackBuffersEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any],
-    pOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-    pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBindVertexBuffers(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any],
-    pOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdBindVertexBuffers2(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any],
-    pOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-    pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-    pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBindVertexBuffers2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any],
-    pOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-    pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-    pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdBindVertexBuffers3KHR(
-    commandBuffer: VkCommandBuffer | int,
-    firstBinding: int,
-    bindingCount: int,
-    pBindingInfos: Sequence[VkBindVertexBuffer3InfoKHR] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdBlitImage(
-    commandBuffer: VkCommandBuffer | int,
-    srcImage: VkImage | int,
-    srcImageLayout: VkImageLayout,
-    dstImage: VkImage | int,
-    dstImageLayout: VkImageLayout,
-    regionCount: int,
-    pRegions: Sequence[VkImageBlit] | Buffer | ctypes.Array[Any],
-    filter: VkFilter,
-) -> None: ...
-
-def vkCmdBlitImage2(
-    commandBuffer: VkCommandBuffer | int,
-    pBlitImageInfo: VkBlitImageInfo2,
-) -> None: ...
-
-def vkCmdBlitImage2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pBlitImageInfo: VkBlitImageInfo2,
-) -> None: ...
-
-def vkCmdBuildAccelerationStructureNV(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkAccelerationStructureInfoNV,
-    instanceData: VkBuffer | int | None,
-    instanceOffset: int,
-    update: int,
-    dst: VkAccelerationStructureNV | int,
-    src: VkAccelerationStructureNV | int | None,
-    scratch: VkBuffer | int,
-    scratchOffset: int,
-) -> None: ...
-
-def vkCmdBuildAccelerationStructuresIndirectKHR(
-    commandBuffer: VkCommandBuffer | int,
-    infoCount: int,
-    pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any],
-    pIndirectDeviceAddresses: Sequence[int] | Buffer | ctypes.Array[Any],
-    pIndirectStrides: Sequence[int] | Buffer | ctypes.Array[Any],
-    ppMaxPrimitiveCounts: Sequence[Any],
-) -> None: ...
-
-def vkCmdBuildAccelerationStructuresKHR(
-    commandBuffer: VkCommandBuffer | int,
-    infoCount: int,
-    pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any],
-    ppBuildRangeInfos: Sequence[Any],
-) -> None: ...
-
-def vkCmdBuildClusterAccelerationStructureIndirectNV(
-    commandBuffer: VkCommandBuffer | int,
-    pCommandInfos: VkClusterAccelerationStructureCommandsInfoNV,
-) -> None: ...
-
-def vkCmdBuildMicromapsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    infoCount: int,
-    pInfos: Sequence[VkMicromapBuildInfoEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdBuildPartitionedAccelerationStructuresNV(
-    commandBuffer: VkCommandBuffer | int,
-    pBuildInfo: VkBuildPartitionedAccelerationStructureInfoNV,
-) -> None: ...
-
-def vkCmdClearAttachments(
-    commandBuffer: VkCommandBuffer | int,
-    attachmentCount: int,
-    pAttachments: Sequence[VkClearAttachment] | Buffer | ctypes.Array[Any],
-    rectCount: int,
-    pRects: Sequence[VkClearRect] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdClearColorImage(
-    commandBuffer: VkCommandBuffer | int,
-    image: VkImage | int,
-    imageLayout: VkImageLayout,
-    pColor: VkClearColorValue,
-    rangeCount: int,
-    pRanges: Sequence[VkImageSubresourceRange] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdClearDepthStencilImage(
-    commandBuffer: VkCommandBuffer | int,
-    image: VkImage | int,
-    imageLayout: VkImageLayout,
-    pDepthStencil: VkClearDepthStencilValue,
-    rangeCount: int,
-    pRanges: Sequence[VkImageSubresourceRange] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdControlVideoCodingKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCodingControlInfo: VkVideoCodingControlInfoKHR,
-) -> None: ...
-
-def vkCmdConvertCooperativeVectorMatrixEXT(
-    commandBuffer: VkCommandBuffer | int,
-    infoCount: int,
-    pInfos: Sequence[VkConvertCooperativeVectorMatrixInfoEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdConvertCooperativeVectorMatrixNV(
-    commandBuffer: VkCommandBuffer | int,
-    infoCount: int,
-    pInfos: Sequence[VkConvertCooperativeVectorMatrixInfoEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyAccelerationStructureKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyAccelerationStructureInfoKHR,
-) -> None: ...
-
-def vkCmdCopyAccelerationStructureNV(
-    commandBuffer: VkCommandBuffer | int,
-    dst: VkAccelerationStructureNV | int,
-    src: VkAccelerationStructureNV | int,
-    mode: VkCopyAccelerationStructureModeKHR,
-) -> None: ...
-
-def vkCmdCopyAccelerationStructureToMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyAccelerationStructureToMemoryInfoKHR,
-) -> None: ...
-
-def vkCmdCopyBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    srcBuffer: VkBuffer | int,
-    dstBuffer: VkBuffer | int,
-    regionCount: int,
-    pRegions: Sequence[VkBufferCopy] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyBuffer2(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyBufferInfo: VkCopyBufferInfo2,
-) -> None: ...
-
-def vkCmdCopyBuffer2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyBufferInfo: VkCopyBufferInfo2,
-) -> None: ...
-
-def vkCmdCopyBufferToImage(
-    commandBuffer: VkCommandBuffer | int,
-    srcBuffer: VkBuffer | int,
-    dstImage: VkImage | int,
-    dstImageLayout: VkImageLayout,
-    regionCount: int,
-    pRegions: Sequence[VkBufferImageCopy] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyBufferToImage2(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyBufferToImageInfo: VkCopyBufferToImageInfo2,
-) -> None: ...
-
-def vkCmdCopyBufferToImage2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyBufferToImageInfo: VkCopyBufferToImageInfo2,
-) -> None: ...
-
-def vkCmdCopyGpaSessionResultsAMD(
-    commandBuffer: VkCommandBuffer | int,
-    gpaSession: VkGpaSessionAMD | int,
-) -> None: ...
-
-def vkCmdCopyImage(
-    commandBuffer: VkCommandBuffer | int,
-    srcImage: VkImage | int,
-    srcImageLayout: VkImageLayout,
-    dstImage: VkImage | int,
-    dstImageLayout: VkImageLayout,
-    regionCount: int,
-    pRegions: Sequence[VkImageCopy] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyImage2(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyImageInfo: VkCopyImageInfo2,
-) -> None: ...
-
-def vkCmdCopyImage2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyImageInfo: VkCopyImageInfo2,
-) -> None: ...
-
-def vkCmdCopyImageToBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    srcImage: VkImage | int,
-    srcImageLayout: VkImageLayout,
-    dstBuffer: VkBuffer | int,
-    regionCount: int,
-    pRegions: Sequence[VkBufferImageCopy] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyImageToBuffer2(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyImageToBufferInfo: VkCopyImageToBufferInfo2,
-) -> None: ...
-
-def vkCmdCopyImageToBuffer2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyImageToBufferInfo: VkCopyImageToBufferInfo2,
-) -> None: ...
-
-def vkCmdCopyImageToMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyMemoryInfo: VkCopyDeviceMemoryImageInfoKHR | None,
-) -> None: ...
-
-def vkCmdCopyMemoryIndirectKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyMemoryIndirectInfo: VkCopyMemoryIndirectInfoKHR,
-) -> None: ...
-
-def vkCmdCopyMemoryIndirectNV(
-    commandBuffer: VkCommandBuffer | int,
-    copyBufferAddress: int,
-    copyCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdCopyMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyMemoryInfo: VkCopyDeviceMemoryInfoKHR | None,
-) -> None: ...
-
-def vkCmdCopyMemoryToAccelerationStructureKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyMemoryToAccelerationStructureInfoKHR,
-) -> None: ...
-
-def vkCmdCopyMemoryToImageIndirectKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyMemoryToImageIndirectInfo: VkCopyMemoryToImageIndirectInfoKHR,
-) -> None: ...
-
-def vkCmdCopyMemoryToImageIndirectNV(
-    commandBuffer: VkCommandBuffer | int,
-    copyBufferAddress: int,
-    copyCount: int,
-    stride: int,
-    dstImage: VkImage | int,
-    dstImageLayout: VkImageLayout,
-    pImageSubresources: Sequence[VkImageSubresourceLayers] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdCopyMemoryToImageKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyMemoryInfo: VkCopyDeviceMemoryImageInfoKHR | None,
-) -> None: ...
-
-def vkCmdCopyMemoryToMicromapEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyMemoryToMicromapInfoEXT,
-) -> None: ...
-
-def vkCmdCopyMicromapEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyMicromapInfoEXT,
-) -> None: ...
-
-def vkCmdCopyMicromapToMemoryEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkCopyMicromapToMemoryInfoEXT,
-) -> None: ...
-
-def vkCmdCopyQueryPoolResults(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-    dstBuffer: VkBuffer | int,
-    dstOffset: int,
-    stride: int,
-    flags: VkQueryResultFlags | None,
-) -> None: ...
-
-def vkCmdCopyQueryPoolResultsToMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-    pDstRange: VkStridedDeviceAddressRangeKHR,
-    dstFlags: VkAddressCommandFlagsKHR | None,
-    queryResultFlags: VkQueryResultFlags | None,
-) -> None: ...
-
-def vkCmdCopyTensorARM(
-    commandBuffer: VkCommandBuffer | int,
-    pCopyTensorInfo: VkCopyTensorInfoARM,
-) -> None: ...
-
-def vkCmdCuLaunchKernelNVX(
-    commandBuffer: VkCommandBuffer | int,
-    pLaunchInfo: VkCuLaunchInfoNVX,
-) -> None: ...
-
-def vkCmdCudaLaunchKernelNV(
-    commandBuffer: VkCommandBuffer | int,
-    pLaunchInfo: VkCudaLaunchInfoNV,
-) -> None: ...
-
-def vkCmdDebugMarkerBeginEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pMarkerInfo: VkDebugMarkerMarkerInfoEXT,
-) -> None: ...
-
-def vkCmdDebugMarkerEndEXT(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdDebugMarkerInsertEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pMarkerInfo: VkDebugMarkerMarkerInfoEXT,
-) -> None: ...
-
-def vkCmdDecodeVideoKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pDecodeInfo: VkVideoDecodeInfoKHR,
-) -> None: ...
-
-def vkCmdDecompressMemoryEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pDecompressMemoryInfoEXT: VkDecompressMemoryInfoEXT,
-) -> None: ...
-
-def vkCmdDecompressMemoryIndirectCountEXT(
-    commandBuffer: VkCommandBuffer | int,
-    decompressionMethod: VkMemoryDecompressionMethodFlagsEXT,
-    indirectCommandsAddress: int,
-    indirectCommandsCountAddress: int,
-    maxDecompressionCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDecompressMemoryIndirectCountNV(
-    commandBuffer: VkCommandBuffer | int,
-    indirectCommandsAddress: int,
-    indirectCommandsCountAddress: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDecompressMemoryNV(
-    commandBuffer: VkCommandBuffer | int,
-    decompressRegionCount: int,
-    pDecompressMemoryRegions: Sequence[VkDecompressMemoryRegionNV] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdDispatch(
-    commandBuffer: VkCommandBuffer | int,
-    groupCountX: int,
-    groupCountY: int,
-    groupCountZ: int,
-) -> None: ...
-
-def vkCmdDispatchBase(
-    commandBuffer: VkCommandBuffer | int,
-    baseGroupX: int,
-    baseGroupY: int,
-    baseGroupZ: int,
-    groupCountX: int,
-    groupCountY: int,
-    groupCountZ: int,
-) -> None: ...
-
-def vkCmdDispatchBaseKHR(
-    commandBuffer: VkCommandBuffer | int,
-    baseGroupX: int,
-    baseGroupY: int,
-    baseGroupZ: int,
-    groupCountX: int,
-    groupCountY: int,
-    groupCountZ: int,
-) -> None: ...
-
-def vkCmdDispatchDataGraphARM(
-    commandBuffer: VkCommandBuffer | int,
-    session: VkDataGraphPipelineSessionARM | int,
-    pInfo: VkDataGraphPipelineDispatchInfoARM | None,
-) -> None: ...
-
-def vkCmdDispatchGraphAMDX(
-    commandBuffer: VkCommandBuffer | int,
-    scratch: int,
-    scratchSize: int,
-    pCountInfo: VkDispatchGraphCountInfoAMDX,
-) -> None: ...
-
-def vkCmdDispatchGraphIndirectAMDX(
-    commandBuffer: VkCommandBuffer | int,
-    scratch: int,
-    scratchSize: int,
-    pCountInfo: VkDispatchGraphCountInfoAMDX,
-) -> None: ...
-
-def vkCmdDispatchGraphIndirectCountAMDX(
-    commandBuffer: VkCommandBuffer | int,
-    scratch: int,
-    scratchSize: int,
-    countInfo: int,
-) -> None: ...
-
-def vkCmdDispatchIndirect(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-) -> None: ...
-
-def vkCmdDispatchIndirect2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDispatchIndirect2InfoKHR,
-) -> None: ...
-
-def vkCmdDispatchTileQCOM(
-    commandBuffer: VkCommandBuffer | int,
-    pDispatchTileInfo: VkDispatchTileInfoQCOM,
-) -> None: ...
-
-def vkCmdDraw(
-    commandBuffer: VkCommandBuffer | int,
-    vertexCount: int,
-    instanceCount: int,
-    firstVertex: int,
-    firstInstance: int,
-) -> None: ...
-
-def vkCmdDrawClusterHUAWEI(
-    commandBuffer: VkCommandBuffer | int,
-    groupCountX: int,
-    groupCountY: int,
-    groupCountZ: int,
-) -> None: ...
-
-def vkCmdDrawClusterIndirectHUAWEI(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-) -> None: ...
-
-def vkCmdDrawIndexed(
-    commandBuffer: VkCommandBuffer | int,
-    indexCount: int,
-    instanceCount: int,
-    firstIndex: int,
-    vertexOffset: int,
-    firstInstance: int,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirect(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    drawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirect2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirect2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirectCount(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirectCount2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirectCount2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirectCountAMD(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndexedIndirectCountKHR(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndirect(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    drawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndirect2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirect2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawIndirectByteCount2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    instanceCount: int,
-    firstInstance: int,
-    pCounterInfo: VkBindTransformFeedbackBuffer2InfoEXT,
-    counterOffset: int,
-    vertexStride: int,
-) -> None: ...
-
-def vkCmdDrawIndirectByteCountEXT(
-    commandBuffer: VkCommandBuffer | int,
-    instanceCount: int,
-    firstInstance: int,
-    counterBuffer: VkBuffer | int,
-    counterBufferOffset: int,
-    counterOffset: int,
-    vertexStride: int,
-) -> None: ...
-
-def vkCmdDrawIndirectCount(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndirectCount2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirectCount2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawIndirectCountAMD(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawIndirectCountKHR(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksEXT(
-    commandBuffer: VkCommandBuffer | int,
-    groupCountX: int,
-    groupCountY: int,
-    groupCountZ: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirect2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirect2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirectCount2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkDrawIndirectCount2InfoKHR,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirectCountEXT(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirectCountNV(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    countBuffer: VkBuffer | int,
-    countBufferOffset: int,
-    maxDrawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirectEXT(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    drawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksIndirectNV(
-    commandBuffer: VkCommandBuffer | int,
-    buffer: VkBuffer | int,
-    offset: int,
-    drawCount: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMeshTasksNV(
-    commandBuffer: VkCommandBuffer | int,
-    taskCount: int,
-    firstTask: int,
-) -> None: ...
-
-def vkCmdDrawMultiEXT(
-    commandBuffer: VkCommandBuffer | int,
-    drawCount: int | None,
-    pVertexInfo: Sequence[VkMultiDrawInfoEXT] | Buffer | ctypes.Array[Any],
-    instanceCount: int,
-    firstInstance: int,
-    stride: int,
-) -> None: ...
-
-def vkCmdDrawMultiIndexedEXT(
-    commandBuffer: VkCommandBuffer | int,
-    drawCount: int | None,
-    pIndexInfo: Sequence[VkMultiDrawIndexedInfoEXT] | Buffer | ctypes.Array[Any],
-    instanceCount: int,
-    firstInstance: int,
-    stride: int,
-    pVertexOffset: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdEncodeVideoKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pEncodeInfo: VkVideoEncodeInfoKHR,
-) -> None: ...
-
-def vkCmdEndConditionalRenderingEXT(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndDebugUtilsLabelEXT(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndGpaSampleAMD(
-    commandBuffer: VkCommandBuffer | int,
-    gpaSession: VkGpaSessionAMD | int,
-    sampleID: int,
-) -> None: ...
-
-def vkCmdEndGpaSessionAMD(
-    commandBuffer: VkCommandBuffer | int,
-    gpaSession: VkGpaSessionAMD | int,
-) -> VkResult: ...
-
-def vkCmdEndPerTileExecutionQCOM(
-    commandBuffer: VkCommandBuffer | int,
-    pPerTileEndInfo: VkPerTileEndInfoQCOM,
-) -> None: ...
-
-def vkCmdEndQuery(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    query: int,
-) -> None: ...
-
-def vkCmdEndQueryIndexedEXT(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    query: int,
-    index: int,
-) -> None: ...
-
-def vkCmdEndRenderPass(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndRenderPass2(
-    commandBuffer: VkCommandBuffer | int,
-    pSubpassEndInfo: VkSubpassEndInfo,
-) -> None: ...
-
-def vkCmdEndRenderPass2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pSubpassEndInfo: VkSubpassEndInfo,
-) -> None: ...
-
-def vkCmdEndRendering(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndRendering2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderingEndInfo: VkRenderingEndInfoKHR | None,
-) -> None: ...
-
-def vkCmdEndRendering2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pRenderingEndInfo: VkRenderingEndInfoKHR | None,
-) -> None: ...
-
-def vkCmdEndRenderingKHR(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndShaderInstrumentationARM(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdEndTransformFeedback2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstCounterRange: int,
-    counterRangeCount: int | None,
-    pCounterInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdEndTransformFeedbackEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstCounterBuffer: int,
-    counterBufferCount: int | None,
-    pCounterBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
-    pCounterBufferOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdEndVideoCodingKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pEndCodingInfo: VkVideoEndCodingInfoKHR,
-) -> None: ...
-
-def vkCmdExecuteCommands(
-    commandBuffer: VkCommandBuffer | int,
-    commandBufferCount: int,
-    pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdExecuteGeneratedCommandsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    isPreprocessed: int,
-    pGeneratedCommandsInfo: VkGeneratedCommandsInfoEXT,
-) -> None: ...
-
-def vkCmdExecuteGeneratedCommandsNV(
-    commandBuffer: VkCommandBuffer | int,
-    isPreprocessed: int,
-    pGeneratedCommandsInfo: VkGeneratedCommandsInfoNV,
-) -> None: ...
-
-def vkCmdFillBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    dstBuffer: VkBuffer | int,
-    dstOffset: int,
-    size: int,
-    data: int,
-) -> None: ...
-
-def vkCmdFillMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pDstRange: VkDeviceAddressRangeKHR,
-    dstFlags: VkAddressCommandFlagsKHR | None,
-    data: int,
-) -> None: ...
-
-def vkCmdInitializeGraphScratchMemoryAMDX(
-    commandBuffer: VkCommandBuffer | int,
-    executionGraph: VkPipeline | int,
-    scratch: int,
-    scratchSize: int,
-) -> None: ...
-
-def vkCmdInsertDebugUtilsLabelEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pLabelInfo: VkDebugUtilsLabelEXT,
-) -> None: ...
-
-def vkCmdNextSubpass(commandBuffer: VkCommandBuffer | int, contents: VkSubpassContents) -> None: ...
-
-def vkCmdNextSubpass2(
-    commandBuffer: VkCommandBuffer | int,
-    pSubpassBeginInfo: VkSubpassBeginInfo,
-    pSubpassEndInfo: VkSubpassEndInfo,
-) -> None: ...
-
-def vkCmdNextSubpass2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pSubpassBeginInfo: VkSubpassBeginInfo,
-    pSubpassEndInfo: VkSubpassEndInfo,
-) -> None: ...
-
-def vkCmdOpticalFlowExecuteNV(
-    commandBuffer: VkCommandBuffer | int,
-    session: VkOpticalFlowSessionNV | int,
-    pExecuteInfo: VkOpticalFlowExecuteInfoNV,
-) -> None: ...
-
-def vkCmdPipelineBarrier(
-    commandBuffer: VkCommandBuffer | int,
-    srcStageMask: VkPipelineStageFlags | None,
-    dstStageMask: VkPipelineStageFlags | None,
-    dependencyFlags: VkDependencyFlags | None,
-    memoryBarrierCount: int | None,
-    pMemoryBarriers: Sequence[VkMemoryBarrier] | Buffer | ctypes.Array[Any],
-    bufferMemoryBarrierCount: int | None,
-    pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier] | Buffer | ctypes.Array[Any],
-    imageMemoryBarrierCount: int | None,
-    pImageMemoryBarriers: Sequence[VkImageMemoryBarrier] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdPipelineBarrier2(
-    commandBuffer: VkCommandBuffer | int,
-    pDependencyInfo: VkDependencyInfo,
-) -> None: ...
-
-def vkCmdPipelineBarrier2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pDependencyInfo: VkDependencyInfo,
-) -> None: ...
-
-def vkCmdPreprocessGeneratedCommandsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pGeneratedCommandsInfo: VkGeneratedCommandsInfoEXT,
-    stateCommandBuffer: VkCommandBuffer | int,
-) -> None: ...
-
-def vkCmdPreprocessGeneratedCommandsNV(
-    commandBuffer: VkCommandBuffer | int,
-    pGeneratedCommandsInfo: VkGeneratedCommandsInfoNV,
-) -> None: ...
-
-def vkCmdPushConstants(
-    commandBuffer: VkCommandBuffer | int,
-    layout: VkPipelineLayout | int,
-    stageFlags: VkShaderStageFlags,
-    offset: int,
-    size: int,
-    pValues: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdPushConstants2(
-    commandBuffer: VkCommandBuffer | int,
-    pPushConstantsInfo: VkPushConstantsInfo,
-) -> None: ...
-
-def vkCmdPushConstants2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pPushConstantsInfo: VkPushConstantsInfo,
-) -> None: ...
-
-def vkCmdPushDataEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pPushDataInfo: VkPushDataInfoEXT,
-) -> None: ...
-
-def vkCmdPushDescriptorSet(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    layout: VkPipelineLayout | int,
-    set: int,
-    descriptorWriteCount: int,
-    pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdPushDescriptorSet2(
-    commandBuffer: VkCommandBuffer | int,
-    pPushDescriptorSetInfo: VkPushDescriptorSetInfo,
-) -> None: ...
-
-def vkCmdPushDescriptorSet2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pPushDescriptorSetInfo: VkPushDescriptorSetInfo,
-) -> None: ...
-
-def vkCmdPushDescriptorSetKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    layout: VkPipelineLayout | int,
-    set: int,
-    descriptorWriteCount: int,
-    pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdPushDescriptorSetWithTemplate(
-    commandBuffer: VkCommandBuffer | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
-    layout: VkPipelineLayout | int,
-    set: int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdPushDescriptorSetWithTemplate2(
-    commandBuffer: VkCommandBuffer | int,
-    pPushDescriptorSetWithTemplateInfo: VkPushDescriptorSetWithTemplateInfo,
-) -> None: ...
-
-def vkCmdPushDescriptorSetWithTemplate2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pPushDescriptorSetWithTemplateInfo: VkPushDescriptorSetWithTemplateInfo,
-) -> None: ...
-
-def vkCmdPushDescriptorSetWithTemplateKHR(
-    commandBuffer: VkCommandBuffer | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
-    layout: VkPipelineLayout | int,
-    set: int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdResetEvent(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    stageMask: VkPipelineStageFlags | None,
-) -> None: ...
-
-def vkCmdResetEvent2(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    stageMask: VkPipelineStageFlags2 | None,
-) -> None: ...
-
-def vkCmdResetEvent2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    stageMask: VkPipelineStageFlags2 | None,
-) -> None: ...
-
-def vkCmdResetQueryPool(
-    commandBuffer: VkCommandBuffer | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-) -> None: ...
-
-def vkCmdResolveImage(
-    commandBuffer: VkCommandBuffer | int,
-    srcImage: VkImage | int,
-    srcImageLayout: VkImageLayout,
-    dstImage: VkImage | int,
-    dstImageLayout: VkImageLayout,
-    regionCount: int,
-    pRegions: Sequence[VkImageResolve] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdResolveImage2(
-    commandBuffer: VkCommandBuffer | int,
-    pResolveImageInfo: VkResolveImageInfo2,
-) -> None: ...
-
-def vkCmdResolveImage2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    pResolveImageInfo: VkResolveImageInfo2,
-) -> None: ...
-
-def vkCmdSetAlphaToCoverageEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    alphaToCoverageEnable: int,
-) -> None: ...
-
-def vkCmdSetAlphaToOneEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    alphaToOneEnable: int,
-) -> None: ...
-
-def vkCmdSetAttachmentFeedbackLoopEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    aspectMask: VkImageAspectFlags | None,
-) -> None: ...
-
-def vkCmdSetBlendConstants(
-    commandBuffer: VkCommandBuffer | int,
-    blendConstants: Sequence[float] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetCheckpointNV(
-    commandBuffer: VkCommandBuffer | int,
-    pCheckpointMarker: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdSetCoarseSampleOrderNV(
-    commandBuffer: VkCommandBuffer | int,
-    sampleOrderType: VkCoarseSampleOrderTypeNV,
-    customSampleOrderCount: int | None,
-    pCustomSampleOrders: Sequence[VkCoarseSampleOrderCustomNV] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetColorBlendAdvancedEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstAttachment: int,
-    attachmentCount: int,
-    pColorBlendAdvanced: Sequence[VkColorBlendAdvancedEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetColorBlendEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstAttachment: int,
-    attachmentCount: int,
-    pColorBlendEnables: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetColorBlendEquationEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstAttachment: int,
-    attachmentCount: int,
-    pColorBlendEquations: Sequence[VkColorBlendEquationEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetColorWriteEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    attachmentCount: int,
-    pColorWriteEnables: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetColorWriteMaskEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstAttachment: int,
-    attachmentCount: int,
-    pColorWriteMasks: Sequence[VkColorComponentFlags] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetComputeOccupancyPriorityNV(
-    commandBuffer: VkCommandBuffer | int,
-    pParameters: VkComputeOccupancyPriorityParametersNV,
-) -> None: ...
-
-def vkCmdSetConservativeRasterizationModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    conservativeRasterizationMode: VkConservativeRasterizationModeEXT,
-) -> None: ...
-
-def vkCmdSetCoverageModulationModeNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageModulationMode: VkCoverageModulationModeNV,
-) -> None: ...
-
-def vkCmdSetCoverageModulationTableEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageModulationTableEnable: int,
-) -> None: ...
-
-def vkCmdSetCoverageModulationTableNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageModulationTableCount: int,
-    pCoverageModulationTable: Sequence[float] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetCoverageReductionModeNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageReductionMode: VkCoverageReductionModeNV,
-) -> None: ...
-
-def vkCmdSetCoverageToColorEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageToColorEnable: int,
-) -> None: ...
-
-def vkCmdSetCoverageToColorLocationNV(
-    commandBuffer: VkCommandBuffer | int,
-    coverageToColorLocation: int,
-) -> None: ...
-
-def vkCmdSetCullMode(
-    commandBuffer: VkCommandBuffer | int,
-    cullMode: VkCullModeFlags | None,
-) -> None: ...
-
-def vkCmdSetCullModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    cullMode: VkCullModeFlags | None,
-) -> None: ...
-
-def vkCmdSetDepthBias(
-    commandBuffer: VkCommandBuffer | int,
-    depthBiasConstantFactor: float,
-    depthBiasClamp: float,
-    depthBiasSlopeFactor: float,
-) -> None: ...
-
-def vkCmdSetDepthBias2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pDepthBiasInfo: VkDepthBiasInfoEXT,
-) -> None: ...
-
-def vkCmdSetDepthBiasEnable(commandBuffer: VkCommandBuffer | int, depthBiasEnable: int) -> None: ...
-
-def vkCmdSetDepthBiasEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthBiasEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthBounds(
-    commandBuffer: VkCommandBuffer | int,
-    minDepthBounds: float,
-    maxDepthBounds: float,
-) -> None: ...
-
-def vkCmdSetDepthBoundsTestEnable(
-    commandBuffer: VkCommandBuffer | int,
-    depthBoundsTestEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthBoundsTestEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthBoundsTestEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthClampEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthClampEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthClampRangeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthClampMode: VkDepthClampModeEXT,
-    pDepthClampRange: VkDepthClampRangeEXT | None,
-) -> None: ...
-
-def vkCmdSetDepthClipEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthClipEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthClipNegativeOneToOneEXT(
-    commandBuffer: VkCommandBuffer | int,
-    negativeOneToOne: int,
-) -> None: ...
-
-def vkCmdSetDepthCompareOp(
-    commandBuffer: VkCommandBuffer | int,
-    depthCompareOp: VkCompareOp,
-) -> None: ...
-
-def vkCmdSetDepthCompareOpEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthCompareOp: VkCompareOp,
-) -> None: ...
-
-def vkCmdSetDepthTestEnable(commandBuffer: VkCommandBuffer | int, depthTestEnable: int) -> None: ...
-
-def vkCmdSetDepthTestEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthTestEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthWriteEnable(
-    commandBuffer: VkCommandBuffer | int,
-    depthWriteEnable: int,
-) -> None: ...
-
-def vkCmdSetDepthWriteEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    depthWriteEnable: int,
-) -> None: ...
-
-def vkCmdSetDescriptorBufferOffsets2EXT(
-    commandBuffer: VkCommandBuffer | int,
-    pSetDescriptorBufferOffsetsInfo: VkSetDescriptorBufferOffsetsInfoEXT,
-) -> None: ...
-
-def vkCmdSetDescriptorBufferOffsetsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    layout: VkPipelineLayout | int,
-    firstSet: int,
-    setCount: int,
-    pBufferIndices: Sequence[int] | Buffer | ctypes.Array[Any],
-    pOffsets: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetDeviceMask(commandBuffer: VkCommandBuffer | int, deviceMask: int) -> None: ...
-
-def vkCmdSetDeviceMaskKHR(commandBuffer: VkCommandBuffer | int, deviceMask: int) -> None: ...
-
-def vkCmdSetDiscardRectangleEXT(
-    commandBuffer: VkCommandBuffer | int,
-    firstDiscardRectangle: int,
-    discardRectangleCount: int,
-    pDiscardRectangles: Sequence[VkRect2D] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetDiscardRectangleEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    discardRectangleEnable: int,
-) -> None: ...
-
-def vkCmdSetDiscardRectangleModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    discardRectangleMode: VkDiscardRectangleModeEXT,
-) -> None: ...
-
-def vkCmdSetDispatchParametersARM(
-    commandBuffer: VkCommandBuffer | int,
-    pDispatchParameters: VkDispatchParametersARM,
-) -> None: ...
-
-def vkCmdSetEvent(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    stageMask: VkPipelineStageFlags | None,
-) -> None: ...
-
-def vkCmdSetEvent2(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    pDependencyInfo: VkDependencyInfo,
-) -> None: ...
-
-def vkCmdSetEvent2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    event: VkEvent | int,
-    pDependencyInfo: VkDependencyInfo,
-) -> None: ...
-
-def vkCmdSetExclusiveScissorEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    firstExclusiveScissor: int,
-    exclusiveScissorCount: int,
-    pExclusiveScissorEnables: Sequence[int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetExclusiveScissorNV(
-    commandBuffer: VkCommandBuffer | int,
-    firstExclusiveScissor: int,
-    exclusiveScissorCount: int,
-    pExclusiveScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetExtraPrimitiveOverestimationSizeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    extraPrimitiveOverestimationSize: float,
-) -> None: ...
-
-def vkCmdSetFragmentShadingRateEnumNV(
-    commandBuffer: VkCommandBuffer | int,
-    shadingRate: VkFragmentShadingRateNV,
-    combinerOps: Sequence[VkFragmentShadingRateCombinerOpKHR] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetFragmentShadingRateKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pFragmentSize: VkExtent2D,
-    combinerOps: Sequence[VkFragmentShadingRateCombinerOpKHR] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetFrontFace(commandBuffer: VkCommandBuffer | int, frontFace: VkFrontFace) -> None: ...
-
-def vkCmdSetFrontFaceEXT(commandBuffer: VkCommandBuffer | int, frontFace: VkFrontFace) -> None: ...
-
-def vkCmdSetLineRasterizationModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    lineRasterizationMode: VkLineRasterizationMode,
-) -> None: ...
-
-def vkCmdSetLineStipple(
-    commandBuffer: VkCommandBuffer | int,
-    lineStippleFactor: int,
-    lineStipplePattern: int,
-) -> None: ...
-
-def vkCmdSetLineStippleEXT(
-    commandBuffer: VkCommandBuffer | int,
-    lineStippleFactor: int,
-    lineStipplePattern: int,
-) -> None: ...
-
-def vkCmdSetLineStippleEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    stippledLineEnable: int,
-) -> None: ...
-
-def vkCmdSetLineStippleKHR(
-    commandBuffer: VkCommandBuffer | int,
-    lineStippleFactor: int,
-    lineStipplePattern: int,
-) -> None: ...
-
-def vkCmdSetLineWidth(commandBuffer: VkCommandBuffer | int, lineWidth: float) -> None: ...
-
-def vkCmdSetLogicOpEXT(commandBuffer: VkCommandBuffer | int, logicOp: VkLogicOp) -> None: ...
-
-def vkCmdSetLogicOpEnableEXT(commandBuffer: VkCommandBuffer | int, logicOpEnable: int) -> None: ...
-
-def vkCmdSetPatchControlPointsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    patchControlPoints: int,
-) -> None: ...
-
-def vkCmdSetPerformanceMarkerINTEL(
-    commandBuffer: VkCommandBuffer | int,
-    pMarkerInfo: VkPerformanceMarkerInfoINTEL,
-) -> VkResult: ...
-
-def vkCmdSetPerformanceOverrideINTEL(
-    commandBuffer: VkCommandBuffer | int,
-    pOverrideInfo: VkPerformanceOverrideInfoINTEL,
-) -> VkResult: ...
-
-def vkCmdSetPerformanceStreamMarkerINTEL(
-    commandBuffer: VkCommandBuffer | int,
-    pMarkerInfo: VkPerformanceStreamMarkerInfoINTEL,
-) -> VkResult: ...
-
-def vkCmdSetPolygonModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    polygonMode: VkPolygonMode,
-) -> None: ...
-
-def vkCmdSetPrimitiveRestartEnable(
-    commandBuffer: VkCommandBuffer | int,
-    primitiveRestartEnable: int,
-) -> None: ...
-
-def vkCmdSetPrimitiveRestartEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    primitiveRestartEnable: int,
-) -> None: ...
-
-def vkCmdSetPrimitiveRestartIndexEXT(
-    commandBuffer: VkCommandBuffer | int,
-    primitiveRestartIndex: int | None,
-) -> None: ...
-
-def vkCmdSetPrimitiveTopology(
-    commandBuffer: VkCommandBuffer | int,
-    primitiveTopology: VkPrimitiveTopology,
-) -> None: ...
-
-def vkCmdSetPrimitiveTopologyEXT(
-    commandBuffer: VkCommandBuffer | int,
-    primitiveTopology: VkPrimitiveTopology,
-) -> None: ...
-
-def vkCmdSetProvokingVertexModeEXT(
-    commandBuffer: VkCommandBuffer | int,
-    provokingVertexMode: VkProvokingVertexModeEXT,
-) -> None: ...
-
-def vkCmdSetRasterizationSamplesEXT(
-    commandBuffer: VkCommandBuffer | int,
-    rasterizationSamples: VkSampleCountFlagBits,
-) -> None: ...
-
-def vkCmdSetRasterizationStreamEXT(
-    commandBuffer: VkCommandBuffer | int,
-    rasterizationStream: int,
-) -> None: ...
-
-def vkCmdSetRasterizerDiscardEnable(
-    commandBuffer: VkCommandBuffer | int,
-    rasterizerDiscardEnable: int,
-) -> None: ...
-
-def vkCmdSetRasterizerDiscardEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    rasterizerDiscardEnable: int,
-) -> None: ...
-
-def vkCmdSetRayTracingPipelineStackSizeKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineStackSize: int,
-) -> None: ...
-
-def vkCmdSetRenderingAttachmentLocations(
-    commandBuffer: VkCommandBuffer | int,
-    pLocationInfo: VkRenderingAttachmentLocationInfo,
-) -> None: ...
-
-def vkCmdSetRenderingAttachmentLocationsKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pLocationInfo: VkRenderingAttachmentLocationInfo,
-) -> None: ...
-
-def vkCmdSetRenderingInputAttachmentIndices(
-    commandBuffer: VkCommandBuffer | int,
-    pInputAttachmentIndexInfo: VkRenderingInputAttachmentIndexInfo,
-) -> None: ...
-
-def vkCmdSetRenderingInputAttachmentIndicesKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pInputAttachmentIndexInfo: VkRenderingInputAttachmentIndexInfo,
-) -> None: ...
-
-def vkCmdSetRepresentativeFragmentTestEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    representativeFragmentTestEnable: int,
-) -> None: ...
-
-def vkCmdSetSampleLocationsEXT(
-    commandBuffer: VkCommandBuffer | int,
-    pSampleLocationsInfo: VkSampleLocationsInfoEXT,
-) -> None: ...
-
-def vkCmdSetSampleLocationsEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    sampleLocationsEnable: int,
-) -> None: ...
-
-def vkCmdSetSampleMaskEXT(
-    commandBuffer: VkCommandBuffer | int,
-    samples: VkSampleCountFlagBits,
-    pSampleMask: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-) -> None: ...
-
-def vkCmdSetScissor(
-    commandBuffer: VkCommandBuffer | int,
-    firstScissor: int,
-    scissorCount: int,
-    pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetScissorWithCount(
-    commandBuffer: VkCommandBuffer | int,
-    scissorCount: int,
-    pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetScissorWithCountEXT(
-    commandBuffer: VkCommandBuffer | int,
-    scissorCount: int,
-    pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetShadingRateImageEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    shadingRateImageEnable: int,
-) -> None: ...
-
-def vkCmdSetStencilCompareMask(
-    commandBuffer: VkCommandBuffer | int,
-    faceMask: VkStencilFaceFlags,
-    compareMask: int,
-) -> None: ...
-
-def vkCmdSetStencilOp(
-    commandBuffer: VkCommandBuffer | int,
-    faceMask: VkStencilFaceFlags,
-    failOp: VkStencilOp,
-    passOp: VkStencilOp,
-    depthFailOp: VkStencilOp,
-    compareOp: VkCompareOp,
-) -> None: ...
-
-def vkCmdSetStencilOpEXT(
-    commandBuffer: VkCommandBuffer | int,
-    faceMask: VkStencilFaceFlags,
-    failOp: VkStencilOp,
-    passOp: VkStencilOp,
-    depthFailOp: VkStencilOp,
-    compareOp: VkCompareOp,
-) -> None: ...
-
-def vkCmdSetStencilReference(
-    commandBuffer: VkCommandBuffer | int,
-    faceMask: VkStencilFaceFlags,
-    reference: int,
-) -> None: ...
-
-def vkCmdSetStencilTestEnable(
-    commandBuffer: VkCommandBuffer | int,
-    stencilTestEnable: int,
-) -> None: ...
-
-def vkCmdSetStencilTestEnableEXT(
-    commandBuffer: VkCommandBuffer | int,
-    stencilTestEnable: int,
-) -> None: ...
-
-def vkCmdSetStencilWriteMask(
-    commandBuffer: VkCommandBuffer | int,
-    faceMask: VkStencilFaceFlags,
-    writeMask: int,
-) -> None: ...
-
-def vkCmdSetTessellationDomainOriginEXT(
-    commandBuffer: VkCommandBuffer | int,
-    domainOrigin: VkTessellationDomainOrigin,
-) -> None: ...
-
-def vkCmdSetVertexInputEXT(
-    commandBuffer: VkCommandBuffer | int,
-    vertexBindingDescriptionCount: int | None,
-    pVertexBindingDescriptions: Sequence[VkVertexInputBindingDescription2EXT] | Buffer | ctypes.Array[Any],
-    vertexAttributeDescriptionCount: int | None,
-    pVertexAttributeDescriptions: Sequence[VkVertexInputAttributeDescription2EXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewport(
-    commandBuffer: VkCommandBuffer | int,
-    firstViewport: int,
-    viewportCount: int,
-    pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewportShadingRatePaletteNV(
-    commandBuffer: VkCommandBuffer | int,
-    firstViewport: int,
-    viewportCount: int,
-    pShadingRatePalettes: Sequence[VkShadingRatePaletteNV] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewportSwizzleNV(
-    commandBuffer: VkCommandBuffer | int,
-    firstViewport: int,
-    viewportCount: int,
-    pViewportSwizzles: Sequence[VkViewportSwizzleNV] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewportWScalingEnableNV(
-    commandBuffer: VkCommandBuffer | int,
-    viewportWScalingEnable: int,
-) -> None: ...
-
-def vkCmdSetViewportWScalingNV(
-    commandBuffer: VkCommandBuffer | int,
-    firstViewport: int,
-    viewportCount: int,
-    pViewportWScalings: Sequence[VkViewportWScalingNV] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewportWithCount(
-    commandBuffer: VkCommandBuffer | int,
-    viewportCount: int,
-    pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSetViewportWithCountEXT(
-    commandBuffer: VkCommandBuffer | int,
-    viewportCount: int,
-    pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdSubpassShadingHUAWEI(commandBuffer: VkCommandBuffer | int) -> None: ...
-
-def vkCmdTraceRaysIndirect2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    indirectDeviceAddress: int,
-) -> None: ...
-
-def vkCmdTraceRaysIndirectKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pRaygenShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pMissShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pHitShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pCallableShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    indirectDeviceAddress: int,
-) -> None: ...
-
-def vkCmdTraceRaysKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pRaygenShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pMissShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pHitShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    pCallableShaderBindingTable: VkStridedDeviceAddressRegionKHR,
-    width: int,
-    height: int,
-    depth: int,
-) -> None: ...
-
-def vkCmdTraceRaysNV(
-    commandBuffer: VkCommandBuffer | int,
-    raygenShaderBindingTableBuffer: VkBuffer | int,
-    raygenShaderBindingOffset: int,
-    missShaderBindingTableBuffer: VkBuffer | int | None,
-    missShaderBindingOffset: int,
-    missShaderBindingStride: int,
-    hitShaderBindingTableBuffer: VkBuffer | int | None,
-    hitShaderBindingOffset: int,
-    hitShaderBindingStride: int,
-    callableShaderBindingTableBuffer: VkBuffer | int | None,
-    callableShaderBindingOffset: int,
-    callableShaderBindingStride: int,
-    width: int,
-    height: int,
-    depth: int,
-) -> None: ...
-
-def vkCmdUpdateBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    dstBuffer: VkBuffer | int,
-    dstOffset: int,
-    dataSize: int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdUpdateMemoryKHR(
-    commandBuffer: VkCommandBuffer | int,
-    pDstRange: VkDeviceAddressRangeKHR,
-    dstFlags: VkAddressCommandFlagsKHR | None,
-    dataSize: int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkCmdUpdatePipelineIndirectBufferNV(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineBindPoint: VkPipelineBindPoint,
-    pipeline: VkPipeline | int,
-) -> None: ...
-
-def vkCmdWaitEvents(
-    commandBuffer: VkCommandBuffer | int,
-    eventCount: int,
-    pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any],
-    srcStageMask: VkPipelineStageFlags | None,
-    dstStageMask: VkPipelineStageFlags | None,
-    memoryBarrierCount: int | None,
-    pMemoryBarriers: Sequence[VkMemoryBarrier] | Buffer | ctypes.Array[Any],
-    bufferMemoryBarrierCount: int | None,
-    pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier] | Buffer | ctypes.Array[Any],
-    imageMemoryBarrierCount: int | None,
-    pImageMemoryBarriers: Sequence[VkImageMemoryBarrier] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdWaitEvents2(
-    commandBuffer: VkCommandBuffer | int,
-    eventCount: int,
-    pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any],
-    pDependencyInfos: Sequence[VkDependencyInfo] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdWaitEvents2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    eventCount: int,
-    pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any],
-    pDependencyInfos: Sequence[VkDependencyInfo] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkCmdWriteAccelerationStructuresPropertiesKHR(
-    commandBuffer: VkCommandBuffer | int,
-    accelerationStructureCount: int,
-    pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any],
-    queryType: VkQueryType,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-) -> None: ...
-
-def vkCmdWriteAccelerationStructuresPropertiesNV(
-    commandBuffer: VkCommandBuffer | int,
-    accelerationStructureCount: int,
-    pAccelerationStructures: Sequence[VkAccelerationStructureNV | int] | Buffer | ctypes.Array[Any],
-    queryType: VkQueryType,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-) -> None: ...
-
-def vkCmdWriteBufferMarker2AMD(
-    commandBuffer: VkCommandBuffer | int,
-    stage: VkPipelineStageFlags2 | None,
-    dstBuffer: VkBuffer | int,
-    dstOffset: int,
-    marker: int,
-) -> None: ...
-
-def vkCmdWriteBufferMarkerAMD(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineStage: VkPipelineStageFlagBits | None,
-    dstBuffer: VkBuffer | int,
-    dstOffset: int,
-    marker: int,
-) -> None: ...
-
-def vkCmdWriteMarkerToMemoryAMD(
-    commandBuffer: VkCommandBuffer | int,
-    pInfo: VkMemoryMarkerInfoAMD,
-) -> None: ...
-
-def vkCmdWriteMicromapsPropertiesEXT(
-    commandBuffer: VkCommandBuffer | int,
-    micromapCount: int,
-    pMicromaps: Sequence[VkMicromapEXT | int] | Buffer | ctypes.Array[Any],
-    queryType: VkQueryType,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-) -> None: ...
-
-def vkCmdWriteTimestamp(
-    commandBuffer: VkCommandBuffer | int,
-    pipelineStage: VkPipelineStageFlagBits,
-    queryPool: VkQueryPool | int,
-    query: int,
-) -> None: ...
-
-def vkCmdWriteTimestamp2(
-    commandBuffer: VkCommandBuffer | int,
-    stage: VkPipelineStageFlags2 | None,
-    queryPool: VkQueryPool | int,
-    query: int,
-) -> None: ...
-
-def vkCmdWriteTimestamp2KHR(
-    commandBuffer: VkCommandBuffer | int,
-    stage: VkPipelineStageFlags2 | None,
-    queryPool: VkQueryPool | int,
-    query: int,
-) -> None: ...
-
-def vkCompileDeferredNV(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    shader: int,
-) -> VkResult: ...
-
-def vkConvertCooperativeVectorMatrixEXT(
-    device: VkDevice | int,
-    pInfo: VkConvertCooperativeVectorMatrixInfoEXT,
-) -> VkResult: ...
-
-def vkConvertCooperativeVectorMatrixNV(
-    device: VkDevice | int,
-    pInfo: VkConvertCooperativeVectorMatrixInfoEXT,
-) -> VkResult: ...
-
-def vkCopyAccelerationStructureKHR(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyAccelerationStructureInfoKHR,
-) -> VkResult: ...
-
-def vkCopyAccelerationStructureToMemoryKHR(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyAccelerationStructureToMemoryInfoKHR,
-) -> VkResult: ...
-
-def vkCopyImageToImage(
-    device: VkDevice | int,
-    pCopyImageToImageInfo: VkCopyImageToImageInfo,
-) -> VkResult: ...
-
-def vkCopyImageToImageEXT(
-    device: VkDevice | int,
-    pCopyImageToImageInfo: VkCopyImageToImageInfo,
-) -> VkResult: ...
-
-def vkCopyImageToMemory(
-    device: VkDevice | int,
-    pCopyImageToMemoryInfo: VkCopyImageToMemoryInfo,
-) -> VkResult: ...
-
-def vkCopyImageToMemoryEXT(
-    device: VkDevice | int,
-    pCopyImageToMemoryInfo: VkCopyImageToMemoryInfo,
-) -> VkResult: ...
-
-def vkCopyMemoryToAccelerationStructureKHR(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyMemoryToAccelerationStructureInfoKHR,
-) -> VkResult: ...
-
-def vkCopyMemoryToImage(
-    device: VkDevice | int,
-    pCopyMemoryToImageInfo: VkCopyMemoryToImageInfo,
-) -> VkResult: ...
-
-def vkCopyMemoryToImageEXT(
-    device: VkDevice | int,
-    pCopyMemoryToImageInfo: VkCopyMemoryToImageInfo,
-) -> VkResult: ...
-
-def vkCopyMemoryToMicromapEXT(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyMemoryToMicromapInfoEXT,
-) -> VkResult: ...
-
-def vkCopyMicromapEXT(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyMicromapInfoEXT,
-) -> VkResult: ...
-
-def vkCopyMicromapToMemoryEXT(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pInfo: VkCopyMicromapToMemoryInfoEXT,
-) -> VkResult: ...
-
-def vkCreateAccelerationStructure2KHR(
-    device: VkDevice | int,
-    pCreateInfo: VkAccelerationStructureCreateInfo2KHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pAccelerationStructure: Any = None,
-) -> VkAccelerationStructureKHR: ...
-
-def vkCreateAccelerationStructureKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkAccelerationStructureCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pAccelerationStructure: Any = None,
-) -> VkAccelerationStructureKHR: ...
-
-def vkCreateAccelerationStructureNV(
-    device: VkDevice | int,
-    pCreateInfo: VkAccelerationStructureCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pAccelerationStructure: Any = None,
-) -> VkAccelerationStructureNV: ...
-
-def vkCreateAndroidSurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkAndroidSurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateBuffer(
-    device: VkDevice | int,
-    pCreateInfo: VkBufferCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pBuffer: Any = None,
-) -> VkBuffer: ...
-
-def vkCreateBufferCollectionFUCHSIA(
-    device: VkDevice | int,
-    pCreateInfo: VkBufferCollectionCreateInfoFUCHSIA,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pCollection: Any = None,
-) -> VkBufferCollectionFUCHSIA: ...
-
-def vkCreateBufferView(
-    device: VkDevice | int,
-    pCreateInfo: VkBufferViewCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pView: Any = None,
-) -> VkBufferView: ...
-
-def vkCreateCommandPool(
-    device: VkDevice | int,
-    pCreateInfo: VkCommandPoolCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pCommandPool: Any = None,
-) -> VkCommandPool: ...
-
-def vkCreateComputePipelines(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkComputePipelineCreateInfo] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateCuFunctionNVX(
-    device: VkDevice | int,
-    pCreateInfo: VkCuFunctionCreateInfoNVX,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFunction: Any = None,
-) -> VkCuFunctionNVX: ...
-
-def vkCreateCuModuleNVX(
-    device: VkDevice | int,
-    pCreateInfo: VkCuModuleCreateInfoNVX,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pModule: Any = None,
-) -> VkCuModuleNVX: ...
-
-def vkCreateCudaFunctionNV(
-    device: VkDevice | int,
-    pCreateInfo: VkCudaFunctionCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFunction: Any = None,
-) -> VkCudaFunctionNV: ...
-
-def vkCreateCudaModuleNV(
-    device: VkDevice | int,
-    pCreateInfo: VkCudaModuleCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pModule: Any = None,
-) -> VkCudaModuleNV: ...
-
-def vkCreateDataGraphPipelineSessionARM(
-    device: VkDevice | int,
-    pCreateInfo: VkDataGraphPipelineSessionCreateInfoARM,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSession: Any = None,
-) -> VkDataGraphPipelineSessionARM: ...
-
-def vkCreateDataGraphPipelinesARM(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkDataGraphPipelineCreateInfoARM] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateDebugReportCallbackEXT(
-    instance: VkInstance | int,
-    pCreateInfo: VkDebugReportCallbackCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pCallback: Any = None,
-) -> VkDebugReportCallbackEXT: ...
-
-def vkCreateDebugUtilsMessengerEXT(
-    instance: VkInstance | int,
-    pCreateInfo: VkDebugUtilsMessengerCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pMessenger: Any = None,
-) -> VkDebugUtilsMessengerEXT: ...
-
-def vkCreateDeferredOperationKHR(
-    device: VkDevice | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pDeferredOperation: Any = None,
-) -> VkDeferredOperationKHR: ...
-
-def vkCreateDescriptorPool(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorPoolCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pDescriptorPool: Any = None,
-) -> VkDescriptorPool: ...
-
-def vkCreateDescriptorSetLayout(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorSetLayoutCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSetLayout: Any = None,
-) -> VkDescriptorSetLayout: ...
-
-def vkCreateDescriptorUpdateTemplate(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorUpdateTemplateCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pDescriptorUpdateTemplate: Any = None,
-) -> VkDescriptorUpdateTemplate: ...
-
-def vkCreateDescriptorUpdateTemplateKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorUpdateTemplateCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pDescriptorUpdateTemplate: Any = None,
-) -> VkDescriptorUpdateTemplate: ...
-
-def vkCreateDevice(
-    physicalDevice: VkPhysicalDevice | int,
-    pCreateInfo: VkDeviceCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pDevice: Any = None,
-) -> VkDevice: ...
-
-def vkCreateDirectFBSurfaceEXT(
-    instance: VkInstance | int,
-    pCreateInfo: VkDirectFBSurfaceCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateDisplayModeKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    display: VkDisplayKHR | int,
-    pCreateInfo: VkDisplayModeCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pMode: Any = None,
-) -> VkDisplayModeKHR: ...
-
-def vkCreateDisplayPlaneSurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkDisplaySurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateEvent(
-    device: VkDevice | int,
-    pCreateInfo: VkEventCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pEvent: Any = None,
-) -> VkEvent: ...
-
-def vkCreateExecutionGraphPipelinesAMDX(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkExecutionGraphPipelineCreateInfoAMDX] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateExternalComputeQueueNV(
-    device: VkDevice | int,
-    pCreateInfo: VkExternalComputeQueueCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pExternalQueue: Any = None,
-) -> VkExternalComputeQueueNV: ...
-
-def vkCreateFence(
-    device: VkDevice | int,
-    pCreateInfo: VkFenceCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFence: Any = None,
-) -> VkFence: ...
-
-def vkCreateFramebuffer(
-    device: VkDevice | int,
-    pCreateInfo: VkFramebufferCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFramebuffer: Any = None,
-) -> VkFramebuffer: ...
-
-def vkCreateGpaSessionAMD(
-    device: VkDevice | int,
-    pCreateInfo: VkGpaSessionCreateInfoAMD,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pGpaSession: Any = None,
-) -> VkGpaSessionAMD: ...
-
-def vkCreateGraphicsPipelines(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkGraphicsPipelineCreateInfo] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateHeadlessSurfaceEXT(
-    instance: VkInstance | int,
-    pCreateInfo: VkHeadlessSurfaceCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateIOSSurfaceMVK(
-    instance: VkInstance | int,
-    pCreateInfo: VkIOSSurfaceCreateInfoMVK,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateImage(
-    device: VkDevice | int,
-    pCreateInfo: VkImageCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pImage: Any = None,
-) -> VkImage: ...
-
-def vkCreateImagePipeSurfaceFUCHSIA(
-    instance: VkInstance | int,
-    pCreateInfo: VkImagePipeSurfaceCreateInfoFUCHSIA,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateImageView(
-    device: VkDevice | int,
-    pCreateInfo: VkImageViewCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pView: Any = None,
-) -> VkImageView: ...
-
-def vkCreateIndirectCommandsLayoutEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkIndirectCommandsLayoutCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pIndirectCommandsLayout: Any = None,
-) -> VkIndirectCommandsLayoutEXT: ...
-
-def vkCreateIndirectCommandsLayoutNV(
-    device: VkDevice | int,
-    pCreateInfo: VkIndirectCommandsLayoutCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pIndirectCommandsLayout: Any = None,
-) -> VkIndirectCommandsLayoutNV: ...
-
-def vkCreateIndirectExecutionSetEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkIndirectExecutionSetCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pIndirectExecutionSet: Any = None,
-) -> VkIndirectExecutionSetEXT: ...
-
-def vkCreateInstance(
-    pCreateInfo: VkInstanceCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pInstance: Any = None,
-) -> VkInstance: ...
-
-def vkCreateMacOSSurfaceMVK(
-    instance: VkInstance | int,
-    pCreateInfo: VkMacOSSurfaceCreateInfoMVK,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateMetalSurfaceEXT(
-    instance: VkInstance | int,
-    pCreateInfo: VkMetalSurfaceCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateMicromapEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkMicromapCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pMicromap: Any = None,
-) -> VkMicromapEXT: ...
-
-def vkCreateOpticalFlowSessionNV(
-    device: VkDevice | int,
-    pCreateInfo: VkOpticalFlowSessionCreateInfoNV,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSession: Any = None,
-) -> VkOpticalFlowSessionNV: ...
-
-def vkCreatePipelineBinariesKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkPipelineBinaryCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pBinaries: Any = None,
-) -> VkPipelineBinaryHandlesInfoKHR: ...
-
-def vkCreatePipelineCache(
-    device: VkDevice | int,
-    pCreateInfo: VkPipelineCacheCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelineCache: Any = None,
-) -> VkPipelineCache: ...
-
-def vkCreatePipelineLayout(
-    device: VkDevice | int,
-    pCreateInfo: VkPipelineLayoutCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelineLayout: Any = None,
-) -> VkPipelineLayout: ...
-
-def vkCreatePrivateDataSlot(
-    device: VkDevice | int,
-    pCreateInfo: VkPrivateDataSlotCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPrivateDataSlot: Any = None,
-) -> VkPrivateDataSlot: ...
-
-def vkCreatePrivateDataSlotEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkPrivateDataSlotCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPrivateDataSlot: Any = None,
-) -> VkPrivateDataSlot: ...
-
-def vkCreateQueryPool(
-    device: VkDevice | int,
-    pCreateInfo: VkQueryPoolCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pQueryPool: Any = None,
-) -> VkQueryPool: ...
-
-def vkCreateRayTracingPipelinesKHR(
-    device: VkDevice | int,
-    deferredOperation: VkDeferredOperationKHR | int | None,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkRayTracingPipelineCreateInfoKHR] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateRayTracingPipelinesNV(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int | None,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkRayTracingPipelineCreateInfoNV] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pPipelines: Any = None,
-) -> list[VkPipeline]: ...
-
-def vkCreateRenderPass(
-    device: VkDevice | int,
-    pCreateInfo: VkRenderPassCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pRenderPass: Any = None,
-) -> VkRenderPass: ...
-
-def vkCreateRenderPass2(
-    device: VkDevice | int,
-    pCreateInfo: VkRenderPassCreateInfo2,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pRenderPass: Any = None,
-) -> VkRenderPass: ...
-
-def vkCreateRenderPass2KHR(
-    device: VkDevice | int,
-    pCreateInfo: VkRenderPassCreateInfo2,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pRenderPass: Any = None,
-) -> VkRenderPass: ...
-
-def vkCreateSampler(
-    device: VkDevice | int,
-    pCreateInfo: VkSamplerCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSampler: Any = None,
-) -> VkSampler: ...
-
-def vkCreateSamplerYcbcrConversion(
-    device: VkDevice | int,
-    pCreateInfo: VkSamplerYcbcrConversionCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pYcbcrConversion: Any = None,
-) -> VkSamplerYcbcrConversion: ...
-
-def vkCreateSamplerYcbcrConversionKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkSamplerYcbcrConversionCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pYcbcrConversion: Any = None,
-) -> VkSamplerYcbcrConversion: ...
-
-def vkCreateScreenSurfaceQNX(
-    instance: VkInstance | int,
-    pCreateInfo: VkScreenSurfaceCreateInfoQNX,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateSemaphore(
-    device: VkDevice | int,
-    pCreateInfo: VkSemaphoreCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSemaphore: Any = None,
-) -> VkSemaphore: ...
-
-def vkCreateShaderInstrumentationARM(
-    device: VkDevice | int,
-    pCreateInfo: VkShaderInstrumentationCreateInfoARM,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pInstrumentation: Any = None,
-) -> VkShaderInstrumentationARM: ...
-
-def vkCreateShaderModule(
-    device: VkDevice | int,
-    pCreateInfo: VkShaderModuleCreateInfo,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pShaderModule: Any = None,
-) -> VkShaderModule: ...
-
-def vkCreateShadersEXT(
-    device: VkDevice | int,
-    createInfoCount: int,
-    pCreateInfos: Sequence[VkShaderCreateInfoEXT] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pShaders: Any = None,
-) -> tuple[VkResult, list[VkShaderEXT]]: ...
-
-def vkCreateSharedSwapchainsKHR(
-    device: VkDevice | int,
-    swapchainCount: int,
-    pCreateInfos: Sequence[VkSwapchainCreateInfoKHR] | Buffer | ctypes.Array[Any],
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSwapchains: Any = None,
-) -> list[VkSwapchainKHR]: ...
-
-def vkCreateStreamDescriptorSurfaceGGP(
-    instance: VkInstance | int,
-    pCreateInfo: VkStreamDescriptorSurfaceCreateInfoGGP,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateSurfaceOHOS(
-    instance: VkInstance | int,
-    pCreateInfo: VkSurfaceCreateInfoOHOS,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateSwapchainKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkSwapchainCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSwapchain: Any = None,
-) -> VkSwapchainKHR: ...
-
-def vkCreateTensorARM(
-    device: VkDevice | int,
-    pCreateInfo: VkTensorCreateInfoARM,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pTensor: Any = None,
-) -> VkTensorARM: ...
-
-def vkCreateTensorViewARM(
-    device: VkDevice | int,
-    pCreateInfo: VkTensorViewCreateInfoARM,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pView: Any = None,
-) -> VkTensorViewARM: ...
-
-def vkCreateUbmSurfaceSEC(
-    instance: VkInstance | int,
-    pCreateInfo: VkUbmSurfaceCreateInfoSEC,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateValidationCacheEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkValidationCacheCreateInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pValidationCache: Any = None,
-) -> VkValidationCacheEXT: ...
-
-def vkCreateViSurfaceNN(
-    instance: VkInstance | int,
-    pCreateInfo: VkViSurfaceCreateInfoNN,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateVideoSessionKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkVideoSessionCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pVideoSession: Any = None,
-) -> VkVideoSessionKHR: ...
-
-def vkCreateVideoSessionParametersKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkVideoSessionParametersCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pVideoSessionParameters: Any = None,
-) -> VkVideoSessionParametersKHR: ...
-
-def vkCreateWaylandSurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkWaylandSurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateWin32SurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkWin32SurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateXcbSurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkXcbSurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkCreateXlibSurfaceKHR(
-    instance: VkInstance | int,
-    pCreateInfo: VkXlibSurfaceCreateInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pSurface: Any = None,
-) -> VkSurfaceKHR: ...
-
-def vkDebugMarkerSetObjectNameEXT(
-    device: VkDevice | int,
-    pNameInfo: VkDebugMarkerObjectNameInfoEXT,
-) -> VkResult: ...
-
-def vkDebugMarkerSetObjectTagEXT(
-    device: VkDevice | int,
-    pTagInfo: VkDebugMarkerObjectTagInfoEXT,
-) -> VkResult: ...
-
-def vkDebugReportMessageEXT(
-    instance: VkInstance | int,
-    flags: VkDebugReportFlagsEXT,
-    objectType: VkDebugReportObjectTypeEXT,
-    object: int,
-    location: int,
-    messageCode: int,
-    pLayerPrefix: str | bytes,
-    pMessage: str | bytes,
-) -> None: ...
-
-def vkDeferredOperationJoinKHR(
-    device: VkDevice | int,
-    operation: VkDeferredOperationKHR | int,
-) -> VkResult: ...
-
-def vkDestroyAccelerationStructureKHR(
-    device: VkDevice | int,
-    accelerationStructure: VkAccelerationStructureKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyAccelerationStructureNV(
-    device: VkDevice | int,
-    accelerationStructure: VkAccelerationStructureNV | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyBuffer(
-    device: VkDevice | int,
-    buffer: VkBuffer | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyBufferCollectionFUCHSIA(
-    device: VkDevice | int,
-    collection: VkBufferCollectionFUCHSIA | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyBufferView(
-    device: VkDevice | int,
-    bufferView: VkBufferView | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyCommandPool(
-    device: VkDevice | int,
-    commandPool: VkCommandPool | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyCuFunctionNVX(
-    device: VkDevice | int,
-    function: VkCuFunctionNVX | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyCuModuleNVX(
-    device: VkDevice | int,
-    module: VkCuModuleNVX | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyCudaFunctionNV(
-    device: VkDevice | int,
-    function: VkCudaFunctionNV | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyCudaModuleNV(
-    device: VkDevice | int,
-    module: VkCudaModuleNV | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDataGraphPipelineSessionARM(
-    device: VkDevice | int,
-    session: VkDataGraphPipelineSessionARM | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDebugReportCallbackEXT(
-    instance: VkInstance | int,
-    callback: VkDebugReportCallbackEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDebugUtilsMessengerEXT(
-    instance: VkInstance | int,
-    messenger: VkDebugUtilsMessengerEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDeferredOperationKHR(
-    device: VkDevice | int,
-    operation: VkDeferredOperationKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDescriptorPool(
-    device: VkDevice | int,
-    descriptorPool: VkDescriptorPool | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDescriptorSetLayout(
-    device: VkDevice | int,
-    descriptorSetLayout: VkDescriptorSetLayout | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDescriptorUpdateTemplate(
-    device: VkDevice | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDescriptorUpdateTemplateKHR(
-    device: VkDevice | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyDevice(
-    device: VkDevice | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyEvent(
-    device: VkDevice | int,
-    event: VkEvent | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyExternalComputeQueueNV(
-    device: VkDevice | int,
-    externalQueue: VkExternalComputeQueueNV | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyFence(
-    device: VkDevice | int,
-    fence: VkFence | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyFramebuffer(
-    device: VkDevice | int,
-    framebuffer: VkFramebuffer | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyGpaSessionAMD(
-    device: VkDevice | int,
-    gpaSession: VkGpaSessionAMD | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyImage(
-    device: VkDevice | int,
-    image: VkImage | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyImageView(
-    device: VkDevice | int,
-    imageView: VkImageView | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyIndirectCommandsLayoutEXT(
-    device: VkDevice | int,
-    indirectCommandsLayout: VkIndirectCommandsLayoutEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyIndirectCommandsLayoutNV(
-    device: VkDevice | int,
-    indirectCommandsLayout: VkIndirectCommandsLayoutNV | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyIndirectExecutionSetEXT(
-    device: VkDevice | int,
-    indirectExecutionSet: VkIndirectExecutionSetEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyInstance(
-    instance: VkInstance | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyMicromapEXT(
-    device: VkDevice | int,
-    micromap: VkMicromapEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyOpticalFlowSessionNV(
-    device: VkDevice | int,
-    session: VkOpticalFlowSessionNV | int,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPipeline(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPipelineBinaryKHR(
-    device: VkDevice | int,
-    pipelineBinary: VkPipelineBinaryKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPipelineCache(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPipelineLayout(
-    device: VkDevice | int,
-    pipelineLayout: VkPipelineLayout | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPrivateDataSlot(
-    device: VkDevice | int,
-    privateDataSlot: VkPrivateDataSlot | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyPrivateDataSlotEXT(
-    device: VkDevice | int,
-    privateDataSlot: VkPrivateDataSlot | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyQueryPool(
-    device: VkDevice | int,
-    queryPool: VkQueryPool | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyRenderPass(
-    device: VkDevice | int,
-    renderPass: VkRenderPass | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySampler(
-    device: VkDevice | int,
-    sampler: VkSampler | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySamplerYcbcrConversion(
-    device: VkDevice | int,
-    ycbcrConversion: VkSamplerYcbcrConversion | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySamplerYcbcrConversionKHR(
-    device: VkDevice | int,
-    ycbcrConversion: VkSamplerYcbcrConversion | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySemaphore(
-    device: VkDevice | int,
-    semaphore: VkSemaphore | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyShaderEXT(
-    device: VkDevice | int,
-    shader: VkShaderEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyShaderInstrumentationARM(
-    device: VkDevice | int,
-    instrumentation: VkShaderInstrumentationARM | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyShaderModule(
-    device: VkDevice | int,
-    shaderModule: VkShaderModule | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySurfaceKHR(
-    instance: VkInstance | int,
-    surface: VkSurfaceKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroySwapchainKHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyTensorARM(
-    device: VkDevice | int,
-    tensor: VkTensorARM | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyTensorViewARM(
-    device: VkDevice | int,
-    tensorView: VkTensorViewARM | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyValidationCacheEXT(
-    device: VkDevice | int,
-    validationCache: VkValidationCacheEXT | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyVideoSessionKHR(
-    device: VkDevice | int,
-    videoSession: VkVideoSessionKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDestroyVideoSessionParametersKHR(
-    device: VkDevice | int,
-    videoSessionParameters: VkVideoSessionParametersKHR | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkDeviceWaitIdle(device: VkDevice | int) -> VkResult: ...
-
-def vkDisplayPowerControlEXT(
-    device: VkDevice | int,
-    display: VkDisplayKHR | int,
-    pDisplayPowerInfo: VkDisplayPowerInfoEXT,
-) -> VkResult: ...
-
-def vkEndCommandBuffer(commandBuffer: VkCommandBuffer | int) -> VkResult: ...
-
-def vkEnumerateDeviceExtensionProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pLayerName: str | bytes | None,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkExtensionProperties]: ...
-
-def vkEnumerateDeviceLayerProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkLayerProperties]: ...
-
-def vkEnumerateInstanceExtensionProperties(
-    pLayerName: str | bytes | None,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkExtensionProperties]: ...
-
-def vkEnumerateInstanceLayerProperties(
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkLayerProperties]: ...
-
-def vkEnumerateInstanceVersion(pApiVersion: Any = None) -> int: ...
-
-def vkEnumeratePhysicalDeviceGroups(
-    instance: VkInstance | int,
-    pPhysicalDeviceGroupCount: Any = None,
-    pPhysicalDeviceGroupProperties: Any = None,
-) -> list[VkPhysicalDeviceGroupProperties]: ...
-
-def vkEnumeratePhysicalDeviceGroupsKHR(
-    instance: VkInstance | int,
-    pPhysicalDeviceGroupCount: Any = None,
-    pPhysicalDeviceGroupProperties: Any = None,
-) -> list[VkPhysicalDeviceGroupProperties]: ...
-
-def vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    pCounterCount: Any = None,
-    pCounters: Any = None,
-    pCounterDescriptions: Any = None,
-) -> tuple[list[VkPerformanceCounterARM], list[VkPerformanceCounterDescriptionARM]]: ...
-
-def vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    pCounterCount: Any = None,
-    pCounters: Any = None,
-    pCounterDescriptions: Any = None,
-) -> tuple[list[VkPerformanceCounterKHR], list[VkPerformanceCounterDescriptionKHR]]: ...
-
-def vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(
-    physicalDevice: VkPhysicalDevice | int,
-    pDescriptionCount: Any = None,
-    pDescriptions: Any = None,
-) -> list[VkShaderInstrumentationMetricDescriptionARM]: ...
-
-def vkEnumeratePhysicalDevices(
-    instance: VkInstance | int,
-    pPhysicalDeviceCount: Any = None,
-    pPhysicalDevices: Any = None,
-) -> list[VkPhysicalDevice]: ...
-
-def vkExportMetalObjectsEXT(
-    device: VkDevice | int,
-    pMetalObjectsInfo: Any = None,
-) -> VkExportMetalObjectsInfoEXT: ...
-
-def vkFlushMappedMemoryRanges(
-    device: VkDevice | int,
-    memoryRangeCount: int,
-    pMemoryRanges: Sequence[VkMappedMemoryRange] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkFreeCommandBuffers(
-    device: VkDevice | int,
-    commandPool: VkCommandPool | int,
-    commandBufferCount: int,
-    pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkFreeDescriptorSets(
-    device: VkDevice | int,
-    descriptorPool: VkDescriptorPool | int,
-    descriptorSetCount: int,
-    pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkFreeMemory(
-    device: VkDevice | int,
-    memory: VkDeviceMemory | int | None,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> None: ...
-
-def vkGetAccelerationStructureBuildSizesKHR(
-    device: VkDevice | int,
-    buildType: VkAccelerationStructureBuildTypeKHR,
-    pBuildInfo: VkAccelerationStructureBuildGeometryInfoKHR,
-    pMaxPrimitiveCounts: Sequence[int] | Buffer | ctypes.Array[Any] | None,
-    pSizeInfo: Any = None,
-) -> VkAccelerationStructureBuildSizesInfoKHR: ...
-
-def vkGetAccelerationStructureDeviceAddressKHR(
-    device: VkDevice | int,
-    pInfo: VkAccelerationStructureDeviceAddressInfoKHR,
-) -> int: ...
-
-def vkGetAccelerationStructureHandleNV(
-    device: VkDevice | int,
-    accelerationStructure: VkAccelerationStructureNV | int,
-    dataSize: int,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetAccelerationStructureMemoryRequirementsNV(
-    device: VkDevice | int,
-    pInfo: VkAccelerationStructureMemoryRequirementsInfoNV,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(
-    device: VkDevice | int,
-    pInfo: VkAccelerationStructureCaptureDescriptorDataInfoEXT,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetAndroidHardwareBufferPropertiesANDROID(
-    device: VkDevice | int,
-    buffer: Any,
-    pProperties: Any = None,
-) -> VkAndroidHardwareBufferPropertiesANDROID: ...
-
-def vkGetBufferCollectionPropertiesFUCHSIA(
-    device: VkDevice | int,
-    collection: VkBufferCollectionFUCHSIA | int,
-    pProperties: Any = None,
-) -> VkBufferCollectionPropertiesFUCHSIA: ...
-
-def vkGetBufferDeviceAddress(device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
-
-def vkGetBufferDeviceAddressEXT(
-    device: VkDevice | int,
-    pInfo: VkBufferDeviceAddressInfo,
-) -> int: ...
-
-def vkGetBufferDeviceAddressKHR(
-    device: VkDevice | int,
-    pInfo: VkBufferDeviceAddressInfo,
-) -> int: ...
-
-def vkGetBufferMemoryRequirements(
-    device: VkDevice | int,
-    buffer: VkBuffer | int,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements: ...
-
-def vkGetBufferMemoryRequirements2(
-    device: VkDevice | int,
-    pInfo: VkBufferMemoryRequirementsInfo2,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetBufferMemoryRequirements2KHR(
-    device: VkDevice | int,
-    pInfo: VkBufferMemoryRequirementsInfo2,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetBufferOpaqueCaptureAddress(
-    device: VkDevice | int,
-    pInfo: VkBufferDeviceAddressInfo,
-) -> int: ...
-
-def vkGetBufferOpaqueCaptureAddressKHR(
-    device: VkDevice | int,
-    pInfo: VkBufferDeviceAddressInfo,
-) -> int: ...
-
-def vkGetBufferOpaqueCaptureDescriptorDataEXT(
-    device: VkDevice | int,
-    pInfo: VkBufferCaptureDescriptorDataInfoEXT,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetCalibratedTimestampsEXT(
-    device: VkDevice | int,
-    timestampCount: int,
-    pTimestampInfos: Sequence[VkCalibratedTimestampInfoKHR] | Buffer | ctypes.Array[Any],
-    pTimestamps: Any = None,
-    pMaxDeviation: Any = None,
-) -> tuple[list[int], int]: ...
-
-def vkGetCalibratedTimestampsKHR(
-    device: VkDevice | int,
-    timestampCount: int,
-    pTimestampInfos: Sequence[VkCalibratedTimestampInfoKHR] | Buffer | ctypes.Array[Any],
-    pTimestamps: Any = None,
-    pMaxDeviation: Any = None,
-) -> tuple[list[int], int]: ...
-
-def vkGetClusterAccelerationStructureBuildSizesNV(
-    device: VkDevice | int,
-    pInfo: VkClusterAccelerationStructureInputInfoNV,
-    pSizeInfo: Any = None,
-) -> VkAccelerationStructureBuildSizesInfoKHR: ...
-
-def vkGetCommandBufferInternalHandleNV(
-    commandBuffer: VkCommandBuffer | int,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetCudaModuleCacheNV(
-    device: VkDevice | int,
-    module: VkCudaModuleNV | int,
-    pCacheSize: Any = None,
-    pCacheData: Any = None,
-) -> bytes: ...
-
-def vkGetDataGraphPipelineAvailablePropertiesARM(
-    device: VkDevice | int,
-    pPipelineInfo: VkDataGraphPipelineInfoARM,
-    pPropertiesCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDataGraphPipelinePropertyARM]: ...
-
-def vkGetDataGraphPipelinePropertiesARM(
-    device: VkDevice | int,
-    pPipelineInfo: VkDataGraphPipelineInfoARM,
-    propertiesCount: int,
-    pProperties: Any = None,
-) -> list[VkDataGraphPipelinePropertyQueryResultARM]: ...
-
-def vkGetDataGraphPipelineSessionBindPointRequirementsARM(
-    device: VkDevice | int,
-    pInfo: VkDataGraphPipelineSessionBindPointRequirementsInfoARM,
-    pBindPointRequirementCount: Any = None,
-    pBindPointRequirements: Any = None,
-) -> list[VkDataGraphPipelineSessionBindPointRequirementARM]: ...
-
-def vkGetDataGraphPipelineSessionMemoryRequirementsARM(
-    device: VkDevice | int,
-    pInfo: VkDataGraphPipelineSessionMemoryRequirementsInfoARM,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDeferredOperationMaxConcurrencyKHR(
-    device: VkDevice | int,
-    operation: VkDeferredOperationKHR | int,
-) -> int: ...
-
-def vkGetDeferredOperationResultKHR(
-    device: VkDevice | int,
-    operation: VkDeferredOperationKHR | int,
-) -> VkResult: ...
-
-def vkGetDescriptorEXT(
-    device: VkDevice | int,
-    pDescriptorInfo: VkDescriptorGetInfoEXT,
-    dataSize: int,
-    pDescriptor: Any = None,
-) -> bytes: ...
-
-def vkGetDescriptorSetHostMappingVALVE(
-    device: VkDevice | int,
-    descriptorSet: VkDescriptorSet | int,
-    ppData: Any = None,
-) -> int: ...
-
-def vkGetDescriptorSetLayoutBindingOffsetEXT(
-    device: VkDevice | int,
-    layout: VkDescriptorSetLayout | int,
-    binding: int,
-    pOffset: Any = None,
-) -> int: ...
-
-def vkGetDescriptorSetLayoutHostMappingInfoVALVE(
-    device: VkDevice | int,
-    pBindingReference: VkDescriptorSetBindingReferenceVALVE,
-    pHostMapping: Any = None,
-) -> VkDescriptorSetLayoutHostMappingInfoVALVE: ...
-
-def vkGetDescriptorSetLayoutSizeEXT(
-    device: VkDevice | int,
-    layout: VkDescriptorSetLayout | int,
-    pLayoutSizeInBytes: Any = None,
-) -> int: ...
-
-def vkGetDescriptorSetLayoutSupport(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorSetLayoutCreateInfo,
-    pSupport: Any = None,
-) -> VkDescriptorSetLayoutSupport: ...
-
-def vkGetDescriptorSetLayoutSupportKHR(
-    device: VkDevice | int,
-    pCreateInfo: VkDescriptorSetLayoutCreateInfo,
-    pSupport: Any = None,
-) -> VkDescriptorSetLayoutSupport: ...
-
-def vkGetDeviceAccelerationStructureCompatibilityKHR(
-    device: VkDevice | int,
-    pVersionInfo: VkAccelerationStructureVersionInfoKHR,
-    pCompatibility: Any = None,
-) -> VkAccelerationStructureCompatibilityKHR: ...
-
-def vkGetDeviceBufferMemoryRequirements(
-    device: VkDevice | int,
-    pInfo: VkDeviceBufferMemoryRequirements,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDeviceBufferMemoryRequirementsKHR(
-    device: VkDevice | int,
-    pInfo: VkDeviceBufferMemoryRequirements,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDeviceCombinedImageSamplerIndexNVX(
-    device: VkDevice | int,
-    imageViewIndex: int,
-    samplerIndex: int,
-) -> int: ...
-
-def vkGetDeviceFaultDebugInfoKHR(
-    device: VkDevice | int,
-    pDebugInfo: Any = None,
-) -> VkDeviceFaultDebugInfoKHR: ...
-
-def vkGetDeviceFaultInfoEXT(
-    device: VkDevice | int,
-    pFaultCounts: Any = None,
-    pFaultInfo: Any = None,
-) -> tuple[VkDeviceFaultCountsEXT, VkDeviceFaultInfoEXT]: ...
-
-def vkGetDeviceFaultReportsKHR(
-    device: VkDevice | int,
-    timeout: int,
-    pFaultCounts: Any = None,
-    pFaultInfo: Any = None,
-) -> list[VkDeviceFaultInfoKHR]: ...
-
-def vkGetDeviceGroupPeerMemoryFeatures(
-    device: VkDevice | int,
-    heapIndex: int,
-    localDeviceIndex: int,
-    remoteDeviceIndex: int,
-    pPeerMemoryFeatures: Any = None,
-) -> VkPeerMemoryFeatureFlags: ...
-
-def vkGetDeviceGroupPeerMemoryFeaturesKHR(
-    device: VkDevice | int,
-    heapIndex: int,
-    localDeviceIndex: int,
-    remoteDeviceIndex: int,
-    pPeerMemoryFeatures: Any = None,
-) -> VkPeerMemoryFeatureFlags: ...
-
-def vkGetDeviceGroupPresentCapabilitiesKHR(
-    device: VkDevice | int,
-    pDeviceGroupPresentCapabilities: Any = None,
-) -> VkDeviceGroupPresentCapabilitiesKHR: ...
-
-def vkGetDeviceGroupSurfacePresentModes2EXT(
-    device: VkDevice | int,
-    pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
-    pModes: Any = None,
-) -> VkDeviceGroupPresentModeFlagsKHR: ...
-
-def vkGetDeviceGroupSurfacePresentModesKHR(
-    device: VkDevice | int,
-    surface: VkSurfaceKHR | int,
-    pModes: Any = None,
-) -> VkDeviceGroupPresentModeFlagsKHR: ...
-
-def vkGetDeviceImageMemoryRequirements(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageMemoryRequirements,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDeviceImageMemoryRequirementsKHR(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageMemoryRequirements,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDeviceImageSparseMemoryRequirements(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageMemoryRequirements,
-    pSparseMemoryRequirementCount: Any = None,
-    pSparseMemoryRequirements: Any = None,
-) -> list[VkSparseImageMemoryRequirements2]: ...
-
-def vkGetDeviceImageSparseMemoryRequirementsKHR(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageMemoryRequirements,
-    pSparseMemoryRequirementCount: Any = None,
-    pSparseMemoryRequirements: Any = None,
-) -> list[VkSparseImageMemoryRequirements2]: ...
-
-def vkGetDeviceImageSubresourceLayout(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageSubresourceInfo,
-    pLayout: Any = None,
-) -> VkSubresourceLayout2: ...
-
-def vkGetDeviceImageSubresourceLayoutKHR(
-    device: VkDevice | int,
-    pInfo: VkDeviceImageSubresourceInfo,
-    pLayout: Any = None,
-) -> VkSubresourceLayout2: ...
-
-def vkGetDeviceInternalHandleNV(device: VkDevice | int, pHandle: Any = None) -> int | None: ...
-
-def vkGetDeviceMemoryCommitment(
-    device: VkDevice | int,
-    memory: VkDeviceMemory | int,
-    pCommittedMemoryInBytes: Any = None,
-) -> int: ...
-
-def vkGetDeviceMemoryOpaqueCaptureAddress(
-    device: VkDevice | int,
-    pInfo: VkDeviceMemoryOpaqueCaptureAddressInfo,
-) -> int: ...
-
-def vkGetDeviceMemoryOpaqueCaptureAddressKHR(
-    device: VkDevice | int,
-    pInfo: VkDeviceMemoryOpaqueCaptureAddressInfo,
-) -> int: ...
-
-def vkGetDeviceMicromapCompatibilityEXT(
-    device: VkDevice | int,
-    pVersionInfo: VkMicromapVersionInfoEXT,
-    pCompatibility: Any = None,
-) -> VkAccelerationStructureCompatibilityKHR: ...
-
-def vkGetDeviceProcAddr(device: VkDevice | int, pName: str | bytes) -> Any: ...
-
-def vkGetDeviceQueue(
-    device: VkDevice | int,
-    queueFamilyIndex: int,
-    queueIndex: int,
-    pQueue: Any = None,
-) -> VkQueue: ...
-
-def vkGetDeviceQueue2(
-    device: VkDevice | int,
-    pQueueInfo: VkDeviceQueueInfo2,
-    pQueue: Any = None,
-) -> VkQueue: ...
-
-def vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(
-    device: VkDevice | int,
-    renderpass: VkRenderPass | int,
-    pMaxWorkgroupSize: Any = None,
-) -> VkExtent2D: ...
-
-def vkGetDeviceTensorMemoryRequirementsARM(
-    device: VkDevice | int,
-    pInfo: VkDeviceTensorMemoryRequirementsARM,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetDisplayModeProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    display: VkDisplayKHR | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayModeProperties2KHR]: ...
-
-def vkGetDisplayModePropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    display: VkDisplayKHR | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayModePropertiesKHR]: ...
-
-def vkGetDisplayPlaneCapabilities2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pDisplayPlaneInfo: VkDisplayPlaneInfo2KHR,
-    pCapabilities: Any = None,
-) -> VkDisplayPlaneCapabilities2KHR: ...
-
-def vkGetDisplayPlaneCapabilitiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    mode: VkDisplayModeKHR | int,
-    planeIndex: int,
-    pCapabilities: Any = None,
-) -> VkDisplayPlaneCapabilitiesKHR: ...
-
-def vkGetDisplayPlaneSupportedDisplaysKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    planeIndex: int,
-    pDisplayCount: Any = None,
-    pDisplays: Any = None,
-) -> list[VkDisplayKHR]: ...
-
-def vkGetDrmDisplayEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    drmFd: int,
-    connectorId: int,
-    display: Any = None,
-) -> VkDisplayKHR: ...
-
-def vkGetDynamicRenderingTilePropertiesQCOM(
-    device: VkDevice | int,
-    pRenderingInfo: VkRenderingInfo,
-    pProperties: Any = None,
-) -> VkTilePropertiesQCOM: ...
-
-def vkGetEncodedVideoSessionParametersKHR(
-    device: VkDevice | int,
-    pVideoSessionParametersInfo: VkVideoEncodeSessionParametersGetInfoKHR,
-    pFeedbackInfo: Any = None,
-    pDataSize: Any = None,
-    pData: Any = None,
-) -> tuple[VkVideoEncodeSessionParametersFeedbackInfoKHR, bytes]: ...
-
-def vkGetEventStatus(device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
-
-def vkGetExecutionGraphPipelineNodeIndexAMDX(
-    device: VkDevice | int,
-    executionGraph: VkPipeline | int,
-    pNodeInfo: VkPipelineShaderStageNodeCreateInfoAMDX,
-    pNodeIndex: Any = None,
-) -> int: ...
-
-def vkGetExecutionGraphPipelineScratchSizeAMDX(
-    device: VkDevice | int,
-    executionGraph: VkPipeline | int,
-    pSizeInfo: Any = None,
-) -> VkExecutionGraphPipelineScratchSizeAMDX: ...
-
-def vkGetExternalComputeQueueDataNV(
-    externalQueue: VkExternalComputeQueueNV | int,
-    params: Any,
-    pData: Any,
-) -> None: ...
-
-def vkGetFenceFdKHR(
-    device: VkDevice | int,
-    pGetFdInfo: VkFenceGetFdInfoKHR,
-    pFd: Any = None,
-) -> int: ...
-
-def vkGetFenceStatus(device: VkDevice | int, fence: VkFence | int) -> VkResult: ...
-
-def vkGetFenceWin32HandleKHR(
-    device: VkDevice | int,
-    pGetWin32HandleInfo: VkFenceGetWin32HandleInfoKHR,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetFramebufferTilePropertiesQCOM(
-    device: VkDevice | int,
-    framebuffer: VkFramebuffer | int,
-    pPropertiesCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkTilePropertiesQCOM]: ...
-
-def vkGetGeneratedCommandsMemoryRequirementsEXT(
-    device: VkDevice | int,
-    pInfo: VkGeneratedCommandsMemoryRequirementsInfoEXT,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetGeneratedCommandsMemoryRequirementsNV(
-    device: VkDevice | int,
-    pInfo: VkGeneratedCommandsMemoryRequirementsInfoNV,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetGpaDeviceClockInfoAMD(
-    device: VkDevice | int,
-    pInfo: Any = None,
-) -> VkGpaDeviceGetClockInfoAMD: ...
-
-def vkGetGpaSessionResultsAMD(
-    device: VkDevice | int,
-    gpaSession: VkGpaSessionAMD | int,
-    sampleID: int,
-    pSizeInBytes: Any = None,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetGpaSessionStatusAMD(
-    device: VkDevice | int,
-    gpaSession: VkGpaSessionAMD | int,
-) -> VkResult: ...
-
-def vkGetImageDrmFormatModifierPropertiesEXT(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pProperties: Any = None,
-) -> VkImageDrmFormatModifierPropertiesEXT: ...
-
-def vkGetImageMemoryRequirements(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements: ...
-
-def vkGetImageMemoryRequirements2(
-    device: VkDevice | int,
-    pInfo: VkImageMemoryRequirementsInfo2,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetImageMemoryRequirements2KHR(
-    device: VkDevice | int,
-    pInfo: VkImageMemoryRequirementsInfo2,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetImageOpaqueCaptureDataEXT(
-    device: VkDevice | int,
-    imageCount: int,
-    pImages: Sequence[VkImage | int] | Buffer | ctypes.Array[Any],
-    pDatas: Any = None,
-) -> list[VkHostAddressRangeEXT]: ...
-
-def vkGetImageOpaqueCaptureDescriptorDataEXT(
-    device: VkDevice | int,
-    pInfo: VkImageCaptureDescriptorDataInfoEXT,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetImageSparseMemoryRequirements(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pSparseMemoryRequirementCount: Any = None,
-    pSparseMemoryRequirements: Any = None,
-) -> list[VkSparseImageMemoryRequirements]: ...
-
-def vkGetImageSparseMemoryRequirements2(
-    device: VkDevice | int,
-    pInfo: VkImageSparseMemoryRequirementsInfo2,
-    pSparseMemoryRequirementCount: Any = None,
-    pSparseMemoryRequirements: Any = None,
-) -> list[VkSparseImageMemoryRequirements2]: ...
-
-def vkGetImageSparseMemoryRequirements2KHR(
-    device: VkDevice | int,
-    pInfo: VkImageSparseMemoryRequirementsInfo2,
-    pSparseMemoryRequirementCount: Any = None,
-    pSparseMemoryRequirements: Any = None,
-) -> list[VkSparseImageMemoryRequirements2]: ...
-
-def vkGetImageSubresourceLayout(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pSubresource: VkImageSubresource,
-    pLayout: Any = None,
-) -> VkSubresourceLayout: ...
-
-def vkGetImageSubresourceLayout2(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pSubresource: VkImageSubresource2,
-    pLayout: Any = None,
-) -> VkSubresourceLayout2: ...
-
-def vkGetImageSubresourceLayout2EXT(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pSubresource: VkImageSubresource2,
-    pLayout: Any = None,
-) -> VkSubresourceLayout2: ...
-
-def vkGetImageSubresourceLayout2KHR(
-    device: VkDevice | int,
-    image: VkImage | int,
-    pSubresource: VkImageSubresource2,
-    pLayout: Any = None,
-) -> VkSubresourceLayout2: ...
-
-def vkGetImageViewAddressNVX(
-    device: VkDevice | int,
-    imageView: VkImageView | int,
-    pProperties: Any = None,
-) -> VkImageViewAddressPropertiesNVX: ...
-
-def vkGetImageViewHandle64NVX(device: VkDevice | int, pInfo: VkImageViewHandleInfoNVX) -> int: ...
-
-def vkGetImageViewHandleNVX(device: VkDevice | int, pInfo: VkImageViewHandleInfoNVX) -> int: ...
-
-def vkGetImageViewOpaqueCaptureDescriptorDataEXT(
-    device: VkDevice | int,
-    pInfo: VkImageViewCaptureDescriptorDataInfoEXT,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetInstanceProcAddr(instance: VkInstance | int | None, pName: str | bytes) -> Any: ...
-
-def vkGetLatencyTimingsLegacyNV(device: VkDevice | int, pTimings: Any) -> None: ...
-
-def vkGetLatencyTimingsNV(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pLatencyMarkerInfo: Any = None,
-) -> VkGetLatencyMarkerInfoNV: ...
-
-def vkGetMemoryAndroidHardwareBufferANDROID(
-    device: VkDevice | int,
-    pInfo: VkMemoryGetAndroidHardwareBufferInfoANDROID,
-    pBuffer: Any = None,
-) -> int: ...
-
-def vkGetMemoryFdKHR(
-    device: VkDevice | int,
-    pGetFdInfo: VkMemoryGetFdInfoKHR,
-    pFd: Any = None,
-) -> int: ...
-
-def vkGetMemoryFdPropertiesKHR(
-    device: VkDevice | int,
-    handleType: VkExternalMemoryHandleTypeFlagBits,
-    fd: int,
-    pMemoryFdProperties: Any = None,
-) -> VkMemoryFdPropertiesKHR: ...
-
-def vkGetMemoryHostPointerPropertiesEXT(
-    device: VkDevice | int,
-    handleType: VkExternalMemoryHandleTypeFlagBits,
-    pHostPointer: Buffer | ctypes.Array[Any] | int,
-    pMemoryHostPointerProperties: Any = None,
-) -> VkMemoryHostPointerPropertiesEXT: ...
-
-def vkGetMemoryMetalHandleEXT(
-    device: VkDevice | int,
-    pGetMetalHandleInfo: VkMemoryGetMetalHandleInfoEXT,
-    pHandle: Any = None,
-) -> int: ...
-
-def vkGetMemoryMetalHandlePropertiesEXT(
-    device: VkDevice | int,
-    handleType: VkExternalMemoryHandleTypeFlagBits,
-    pHandle: Buffer | ctypes.Array[Any] | int,
-    pMemoryMetalHandleProperties: Any = None,
-) -> VkMemoryMetalHandlePropertiesEXT: ...
-
-def vkGetMemoryNativeBufferOHOS(
-    device: VkDevice | int,
-    pInfo: VkMemoryGetNativeBufferInfoOHOS,
-    pBuffer: Any = None,
-) -> int: ...
-
-def vkGetMemoryRemoteAddressNV(
-    device: VkDevice | int,
-    pMemoryGetRemoteAddressInfo: VkMemoryGetRemoteAddressInfoNV,
-    pAddress: Any = None,
-) -> int: ...
-
-def vkGetMemoryWin32HandleKHR(
-    device: VkDevice | int,
-    pGetWin32HandleInfo: VkMemoryGetWin32HandleInfoKHR,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetMemoryWin32HandleNV(
-    device: VkDevice | int,
-    memory: VkDeviceMemory | int,
-    handleType: VkExternalMemoryHandleTypeFlagsNV,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetMemoryWin32HandlePropertiesKHR(
-    device: VkDevice | int,
-    handleType: VkExternalMemoryHandleTypeFlagBits,
-    handle: int | None,
-    pMemoryWin32HandleProperties: Any = None,
-) -> VkMemoryWin32HandlePropertiesKHR: ...
-
-def vkGetMemoryZirconHandleFUCHSIA(
-    device: VkDevice | int,
-    pGetZirconHandleInfo: VkMemoryGetZirconHandleInfoFUCHSIA,
-    pZirconHandle: Any = None,
-) -> int: ...
-
-def vkGetMemoryZirconHandlePropertiesFUCHSIA(
-    device: VkDevice | int,
-    handleType: VkExternalMemoryHandleTypeFlagBits,
-    zirconHandle: int,
-    pMemoryZirconHandleProperties: Any = None,
-) -> VkMemoryZirconHandlePropertiesFUCHSIA: ...
-
-def vkGetMicromapBuildSizesEXT(
-    device: VkDevice | int,
-    buildType: VkAccelerationStructureBuildTypeKHR,
-    pBuildInfo: VkMicromapBuildInfoEXT,
-    pSizeInfo: Any = None,
-) -> VkMicromapBuildSizesInfoEXT: ...
-
-def vkGetNativeBufferPropertiesOHOS(
-    device: VkDevice | int,
-    buffer: Any,
-    pProperties: Any = None,
-) -> VkNativeBufferPropertiesOHOS: ...
-
-def vkGetPartitionedAccelerationStructuresBuildSizesNV(
-    device: VkDevice | int,
-    pInfo: VkPartitionedAccelerationStructureInstancesInputNV,
-    pSizeInfo: Any = None,
-) -> VkAccelerationStructureBuildSizesInfoKHR: ...
-
-def vkGetPastPresentationTimingEXT(
-    device: VkDevice | int,
-    pPastPresentationTimingInfo: VkPastPresentationTimingInfoEXT,
-    pPastPresentationTimingProperties: Any = None,
-) -> VkPastPresentationTimingPropertiesEXT: ...
-
-def vkGetPastPresentationTimingGOOGLE(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pPresentationTimingCount: Any = None,
-    pPresentationTimings: Any = None,
-) -> list[VkPastPresentationTimingGOOGLE]: ...
-
-def vkGetPerformanceParameterINTEL(
-    device: VkDevice | int,
-    parameter: VkPerformanceParameterTypeINTEL,
-    pValue: Any = None,
-) -> VkPerformanceValueINTEL: ...
-
-def vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    pTimeDomainCount: Any = None,
-    pTimeDomains: Any = None,
-) -> list[VkTimeDomainKHR]: ...
-
-def vkGetPhysicalDeviceCalibrateableTimeDomainsKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pTimeDomainCount: Any = None,
-    pTimeDomains: Any = None,
-) -> list[VkTimeDomainKHR]: ...
-
-def vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeMatrixFlexibleDimensionsPropertiesNV]: ...
-
-def vkGetPhysicalDeviceCooperativeMatrixProperties2EXT(
-    physicalDevice: VkPhysicalDevice | int,
-    pCooperativeMatrixInfo: VkPhysicalDeviceCooperativeMatrixInfo2EXT,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeMatrixProperties2EXT]: ...
-
-def vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeMatrixPropertiesKHR]: ...
-
-def vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeMatrixPropertiesNV]: ...
-
-def vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeVectorPropertiesEXT]: ...
-
-def vkGetPhysicalDeviceCooperativeVectorPropertiesNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkCooperativeVectorPropertiesEXT]: ...
-
-def vkGetPhysicalDeviceDescriptorSizeEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    descriptorType: VkDescriptorType,
-) -> int: ...
-
-def vkGetPhysicalDeviceDirectFBPresentationSupportEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    dfb: Any,
-) -> int: ...
-
-def vkGetPhysicalDeviceDisplayPlaneProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayPlaneProperties2KHR]: ...
-
-def vkGetPhysicalDeviceDisplayPlanePropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayPlanePropertiesKHR]: ...
-
-def vkGetPhysicalDeviceDisplayProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayProperties2KHR]: ...
-
-def vkGetPhysicalDeviceDisplayPropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkDisplayPropertiesKHR]: ...
-
-def vkGetPhysicalDeviceExternalBufferProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalBufferInfo: VkPhysicalDeviceExternalBufferInfo,
-    pExternalBufferProperties: Any = None,
-) -> VkExternalBufferProperties: ...
-
-def vkGetPhysicalDeviceExternalBufferPropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalBufferInfo: VkPhysicalDeviceExternalBufferInfo,
-    pExternalBufferProperties: Any = None,
-) -> VkExternalBufferProperties: ...
-
-def vkGetPhysicalDeviceExternalFenceProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalFenceInfo: VkPhysicalDeviceExternalFenceInfo,
-    pExternalFenceProperties: Any = None,
-) -> VkExternalFenceProperties: ...
-
-def vkGetPhysicalDeviceExternalFencePropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalFenceInfo: VkPhysicalDeviceExternalFenceInfo,
-    pExternalFenceProperties: Any = None,
-) -> VkExternalFenceProperties: ...
-
-def vkGetPhysicalDeviceExternalImageFormatPropertiesNV(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    type: VkImageType,
-    tiling: VkImageTiling,
-    usage: VkImageUsageFlags,
-    flags: VkImageCreateFlags | None,
-    externalHandleType: VkExternalMemoryHandleTypeFlagsNV | None,
-    pExternalImageFormatProperties: Any = None,
-) -> VkExternalImageFormatPropertiesNV: ...
-
-def vkGetPhysicalDeviceExternalSemaphoreProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalSemaphoreInfo: VkPhysicalDeviceExternalSemaphoreInfo,
-    pExternalSemaphoreProperties: Any = None,
-) -> VkExternalSemaphoreProperties: ...
-
-def vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalSemaphoreInfo: VkPhysicalDeviceExternalSemaphoreInfo,
-    pExternalSemaphoreProperties: Any = None,
-) -> VkExternalSemaphoreProperties: ...
-
-def vkGetPhysicalDeviceExternalTensorPropertiesARM(
-    physicalDevice: VkPhysicalDevice | int,
-    pExternalTensorInfo: VkPhysicalDeviceExternalTensorInfoARM,
-    pExternalTensorProperties: Any = None,
-) -> VkExternalTensorPropertiesARM: ...
-
-def vkGetPhysicalDeviceFeatures(
-    physicalDevice: VkPhysicalDevice | int,
-    pFeatures: Any = None,
-) -> VkPhysicalDeviceFeatures: ...
-
-def vkGetPhysicalDeviceFeatures2(
-    physicalDevice: VkPhysicalDevice | int,
-    pFeatures: Any = None,
-) -> VkPhysicalDeviceFeatures2: ...
-
-def vkGetPhysicalDeviceFeatures2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pFeatures: Any = None,
-) -> VkPhysicalDeviceFeatures2: ...
-
-def vkGetPhysicalDeviceFormatProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    pFormatProperties: Any = None,
-) -> VkFormatProperties: ...
-
-def vkGetPhysicalDeviceFormatProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    pFormatProperties: Any = None,
-) -> VkFormatProperties2: ...
-
-def vkGetPhysicalDeviceFormatProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    pFormatProperties: Any = None,
-) -> VkFormatProperties2: ...
-
-def vkGetPhysicalDeviceFragmentShadingRatesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pFragmentShadingRateCount: Any = None,
-    pFragmentShadingRates: Any = None,
-) -> list[VkPhysicalDeviceFragmentShadingRateKHR]: ...
-
-def vkGetPhysicalDeviceImageFormatProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    type: VkImageType,
-    tiling: VkImageTiling,
-    usage: VkImageUsageFlags,
-    flags: VkImageCreateFlags | None,
-    pImageFormatProperties: Any = None,
-) -> VkImageFormatProperties: ...
-
-def vkGetPhysicalDeviceImageFormatProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    pImageFormatInfo: VkPhysicalDeviceImageFormatInfo2,
-    pImageFormatProperties: Any = None,
-) -> VkImageFormatProperties2: ...
-
-def vkGetPhysicalDeviceImageFormatProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pImageFormatInfo: VkPhysicalDeviceImageFormatInfo2,
-    pImageFormatProperties: Any = None,
-) -> VkImageFormatProperties2: ...
-
-def vkGetPhysicalDeviceInternalHandleNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetPhysicalDeviceMemoryProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pMemoryProperties: Any = None,
-) -> VkPhysicalDeviceMemoryProperties: ...
-
-def vkGetPhysicalDeviceMemoryProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    pMemoryProperties: Any = None,
-) -> VkPhysicalDeviceMemoryProperties2: ...
-
-def vkGetPhysicalDeviceMemoryProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pMemoryProperties: Any = None,
-) -> VkPhysicalDeviceMemoryProperties2: ...
-
-def vkGetPhysicalDeviceMultisamplePropertiesEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    samples: VkSampleCountFlagBits,
-    pMultisampleProperties: Any = None,
-) -> VkMultisamplePropertiesEXT: ...
-
-def vkGetPhysicalDeviceOpticalFlowImageFormatsNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pOpticalFlowImageFormatInfo: VkOpticalFlowImageFormatInfoNV,
-    pFormatCount: Any = None,
-    pImageFormatProperties: Any = None,
-) -> list[VkOpticalFlowImageFormatPropertiesNV]: ...
-
-def vkGetPhysicalDevicePresentRectanglesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    surface: VkSurfaceKHR | int,
-    pRectCount: Any = None,
-    pRects: Any = None,
-) -> list[VkRect2D]: ...
-
-def vkGetPhysicalDeviceProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pProperties: Any = None,
-) -> VkPhysicalDeviceProperties: ...
-
-def vkGetPhysicalDeviceProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    pProperties: Any = None,
-) -> VkPhysicalDeviceProperties2: ...
-
-def vkGetPhysicalDeviceProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pProperties: Any = None,
-) -> VkPhysicalDeviceProperties2: ...
-
-def vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    pQueueFamilyDataGraphProperties: VkQueueFamilyDataGraphPropertiesARM,
-    pProperties: VkBaseOutStructure,
-) -> VkResult: ...
-
-def vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    pQueueFamilyDataGraphProperties: VkQueueFamilyDataGraphPropertiesARM,
-    pOpticalFlowImageFormatInfo: VkDataGraphOpticalFlowImageFormatInfoARM,
-    pFormatCount: Any = None,
-    pImageFormatProperties: Any = None,
-) -> list[VkDataGraphOpticalFlowImageFormatPropertiesARM]: ...
-
-def vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(
-    physicalDevice: VkPhysicalDevice | int,
-    pQueueFamilyDataGraphProcessingEngineInfo: VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM,
-    pQueueFamilyDataGraphProcessingEngineProperties: Any = None,
-) -> VkQueueFamilyDataGraphProcessingEnginePropertiesARM: ...
-
-def vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    pQueueFamilyDataGraphPropertyCount: Any = None,
-    pQueueFamilyDataGraphProperties: Any = None,
-) -> list[VkQueueFamilyDataGraphPropertiesARM]: ...
-
-def vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pPerformanceQueryCreateInfo: VkQueryPoolPerformanceCreateInfoKHR,
-    pNumPasses: Any = None,
-) -> int: ...
-
-def vkGetPhysicalDeviceQueueFamilyProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pQueueFamilyPropertyCount: Any = None,
-    pQueueFamilyProperties: Any = None,
-) -> list[VkQueueFamilyProperties]: ...
-
-def vkGetPhysicalDeviceQueueFamilyProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    pQueueFamilyPropertyCount: Any = None,
-    pQueueFamilyProperties: Any = None,
-) -> list[VkQueueFamilyProperties2]: ...
-
-def vkGetPhysicalDeviceQueueFamilyProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pQueueFamilyPropertyCount: Any = None,
-    pQueueFamilyProperties: Any = None,
-) -> list[VkQueueFamilyProperties2]: ...
-
-def vkGetPhysicalDeviceScreenPresentationSupportQNX(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    window: Any,
-) -> int: ...
-
-def vkGetPhysicalDeviceSparseImageFormatProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    format: VkFormat,
-    type: VkImageType,
-    samples: VkSampleCountFlagBits,
-    usage: VkImageUsageFlags,
-    tiling: VkImageTiling,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkSparseImageFormatProperties]: ...
-
-def vkGetPhysicalDeviceSparseImageFormatProperties2(
-    physicalDevice: VkPhysicalDevice | int,
-    pFormatInfo: VkPhysicalDeviceSparseImageFormatInfo2,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkSparseImageFormatProperties2]: ...
-
-def vkGetPhysicalDeviceSparseImageFormatProperties2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pFormatInfo: VkPhysicalDeviceSparseImageFormatInfo2,
-    pPropertyCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkSparseImageFormatProperties2]: ...
-
-def vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
-    physicalDevice: VkPhysicalDevice | int,
-    pCombinationCount: Any = None,
-    pCombinations: Any = None,
-) -> list[VkFramebufferMixedSamplesCombinationNV]: ...
-
-def vkGetPhysicalDeviceSurfaceCapabilities2EXT(
-    physicalDevice: VkPhysicalDevice | int,
-    surface: VkSurfaceKHR | int,
-    pSurfaceCapabilities: Any = None,
-) -> VkSurfaceCapabilities2EXT: ...
-
-def vkGetPhysicalDeviceSurfaceCapabilities2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
-    pSurfaceCapabilities: Any = None,
-) -> VkSurfaceCapabilities2KHR: ...
-
-def vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    surface: VkSurfaceKHR | int,
-    pSurfaceCapabilities: Any = None,
-) -> VkSurfaceCapabilitiesKHR: ...
-
-def vkGetPhysicalDeviceSurfaceFormats2KHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
-    pSurfaceFormatCount: Any = None,
-    pSurfaceFormats: Any = None,
-) -> list[VkSurfaceFormat2KHR]: ...
-
-def vkGetPhysicalDeviceSurfaceFormatsKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    surface: VkSurfaceKHR | int | None,
-    pSurfaceFormatCount: Any = None,
-    pSurfaceFormats: Any = None,
-) -> list[VkSurfaceFormatKHR]: ...
-
-def vkGetPhysicalDeviceSurfacePresentModes2EXT(
-    physicalDevice: VkPhysicalDevice | int,
-    pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
-    pPresentModeCount: Any = None,
-    pPresentModes: Any = None,
-) -> list[VkPresentModeKHR]: ...
-
-def vkGetPhysicalDeviceSurfacePresentModesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    surface: VkSurfaceKHR | int | None,
-    pPresentModeCount: Any = None,
-    pPresentModes: Any = None,
-) -> list[VkPresentModeKHR]: ...
-
-def vkGetPhysicalDeviceSurfaceSupportKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    surface: VkSurfaceKHR | int,
-    pSupported: Any = None,
-) -> int: ...
-
-def vkGetPhysicalDeviceToolProperties(
-    physicalDevice: VkPhysicalDevice | int,
-    pToolCount: Any = None,
-    pToolProperties: Any = None,
-) -> list[VkPhysicalDeviceToolProperties]: ...
-
-def vkGetPhysicalDeviceToolPropertiesEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    pToolCount: Any = None,
-    pToolProperties: Any = None,
-) -> list[VkPhysicalDeviceToolProperties]: ...
-
-def vkGetPhysicalDeviceUbmPresentationSupportSEC(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    device: Any,
-) -> int: ...
-
-def vkGetPhysicalDeviceVideoCapabilitiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pVideoProfile: VkVideoProfileInfoKHR,
-    pCapabilities: Any = None,
-) -> VkVideoCapabilitiesKHR: ...
-
-def vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pQualityLevelInfo: VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR,
-    pQualityLevelProperties: Any = None,
-) -> VkVideoEncodeQualityLevelPropertiesKHR: ...
-
-def vkGetPhysicalDeviceVideoFormatPropertiesKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    pVideoFormatInfo: VkPhysicalDeviceVideoFormatInfoKHR,
-    pVideoFormatPropertyCount: Any = None,
-    pVideoFormatProperties: Any = None,
-) -> list[VkVideoFormatPropertiesKHR]: ...
-
-def vkGetPhysicalDeviceWaylandPresentationSupportKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    display: Any,
-) -> int: ...
-
-def vkGetPhysicalDeviceWin32PresentationSupportKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-) -> int: ...
-
-def vkGetPhysicalDeviceXcbPresentationSupportKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    connection: Any,
-    visual_id: int,
-) -> int: ...
-
-def vkGetPhysicalDeviceXlibPresentationSupportKHR(
-    physicalDevice: VkPhysicalDevice | int,
-    queueFamilyIndex: int,
-    dpy: Any,
-    visualID: int,
-) -> int: ...
-
-def vkGetPipelineBinaryDataKHR(
-    device: VkDevice | int,
-    pInfo: VkPipelineBinaryDataInfoKHR,
-    pPipelineBinaryKey: Any = None,
-    pPipelineBinaryDataSize: Any = None,
-    pPipelineBinaryData: Any = None,
-) -> tuple[VkPipelineBinaryKeyKHR, bytes]: ...
-
-def vkGetPipelineCacheData(
-    device: VkDevice | int,
-    pipelineCache: VkPipelineCache | int,
-    pDataSize: Any = None,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetPipelineExecutableInternalRepresentationsKHR(
-    device: VkDevice | int,
-    pExecutableInfo: VkPipelineExecutableInfoKHR,
-    pInternalRepresentationCount: Any = None,
-    pInternalRepresentations: Any = None,
-) -> list[VkPipelineExecutableInternalRepresentationKHR]: ...
-
-def vkGetPipelineExecutablePropertiesKHR(
-    device: VkDevice | int,
-    pPipelineInfo: VkPipelineInfoKHR,
-    pExecutableCount: Any = None,
-    pProperties: Any = None,
-) -> list[VkPipelineExecutablePropertiesKHR]: ...
-
-def vkGetPipelineExecutableStatisticsKHR(
-    device: VkDevice | int,
-    pExecutableInfo: VkPipelineExecutableInfoKHR,
-    pStatisticCount: Any = None,
-    pStatistics: Any = None,
-) -> list[VkPipelineExecutableStatisticKHR]: ...
-
-def vkGetPipelineIndirectDeviceAddressNV(
-    device: VkDevice | int,
-    pInfo: VkPipelineIndirectDeviceAddressInfoNV,
-) -> int: ...
-
-def vkGetPipelineIndirectMemoryRequirementsNV(
-    device: VkDevice | int,
-    pCreateInfo: VkComputePipelineCreateInfo,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetPipelineKeyKHR(
-    device: VkDevice | int,
-    pPipelineCreateInfo: VkPipelineCreateInfoKHR | None,
-    pPipelineKey: Any = None,
-) -> VkPipelineBinaryKeyKHR: ...
-
-def vkGetPipelinePropertiesEXT(
-    device: VkDevice | int,
-    pPipelineInfo: VkPipelineInfoKHR,
-    pPipelineProperties: VkBaseOutStructure,
-) -> VkResult: ...
-
-def vkGetPrivateData(
-    device: VkDevice | int,
-    objectType: VkObjectType,
-    objectHandle: int,
-    privateDataSlot: VkPrivateDataSlot | int,
-    pData: Any = None,
-) -> int: ...
-
-def vkGetPrivateDataEXT(
-    device: VkDevice | int,
-    objectType: VkObjectType,
-    objectHandle: int,
-    privateDataSlot: VkPrivateDataSlot | int,
-    pData: Any = None,
-) -> int: ...
-
-def vkGetQueryPoolResults(
-    device: VkDevice | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-    dataSize: int,
-    pData: Any,
-    stride: int,
-    flags: VkQueryResultFlags | None,
-) -> VkResult: ...
-
-def vkGetQueueCheckpointData2NV(
-    queue: VkQueue | int,
-    pCheckpointDataCount: Any = None,
-    pCheckpointData: Any = None,
-) -> list[VkCheckpointData2NV]: ...
-
-def vkGetQueueCheckpointDataNV(
-    queue: VkQueue | int,
-    pCheckpointDataCount: Any = None,
-    pCheckpointData: Any = None,
-) -> list[VkCheckpointDataNV]: ...
-
-def vkGetQueueInternalHandleNV(queue: VkQueue | int, pHandle: Any = None) -> int | None: ...
-
-def vkGetRandROutputDisplayEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    dpy: Any,
-    rrOutput: int,
-    pDisplay: Any = None,
-) -> VkDisplayKHR: ...
-
-def vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    firstGroup: int,
-    groupCount: int,
-    dataSize: int,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetRayTracingShaderGroupHandlesKHR(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    firstGroup: int,
-    groupCount: int,
-    dataSize: int,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetRayTracingShaderGroupHandlesNV(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    firstGroup: int,
-    groupCount: int,
-    dataSize: int,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetRayTracingShaderGroupStackSizeKHR(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    group: int,
-    groupShader: VkShaderGroupShaderKHR,
-) -> int: ...
-
-def vkGetRefreshCycleDurationGOOGLE(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pDisplayTimingProperties: Any = None,
-) -> VkRefreshCycleDurationGOOGLE: ...
-
-def vkGetRenderAreaGranularity(
-    device: VkDevice | int,
-    renderPass: VkRenderPass | int,
-    pGranularity: Any = None,
-) -> VkExtent2D: ...
-
-def vkGetRenderingAreaGranularity(
-    device: VkDevice | int,
-    pRenderingAreaInfo: VkRenderingAreaInfo,
-    pGranularity: Any = None,
-) -> VkExtent2D: ...
-
-def vkGetRenderingAreaGranularityKHR(
-    device: VkDevice | int,
-    pRenderingAreaInfo: VkRenderingAreaInfo,
-    pGranularity: Any = None,
-) -> VkExtent2D: ...
-
-def vkGetSamplerOpaqueCaptureDescriptorDataEXT(
-    device: VkDevice | int,
-    pInfo: VkSamplerCaptureDescriptorDataInfoEXT,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetScreenBufferPropertiesQNX(
-    device: VkDevice | int,
-    buffer: Any,
-    pProperties: Any = None,
-) -> VkScreenBufferPropertiesQNX: ...
-
-def vkGetSemaphoreCounterValue(
-    device: VkDevice | int,
-    semaphore: VkSemaphore | int,
-    pValue: Any = None,
-) -> int: ...
-
-def vkGetSemaphoreCounterValueKHR(
-    device: VkDevice | int,
-    semaphore: VkSemaphore | int,
-    pValue: Any = None,
-) -> int: ...
-
-def vkGetSemaphoreFdKHR(
-    device: VkDevice | int,
-    pGetFdInfo: VkSemaphoreGetFdInfoKHR,
-    pFd: Any = None,
-) -> int: ...
-
-def vkGetSemaphoreWin32HandleKHR(
-    device: VkDevice | int,
-    pGetWin32HandleInfo: VkSemaphoreGetWin32HandleInfoKHR,
-    pHandle: Any = None,
-) -> int | None: ...
-
-def vkGetSemaphoreZirconHandleFUCHSIA(
-    device: VkDevice | int,
-    pGetZirconHandleInfo: VkSemaphoreGetZirconHandleInfoFUCHSIA,
-    pZirconHandle: Any = None,
-) -> int: ...
-
-def vkGetShaderBinaryDataEXT(
-    device: VkDevice | int,
-    shader: VkShaderEXT | int,
-    pDataSize: Any = None,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetShaderInfoAMD(
-    device: VkDevice | int,
-    pipeline: VkPipeline | int,
-    shaderStage: VkShaderStageFlagBits,
-    infoType: VkShaderInfoTypeAMD,
-    pInfoSize: Any = None,
-    pInfo: Any = None,
-) -> bytes: ...
-
-def vkGetShaderInstrumentationValuesARM(
-    device: VkDevice | int,
-    instrumentation: VkShaderInstrumentationARM | int,
-    pMetricBlockCount: Any,
-    pMetricValues: Any,
-    flags: VkShaderInstrumentationValuesFlagsARM | None,
-) -> VkResult: ...
-
-def vkGetShaderModuleCreateInfoIdentifierEXT(
-    device: VkDevice | int,
-    pCreateInfo: VkShaderModuleCreateInfo,
-    pIdentifier: Any = None,
-) -> VkShaderModuleIdentifierEXT: ...
-
-def vkGetShaderModuleIdentifierEXT(
-    device: VkDevice | int,
-    shaderModule: VkShaderModule | int,
-    pIdentifier: Any = None,
-) -> VkShaderModuleIdentifierEXT: ...
-
-def vkGetSleepStatusLegacyNV(device: VkDevice | int, pLowLatencyMode: Any = None) -> int: ...
-
-def vkGetSwapchainCounterEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    counter: VkSurfaceCounterFlagBitsEXT,
-    pCounterValue: Any = None,
-) -> int: ...
-
-def vkGetSwapchainImagesKHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pSwapchainImageCount: Any = None,
-    pSwapchainImages: Any = None,
-) -> list[VkImage]: ...
-
-def vkGetSwapchainStatusKHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-) -> VkResult: ...
-
-def vkGetSwapchainTimeDomainPropertiesEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pSwapchainTimeDomainProperties: Any = None,
-    pTimeDomainsCounter: Any = None,
-) -> tuple[VkSwapchainTimeDomainPropertiesEXT, int]: ...
-
-def vkGetSwapchainTimingPropertiesEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pSwapchainTimingProperties: Any = None,
-    pSwapchainTimingPropertiesCounter: Any = None,
-) -> tuple[VkResult, VkSwapchainTimingPropertiesEXT, int]: ...
-
-def vkGetTensorMemoryRequirementsARM(
-    device: VkDevice | int,
-    pInfo: VkTensorMemoryRequirementsInfoARM,
-    pMemoryRequirements: Any = None,
-) -> VkMemoryRequirements2: ...
-
-def vkGetTensorOpaqueCaptureDataARM(
-    device: VkDevice | int,
-    tensorCount: int,
-    pTensors: Sequence[VkTensorARM | int] | Buffer | ctypes.Array[Any],
-    pDatas: Any = None,
-) -> list[VkHostAddressRangeEXT]: ...
-
-def vkGetTensorOpaqueCaptureDescriptorDataARM(
-    device: VkDevice | int,
-    pInfo: VkTensorCaptureDescriptorDataInfoARM,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetTensorViewOpaqueCaptureDescriptorDataARM(
-    device: VkDevice | int,
-    pInfo: VkTensorViewCaptureDescriptorDataInfoARM,
-    pData: Any,
-) -> VkResult: ...
-
-def vkGetValidationCacheDataEXT(
-    device: VkDevice | int,
-    validationCache: VkValidationCacheEXT | int,
-    pDataSize: Any = None,
-    pData: Any = None,
-) -> bytes: ...
-
-def vkGetVideoSessionMemoryRequirementsKHR(
-    device: VkDevice | int,
-    videoSession: VkVideoSessionKHR | int,
-    pMemoryRequirementsCount: Any = None,
-    pMemoryRequirements: Any = None,
-) -> list[VkVideoSessionMemoryRequirementsKHR]: ...
-
-def vkGetWinrtDisplayNV(
-    physicalDevice: VkPhysicalDevice | int,
-    deviceRelativeId: int,
-    pDisplay: Any = None,
-) -> VkDisplayKHR: ...
-
-def vkImportFenceFdKHR(
-    device: VkDevice | int,
-    pImportFenceFdInfo: VkImportFenceFdInfoKHR,
-) -> VkResult: ...
-
-def vkImportFenceWin32HandleKHR(
-    device: VkDevice | int,
-    pImportFenceWin32HandleInfo: VkImportFenceWin32HandleInfoKHR,
-) -> VkResult: ...
-
-def vkImportSemaphoreFdKHR(
-    device: VkDevice | int,
-    pImportSemaphoreFdInfo: VkImportSemaphoreFdInfoKHR,
-) -> VkResult: ...
-
-def vkImportSemaphoreWin32HandleKHR(
-    device: VkDevice | int,
-    pImportSemaphoreWin32HandleInfo: VkImportSemaphoreWin32HandleInfoKHR,
-) -> VkResult: ...
-
-def vkImportSemaphoreZirconHandleFUCHSIA(
-    device: VkDevice | int,
-    pImportSemaphoreZirconHandleInfo: VkImportSemaphoreZirconHandleInfoFUCHSIA,
-) -> VkResult: ...
-
-def vkInitializePerformanceApiINTEL(
-    device: VkDevice | int,
-    pInitializeInfo: VkInitializePerformanceApiInfoINTEL,
-) -> VkResult: ...
-
-def vkInvalidateMappedMemoryRanges(
-    device: VkDevice | int,
-    memoryRangeCount: int,
-    pMemoryRanges: Sequence[VkMappedMemoryRange] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkLatencySleepLegacyNV(
-    device: VkDevice | int,
-    signalSemaphore: VkSemaphore | int,
-    value: int,
-) -> None: ...
-
-def vkLatencySleepNV(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pSleepInfo: VkLatencySleepInfoNV,
-) -> VkResult: ...
-
-def vkMapMemory(
-    device: VkDevice | int,
-    memory: VkDeviceMemory | int,
-    offset: int,
-    size: int,
-    flags: VkMemoryMapFlags | None,
-    ppData: Any = None,
-) -> int: ...
-
-def vkMapMemory2(
-    device: VkDevice | int,
-    pMemoryMapInfo: VkMemoryMapInfo,
-    ppData: Any = None,
-) -> int: ...
-
-def vkMapMemory2KHR(
-    device: VkDevice | int,
-    pMemoryMapInfo: VkMemoryMapInfo,
-    ppData: Any = None,
-) -> int: ...
-
-def vkMergePipelineCaches(
-    device: VkDevice | int,
-    dstCache: VkPipelineCache | int,
-    srcCacheCount: int,
-    pSrcCaches: Sequence[VkPipelineCache | int] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkMergeValidationCachesEXT(
-    device: VkDevice | int,
-    dstCache: VkValidationCacheEXT | int,
-    srcCacheCount: int,
-    pSrcCaches: Sequence[VkValidationCacheEXT | int] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkQueueBeginDebugUtilsLabelEXT(
-    queue: VkQueue | int,
-    pLabelInfo: VkDebugUtilsLabelEXT,
-) -> None: ...
-
-def vkQueueBindSparse(
-    queue: VkQueue | int,
-    bindInfoCount: int | None,
-    pBindInfo: Sequence[VkBindSparseInfo] | Buffer | ctypes.Array[Any],
-    fence: VkFence | int | None,
-) -> VkResult: ...
-
-def vkQueueEndDebugUtilsLabelEXT(queue: VkQueue | int) -> None: ...
-
-def vkQueueInsertDebugUtilsLabelEXT(
-    queue: VkQueue | int,
-    pLabelInfo: VkDebugUtilsLabelEXT,
-) -> None: ...
-
-def vkQueueNotifyOutOfBandLegacyNV(queue: VkQueue | int, queueType: int) -> None: ...
-
-def vkQueueNotifyOutOfBandNV(
-    queue: VkQueue | int,
-    pQueueTypeInfo: VkOutOfBandQueueTypeInfoNV,
-) -> None: ...
-
-def vkQueuePresentKHR(queue: VkQueue | int, pPresentInfo: VkPresentInfoKHR) -> VkResult: ...
-
-def vkQueueSetPerfHintQCOM(queue: VkQueue | int, pPerfHintInfo: VkPerfHintInfoQCOM) -> VkResult: ...
-
-def vkQueueSetPerformanceConfigurationINTEL(
-    queue: VkQueue | int,
-    configuration: VkPerformanceConfigurationINTEL | int,
-) -> VkResult: ...
-
-def vkQueueSubmit(
-    queue: VkQueue | int,
-    submitCount: int | None,
-    pSubmits: Sequence[VkSubmitInfo] | Buffer | ctypes.Array[Any],
-    fence: VkFence | int | None,
-) -> VkResult: ...
-
-def vkQueueSubmit2(
-    queue: VkQueue | int,
-    submitCount: int | None,
-    pSubmits: Sequence[VkSubmitInfo2] | Buffer | ctypes.Array[Any],
-    fence: VkFence | int | None,
-) -> VkResult: ...
-
-def vkQueueSubmit2KHR(
-    queue: VkQueue | int,
-    submitCount: int | None,
-    pSubmits: Sequence[VkSubmitInfo2] | Buffer | ctypes.Array[Any],
-    fence: VkFence | int | None,
-) -> VkResult: ...
-
-def vkQueueWaitIdle(queue: VkQueue | int) -> VkResult: ...
-
-def vkRegisterCustomBorderColorEXT(
-    device: VkDevice | int,
-    pBorderColor: VkSamplerCustomBorderColorCreateInfoEXT,
-    requestIndex: int,
-    pIndex: Any = None,
-) -> int: ...
-
-def vkRegisterDeviceEventEXT(
-    device: VkDevice | int,
-    pDeviceEventInfo: VkDeviceEventInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFence: Any = None,
-) -> VkFence: ...
-
-def vkRegisterDisplayEventEXT(
-    device: VkDevice | int,
-    display: VkDisplayKHR | int,
-    pDisplayEventInfo: VkDisplayEventInfoEXT,
-    pAllocator: VkAllocationCallbacks | None = None,
-    pFence: Any = None,
-) -> VkFence: ...
-
-def vkReleaseCapturedPipelineDataKHR(
-    device: VkDevice | int,
-    pInfo: VkReleaseCapturedPipelineDataInfoKHR,
-    pAllocator: VkAllocationCallbacks | None = None,
-) -> VkResult: ...
-
-def vkReleaseDisplayEXT(
-    physicalDevice: VkPhysicalDevice | int,
-    display: VkDisplayKHR | int,
-) -> VkResult: ...
-
-def vkReleaseFullScreenExclusiveModeEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-) -> VkResult: ...
-
-def vkReleasePerformanceConfigurationINTEL(
-    device: VkDevice | int,
-    configuration: VkPerformanceConfigurationINTEL | int | None,
-) -> VkResult: ...
-
-def vkReleaseProfilingLockKHR(device: VkDevice | int) -> None: ...
-
-def vkReleaseSwapchainImagesEXT(
-    device: VkDevice | int,
-    pReleaseInfo: VkReleaseSwapchainImagesInfoKHR,
-) -> VkResult: ...
-
-def vkReleaseSwapchainImagesKHR(
-    device: VkDevice | int,
-    pReleaseInfo: VkReleaseSwapchainImagesInfoKHR,
-) -> VkResult: ...
-
-def vkResetCommandBuffer(
-    commandBuffer: VkCommandBuffer | int,
-    flags: VkCommandBufferResetFlags | None,
-) -> VkResult: ...
-
-def vkResetCommandPool(
-    device: VkDevice | int,
-    commandPool: VkCommandPool | int,
-    flags: VkCommandPoolResetFlags | None,
-) -> VkResult: ...
-
-def vkResetDescriptorPool(
-    device: VkDevice | int,
-    descriptorPool: VkDescriptorPool | int,
-    flags: VkDescriptorPoolResetFlags | None,
-) -> VkResult: ...
-
-def vkResetEvent(device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
-
-def vkResetFences(
-    device: VkDevice | int,
-    fenceCount: int,
-    pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkResetGpaSessionAMD(device: VkDevice | int, gpaSession: VkGpaSessionAMD | int) -> VkResult: ...
-
-def vkResetQueryPool(
-    device: VkDevice | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-) -> None: ...
-
-def vkResetQueryPoolEXT(
-    device: VkDevice | int,
-    queryPool: VkQueryPool | int,
-    firstQuery: int,
-    queryCount: int,
-) -> None: ...
-
-def vkSetBufferCollectionBufferConstraintsFUCHSIA(
-    device: VkDevice | int,
-    collection: VkBufferCollectionFUCHSIA | int,
-    pBufferConstraintsInfo: VkBufferConstraintsInfoFUCHSIA,
-) -> VkResult: ...
-
-def vkSetBufferCollectionImageConstraintsFUCHSIA(
-    device: VkDevice | int,
-    collection: VkBufferCollectionFUCHSIA | int,
-    pImageConstraintsInfo: VkImageConstraintsInfoFUCHSIA,
-) -> VkResult: ...
-
-def vkSetDebugUtilsObjectNameEXT(
-    device: VkDevice | int,
-    pNameInfo: VkDebugUtilsObjectNameInfoEXT,
-) -> VkResult: ...
-
-def vkSetDebugUtilsObjectTagEXT(
-    device: VkDevice | int,
-    pTagInfo: VkDebugUtilsObjectTagInfoEXT,
-) -> VkResult: ...
-
-def vkSetDeviceMemoryPriorityEXT(
-    device: VkDevice | int,
-    memory: VkDeviceMemory | int,
-    priority: float,
-) -> None: ...
-
-def vkSetEvent(device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
-
-def vkSetGpaDeviceClockModeAMD(
-    device: VkDevice | int,
-    pInfo: Any = None,
-) -> VkGpaDeviceClockModeInfoAMD: ...
-
-def vkSetHdrMetadataEXT(
-    device: VkDevice | int,
-    swapchainCount: int,
-    pSwapchains: Sequence[VkSwapchainKHR | int] | Buffer | ctypes.Array[Any],
-    pMetadata: Sequence[VkHdrMetadataEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkSetLatencyMarkerLegacyNV(device: VkDevice | int, frameID: int, marker: int) -> None: ...
-
-def vkSetLatencyMarkerNV(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pLatencyMarkerInfo: VkSetLatencyMarkerInfoNV,
-) -> None: ...
-
-def vkSetLatencySleepModeLegacyNV(
-    device: VkDevice | int,
-    lowLatencyMode: int,
-    lowLatencyBoost: int,
-    minimumIntervalUs: int,
-) -> None: ...
-
-def vkSetLatencySleepModeNV(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pSleepModeInfo: VkLatencySleepModeInfoNV,
-) -> VkResult: ...
-
-def vkSetLocalDimmingAMD(
-    device: VkDevice | int,
-    swapChain: VkSwapchainKHR | int,
-    localDimmingEnable: int,
-) -> None: ...
-
-def vkSetPrivateData(
-    device: VkDevice | int,
-    objectType: VkObjectType,
-    objectHandle: int,
-    privateDataSlot: VkPrivateDataSlot | int,
-    data: int,
-) -> VkResult: ...
-
-def vkSetPrivateDataEXT(
-    device: VkDevice | int,
-    objectType: VkObjectType,
-    objectHandle: int,
-    privateDataSlot: VkPrivateDataSlot | int,
-    data: int,
-) -> VkResult: ...
-
-def vkSetSwapchainPresentTimingQueueSizeEXT(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    size: int,
-) -> VkResult: ...
-
-def vkShutdownLatencyDeviceLegacyNV(device: VkDevice | int) -> None: ...
-
-def vkSignalSemaphore(device: VkDevice | int, pSignalInfo: VkSemaphoreSignalInfo) -> VkResult: ...
-
-def vkSignalSemaphoreKHR(
-    device: VkDevice | int,
-    pSignalInfo: VkSemaphoreSignalInfo,
-) -> VkResult: ...
-
-def vkSubmitDebugUtilsMessageEXT(
-    instance: VkInstance | int,
-    messageSeverity: VkDebugUtilsMessageSeverityFlagBitsEXT,
-    messageTypes: VkDebugUtilsMessageTypeFlagsEXT,
-    pCallbackData: VkDebugUtilsMessengerCallbackDataEXT,
-) -> None: ...
-
-def vkTransitionImageLayout(
-    device: VkDevice | int,
-    transitionCount: int,
-    pTransitions: Sequence[VkHostImageLayoutTransitionInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkTransitionImageLayoutEXT(
-    device: VkDevice | int,
-    transitionCount: int,
-    pTransitions: Sequence[VkHostImageLayoutTransitionInfo] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkTrimCommandPool(
-    device: VkDevice | int,
-    commandPool: VkCommandPool | int,
-    flags: VkCommandPoolTrimFlags | None,
-) -> None: ...
-
-def vkTrimCommandPoolKHR(
-    device: VkDevice | int,
-    commandPool: VkCommandPool | int,
-    flags: VkCommandPoolTrimFlags | None,
-) -> None: ...
-
-def vkUninitializePerformanceApiINTEL(device: VkDevice | int) -> None: ...
-
-def vkUnmapMemory(device: VkDevice | int, memory: VkDeviceMemory | int) -> None: ...
-
-def vkUnmapMemory2(device: VkDevice | int, pMemoryUnmapInfo: VkMemoryUnmapInfo) -> VkResult: ...
-
-def vkUnmapMemory2KHR(device: VkDevice | int, pMemoryUnmapInfo: VkMemoryUnmapInfo) -> VkResult: ...
-
-def vkUnregisterCustomBorderColorEXT(device: VkDevice | int, index: int) -> None: ...
-
-def vkUpdateDescriptorSetWithTemplate(
-    device: VkDevice | int,
-    descriptorSet: VkDescriptorSet | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkUpdateDescriptorSetWithTemplateKHR(
-    device: VkDevice | int,
-    descriptorSet: VkDescriptorSet | int,
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
-    pData: Buffer | ctypes.Array[Any] | int,
-) -> None: ...
-
-def vkUpdateDescriptorSets(
-    device: VkDevice | int,
-    descriptorWriteCount: int | None,
-    pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any],
-    descriptorCopyCount: int | None,
-    pDescriptorCopies: Sequence[VkCopyDescriptorSet] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkUpdateIndirectExecutionSetPipelineEXT(
-    device: VkDevice | int,
-    indirectExecutionSet: VkIndirectExecutionSetEXT | int,
-    executionSetWriteCount: int,
-    pExecutionSetWrites: Sequence[VkWriteIndirectExecutionSetPipelineEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkUpdateIndirectExecutionSetShaderEXT(
-    device: VkDevice | int,
-    indirectExecutionSet: VkIndirectExecutionSetEXT | int,
-    executionSetWriteCount: int,
-    pExecutionSetWrites: Sequence[VkWriteIndirectExecutionSetShaderEXT] | Buffer | ctypes.Array[Any],
-) -> None: ...
-
-def vkUpdateVideoSessionParametersKHR(
-    device: VkDevice | int,
-    videoSessionParameters: VkVideoSessionParametersKHR | int,
-    pUpdateInfo: VkVideoSessionParametersUpdateInfoKHR,
-) -> VkResult: ...
-
-def vkWaitForFences(
-    device: VkDevice | int,
-    fenceCount: int,
-    pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any],
-    waitAll: int,
-    timeout: int,
-) -> VkResult: ...
-
-def vkWaitForPresent2KHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    pPresentWait2Info: VkPresentWait2InfoKHR,
-) -> VkResult: ...
-
-def vkWaitForPresentKHR(
-    device: VkDevice | int,
-    swapchain: VkSwapchainKHR | int,
-    presentId: int,
-    timeout: int,
-) -> VkResult: ...
-
-def vkWaitSemaphores(
-    device: VkDevice | int,
-    pWaitInfo: VkSemaphoreWaitInfo,
-    timeout: int,
-) -> VkResult: ...
-
-def vkWaitSemaphoresKHR(
-    device: VkDevice | int,
-    pWaitInfo: VkSemaphoreWaitInfo,
-    timeout: int,
-) -> VkResult: ...
-
-def vkWriteAccelerationStructuresPropertiesKHR(
-    device: VkDevice | int,
-    accelerationStructureCount: int,
-    pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any],
-    queryType: VkQueryType,
-    dataSize: int,
-    pData: Any,
-    stride: int,
-) -> VkResult: ...
-
-def vkWriteMicromapsPropertiesEXT(
-    device: VkDevice | int,
-    micromapCount: int,
-    pMicromaps: Sequence[VkMicromapEXT | int] | Buffer | ctypes.Array[Any],
-    queryType: VkQueryType,
-    dataSize: int,
-    pData: Any,
-    stride: int,
-) -> VkResult: ...
-
-def vkWriteResourceDescriptorsEXT(
-    device: VkDevice | int,
-    resourceCount: int,
-    pResources: Sequence[VkResourceDescriptorInfoEXT] | Buffer | ctypes.Array[Any],
-    pDescriptors: Sequence[VkHostAddressRangeEXT] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
-
-def vkWriteSamplerDescriptorsEXT(
-    device: VkDevice | int,
-    samplerCount: int,
-    pSamplers: Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any],
-    pDescriptors: Sequence[VkHostAddressRangeEXT] | Buffer | ctypes.Array[Any],
-) -> VkResult: ...
+class _vkAcquireDrmDisplayEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        drmFd: int,
+        display: VkDisplayKHR | int,
+    ) -> VkResult: ...
+vkAcquireDrmDisplayEXT: _vkAcquireDrmDisplayEXT
+
+class _vkAcquireFullScreenExclusiveModeEXT(_Command):
+    def __call__(self, device: VkDevice | int, swapchain: VkSwapchainKHR | int) -> VkResult: ...
+vkAcquireFullScreenExclusiveModeEXT: _vkAcquireFullScreenExclusiveModeEXT
+
+class _vkAcquireNextImage2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAcquireInfo: VkAcquireNextImageInfoKHR,
+        pImageIndex: Any = None,
+    ) -> tuple[VkResult, int]: ...
+vkAcquireNextImage2KHR: _vkAcquireNextImage2KHR
+
+class _vkAcquireNextImageKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        timeout: int,
+        semaphore: VkSemaphore | int | None,
+        fence: VkFence | int | None,
+        pImageIndex: Any = None,
+    ) -> tuple[VkResult, int]: ...
+vkAcquireNextImageKHR: _vkAcquireNextImageKHR
+
+class _vkAcquirePerformanceConfigurationINTEL(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAcquireInfo: VkPerformanceConfigurationAcquireInfoINTEL,
+        pConfiguration: Any = None,
+    ) -> VkPerformanceConfigurationINTEL: ...
+vkAcquirePerformanceConfigurationINTEL: _vkAcquirePerformanceConfigurationINTEL
+
+class _vkAcquireProfilingLockKHR(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkAcquireProfilingLockInfoKHR) -> VkResult: ...
+vkAcquireProfilingLockKHR: _vkAcquireProfilingLockKHR
+
+class _vkAcquireWinrtDisplayNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        display: VkDisplayKHR | int,
+    ) -> VkResult: ...
+vkAcquireWinrtDisplayNV: _vkAcquireWinrtDisplayNV
+
+class _vkAcquireXlibDisplayEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        dpy: Any,
+        display: VkDisplayKHR | int,
+    ) -> VkResult: ...
+vkAcquireXlibDisplayEXT: _vkAcquireXlibDisplayEXT
+
+class _vkAllocateCommandBuffers(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAllocateInfo: VkCommandBufferAllocateInfo,
+        pCommandBuffers: Any = None,
+    ) -> list[VkCommandBuffer]: ...
+vkAllocateCommandBuffers: _vkAllocateCommandBuffers
+
+class _vkAllocateDescriptorSets(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAllocateInfo: VkDescriptorSetAllocateInfo,
+        pDescriptorSets: Any = None,
+    ) -> list[VkDescriptorSet]: ...
+vkAllocateDescriptorSets: _vkAllocateDescriptorSets
+
+class _vkAllocateMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAllocateInfo: VkMemoryAllocateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pMemory: Any = None,
+    ) -> VkDeviceMemory: ...
+vkAllocateMemory: _vkAllocateMemory
+
+class _vkAntiLagUpdateAMD(_Command):
+    def __call__(self, device: VkDevice | int, pData: VkAntiLagDataAMD) -> None: ...
+vkAntiLagUpdateAMD: _vkAntiLagUpdateAMD
+
+class _vkBeginCommandBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBeginInfo: VkCommandBufferBeginInfo,
+    ) -> VkResult: ...
+vkBeginCommandBuffer: _vkBeginCommandBuffer
+
+class _vkBindAccelerationStructureMemoryNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindAccelerationStructureMemoryInfoNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindAccelerationStructureMemoryNV: _vkBindAccelerationStructureMemoryNV
+
+class _vkBindBufferMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: VkBuffer | int,
+        memory: VkDeviceMemory | int,
+        memoryOffset: int,
+    ) -> VkResult: ...
+vkBindBufferMemory: _vkBindBufferMemory
+
+class _vkBindBufferMemory2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindBufferMemoryInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindBufferMemory2: _vkBindBufferMemory2
+
+class _vkBindBufferMemory2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindBufferMemoryInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindBufferMemory2KHR: _vkBindBufferMemory2KHR
+
+class _vkBindDataGraphPipelineSessionMemoryARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindDataGraphPipelineSessionMemoryInfoARM] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindDataGraphPipelineSessionMemoryARM: _vkBindDataGraphPipelineSessionMemoryARM
+
+class _vkBindImageMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        memory: VkDeviceMemory | int,
+        memoryOffset: int,
+    ) -> VkResult: ...
+vkBindImageMemory: _vkBindImageMemory
+
+class _vkBindImageMemory2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindImageMemoryInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindImageMemory2: _vkBindImageMemory2
+
+class _vkBindImageMemory2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindImageMemoryInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindImageMemory2KHR: _vkBindImageMemory2KHR
+
+class _vkBindOpticalFlowSessionImageNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        session: VkOpticalFlowSessionNV | int,
+        bindingPoint: VkOpticalFlowSessionBindingPointNV,
+        view: VkImageView | int | None,
+        layout: VkImageLayout,
+    ) -> VkResult: ...
+vkBindOpticalFlowSessionImageNV: _vkBindOpticalFlowSessionImageNV
+
+class _vkBindTensorMemoryARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bindInfoCount: int,
+        pBindInfos: Sequence[VkBindTensorMemoryInfoARM] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindTensorMemoryARM: _vkBindTensorMemoryARM
+
+class _vkBindVideoSessionMemoryKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        videoSession: VkVideoSessionKHR | int,
+        bindSessionMemoryInfoCount: int,
+        pBindSessionMemoryInfos: Sequence[VkBindVideoSessionMemoryInfoKHR] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBindVideoSessionMemoryKHR: _vkBindVideoSessionMemoryKHR
+
+class _vkBuildAccelerationStructuresKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        infoCount: int,
+        pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        ppBuildRangeInfos: Sequence[Any] | None,
+    ) -> VkResult: ...
+vkBuildAccelerationStructuresKHR: _vkBuildAccelerationStructuresKHR
+
+class _vkBuildMicromapsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        infoCount: int,
+        pInfos: Sequence[VkMicromapBuildInfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkBuildMicromapsEXT: _vkBuildMicromapsEXT
+
+class _vkClearShaderInstrumentationMetricsARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        instrumentation: VkShaderInstrumentationARM | int,
+    ) -> None: ...
+vkClearShaderInstrumentationMetricsARM: _vkClearShaderInstrumentationMetricsARM
+
+class _vkCmdBeginConditionalRendering2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pConditionalRenderingBegin: VkConditionalRenderingBeginInfo2EXT,
+    ) -> None: ...
+vkCmdBeginConditionalRendering2EXT: _vkCmdBeginConditionalRendering2EXT
+
+class _vkCmdBeginConditionalRenderingEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pConditionalRenderingBegin: VkConditionalRenderingBeginInfoEXT,
+    ) -> None: ...
+vkCmdBeginConditionalRenderingEXT: _vkCmdBeginConditionalRenderingEXT
+
+class _vkCmdBeginCustomResolveEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBeginCustomResolveInfo: VkBeginCustomResolveInfoEXT | None,
+    ) -> None: ...
+vkCmdBeginCustomResolveEXT: _vkCmdBeginCustomResolveEXT
+
+class _vkCmdBeginDebugUtilsLabelEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLabelInfo: VkDebugUtilsLabelEXT,
+    ) -> None: ...
+vkCmdBeginDebugUtilsLabelEXT: _vkCmdBeginDebugUtilsLabelEXT
+
+class _vkCmdBeginGpaSampleAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        gpaSession: VkGpaSessionAMD | int,
+        pGpaSampleBeginInfo: VkGpaSampleBeginInfoAMD,
+        pSampleID: Any = None,
+    ) -> int: ...
+vkCmdBeginGpaSampleAMD: _vkCmdBeginGpaSampleAMD
+
+class _vkCmdBeginGpaSessionAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        gpaSession: VkGpaSessionAMD | int,
+    ) -> VkResult: ...
+vkCmdBeginGpaSessionAMD: _vkCmdBeginGpaSessionAMD
+
+class _vkCmdBeginPerTileExecutionQCOM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPerTileBeginInfo: VkPerTileBeginInfoQCOM,
+    ) -> None: ...
+vkCmdBeginPerTileExecutionQCOM: _vkCmdBeginPerTileExecutionQCOM
+
+class _vkCmdBeginQuery(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        query: int,
+        flags: VkQueryControlFlags | None,
+    ) -> None: ...
+vkCmdBeginQuery: _vkCmdBeginQuery
+
+class _vkCmdBeginQueryIndexedEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        query: int,
+        flags: VkQueryControlFlags | None,
+        index: int,
+    ) -> None: ...
+vkCmdBeginQueryIndexedEXT: _vkCmdBeginQueryIndexedEXT
+
+class _vkCmdBeginRenderPass(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderPassBegin: VkRenderPassBeginInfo,
+        contents: VkSubpassContents,
+    ) -> None: ...
+vkCmdBeginRenderPass: _vkCmdBeginRenderPass
+
+class _vkCmdBeginRenderPass2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderPassBegin: VkRenderPassBeginInfo,
+        pSubpassBeginInfo: VkSubpassBeginInfo,
+    ) -> None: ...
+vkCmdBeginRenderPass2: _vkCmdBeginRenderPass2
+
+class _vkCmdBeginRenderPass2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderPassBegin: VkRenderPassBeginInfo,
+        pSubpassBeginInfo: VkSubpassBeginInfo,
+    ) -> None: ...
+vkCmdBeginRenderPass2KHR: _vkCmdBeginRenderPass2KHR
+
+class _vkCmdBeginRendering(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderingInfo: VkRenderingInfo,
+    ) -> None: ...
+vkCmdBeginRendering: _vkCmdBeginRendering
+
+class _vkCmdBeginRenderingKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderingInfo: VkRenderingInfo,
+    ) -> None: ...
+vkCmdBeginRenderingKHR: _vkCmdBeginRenderingKHR
+
+class _vkCmdBeginShaderInstrumentationARM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        instrumentation: VkShaderInstrumentationARM | int,
+    ) -> None: ...
+vkCmdBeginShaderInstrumentationARM: _vkCmdBeginShaderInstrumentationARM
+
+class _vkCmdBeginTransformFeedback2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstCounterRange: int,
+        counterRangeCount: int | None,
+        pCounterInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBeginTransformFeedback2EXT: _vkCmdBeginTransformFeedback2EXT
+
+class _vkCmdBeginTransformFeedbackEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstCounterBuffer: int,
+        counterBufferCount: int | None,
+        pCounterBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pCounterBufferOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBeginTransformFeedbackEXT: _vkCmdBeginTransformFeedbackEXT
+
+class _vkCmdBeginVideoCodingKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBeginInfo: VkVideoBeginCodingInfoKHR,
+    ) -> None: ...
+vkCmdBeginVideoCodingKHR: _vkCmdBeginVideoCodingKHR
+
+class _vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBindDescriptorBufferEmbeddedSamplersInfo: VkBindDescriptorBufferEmbeddedSamplersInfoEXT,
+    ) -> None: ...
+vkCmdBindDescriptorBufferEmbeddedSamplers2EXT: _vkCmdBindDescriptorBufferEmbeddedSamplers2EXT
+
+class _vkCmdBindDescriptorBufferEmbeddedSamplersEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        layout: VkPipelineLayout | int,
+        set: int,
+    ) -> None: ...
+vkCmdBindDescriptorBufferEmbeddedSamplersEXT: _vkCmdBindDescriptorBufferEmbeddedSamplersEXT
+
+class _vkCmdBindDescriptorBuffersEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        bufferCount: int,
+        pBindingInfos: Sequence[VkDescriptorBufferBindingInfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindDescriptorBuffersEXT: _vkCmdBindDescriptorBuffersEXT
+
+class _vkCmdBindDescriptorSets(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        layout: VkPipelineLayout | int,
+        firstSet: int,
+        descriptorSetCount: int,
+        pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any] | None,
+        dynamicOffsetCount: int | None,
+        pDynamicOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindDescriptorSets: _vkCmdBindDescriptorSets
+
+class _vkCmdBindDescriptorSets2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBindDescriptorSetsInfo: VkBindDescriptorSetsInfo,
+    ) -> None: ...
+vkCmdBindDescriptorSets2: _vkCmdBindDescriptorSets2
+
+class _vkCmdBindDescriptorSets2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBindDescriptorSetsInfo: VkBindDescriptorSetsInfo,
+    ) -> None: ...
+vkCmdBindDescriptorSets2KHR: _vkCmdBindDescriptorSets2KHR
+
+class _vkCmdBindIndexBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int | None,
+        offset: int,
+        indexType: VkIndexType,
+    ) -> None: ...
+vkCmdBindIndexBuffer: _vkCmdBindIndexBuffer
+
+class _vkCmdBindIndexBuffer2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int | None,
+        offset: int,
+        size: int,
+        indexType: VkIndexType,
+    ) -> None: ...
+vkCmdBindIndexBuffer2: _vkCmdBindIndexBuffer2
+
+class _vkCmdBindIndexBuffer2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int | None,
+        offset: int,
+        size: int,
+        indexType: VkIndexType,
+    ) -> None: ...
+vkCmdBindIndexBuffer2KHR: _vkCmdBindIndexBuffer2KHR
+
+class _vkCmdBindIndexBuffer3KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkBindIndexBuffer3InfoKHR,
+    ) -> None: ...
+vkCmdBindIndexBuffer3KHR: _vkCmdBindIndexBuffer3KHR
+
+class _vkCmdBindInvocationMaskHUAWEI(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        imageView: VkImageView | int | None,
+        imageLayout: VkImageLayout,
+    ) -> None: ...
+vkCmdBindInvocationMaskHUAWEI: _vkCmdBindInvocationMaskHUAWEI
+
+class _vkCmdBindPipeline(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        pipeline: VkPipeline | int,
+    ) -> None: ...
+vkCmdBindPipeline: _vkCmdBindPipeline
+
+class _vkCmdBindPipelineShaderGroupNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        pipeline: VkPipeline | int,
+        groupIndex: int,
+    ) -> None: ...
+vkCmdBindPipelineShaderGroupNV: _vkCmdBindPipelineShaderGroupNV
+
+class _vkCmdBindResourceHeapEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pBindInfo: VkBindHeapInfoEXT) -> None: ...
+vkCmdBindResourceHeapEXT: _vkCmdBindResourceHeapEXT
+
+class _vkCmdBindSamplerHeapEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pBindInfo: VkBindHeapInfoEXT) -> None: ...
+vkCmdBindSamplerHeapEXT: _vkCmdBindSamplerHeapEXT
+
+class _vkCmdBindShadersEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        stageCount: int,
+        pStages: Sequence[VkShaderStageFlagBits] | Buffer | ctypes.Array[Any] | None,
+        pShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindShadersEXT: _vkCmdBindShadersEXT
+
+class _vkCmdBindShadingRateImageNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        imageView: VkImageView | int | None,
+        imageLayout: VkImageLayout,
+    ) -> None: ...
+vkCmdBindShadingRateImageNV: _vkCmdBindShadingRateImageNV
+
+class _vkCmdBindTileMemoryQCOM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pTileMemoryBindInfo: VkTileMemoryBindInfoQCOM | None,
+    ) -> None: ...
+vkCmdBindTileMemoryQCOM: _vkCmdBindTileMemoryQCOM
+
+class _vkCmdBindTransformFeedbackBuffers2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBindingInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindTransformFeedbackBuffers2EXT: _vkCmdBindTransformFeedbackBuffers2EXT
+
+class _vkCmdBindTransformFeedbackBuffersEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindTransformFeedbackBuffersEXT: _vkCmdBindTransformFeedbackBuffersEXT
+
+class _vkCmdBindVertexBuffers(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindVertexBuffers: _vkCmdBindVertexBuffers
+
+class _vkCmdBindVertexBuffers2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindVertexBuffers2: _vkCmdBindVertexBuffers2
+
+class _vkCmdBindVertexBuffers2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindVertexBuffers2EXT: _vkCmdBindVertexBuffers2EXT
+
+class _vkCmdBindVertexBuffers3KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstBinding: int,
+        bindingCount: int,
+        pBindingInfos: Sequence[VkBindVertexBuffer3InfoKHR] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBindVertexBuffers3KHR: _vkCmdBindVertexBuffers3KHR
+
+class _vkCmdBlitImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcImage: VkImage | int,
+        srcImageLayout: VkImageLayout,
+        dstImage: VkImage | int,
+        dstImageLayout: VkImageLayout,
+        regionCount: int,
+        pRegions: Sequence[VkImageBlit] | Buffer | ctypes.Array[Any] | None,
+        filter: VkFilter,
+    ) -> None: ...
+vkCmdBlitImage: _vkCmdBlitImage
+
+class _vkCmdBlitImage2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBlitImageInfo: VkBlitImageInfo2,
+    ) -> None: ...
+vkCmdBlitImage2: _vkCmdBlitImage2
+
+class _vkCmdBlitImage2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBlitImageInfo: VkBlitImageInfo2,
+    ) -> None: ...
+vkCmdBlitImage2KHR: _vkCmdBlitImage2KHR
+
+class _vkCmdBuildAccelerationStructureNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkAccelerationStructureInfoNV,
+        instanceData: VkBuffer | int | None,
+        instanceOffset: int,
+        update: int,
+        dst: VkAccelerationStructureNV | int,
+        src: VkAccelerationStructureNV | int | None,
+        scratch: VkBuffer | int,
+        scratchOffset: int,
+    ) -> None: ...
+vkCmdBuildAccelerationStructureNV: _vkCmdBuildAccelerationStructureNV
+
+class _vkCmdBuildAccelerationStructuresIndirectKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        infoCount: int,
+        pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        pIndirectDeviceAddresses: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pIndirectStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        ppMaxPrimitiveCounts: Sequence[Any] | None,
+    ) -> None: ...
+vkCmdBuildAccelerationStructuresIndirectKHR: _vkCmdBuildAccelerationStructuresIndirectKHR
+
+class _vkCmdBuildAccelerationStructuresKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        infoCount: int,
+        pInfos: Sequence[VkAccelerationStructureBuildGeometryInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        ppBuildRangeInfos: Sequence[Any] | None,
+    ) -> None: ...
+vkCmdBuildAccelerationStructuresKHR: _vkCmdBuildAccelerationStructuresKHR
+
+class _vkCmdBuildClusterAccelerationStructureIndirectNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCommandInfos: VkClusterAccelerationStructureCommandsInfoNV,
+    ) -> None: ...
+vkCmdBuildClusterAccelerationStructureIndirectNV: _vkCmdBuildClusterAccelerationStructureIndirectNV
+
+class _vkCmdBuildMicromapsEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        infoCount: int,
+        pInfos: Sequence[VkMicromapBuildInfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdBuildMicromapsEXT: _vkCmdBuildMicromapsEXT
+
+class _vkCmdBuildPartitionedAccelerationStructuresNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pBuildInfo: VkBuildPartitionedAccelerationStructureInfoNV,
+    ) -> None: ...
+vkCmdBuildPartitionedAccelerationStructuresNV: _vkCmdBuildPartitionedAccelerationStructuresNV
+
+class _vkCmdClearAttachments(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        attachmentCount: int,
+        pAttachments: Sequence[VkClearAttachment] | Buffer | ctypes.Array[Any] | None,
+        rectCount: int,
+        pRects: Sequence[VkClearRect] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdClearAttachments: _vkCmdClearAttachments
+
+class _vkCmdClearColorImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        image: VkImage | int,
+        imageLayout: VkImageLayout,
+        pColor: VkClearColorValue,
+        rangeCount: int,
+        pRanges: Sequence[VkImageSubresourceRange] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdClearColorImage: _vkCmdClearColorImage
+
+class _vkCmdClearDepthStencilImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        image: VkImage | int,
+        imageLayout: VkImageLayout,
+        pDepthStencil: VkClearDepthStencilValue,
+        rangeCount: int,
+        pRanges: Sequence[VkImageSubresourceRange] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdClearDepthStencilImage: _vkCmdClearDepthStencilImage
+
+class _vkCmdControlVideoCodingKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCodingControlInfo: VkVideoCodingControlInfoKHR,
+    ) -> None: ...
+vkCmdControlVideoCodingKHR: _vkCmdControlVideoCodingKHR
+
+class _vkCmdConvertCooperativeVectorMatrixEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        infoCount: int,
+        pInfos: Sequence[VkConvertCooperativeVectorMatrixInfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdConvertCooperativeVectorMatrixEXT: _vkCmdConvertCooperativeVectorMatrixEXT
+
+class _vkCmdConvertCooperativeVectorMatrixNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        infoCount: int,
+        pInfos: Sequence[VkConvertCooperativeVectorMatrixInfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdConvertCooperativeVectorMatrixNV: _vkCmdConvertCooperativeVectorMatrixNV
+
+class _vkCmdCopyAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkCopyAccelerationStructureInfoKHR,
+    ) -> None: ...
+vkCmdCopyAccelerationStructureKHR: _vkCmdCopyAccelerationStructureKHR
+
+class _vkCmdCopyAccelerationStructureNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        dst: VkAccelerationStructureNV | int,
+        src: VkAccelerationStructureNV | int,
+        mode: VkCopyAccelerationStructureModeKHR,
+    ) -> None: ...
+vkCmdCopyAccelerationStructureNV: _vkCmdCopyAccelerationStructureNV
+
+class _vkCmdCopyAccelerationStructureToMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkCopyAccelerationStructureToMemoryInfoKHR,
+    ) -> None: ...
+vkCmdCopyAccelerationStructureToMemoryKHR: _vkCmdCopyAccelerationStructureToMemoryKHR
+
+class _vkCmdCopyBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcBuffer: VkBuffer | int,
+        dstBuffer: VkBuffer | int,
+        regionCount: int,
+        pRegions: Sequence[VkBufferCopy] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdCopyBuffer: _vkCmdCopyBuffer
+
+class _vkCmdCopyBuffer2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyBufferInfo: VkCopyBufferInfo2,
+    ) -> None: ...
+vkCmdCopyBuffer2: _vkCmdCopyBuffer2
+
+class _vkCmdCopyBuffer2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyBufferInfo: VkCopyBufferInfo2,
+    ) -> None: ...
+vkCmdCopyBuffer2KHR: _vkCmdCopyBuffer2KHR
+
+class _vkCmdCopyBufferToImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcBuffer: VkBuffer | int,
+        dstImage: VkImage | int,
+        dstImageLayout: VkImageLayout,
+        regionCount: int,
+        pRegions: Sequence[VkBufferImageCopy] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdCopyBufferToImage: _vkCmdCopyBufferToImage
+
+class _vkCmdCopyBufferToImage2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyBufferToImageInfo: VkCopyBufferToImageInfo2,
+    ) -> None: ...
+vkCmdCopyBufferToImage2: _vkCmdCopyBufferToImage2
+
+class _vkCmdCopyBufferToImage2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyBufferToImageInfo: VkCopyBufferToImageInfo2,
+    ) -> None: ...
+vkCmdCopyBufferToImage2KHR: _vkCmdCopyBufferToImage2KHR
+
+class _vkCmdCopyGpaSessionResultsAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        gpaSession: VkGpaSessionAMD | int,
+    ) -> None: ...
+vkCmdCopyGpaSessionResultsAMD: _vkCmdCopyGpaSessionResultsAMD
+
+class _vkCmdCopyImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcImage: VkImage | int,
+        srcImageLayout: VkImageLayout,
+        dstImage: VkImage | int,
+        dstImageLayout: VkImageLayout,
+        regionCount: int,
+        pRegions: Sequence[VkImageCopy] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdCopyImage: _vkCmdCopyImage
+
+class _vkCmdCopyImage2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyImageInfo: VkCopyImageInfo2,
+    ) -> None: ...
+vkCmdCopyImage2: _vkCmdCopyImage2
+
+class _vkCmdCopyImage2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyImageInfo: VkCopyImageInfo2,
+    ) -> None: ...
+vkCmdCopyImage2KHR: _vkCmdCopyImage2KHR
+
+class _vkCmdCopyImageToBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcImage: VkImage | int,
+        srcImageLayout: VkImageLayout,
+        dstBuffer: VkBuffer | int,
+        regionCount: int,
+        pRegions: Sequence[VkBufferImageCopy] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdCopyImageToBuffer: _vkCmdCopyImageToBuffer
+
+class _vkCmdCopyImageToBuffer2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyImageToBufferInfo: VkCopyImageToBufferInfo2,
+    ) -> None: ...
+vkCmdCopyImageToBuffer2: _vkCmdCopyImageToBuffer2
+
+class _vkCmdCopyImageToBuffer2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyImageToBufferInfo: VkCopyImageToBufferInfo2,
+    ) -> None: ...
+vkCmdCopyImageToBuffer2KHR: _vkCmdCopyImageToBuffer2KHR
+
+class _vkCmdCopyImageToMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyMemoryInfo: VkCopyDeviceMemoryImageInfoKHR | None,
+    ) -> None: ...
+vkCmdCopyImageToMemoryKHR: _vkCmdCopyImageToMemoryKHR
+
+class _vkCmdCopyMemoryIndirectKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyMemoryIndirectInfo: VkCopyMemoryIndirectInfoKHR,
+    ) -> None: ...
+vkCmdCopyMemoryIndirectKHR: _vkCmdCopyMemoryIndirectKHR
+
+class _vkCmdCopyMemoryIndirectNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        copyBufferAddress: int,
+        copyCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdCopyMemoryIndirectNV: _vkCmdCopyMemoryIndirectNV
+
+class _vkCmdCopyMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyMemoryInfo: VkCopyDeviceMemoryInfoKHR | None,
+    ) -> None: ...
+vkCmdCopyMemoryKHR: _vkCmdCopyMemoryKHR
+
+class _vkCmdCopyMemoryToAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkCopyMemoryToAccelerationStructureInfoKHR,
+    ) -> None: ...
+vkCmdCopyMemoryToAccelerationStructureKHR: _vkCmdCopyMemoryToAccelerationStructureKHR
+
+class _vkCmdCopyMemoryToImageIndirectKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyMemoryToImageIndirectInfo: VkCopyMemoryToImageIndirectInfoKHR,
+    ) -> None: ...
+vkCmdCopyMemoryToImageIndirectKHR: _vkCmdCopyMemoryToImageIndirectKHR
+
+class _vkCmdCopyMemoryToImageIndirectNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        copyBufferAddress: int,
+        copyCount: int,
+        stride: int,
+        dstImage: VkImage | int,
+        dstImageLayout: VkImageLayout,
+        pImageSubresources: Sequence[VkImageSubresourceLayers] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdCopyMemoryToImageIndirectNV: _vkCmdCopyMemoryToImageIndirectNV
+
+class _vkCmdCopyMemoryToImageKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyMemoryInfo: VkCopyDeviceMemoryImageInfoKHR | None,
+    ) -> None: ...
+vkCmdCopyMemoryToImageKHR: _vkCmdCopyMemoryToImageKHR
+
+class _vkCmdCopyMemoryToMicromapEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkCopyMemoryToMicromapInfoEXT,
+    ) -> None: ...
+vkCmdCopyMemoryToMicromapEXT: _vkCmdCopyMemoryToMicromapEXT
+
+class _vkCmdCopyMicromapEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pInfo: VkCopyMicromapInfoEXT) -> None: ...
+vkCmdCopyMicromapEXT: _vkCmdCopyMicromapEXT
+
+class _vkCmdCopyMicromapToMemoryEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkCopyMicromapToMemoryInfoEXT,
+    ) -> None: ...
+vkCmdCopyMicromapToMemoryEXT: _vkCmdCopyMicromapToMemoryEXT
+
+class _vkCmdCopyQueryPoolResults(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+        dstBuffer: VkBuffer | int,
+        dstOffset: int,
+        stride: int,
+        flags: VkQueryResultFlags | None,
+    ) -> None: ...
+vkCmdCopyQueryPoolResults: _vkCmdCopyQueryPoolResults
+
+class _vkCmdCopyQueryPoolResultsToMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+        pDstRange: VkStridedDeviceAddressRangeKHR,
+        dstFlags: VkAddressCommandFlagsKHR | None,
+        queryResultFlags: VkQueryResultFlags | None,
+    ) -> None: ...
+vkCmdCopyQueryPoolResultsToMemoryKHR: _vkCmdCopyQueryPoolResultsToMemoryKHR
+
+class _vkCmdCopyTensorARM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCopyTensorInfo: VkCopyTensorInfoARM,
+    ) -> None: ...
+vkCmdCopyTensorARM: _vkCmdCopyTensorARM
+
+class _vkCmdCuLaunchKernelNVX(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLaunchInfo: VkCuLaunchInfoNVX,
+    ) -> None: ...
+vkCmdCuLaunchKernelNVX: _vkCmdCuLaunchKernelNVX
+
+class _vkCmdCudaLaunchKernelNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLaunchInfo: VkCudaLaunchInfoNV,
+    ) -> None: ...
+vkCmdCudaLaunchKernelNV: _vkCmdCudaLaunchKernelNV
+
+class _vkCmdDebugMarkerBeginEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pMarkerInfo: VkDebugMarkerMarkerInfoEXT,
+    ) -> None: ...
+vkCmdDebugMarkerBeginEXT: _vkCmdDebugMarkerBeginEXT
+
+class _vkCmdDebugMarkerEndEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdDebugMarkerEndEXT: _vkCmdDebugMarkerEndEXT
+
+class _vkCmdDebugMarkerInsertEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pMarkerInfo: VkDebugMarkerMarkerInfoEXT,
+    ) -> None: ...
+vkCmdDebugMarkerInsertEXT: _vkCmdDebugMarkerInsertEXT
+
+class _vkCmdDecodeVideoKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDecodeInfo: VkVideoDecodeInfoKHR,
+    ) -> None: ...
+vkCmdDecodeVideoKHR: _vkCmdDecodeVideoKHR
+
+class _vkCmdDecompressMemoryEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDecompressMemoryInfoEXT: VkDecompressMemoryInfoEXT,
+    ) -> None: ...
+vkCmdDecompressMemoryEXT: _vkCmdDecompressMemoryEXT
+
+class _vkCmdDecompressMemoryIndirectCountEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        decompressionMethod: VkMemoryDecompressionMethodFlagsEXT,
+        indirectCommandsAddress: int,
+        indirectCommandsCountAddress: int,
+        maxDecompressionCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDecompressMemoryIndirectCountEXT: _vkCmdDecompressMemoryIndirectCountEXT
+
+class _vkCmdDecompressMemoryIndirectCountNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        indirectCommandsAddress: int,
+        indirectCommandsCountAddress: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDecompressMemoryIndirectCountNV: _vkCmdDecompressMemoryIndirectCountNV
+
+class _vkCmdDecompressMemoryNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        decompressRegionCount: int,
+        pDecompressMemoryRegions: Sequence[VkDecompressMemoryRegionNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdDecompressMemoryNV: _vkCmdDecompressMemoryNV
+
+class _vkCmdDispatch(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        groupCountX: int,
+        groupCountY: int,
+        groupCountZ: int,
+    ) -> None: ...
+vkCmdDispatch: _vkCmdDispatch
+
+class _vkCmdDispatchBase(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        baseGroupX: int,
+        baseGroupY: int,
+        baseGroupZ: int,
+        groupCountX: int,
+        groupCountY: int,
+        groupCountZ: int,
+    ) -> None: ...
+vkCmdDispatchBase: _vkCmdDispatchBase
+
+class _vkCmdDispatchBaseKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        baseGroupX: int,
+        baseGroupY: int,
+        baseGroupZ: int,
+        groupCountX: int,
+        groupCountY: int,
+        groupCountZ: int,
+    ) -> None: ...
+vkCmdDispatchBaseKHR: _vkCmdDispatchBaseKHR
+
+class _vkCmdDispatchDataGraphARM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        session: VkDataGraphPipelineSessionARM | int,
+        pInfo: VkDataGraphPipelineDispatchInfoARM | None,
+    ) -> None: ...
+vkCmdDispatchDataGraphARM: _vkCmdDispatchDataGraphARM
+
+class _vkCmdDispatchGraphAMDX(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        scratch: int,
+        scratchSize: int,
+        pCountInfo: VkDispatchGraphCountInfoAMDX,
+    ) -> None: ...
+vkCmdDispatchGraphAMDX: _vkCmdDispatchGraphAMDX
+
+class _vkCmdDispatchGraphIndirectAMDX(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        scratch: int,
+        scratchSize: int,
+        pCountInfo: VkDispatchGraphCountInfoAMDX,
+    ) -> None: ...
+vkCmdDispatchGraphIndirectAMDX: _vkCmdDispatchGraphIndirectAMDX
+
+class _vkCmdDispatchGraphIndirectCountAMDX(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        scratch: int,
+        scratchSize: int,
+        countInfo: int,
+    ) -> None: ...
+vkCmdDispatchGraphIndirectCountAMDX: _vkCmdDispatchGraphIndirectCountAMDX
+
+class _vkCmdDispatchIndirect(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+    ) -> None: ...
+vkCmdDispatchIndirect: _vkCmdDispatchIndirect
+
+class _vkCmdDispatchIndirect2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkDispatchIndirect2InfoKHR,
+    ) -> None: ...
+vkCmdDispatchIndirect2KHR: _vkCmdDispatchIndirect2KHR
+
+class _vkCmdDispatchTileQCOM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDispatchTileInfo: VkDispatchTileInfoQCOM,
+    ) -> None: ...
+vkCmdDispatchTileQCOM: _vkCmdDispatchTileQCOM
+
+class _vkCmdDraw(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        vertexCount: int,
+        instanceCount: int,
+        firstVertex: int,
+        firstInstance: int,
+    ) -> None: ...
+vkCmdDraw: _vkCmdDraw
+
+class _vkCmdDrawClusterHUAWEI(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        groupCountX: int,
+        groupCountY: int,
+        groupCountZ: int,
+    ) -> None: ...
+vkCmdDrawClusterHUAWEI: _vkCmdDrawClusterHUAWEI
+
+class _vkCmdDrawClusterIndirectHUAWEI(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+    ) -> None: ...
+vkCmdDrawClusterIndirectHUAWEI: _vkCmdDrawClusterIndirectHUAWEI
+
+class _vkCmdDrawIndexed(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        indexCount: int,
+        instanceCount: int,
+        firstIndex: int,
+        vertexOffset: int,
+        firstInstance: int,
+    ) -> None: ...
+vkCmdDrawIndexed: _vkCmdDrawIndexed
+
+class _vkCmdDrawIndexedIndirect(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        drawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndexedIndirect: _vkCmdDrawIndexedIndirect
+
+class _vkCmdDrawIndexedIndirect2KHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pInfo: VkDrawIndirect2InfoKHR) -> None: ...
+vkCmdDrawIndexedIndirect2KHR: _vkCmdDrawIndexedIndirect2KHR
+
+class _vkCmdDrawIndexedIndirectCount(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndexedIndirectCount: _vkCmdDrawIndexedIndirectCount
+
+class _vkCmdDrawIndexedIndirectCount2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkDrawIndirectCount2InfoKHR,
+    ) -> None: ...
+vkCmdDrawIndexedIndirectCount2KHR: _vkCmdDrawIndexedIndirectCount2KHR
+
+class _vkCmdDrawIndexedIndirectCountAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndexedIndirectCountAMD: _vkCmdDrawIndexedIndirectCountAMD
+
+class _vkCmdDrawIndexedIndirectCountKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndexedIndirectCountKHR: _vkCmdDrawIndexedIndirectCountKHR
+
+class _vkCmdDrawIndirect(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        drawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndirect: _vkCmdDrawIndirect
+
+class _vkCmdDrawIndirect2KHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pInfo: VkDrawIndirect2InfoKHR) -> None: ...
+vkCmdDrawIndirect2KHR: _vkCmdDrawIndirect2KHR
+
+class _vkCmdDrawIndirectByteCount2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        instanceCount: int,
+        firstInstance: int,
+        pCounterInfo: VkBindTransformFeedbackBuffer2InfoEXT,
+        counterOffset: int,
+        vertexStride: int,
+    ) -> None: ...
+vkCmdDrawIndirectByteCount2EXT: _vkCmdDrawIndirectByteCount2EXT
+
+class _vkCmdDrawIndirectByteCountEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        instanceCount: int,
+        firstInstance: int,
+        counterBuffer: VkBuffer | int,
+        counterBufferOffset: int,
+        counterOffset: int,
+        vertexStride: int,
+    ) -> None: ...
+vkCmdDrawIndirectByteCountEXT: _vkCmdDrawIndirectByteCountEXT
+
+class _vkCmdDrawIndirectCount(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndirectCount: _vkCmdDrawIndirectCount
+
+class _vkCmdDrawIndirectCount2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkDrawIndirectCount2InfoKHR,
+    ) -> None: ...
+vkCmdDrawIndirectCount2KHR: _vkCmdDrawIndirectCount2KHR
+
+class _vkCmdDrawIndirectCountAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndirectCountAMD: _vkCmdDrawIndirectCountAMD
+
+class _vkCmdDrawIndirectCountKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawIndirectCountKHR: _vkCmdDrawIndirectCountKHR
+
+class _vkCmdDrawMeshTasksEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        groupCountX: int,
+        groupCountY: int,
+        groupCountZ: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksEXT: _vkCmdDrawMeshTasksEXT
+
+class _vkCmdDrawMeshTasksIndirect2EXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pInfo: VkDrawIndirect2InfoKHR) -> None: ...
+vkCmdDrawMeshTasksIndirect2EXT: _vkCmdDrawMeshTasksIndirect2EXT
+
+class _vkCmdDrawMeshTasksIndirectCount2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInfo: VkDrawIndirectCount2InfoKHR,
+    ) -> None: ...
+vkCmdDrawMeshTasksIndirectCount2EXT: _vkCmdDrawMeshTasksIndirectCount2EXT
+
+class _vkCmdDrawMeshTasksIndirectCountEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksIndirectCountEXT: _vkCmdDrawMeshTasksIndirectCountEXT
+
+class _vkCmdDrawMeshTasksIndirectCountNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        countBuffer: VkBuffer | int,
+        countBufferOffset: int,
+        maxDrawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksIndirectCountNV: _vkCmdDrawMeshTasksIndirectCountNV
+
+class _vkCmdDrawMeshTasksIndirectEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        drawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksIndirectEXT: _vkCmdDrawMeshTasksIndirectEXT
+
+class _vkCmdDrawMeshTasksIndirectNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        buffer: VkBuffer | int,
+        offset: int,
+        drawCount: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksIndirectNV: _vkCmdDrawMeshTasksIndirectNV
+
+class _vkCmdDrawMeshTasksNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        taskCount: int,
+        firstTask: int,
+    ) -> None: ...
+vkCmdDrawMeshTasksNV: _vkCmdDrawMeshTasksNV
+
+class _vkCmdDrawMultiEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        drawCount: int | None,
+        pVertexInfo: Sequence[VkMultiDrawInfoEXT] | Buffer | ctypes.Array[Any] | None,
+        instanceCount: int,
+        firstInstance: int,
+        stride: int,
+    ) -> None: ...
+vkCmdDrawMultiEXT: _vkCmdDrawMultiEXT
+
+class _vkCmdDrawMultiIndexedEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        drawCount: int | None,
+        pIndexInfo: Sequence[VkMultiDrawIndexedInfoEXT] | Buffer | ctypes.Array[Any] | None,
+        instanceCount: int,
+        firstInstance: int,
+        stride: int,
+        pVertexOffset: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdDrawMultiIndexedEXT: _vkCmdDrawMultiIndexedEXT
+
+class _vkCmdEncodeVideoKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pEncodeInfo: VkVideoEncodeInfoKHR,
+    ) -> None: ...
+vkCmdEncodeVideoKHR: _vkCmdEncodeVideoKHR
+
+class _vkCmdEndConditionalRenderingEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndConditionalRenderingEXT: _vkCmdEndConditionalRenderingEXT
+
+class _vkCmdEndDebugUtilsLabelEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndDebugUtilsLabelEXT: _vkCmdEndDebugUtilsLabelEXT
+
+class _vkCmdEndGpaSampleAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        gpaSession: VkGpaSessionAMD | int,
+        sampleID: int,
+    ) -> None: ...
+vkCmdEndGpaSampleAMD: _vkCmdEndGpaSampleAMD
+
+class _vkCmdEndGpaSessionAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        gpaSession: VkGpaSessionAMD | int,
+    ) -> VkResult: ...
+vkCmdEndGpaSessionAMD: _vkCmdEndGpaSessionAMD
+
+class _vkCmdEndPerTileExecutionQCOM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPerTileEndInfo: VkPerTileEndInfoQCOM,
+    ) -> None: ...
+vkCmdEndPerTileExecutionQCOM: _vkCmdEndPerTileExecutionQCOM
+
+class _vkCmdEndQuery(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        query: int,
+    ) -> None: ...
+vkCmdEndQuery: _vkCmdEndQuery
+
+class _vkCmdEndQueryIndexedEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        query: int,
+        index: int,
+    ) -> None: ...
+vkCmdEndQueryIndexedEXT: _vkCmdEndQueryIndexedEXT
+
+class _vkCmdEndRenderPass(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndRenderPass: _vkCmdEndRenderPass
+
+class _vkCmdEndRenderPass2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSubpassEndInfo: VkSubpassEndInfo,
+    ) -> None: ...
+vkCmdEndRenderPass2: _vkCmdEndRenderPass2
+
+class _vkCmdEndRenderPass2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSubpassEndInfo: VkSubpassEndInfo,
+    ) -> None: ...
+vkCmdEndRenderPass2KHR: _vkCmdEndRenderPass2KHR
+
+class _vkCmdEndRendering(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndRendering: _vkCmdEndRendering
+
+class _vkCmdEndRendering2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderingEndInfo: VkRenderingEndInfoKHR | None,
+    ) -> None: ...
+vkCmdEndRendering2EXT: _vkCmdEndRendering2EXT
+
+class _vkCmdEndRendering2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRenderingEndInfo: VkRenderingEndInfoKHR | None,
+    ) -> None: ...
+vkCmdEndRendering2KHR: _vkCmdEndRendering2KHR
+
+class _vkCmdEndRenderingKHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndRenderingKHR: _vkCmdEndRenderingKHR
+
+class _vkCmdEndShaderInstrumentationARM(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdEndShaderInstrumentationARM: _vkCmdEndShaderInstrumentationARM
+
+class _vkCmdEndTransformFeedback2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstCounterRange: int,
+        counterRangeCount: int | None,
+        pCounterInfos: Sequence[VkBindTransformFeedbackBuffer2InfoEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdEndTransformFeedback2EXT: _vkCmdEndTransformFeedback2EXT
+
+class _vkCmdEndTransformFeedbackEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstCounterBuffer: int,
+        counterBufferCount: int | None,
+        pCounterBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None,
+        pCounterBufferOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdEndTransformFeedbackEXT: _vkCmdEndTransformFeedbackEXT
+
+class _vkCmdEndVideoCodingKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pEndCodingInfo: VkVideoEndCodingInfoKHR,
+    ) -> None: ...
+vkCmdEndVideoCodingKHR: _vkCmdEndVideoCodingKHR
+
+class _vkCmdExecuteCommands(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        commandBufferCount: int,
+        pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdExecuteCommands: _vkCmdExecuteCommands
+
+class _vkCmdExecuteGeneratedCommandsEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        isPreprocessed: int,
+        pGeneratedCommandsInfo: VkGeneratedCommandsInfoEXT,
+    ) -> None: ...
+vkCmdExecuteGeneratedCommandsEXT: _vkCmdExecuteGeneratedCommandsEXT
+
+class _vkCmdExecuteGeneratedCommandsNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        isPreprocessed: int,
+        pGeneratedCommandsInfo: VkGeneratedCommandsInfoNV,
+    ) -> None: ...
+vkCmdExecuteGeneratedCommandsNV: _vkCmdExecuteGeneratedCommandsNV
+
+class _vkCmdFillBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        dstBuffer: VkBuffer | int,
+        dstOffset: int,
+        size: int,
+        data: int,
+    ) -> None: ...
+vkCmdFillBuffer: _vkCmdFillBuffer
+
+class _vkCmdFillMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDstRange: VkDeviceAddressRangeKHR,
+        dstFlags: VkAddressCommandFlagsKHR | None,
+        data: int,
+    ) -> None: ...
+vkCmdFillMemoryKHR: _vkCmdFillMemoryKHR
+
+class _vkCmdInitializeGraphScratchMemoryAMDX(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        executionGraph: VkPipeline | int,
+        scratch: int,
+        scratchSize: int,
+    ) -> None: ...
+vkCmdInitializeGraphScratchMemoryAMDX: _vkCmdInitializeGraphScratchMemoryAMDX
+
+class _vkCmdInsertDebugUtilsLabelEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLabelInfo: VkDebugUtilsLabelEXT,
+    ) -> None: ...
+vkCmdInsertDebugUtilsLabelEXT: _vkCmdInsertDebugUtilsLabelEXT
+
+class _vkCmdNextSubpass(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, contents: VkSubpassContents) -> None: ...
+vkCmdNextSubpass: _vkCmdNextSubpass
+
+class _vkCmdNextSubpass2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSubpassBeginInfo: VkSubpassBeginInfo,
+        pSubpassEndInfo: VkSubpassEndInfo,
+    ) -> None: ...
+vkCmdNextSubpass2: _vkCmdNextSubpass2
+
+class _vkCmdNextSubpass2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSubpassBeginInfo: VkSubpassBeginInfo,
+        pSubpassEndInfo: VkSubpassEndInfo,
+    ) -> None: ...
+vkCmdNextSubpass2KHR: _vkCmdNextSubpass2KHR
+
+class _vkCmdOpticalFlowExecuteNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        session: VkOpticalFlowSessionNV | int,
+        pExecuteInfo: VkOpticalFlowExecuteInfoNV,
+    ) -> None: ...
+vkCmdOpticalFlowExecuteNV: _vkCmdOpticalFlowExecuteNV
+
+class _vkCmdPipelineBarrier(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcStageMask: VkPipelineStageFlags | None,
+        dstStageMask: VkPipelineStageFlags | None,
+        dependencyFlags: VkDependencyFlags | None,
+        memoryBarrierCount: int | None,
+        pMemoryBarriers: Sequence[VkMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+        bufferMemoryBarrierCount: int | None,
+        pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+        imageMemoryBarrierCount: int | None,
+        pImageMemoryBarriers: Sequence[VkImageMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdPipelineBarrier: _vkCmdPipelineBarrier
+
+class _vkCmdPipelineBarrier2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDependencyInfo: VkDependencyInfo,
+    ) -> None: ...
+vkCmdPipelineBarrier2: _vkCmdPipelineBarrier2
+
+class _vkCmdPipelineBarrier2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDependencyInfo: VkDependencyInfo,
+    ) -> None: ...
+vkCmdPipelineBarrier2KHR: _vkCmdPipelineBarrier2KHR
+
+class _vkCmdPreprocessGeneratedCommandsEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pGeneratedCommandsInfo: VkGeneratedCommandsInfoEXT,
+        stateCommandBuffer: VkCommandBuffer | int,
+    ) -> None: ...
+vkCmdPreprocessGeneratedCommandsEXT: _vkCmdPreprocessGeneratedCommandsEXT
+
+class _vkCmdPreprocessGeneratedCommandsNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pGeneratedCommandsInfo: VkGeneratedCommandsInfoNV,
+    ) -> None: ...
+vkCmdPreprocessGeneratedCommandsNV: _vkCmdPreprocessGeneratedCommandsNV
+
+class _vkCmdPushConstants(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        layout: VkPipelineLayout | int,
+        stageFlags: VkShaderStageFlags,
+        offset: int,
+        size: int,
+        pValues: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdPushConstants: _vkCmdPushConstants
+
+class _vkCmdPushConstants2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushConstantsInfo: VkPushConstantsInfo,
+    ) -> None: ...
+vkCmdPushConstants2: _vkCmdPushConstants2
+
+class _vkCmdPushConstants2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushConstantsInfo: VkPushConstantsInfo,
+    ) -> None: ...
+vkCmdPushConstants2KHR: _vkCmdPushConstants2KHR
+
+class _vkCmdPushDataEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushDataInfo: VkPushDataInfoEXT,
+    ) -> None: ...
+vkCmdPushDataEXT: _vkCmdPushDataEXT
+
+class _vkCmdPushDescriptorSet(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        layout: VkPipelineLayout | int,
+        set: int,
+        descriptorWriteCount: int,
+        pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdPushDescriptorSet: _vkCmdPushDescriptorSet
+
+class _vkCmdPushDescriptorSet2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushDescriptorSetInfo: VkPushDescriptorSetInfo,
+    ) -> None: ...
+vkCmdPushDescriptorSet2: _vkCmdPushDescriptorSet2
+
+class _vkCmdPushDescriptorSet2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushDescriptorSetInfo: VkPushDescriptorSetInfo,
+    ) -> None: ...
+vkCmdPushDescriptorSet2KHR: _vkCmdPushDescriptorSet2KHR
+
+class _vkCmdPushDescriptorSetKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        layout: VkPipelineLayout | int,
+        set: int,
+        descriptorWriteCount: int,
+        pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdPushDescriptorSetKHR: _vkCmdPushDescriptorSetKHR
+
+class _vkCmdPushDescriptorSetWithTemplate(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
+        layout: VkPipelineLayout | int,
+        set: int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdPushDescriptorSetWithTemplate: _vkCmdPushDescriptorSetWithTemplate
+
+class _vkCmdPushDescriptorSetWithTemplate2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushDescriptorSetWithTemplateInfo: VkPushDescriptorSetWithTemplateInfo,
+    ) -> None: ...
+vkCmdPushDescriptorSetWithTemplate2: _vkCmdPushDescriptorSetWithTemplate2
+
+class _vkCmdPushDescriptorSetWithTemplate2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pPushDescriptorSetWithTemplateInfo: VkPushDescriptorSetWithTemplateInfo,
+    ) -> None: ...
+vkCmdPushDescriptorSetWithTemplate2KHR: _vkCmdPushDescriptorSetWithTemplate2KHR
+
+class _vkCmdPushDescriptorSetWithTemplateKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
+        layout: VkPipelineLayout | int,
+        set: int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdPushDescriptorSetWithTemplateKHR: _vkCmdPushDescriptorSetWithTemplateKHR
+
+class _vkCmdResetEvent(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        stageMask: VkPipelineStageFlags | None,
+    ) -> None: ...
+vkCmdResetEvent: _vkCmdResetEvent
+
+class _vkCmdResetEvent2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        stageMask: VkPipelineStageFlags2 | None,
+    ) -> None: ...
+vkCmdResetEvent2: _vkCmdResetEvent2
+
+class _vkCmdResetEvent2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        stageMask: VkPipelineStageFlags2 | None,
+    ) -> None: ...
+vkCmdResetEvent2KHR: _vkCmdResetEvent2KHR
+
+class _vkCmdResetQueryPool(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+    ) -> None: ...
+vkCmdResetQueryPool: _vkCmdResetQueryPool
+
+class _vkCmdResolveImage(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        srcImage: VkImage | int,
+        srcImageLayout: VkImageLayout,
+        dstImage: VkImage | int,
+        dstImageLayout: VkImageLayout,
+        regionCount: int,
+        pRegions: Sequence[VkImageResolve] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdResolveImage: _vkCmdResolveImage
+
+class _vkCmdResolveImage2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pResolveImageInfo: VkResolveImageInfo2,
+    ) -> None: ...
+vkCmdResolveImage2: _vkCmdResolveImage2
+
+class _vkCmdResolveImage2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pResolveImageInfo: VkResolveImageInfo2,
+    ) -> None: ...
+vkCmdResolveImage2KHR: _vkCmdResolveImage2KHR
+
+class _vkCmdSetAlphaToCoverageEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, alphaToCoverageEnable: int) -> None: ...
+vkCmdSetAlphaToCoverageEnableEXT: _vkCmdSetAlphaToCoverageEnableEXT
+
+class _vkCmdSetAlphaToOneEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, alphaToOneEnable: int) -> None: ...
+vkCmdSetAlphaToOneEnableEXT: _vkCmdSetAlphaToOneEnableEXT
+
+class _vkCmdSetAttachmentFeedbackLoopEnableEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        aspectMask: VkImageAspectFlags | None,
+    ) -> None: ...
+vkCmdSetAttachmentFeedbackLoopEnableEXT: _vkCmdSetAttachmentFeedbackLoopEnableEXT
+
+class _vkCmdSetBlendConstants(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        blendConstants: Sequence[float] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetBlendConstants: _vkCmdSetBlendConstants
+
+class _vkCmdSetCheckpointNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pCheckpointMarker: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdSetCheckpointNV: _vkCmdSetCheckpointNV
+
+class _vkCmdSetCoarseSampleOrderNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        sampleOrderType: VkCoarseSampleOrderTypeNV,
+        customSampleOrderCount: int | None,
+        pCustomSampleOrders: Sequence[VkCoarseSampleOrderCustomNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetCoarseSampleOrderNV: _vkCmdSetCoarseSampleOrderNV
+
+class _vkCmdSetColorBlendAdvancedEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstAttachment: int,
+        attachmentCount: int,
+        pColorBlendAdvanced: Sequence[VkColorBlendAdvancedEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetColorBlendAdvancedEXT: _vkCmdSetColorBlendAdvancedEXT
+
+class _vkCmdSetColorBlendEnableEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstAttachment: int,
+        attachmentCount: int,
+        pColorBlendEnables: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetColorBlendEnableEXT: _vkCmdSetColorBlendEnableEXT
+
+class _vkCmdSetColorBlendEquationEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstAttachment: int,
+        attachmentCount: int,
+        pColorBlendEquations: Sequence[VkColorBlendEquationEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetColorBlendEquationEXT: _vkCmdSetColorBlendEquationEXT
+
+class _vkCmdSetColorWriteEnableEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        attachmentCount: int,
+        pColorWriteEnables: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetColorWriteEnableEXT: _vkCmdSetColorWriteEnableEXT
+
+class _vkCmdSetColorWriteMaskEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstAttachment: int,
+        attachmentCount: int,
+        pColorWriteMasks: Sequence[VkColorComponentFlags] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetColorWriteMaskEXT: _vkCmdSetColorWriteMaskEXT
+
+class _vkCmdSetComputeOccupancyPriorityNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pParameters: VkComputeOccupancyPriorityParametersNV,
+    ) -> None: ...
+vkCmdSetComputeOccupancyPriorityNV: _vkCmdSetComputeOccupancyPriorityNV
+
+class _vkCmdSetConservativeRasterizationModeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        conservativeRasterizationMode: VkConservativeRasterizationModeEXT,
+    ) -> None: ...
+vkCmdSetConservativeRasterizationModeEXT: _vkCmdSetConservativeRasterizationModeEXT
+
+class _vkCmdSetCoverageModulationModeNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        coverageModulationMode: VkCoverageModulationModeNV,
+    ) -> None: ...
+vkCmdSetCoverageModulationModeNV: _vkCmdSetCoverageModulationModeNV
+
+class _vkCmdSetCoverageModulationTableEnableNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        coverageModulationTableEnable: int,
+    ) -> None: ...
+vkCmdSetCoverageModulationTableEnableNV: _vkCmdSetCoverageModulationTableEnableNV
+
+class _vkCmdSetCoverageModulationTableNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        coverageModulationTableCount: int,
+        pCoverageModulationTable: Sequence[float] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetCoverageModulationTableNV: _vkCmdSetCoverageModulationTableNV
+
+class _vkCmdSetCoverageReductionModeNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        coverageReductionMode: VkCoverageReductionModeNV,
+    ) -> None: ...
+vkCmdSetCoverageReductionModeNV: _vkCmdSetCoverageReductionModeNV
+
+class _vkCmdSetCoverageToColorEnableNV(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, coverageToColorEnable: int) -> None: ...
+vkCmdSetCoverageToColorEnableNV: _vkCmdSetCoverageToColorEnableNV
+
+class _vkCmdSetCoverageToColorLocationNV(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, coverageToColorLocation: int) -> None: ...
+vkCmdSetCoverageToColorLocationNV: _vkCmdSetCoverageToColorLocationNV
+
+class _vkCmdSetCullMode(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        cullMode: VkCullModeFlags | None,
+    ) -> None: ...
+vkCmdSetCullMode: _vkCmdSetCullMode
+
+class _vkCmdSetCullModeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        cullMode: VkCullModeFlags | None,
+    ) -> None: ...
+vkCmdSetCullModeEXT: _vkCmdSetCullModeEXT
+
+class _vkCmdSetDepthBias(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        depthBiasConstantFactor: float,
+        depthBiasClamp: float,
+        depthBiasSlopeFactor: float,
+    ) -> None: ...
+vkCmdSetDepthBias: _vkCmdSetDepthBias
+
+class _vkCmdSetDepthBias2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDepthBiasInfo: VkDepthBiasInfoEXT,
+    ) -> None: ...
+vkCmdSetDepthBias2EXT: _vkCmdSetDepthBias2EXT
+
+class _vkCmdSetDepthBiasEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthBiasEnable: int) -> None: ...
+vkCmdSetDepthBiasEnable: _vkCmdSetDepthBiasEnable
+
+class _vkCmdSetDepthBiasEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthBiasEnable: int) -> None: ...
+vkCmdSetDepthBiasEnableEXT: _vkCmdSetDepthBiasEnableEXT
+
+class _vkCmdSetDepthBounds(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        minDepthBounds: float,
+        maxDepthBounds: float,
+    ) -> None: ...
+vkCmdSetDepthBounds: _vkCmdSetDepthBounds
+
+class _vkCmdSetDepthBoundsTestEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthBoundsTestEnable: int) -> None: ...
+vkCmdSetDepthBoundsTestEnable: _vkCmdSetDepthBoundsTestEnable
+
+class _vkCmdSetDepthBoundsTestEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthBoundsTestEnable: int) -> None: ...
+vkCmdSetDepthBoundsTestEnableEXT: _vkCmdSetDepthBoundsTestEnableEXT
+
+class _vkCmdSetDepthClampEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthClampEnable: int) -> None: ...
+vkCmdSetDepthClampEnableEXT: _vkCmdSetDepthClampEnableEXT
+
+class _vkCmdSetDepthClampRangeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        depthClampMode: VkDepthClampModeEXT,
+        pDepthClampRange: VkDepthClampRangeEXT | None,
+    ) -> None: ...
+vkCmdSetDepthClampRangeEXT: _vkCmdSetDepthClampRangeEXT
+
+class _vkCmdSetDepthClipEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthClipEnable: int) -> None: ...
+vkCmdSetDepthClipEnableEXT: _vkCmdSetDepthClipEnableEXT
+
+class _vkCmdSetDepthClipNegativeOneToOneEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, negativeOneToOne: int) -> None: ...
+vkCmdSetDepthClipNegativeOneToOneEXT: _vkCmdSetDepthClipNegativeOneToOneEXT
+
+class _vkCmdSetDepthCompareOp(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthCompareOp: VkCompareOp) -> None: ...
+vkCmdSetDepthCompareOp: _vkCmdSetDepthCompareOp
+
+class _vkCmdSetDepthCompareOpEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthCompareOp: VkCompareOp) -> None: ...
+vkCmdSetDepthCompareOpEXT: _vkCmdSetDepthCompareOpEXT
+
+class _vkCmdSetDepthTestEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthTestEnable: int) -> None: ...
+vkCmdSetDepthTestEnable: _vkCmdSetDepthTestEnable
+
+class _vkCmdSetDepthTestEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthTestEnable: int) -> None: ...
+vkCmdSetDepthTestEnableEXT: _vkCmdSetDepthTestEnableEXT
+
+class _vkCmdSetDepthWriteEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthWriteEnable: int) -> None: ...
+vkCmdSetDepthWriteEnable: _vkCmdSetDepthWriteEnable
+
+class _vkCmdSetDepthWriteEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, depthWriteEnable: int) -> None: ...
+vkCmdSetDepthWriteEnableEXT: _vkCmdSetDepthWriteEnableEXT
+
+class _vkCmdSetDescriptorBufferOffsets2EXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSetDescriptorBufferOffsetsInfo: VkSetDescriptorBufferOffsetsInfoEXT,
+    ) -> None: ...
+vkCmdSetDescriptorBufferOffsets2EXT: _vkCmdSetDescriptorBufferOffsets2EXT
+
+class _vkCmdSetDescriptorBufferOffsetsEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        layout: VkPipelineLayout | int,
+        firstSet: int,
+        setCount: int,
+        pBufferIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetDescriptorBufferOffsetsEXT: _vkCmdSetDescriptorBufferOffsetsEXT
+
+class _vkCmdSetDeviceMask(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, deviceMask: int) -> None: ...
+vkCmdSetDeviceMask: _vkCmdSetDeviceMask
+
+class _vkCmdSetDeviceMaskKHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, deviceMask: int) -> None: ...
+vkCmdSetDeviceMaskKHR: _vkCmdSetDeviceMaskKHR
+
+class _vkCmdSetDiscardRectangleEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstDiscardRectangle: int,
+        discardRectangleCount: int,
+        pDiscardRectangles: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetDiscardRectangleEXT: _vkCmdSetDiscardRectangleEXT
+
+class _vkCmdSetDiscardRectangleEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, discardRectangleEnable: int) -> None: ...
+vkCmdSetDiscardRectangleEnableEXT: _vkCmdSetDiscardRectangleEnableEXT
+
+class _vkCmdSetDiscardRectangleModeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        discardRectangleMode: VkDiscardRectangleModeEXT,
+    ) -> None: ...
+vkCmdSetDiscardRectangleModeEXT: _vkCmdSetDiscardRectangleModeEXT
+
+class _vkCmdSetDispatchParametersARM(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDispatchParameters: VkDispatchParametersARM,
+    ) -> None: ...
+vkCmdSetDispatchParametersARM: _vkCmdSetDispatchParametersARM
+
+class _vkCmdSetEvent(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        stageMask: VkPipelineStageFlags | None,
+    ) -> None: ...
+vkCmdSetEvent: _vkCmdSetEvent
+
+class _vkCmdSetEvent2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        pDependencyInfo: VkDependencyInfo,
+    ) -> None: ...
+vkCmdSetEvent2: _vkCmdSetEvent2
+
+class _vkCmdSetEvent2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        event: VkEvent | int,
+        pDependencyInfo: VkDependencyInfo,
+    ) -> None: ...
+vkCmdSetEvent2KHR: _vkCmdSetEvent2KHR
+
+class _vkCmdSetExclusiveScissorEnableNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstExclusiveScissor: int,
+        exclusiveScissorCount: int,
+        pExclusiveScissorEnables: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetExclusiveScissorEnableNV: _vkCmdSetExclusiveScissorEnableNV
+
+class _vkCmdSetExclusiveScissorNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstExclusiveScissor: int,
+        exclusiveScissorCount: int,
+        pExclusiveScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetExclusiveScissorNV: _vkCmdSetExclusiveScissorNV
+
+class _vkCmdSetExtraPrimitiveOverestimationSizeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        extraPrimitiveOverestimationSize: float,
+    ) -> None: ...
+vkCmdSetExtraPrimitiveOverestimationSizeEXT: _vkCmdSetExtraPrimitiveOverestimationSizeEXT
+
+class _vkCmdSetFragmentShadingRateEnumNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        shadingRate: VkFragmentShadingRateNV,
+        combinerOps: Sequence[VkFragmentShadingRateCombinerOpKHR] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetFragmentShadingRateEnumNV: _vkCmdSetFragmentShadingRateEnumNV
+
+class _vkCmdSetFragmentShadingRateKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pFragmentSize: VkExtent2D,
+        combinerOps: Sequence[VkFragmentShadingRateCombinerOpKHR] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetFragmentShadingRateKHR: _vkCmdSetFragmentShadingRateKHR
+
+class _vkCmdSetFrontFace(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, frontFace: VkFrontFace) -> None: ...
+vkCmdSetFrontFace: _vkCmdSetFrontFace
+
+class _vkCmdSetFrontFaceEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, frontFace: VkFrontFace) -> None: ...
+vkCmdSetFrontFaceEXT: _vkCmdSetFrontFaceEXT
+
+class _vkCmdSetLineRasterizationModeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        lineRasterizationMode: VkLineRasterizationMode,
+    ) -> None: ...
+vkCmdSetLineRasterizationModeEXT: _vkCmdSetLineRasterizationModeEXT
+
+class _vkCmdSetLineStipple(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        lineStippleFactor: int,
+        lineStipplePattern: int,
+    ) -> None: ...
+vkCmdSetLineStipple: _vkCmdSetLineStipple
+
+class _vkCmdSetLineStippleEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        lineStippleFactor: int,
+        lineStipplePattern: int,
+    ) -> None: ...
+vkCmdSetLineStippleEXT: _vkCmdSetLineStippleEXT
+
+class _vkCmdSetLineStippleEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, stippledLineEnable: int) -> None: ...
+vkCmdSetLineStippleEnableEXT: _vkCmdSetLineStippleEnableEXT
+
+class _vkCmdSetLineStippleKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        lineStippleFactor: int,
+        lineStipplePattern: int,
+    ) -> None: ...
+vkCmdSetLineStippleKHR: _vkCmdSetLineStippleKHR
+
+class _vkCmdSetLineWidth(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, lineWidth: float) -> None: ...
+vkCmdSetLineWidth: _vkCmdSetLineWidth
+
+class _vkCmdSetLogicOpEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, logicOp: VkLogicOp) -> None: ...
+vkCmdSetLogicOpEXT: _vkCmdSetLogicOpEXT
+
+class _vkCmdSetLogicOpEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, logicOpEnable: int) -> None: ...
+vkCmdSetLogicOpEnableEXT: _vkCmdSetLogicOpEnableEXT
+
+class _vkCmdSetPatchControlPointsEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, patchControlPoints: int) -> None: ...
+vkCmdSetPatchControlPointsEXT: _vkCmdSetPatchControlPointsEXT
+
+class _vkCmdSetPerformanceMarkerINTEL(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pMarkerInfo: VkPerformanceMarkerInfoINTEL,
+    ) -> VkResult: ...
+vkCmdSetPerformanceMarkerINTEL: _vkCmdSetPerformanceMarkerINTEL
+
+class _vkCmdSetPerformanceOverrideINTEL(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pOverrideInfo: VkPerformanceOverrideInfoINTEL,
+    ) -> VkResult: ...
+vkCmdSetPerformanceOverrideINTEL: _vkCmdSetPerformanceOverrideINTEL
+
+class _vkCmdSetPerformanceStreamMarkerINTEL(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pMarkerInfo: VkPerformanceStreamMarkerInfoINTEL,
+    ) -> VkResult: ...
+vkCmdSetPerformanceStreamMarkerINTEL: _vkCmdSetPerformanceStreamMarkerINTEL
+
+class _vkCmdSetPolygonModeEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, polygonMode: VkPolygonMode) -> None: ...
+vkCmdSetPolygonModeEXT: _vkCmdSetPolygonModeEXT
+
+class _vkCmdSetPrimitiveRestartEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, primitiveRestartEnable: int) -> None: ...
+vkCmdSetPrimitiveRestartEnable: _vkCmdSetPrimitiveRestartEnable
+
+class _vkCmdSetPrimitiveRestartEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, primitiveRestartEnable: int) -> None: ...
+vkCmdSetPrimitiveRestartEnableEXT: _vkCmdSetPrimitiveRestartEnableEXT
+
+class _vkCmdSetPrimitiveRestartIndexEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        primitiveRestartIndex: int | None,
+    ) -> None: ...
+vkCmdSetPrimitiveRestartIndexEXT: _vkCmdSetPrimitiveRestartIndexEXT
+
+class _vkCmdSetPrimitiveTopology(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        primitiveTopology: VkPrimitiveTopology,
+    ) -> None: ...
+vkCmdSetPrimitiveTopology: _vkCmdSetPrimitiveTopology
+
+class _vkCmdSetPrimitiveTopologyEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        primitiveTopology: VkPrimitiveTopology,
+    ) -> None: ...
+vkCmdSetPrimitiveTopologyEXT: _vkCmdSetPrimitiveTopologyEXT
+
+class _vkCmdSetProvokingVertexModeEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        provokingVertexMode: VkProvokingVertexModeEXT,
+    ) -> None: ...
+vkCmdSetProvokingVertexModeEXT: _vkCmdSetProvokingVertexModeEXT
+
+class _vkCmdSetRasterizationSamplesEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        rasterizationSamples: VkSampleCountFlagBits,
+    ) -> None: ...
+vkCmdSetRasterizationSamplesEXT: _vkCmdSetRasterizationSamplesEXT
+
+class _vkCmdSetRasterizationStreamEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, rasterizationStream: int) -> None: ...
+vkCmdSetRasterizationStreamEXT: _vkCmdSetRasterizationStreamEXT
+
+class _vkCmdSetRasterizerDiscardEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, rasterizerDiscardEnable: int) -> None: ...
+vkCmdSetRasterizerDiscardEnable: _vkCmdSetRasterizerDiscardEnable
+
+class _vkCmdSetRasterizerDiscardEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, rasterizerDiscardEnable: int) -> None: ...
+vkCmdSetRasterizerDiscardEnableEXT: _vkCmdSetRasterizerDiscardEnableEXT
+
+class _vkCmdSetRayTracingPipelineStackSizeKHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pipelineStackSize: int) -> None: ...
+vkCmdSetRayTracingPipelineStackSizeKHR: _vkCmdSetRayTracingPipelineStackSizeKHR
+
+class _vkCmdSetRenderingAttachmentLocations(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLocationInfo: VkRenderingAttachmentLocationInfo,
+    ) -> None: ...
+vkCmdSetRenderingAttachmentLocations: _vkCmdSetRenderingAttachmentLocations
+
+class _vkCmdSetRenderingAttachmentLocationsKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pLocationInfo: VkRenderingAttachmentLocationInfo,
+    ) -> None: ...
+vkCmdSetRenderingAttachmentLocationsKHR: _vkCmdSetRenderingAttachmentLocationsKHR
+
+class _vkCmdSetRenderingInputAttachmentIndices(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInputAttachmentIndexInfo: VkRenderingInputAttachmentIndexInfo,
+    ) -> None: ...
+vkCmdSetRenderingInputAttachmentIndices: _vkCmdSetRenderingInputAttachmentIndices
+
+class _vkCmdSetRenderingInputAttachmentIndicesKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pInputAttachmentIndexInfo: VkRenderingInputAttachmentIndexInfo,
+    ) -> None: ...
+vkCmdSetRenderingInputAttachmentIndicesKHR: _vkCmdSetRenderingInputAttachmentIndicesKHR
+
+class _vkCmdSetRepresentativeFragmentTestEnableNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        representativeFragmentTestEnable: int,
+    ) -> None: ...
+vkCmdSetRepresentativeFragmentTestEnableNV: _vkCmdSetRepresentativeFragmentTestEnableNV
+
+class _vkCmdSetSampleLocationsEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pSampleLocationsInfo: VkSampleLocationsInfoEXT,
+    ) -> None: ...
+vkCmdSetSampleLocationsEXT: _vkCmdSetSampleLocationsEXT
+
+class _vkCmdSetSampleLocationsEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, sampleLocationsEnable: int) -> None: ...
+vkCmdSetSampleLocationsEnableEXT: _vkCmdSetSampleLocationsEnableEXT
+
+class _vkCmdSetSampleMaskEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        samples: VkSampleCountFlagBits,
+        pSampleMask: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetSampleMaskEXT: _vkCmdSetSampleMaskEXT
+
+class _vkCmdSetScissor(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstScissor: int,
+        scissorCount: int,
+        pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetScissor: _vkCmdSetScissor
+
+class _vkCmdSetScissorWithCount(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        scissorCount: int,
+        pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetScissorWithCount: _vkCmdSetScissorWithCount
+
+class _vkCmdSetScissorWithCountEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        scissorCount: int,
+        pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetScissorWithCountEXT: _vkCmdSetScissorWithCountEXT
+
+class _vkCmdSetShadingRateImageEnableNV(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, shadingRateImageEnable: int) -> None: ...
+vkCmdSetShadingRateImageEnableNV: _vkCmdSetShadingRateImageEnableNV
+
+class _vkCmdSetStencilCompareMask(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        faceMask: VkStencilFaceFlags,
+        compareMask: int,
+    ) -> None: ...
+vkCmdSetStencilCompareMask: _vkCmdSetStencilCompareMask
+
+class _vkCmdSetStencilOp(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        faceMask: VkStencilFaceFlags,
+        failOp: VkStencilOp,
+        passOp: VkStencilOp,
+        depthFailOp: VkStencilOp,
+        compareOp: VkCompareOp,
+    ) -> None: ...
+vkCmdSetStencilOp: _vkCmdSetStencilOp
+
+class _vkCmdSetStencilOpEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        faceMask: VkStencilFaceFlags,
+        failOp: VkStencilOp,
+        passOp: VkStencilOp,
+        depthFailOp: VkStencilOp,
+        compareOp: VkCompareOp,
+    ) -> None: ...
+vkCmdSetStencilOpEXT: _vkCmdSetStencilOpEXT
+
+class _vkCmdSetStencilReference(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        faceMask: VkStencilFaceFlags,
+        reference: int,
+    ) -> None: ...
+vkCmdSetStencilReference: _vkCmdSetStencilReference
+
+class _vkCmdSetStencilTestEnable(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, stencilTestEnable: int) -> None: ...
+vkCmdSetStencilTestEnable: _vkCmdSetStencilTestEnable
+
+class _vkCmdSetStencilTestEnableEXT(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, stencilTestEnable: int) -> None: ...
+vkCmdSetStencilTestEnableEXT: _vkCmdSetStencilTestEnableEXT
+
+class _vkCmdSetStencilWriteMask(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        faceMask: VkStencilFaceFlags,
+        writeMask: int,
+    ) -> None: ...
+vkCmdSetStencilWriteMask: _vkCmdSetStencilWriteMask
+
+class _vkCmdSetTessellationDomainOriginEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        domainOrigin: VkTessellationDomainOrigin,
+    ) -> None: ...
+vkCmdSetTessellationDomainOriginEXT: _vkCmdSetTessellationDomainOriginEXT
+
+class _vkCmdSetVertexInputEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        vertexBindingDescriptionCount: int | None,
+        pVertexBindingDescriptions: Sequence[VkVertexInputBindingDescription2EXT] | Buffer | ctypes.Array[Any] | None,
+        vertexAttributeDescriptionCount: int | None,
+        pVertexAttributeDescriptions: Sequence[VkVertexInputAttributeDescription2EXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetVertexInputEXT: _vkCmdSetVertexInputEXT
+
+class _vkCmdSetViewport(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstViewport: int,
+        viewportCount: int,
+        pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewport: _vkCmdSetViewport
+
+class _vkCmdSetViewportShadingRatePaletteNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstViewport: int,
+        viewportCount: int,
+        pShadingRatePalettes: Sequence[VkShadingRatePaletteNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewportShadingRatePaletteNV: _vkCmdSetViewportShadingRatePaletteNV
+
+class _vkCmdSetViewportSwizzleNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstViewport: int,
+        viewportCount: int,
+        pViewportSwizzles: Sequence[VkViewportSwizzleNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewportSwizzleNV: _vkCmdSetViewportSwizzleNV
+
+class _vkCmdSetViewportWScalingEnableNV(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, viewportWScalingEnable: int) -> None: ...
+vkCmdSetViewportWScalingEnableNV: _vkCmdSetViewportWScalingEnableNV
+
+class _vkCmdSetViewportWScalingNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        firstViewport: int,
+        viewportCount: int,
+        pViewportWScalings: Sequence[VkViewportWScalingNV] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewportWScalingNV: _vkCmdSetViewportWScalingNV
+
+class _vkCmdSetViewportWithCount(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        viewportCount: int,
+        pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewportWithCount: _vkCmdSetViewportWithCount
+
+class _vkCmdSetViewportWithCountEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        viewportCount: int,
+        pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdSetViewportWithCountEXT: _vkCmdSetViewportWithCountEXT
+
+class _vkCmdSubpassShadingHUAWEI(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> None: ...
+vkCmdSubpassShadingHUAWEI: _vkCmdSubpassShadingHUAWEI
+
+class _vkCmdTraceRaysIndirect2KHR(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, indirectDeviceAddress: int) -> None: ...
+vkCmdTraceRaysIndirect2KHR: _vkCmdTraceRaysIndirect2KHR
+
+class _vkCmdTraceRaysIndirectKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRaygenShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pMissShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pHitShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pCallableShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        indirectDeviceAddress: int,
+    ) -> None: ...
+vkCmdTraceRaysIndirectKHR: _vkCmdTraceRaysIndirectKHR
+
+class _vkCmdTraceRaysKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pRaygenShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pMissShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pHitShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        pCallableShaderBindingTable: VkStridedDeviceAddressRegionKHR,
+        width: int,
+        height: int,
+        depth: int,
+    ) -> None: ...
+vkCmdTraceRaysKHR: _vkCmdTraceRaysKHR
+
+class _vkCmdTraceRaysNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        raygenShaderBindingTableBuffer: VkBuffer | int,
+        raygenShaderBindingOffset: int,
+        missShaderBindingTableBuffer: VkBuffer | int | None,
+        missShaderBindingOffset: int,
+        missShaderBindingStride: int,
+        hitShaderBindingTableBuffer: VkBuffer | int | None,
+        hitShaderBindingOffset: int,
+        hitShaderBindingStride: int,
+        callableShaderBindingTableBuffer: VkBuffer | int | None,
+        callableShaderBindingOffset: int,
+        callableShaderBindingStride: int,
+        width: int,
+        height: int,
+        depth: int,
+    ) -> None: ...
+vkCmdTraceRaysNV: _vkCmdTraceRaysNV
+
+class _vkCmdUpdateBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        dstBuffer: VkBuffer | int,
+        dstOffset: int,
+        dataSize: int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdUpdateBuffer: _vkCmdUpdateBuffer
+
+class _vkCmdUpdateMemoryKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pDstRange: VkDeviceAddressRangeKHR,
+        dstFlags: VkAddressCommandFlagsKHR | None,
+        dataSize: int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkCmdUpdateMemoryKHR: _vkCmdUpdateMemoryKHR
+
+class _vkCmdUpdatePipelineIndirectBufferNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineBindPoint: VkPipelineBindPoint,
+        pipeline: VkPipeline | int,
+    ) -> None: ...
+vkCmdUpdatePipelineIndirectBufferNV: _vkCmdUpdatePipelineIndirectBufferNV
+
+class _vkCmdWaitEvents(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        eventCount: int,
+        pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any] | None,
+        srcStageMask: VkPipelineStageFlags | None,
+        dstStageMask: VkPipelineStageFlags | None,
+        memoryBarrierCount: int | None,
+        pMemoryBarriers: Sequence[VkMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+        bufferMemoryBarrierCount: int | None,
+        pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+        imageMemoryBarrierCount: int | None,
+        pImageMemoryBarriers: Sequence[VkImageMemoryBarrier] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdWaitEvents: _vkCmdWaitEvents
+
+class _vkCmdWaitEvents2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        eventCount: int,
+        pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any] | None,
+        pDependencyInfos: Sequence[VkDependencyInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdWaitEvents2: _vkCmdWaitEvents2
+
+class _vkCmdWaitEvents2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        eventCount: int,
+        pEvents: Sequence[VkEvent | int] | Buffer | ctypes.Array[Any] | None,
+        pDependencyInfos: Sequence[VkDependencyInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkCmdWaitEvents2KHR: _vkCmdWaitEvents2KHR
+
+class _vkCmdWriteAccelerationStructuresPropertiesKHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        accelerationStructureCount: int,
+        pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any] | None,
+        queryType: VkQueryType,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+    ) -> None: ...
+vkCmdWriteAccelerationStructuresPropertiesKHR: _vkCmdWriteAccelerationStructuresPropertiesKHR
+
+class _vkCmdWriteAccelerationStructuresPropertiesNV(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        accelerationStructureCount: int,
+        pAccelerationStructures: Sequence[VkAccelerationStructureNV | int] | Buffer | ctypes.Array[Any] | None,
+        queryType: VkQueryType,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+    ) -> None: ...
+vkCmdWriteAccelerationStructuresPropertiesNV: _vkCmdWriteAccelerationStructuresPropertiesNV
+
+class _vkCmdWriteBufferMarker2AMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        stage: VkPipelineStageFlags2 | None,
+        dstBuffer: VkBuffer | int,
+        dstOffset: int,
+        marker: int,
+    ) -> None: ...
+vkCmdWriteBufferMarker2AMD: _vkCmdWriteBufferMarker2AMD
+
+class _vkCmdWriteBufferMarkerAMD(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineStage: VkPipelineStageFlagBits | None,
+        dstBuffer: VkBuffer | int,
+        dstOffset: int,
+        marker: int,
+    ) -> None: ...
+vkCmdWriteBufferMarkerAMD: _vkCmdWriteBufferMarkerAMD
+
+class _vkCmdWriteMarkerToMemoryAMD(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pInfo: VkMemoryMarkerInfoAMD) -> None: ...
+vkCmdWriteMarkerToMemoryAMD: _vkCmdWriteMarkerToMemoryAMD
+
+class _vkCmdWriteMicromapsPropertiesEXT(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        micromapCount: int,
+        pMicromaps: Sequence[VkMicromapEXT | int] | Buffer | ctypes.Array[Any] | None,
+        queryType: VkQueryType,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+    ) -> None: ...
+vkCmdWriteMicromapsPropertiesEXT: _vkCmdWriteMicromapsPropertiesEXT
+
+class _vkCmdWriteTimestamp(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        pipelineStage: VkPipelineStageFlagBits,
+        queryPool: VkQueryPool | int,
+        query: int,
+    ) -> None: ...
+vkCmdWriteTimestamp: _vkCmdWriteTimestamp
+
+class _vkCmdWriteTimestamp2(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        stage: VkPipelineStageFlags2 | None,
+        queryPool: VkQueryPool | int,
+        query: int,
+    ) -> None: ...
+vkCmdWriteTimestamp2: _vkCmdWriteTimestamp2
+
+class _vkCmdWriteTimestamp2KHR(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        stage: VkPipelineStageFlags2 | None,
+        queryPool: VkQueryPool | int,
+        query: int,
+    ) -> None: ...
+vkCmdWriteTimestamp2KHR: _vkCmdWriteTimestamp2KHR
+
+class _vkCompileDeferredNV(_Command):
+    def __call__(self, device: VkDevice | int, pipeline: VkPipeline | int, shader: int) -> VkResult: ...
+vkCompileDeferredNV: _vkCompileDeferredNV
+
+class _vkConvertCooperativeVectorMatrixEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkConvertCooperativeVectorMatrixInfoEXT,
+    ) -> VkResult: ...
+vkConvertCooperativeVectorMatrixEXT: _vkConvertCooperativeVectorMatrixEXT
+
+class _vkConvertCooperativeVectorMatrixNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkConvertCooperativeVectorMatrixInfoEXT,
+    ) -> VkResult: ...
+vkConvertCooperativeVectorMatrixNV: _vkConvertCooperativeVectorMatrixNV
+
+class _vkCopyAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyAccelerationStructureInfoKHR,
+    ) -> VkResult: ...
+vkCopyAccelerationStructureKHR: _vkCopyAccelerationStructureKHR
+
+class _vkCopyAccelerationStructureToMemoryKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyAccelerationStructureToMemoryInfoKHR,
+    ) -> VkResult: ...
+vkCopyAccelerationStructureToMemoryKHR: _vkCopyAccelerationStructureToMemoryKHR
+
+class _vkCopyImageToImage(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyImageToImageInfo: VkCopyImageToImageInfo,
+    ) -> VkResult: ...
+vkCopyImageToImage: _vkCopyImageToImage
+
+class _vkCopyImageToImageEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyImageToImageInfo: VkCopyImageToImageInfo,
+    ) -> VkResult: ...
+vkCopyImageToImageEXT: _vkCopyImageToImageEXT
+
+class _vkCopyImageToMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyImageToMemoryInfo: VkCopyImageToMemoryInfo,
+    ) -> VkResult: ...
+vkCopyImageToMemory: _vkCopyImageToMemory
+
+class _vkCopyImageToMemoryEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyImageToMemoryInfo: VkCopyImageToMemoryInfo,
+    ) -> VkResult: ...
+vkCopyImageToMemoryEXT: _vkCopyImageToMemoryEXT
+
+class _vkCopyMemoryToAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyMemoryToAccelerationStructureInfoKHR,
+    ) -> VkResult: ...
+vkCopyMemoryToAccelerationStructureKHR: _vkCopyMemoryToAccelerationStructureKHR
+
+class _vkCopyMemoryToImage(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyMemoryToImageInfo: VkCopyMemoryToImageInfo,
+    ) -> VkResult: ...
+vkCopyMemoryToImage: _vkCopyMemoryToImage
+
+class _vkCopyMemoryToImageEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCopyMemoryToImageInfo: VkCopyMemoryToImageInfo,
+    ) -> VkResult: ...
+vkCopyMemoryToImageEXT: _vkCopyMemoryToImageEXT
+
+class _vkCopyMemoryToMicromapEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyMemoryToMicromapInfoEXT,
+    ) -> VkResult: ...
+vkCopyMemoryToMicromapEXT: _vkCopyMemoryToMicromapEXT
+
+class _vkCopyMicromapEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyMicromapInfoEXT,
+    ) -> VkResult: ...
+vkCopyMicromapEXT: _vkCopyMicromapEXT
+
+class _vkCopyMicromapToMemoryEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pInfo: VkCopyMicromapToMemoryInfoEXT,
+    ) -> VkResult: ...
+vkCopyMicromapToMemoryEXT: _vkCopyMicromapToMemoryEXT
+
+class _vkCreateAccelerationStructure2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkAccelerationStructureCreateInfo2KHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pAccelerationStructure: Any = None,
+    ) -> VkAccelerationStructureKHR: ...
+vkCreateAccelerationStructure2KHR: _vkCreateAccelerationStructure2KHR
+
+class _vkCreateAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkAccelerationStructureCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pAccelerationStructure: Any = None,
+    ) -> VkAccelerationStructureKHR: ...
+vkCreateAccelerationStructureKHR: _vkCreateAccelerationStructureKHR
+
+class _vkCreateAccelerationStructureNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkAccelerationStructureCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pAccelerationStructure: Any = None,
+    ) -> VkAccelerationStructureNV: ...
+vkCreateAccelerationStructureNV: _vkCreateAccelerationStructureNV
+
+class _vkCreateAndroidSurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkAndroidSurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateAndroidSurfaceKHR: _vkCreateAndroidSurfaceKHR
+
+class _vkCreateBuffer(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkBufferCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pBuffer: Any = None,
+    ) -> VkBuffer: ...
+vkCreateBuffer: _vkCreateBuffer
+
+class _vkCreateBufferCollectionFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkBufferCollectionCreateInfoFUCHSIA,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pCollection: Any = None,
+    ) -> VkBufferCollectionFUCHSIA: ...
+vkCreateBufferCollectionFUCHSIA: _vkCreateBufferCollectionFUCHSIA
+
+class _vkCreateBufferView(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkBufferViewCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pView: Any = None,
+    ) -> VkBufferView: ...
+vkCreateBufferView: _vkCreateBufferView
+
+class _vkCreateCommandPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkCommandPoolCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pCommandPool: Any = None,
+    ) -> VkCommandPool: ...
+vkCreateCommandPool: _vkCreateCommandPool
+
+class _vkCreateComputePipelines(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkComputePipelineCreateInfo] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateComputePipelines: _vkCreateComputePipelines
+
+class _vkCreateCuFunctionNVX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkCuFunctionCreateInfoNVX,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFunction: Any = None,
+    ) -> VkCuFunctionNVX: ...
+vkCreateCuFunctionNVX: _vkCreateCuFunctionNVX
+
+class _vkCreateCuModuleNVX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkCuModuleCreateInfoNVX,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pModule: Any = None,
+    ) -> VkCuModuleNVX: ...
+vkCreateCuModuleNVX: _vkCreateCuModuleNVX
+
+class _vkCreateCudaFunctionNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkCudaFunctionCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFunction: Any = None,
+    ) -> VkCudaFunctionNV: ...
+vkCreateCudaFunctionNV: _vkCreateCudaFunctionNV
+
+class _vkCreateCudaModuleNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkCudaModuleCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pModule: Any = None,
+    ) -> VkCudaModuleNV: ...
+vkCreateCudaModuleNV: _vkCreateCudaModuleNV
+
+class _vkCreateDataGraphPipelineSessionARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDataGraphPipelineSessionCreateInfoARM,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSession: Any = None,
+    ) -> VkDataGraphPipelineSessionARM: ...
+vkCreateDataGraphPipelineSessionARM: _vkCreateDataGraphPipelineSessionARM
+
+class _vkCreateDataGraphPipelinesARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkDataGraphPipelineCreateInfoARM] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateDataGraphPipelinesARM: _vkCreateDataGraphPipelinesARM
+
+class _vkCreateDebugReportCallbackEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkDebugReportCallbackCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pCallback: Any = None,
+    ) -> VkDebugReportCallbackEXT: ...
+vkCreateDebugReportCallbackEXT: _vkCreateDebugReportCallbackEXT
+
+class _vkCreateDebugUtilsMessengerEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkDebugUtilsMessengerCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pMessenger: Any = None,
+    ) -> VkDebugUtilsMessengerEXT: ...
+vkCreateDebugUtilsMessengerEXT: _vkCreateDebugUtilsMessengerEXT
+
+class _vkCreateDeferredOperationKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pDeferredOperation: Any = None,
+    ) -> VkDeferredOperationKHR: ...
+vkCreateDeferredOperationKHR: _vkCreateDeferredOperationKHR
+
+class _vkCreateDescriptorPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorPoolCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pDescriptorPool: Any = None,
+    ) -> VkDescriptorPool: ...
+vkCreateDescriptorPool: _vkCreateDescriptorPool
+
+class _vkCreateDescriptorSetLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorSetLayoutCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSetLayout: Any = None,
+    ) -> VkDescriptorSetLayout: ...
+vkCreateDescriptorSetLayout: _vkCreateDescriptorSetLayout
+
+class _vkCreateDescriptorUpdateTemplate(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorUpdateTemplateCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pDescriptorUpdateTemplate: Any = None,
+    ) -> VkDescriptorUpdateTemplate: ...
+vkCreateDescriptorUpdateTemplate: _vkCreateDescriptorUpdateTemplate
+
+class _vkCreateDescriptorUpdateTemplateKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorUpdateTemplateCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pDescriptorUpdateTemplate: Any = None,
+    ) -> VkDescriptorUpdateTemplate: ...
+vkCreateDescriptorUpdateTemplateKHR: _vkCreateDescriptorUpdateTemplateKHR
+
+class _vkCreateDevice(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pCreateInfo: VkDeviceCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pDevice: Any = None,
+    ) -> VkDevice: ...
+vkCreateDevice: _vkCreateDevice
+
+class _vkCreateDirectFBSurfaceEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkDirectFBSurfaceCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateDirectFBSurfaceEXT: _vkCreateDirectFBSurfaceEXT
+
+class _vkCreateDisplayModeKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        display: VkDisplayKHR | int,
+        pCreateInfo: VkDisplayModeCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pMode: Any = None,
+    ) -> VkDisplayModeKHR: ...
+vkCreateDisplayModeKHR: _vkCreateDisplayModeKHR
+
+class _vkCreateDisplayPlaneSurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkDisplaySurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateDisplayPlaneSurfaceKHR: _vkCreateDisplayPlaneSurfaceKHR
+
+class _vkCreateEvent(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkEventCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pEvent: Any = None,
+    ) -> VkEvent: ...
+vkCreateEvent: _vkCreateEvent
+
+class _vkCreateExecutionGraphPipelinesAMDX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkExecutionGraphPipelineCreateInfoAMDX] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateExecutionGraphPipelinesAMDX: _vkCreateExecutionGraphPipelinesAMDX
+
+class _vkCreateExternalComputeQueueNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkExternalComputeQueueCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pExternalQueue: Any = None,
+    ) -> VkExternalComputeQueueNV: ...
+vkCreateExternalComputeQueueNV: _vkCreateExternalComputeQueueNV
+
+class _vkCreateFence(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkFenceCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFence: Any = None,
+    ) -> VkFence: ...
+vkCreateFence: _vkCreateFence
+
+class _vkCreateFramebuffer(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkFramebufferCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFramebuffer: Any = None,
+    ) -> VkFramebuffer: ...
+vkCreateFramebuffer: _vkCreateFramebuffer
+
+class _vkCreateGpaSessionAMD(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkGpaSessionCreateInfoAMD,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pGpaSession: Any = None,
+    ) -> VkGpaSessionAMD: ...
+vkCreateGpaSessionAMD: _vkCreateGpaSessionAMD
+
+class _vkCreateGraphicsPipelines(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkGraphicsPipelineCreateInfo] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateGraphicsPipelines: _vkCreateGraphicsPipelines
+
+class _vkCreateHeadlessSurfaceEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkHeadlessSurfaceCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateHeadlessSurfaceEXT: _vkCreateHeadlessSurfaceEXT
+
+class _vkCreateIOSSurfaceMVK(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkIOSSurfaceCreateInfoMVK,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateIOSSurfaceMVK: _vkCreateIOSSurfaceMVK
+
+class _vkCreateImage(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkImageCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pImage: Any = None,
+    ) -> VkImage: ...
+vkCreateImage: _vkCreateImage
+
+class _vkCreateImagePipeSurfaceFUCHSIA(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkImagePipeSurfaceCreateInfoFUCHSIA,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateImagePipeSurfaceFUCHSIA: _vkCreateImagePipeSurfaceFUCHSIA
+
+class _vkCreateImageView(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkImageViewCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pView: Any = None,
+    ) -> VkImageView: ...
+vkCreateImageView: _vkCreateImageView
+
+class _vkCreateIndirectCommandsLayoutEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkIndirectCommandsLayoutCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pIndirectCommandsLayout: Any = None,
+    ) -> VkIndirectCommandsLayoutEXT: ...
+vkCreateIndirectCommandsLayoutEXT: _vkCreateIndirectCommandsLayoutEXT
+
+class _vkCreateIndirectCommandsLayoutNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkIndirectCommandsLayoutCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pIndirectCommandsLayout: Any = None,
+    ) -> VkIndirectCommandsLayoutNV: ...
+vkCreateIndirectCommandsLayoutNV: _vkCreateIndirectCommandsLayoutNV
+
+class _vkCreateIndirectExecutionSetEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkIndirectExecutionSetCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pIndirectExecutionSet: Any = None,
+    ) -> VkIndirectExecutionSetEXT: ...
+vkCreateIndirectExecutionSetEXT: _vkCreateIndirectExecutionSetEXT
+
+class _vkCreateInstance(_Command):
+    def __call__(
+        self,
+        pCreateInfo: VkInstanceCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pInstance: Any = None,
+    ) -> VkInstance: ...
+vkCreateInstance: _vkCreateInstance
+
+class _vkCreateMacOSSurfaceMVK(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkMacOSSurfaceCreateInfoMVK,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateMacOSSurfaceMVK: _vkCreateMacOSSurfaceMVK
+
+class _vkCreateMetalSurfaceEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkMetalSurfaceCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateMetalSurfaceEXT: _vkCreateMetalSurfaceEXT
+
+class _vkCreateMicromapEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkMicromapCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pMicromap: Any = None,
+    ) -> VkMicromapEXT: ...
+vkCreateMicromapEXT: _vkCreateMicromapEXT
+
+class _vkCreateOpticalFlowSessionNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkOpticalFlowSessionCreateInfoNV,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSession: Any = None,
+    ) -> VkOpticalFlowSessionNV: ...
+vkCreateOpticalFlowSessionNV: _vkCreateOpticalFlowSessionNV
+
+class _vkCreatePipelineBinariesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkPipelineBinaryCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pBinaries: Any = None,
+    ) -> VkPipelineBinaryHandlesInfoKHR: ...
+vkCreatePipelineBinariesKHR: _vkCreatePipelineBinariesKHR
+
+class _vkCreatePipelineCache(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkPipelineCacheCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelineCache: Any = None,
+    ) -> VkPipelineCache: ...
+vkCreatePipelineCache: _vkCreatePipelineCache
+
+class _vkCreatePipelineLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkPipelineLayoutCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelineLayout: Any = None,
+    ) -> VkPipelineLayout: ...
+vkCreatePipelineLayout: _vkCreatePipelineLayout
+
+class _vkCreatePrivateDataSlot(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkPrivateDataSlotCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPrivateDataSlot: Any = None,
+    ) -> VkPrivateDataSlot: ...
+vkCreatePrivateDataSlot: _vkCreatePrivateDataSlot
+
+class _vkCreatePrivateDataSlotEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkPrivateDataSlotCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPrivateDataSlot: Any = None,
+    ) -> VkPrivateDataSlot: ...
+vkCreatePrivateDataSlotEXT: _vkCreatePrivateDataSlotEXT
+
+class _vkCreateQueryPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkQueryPoolCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pQueryPool: Any = None,
+    ) -> VkQueryPool: ...
+vkCreateQueryPool: _vkCreateQueryPool
+
+class _vkCreateRayTracingPipelinesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        deferredOperation: VkDeferredOperationKHR | int | None,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkRayTracingPipelineCreateInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateRayTracingPipelinesKHR: _vkCreateRayTracingPipelinesKHR
+
+class _vkCreateRayTracingPipelinesNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int | None,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkRayTracingPipelineCreateInfoNV] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pPipelines: Any = None,
+    ) -> list[VkPipeline]: ...
+vkCreateRayTracingPipelinesNV: _vkCreateRayTracingPipelinesNV
+
+class _vkCreateRenderPass(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkRenderPassCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pRenderPass: Any = None,
+    ) -> VkRenderPass: ...
+vkCreateRenderPass: _vkCreateRenderPass
+
+class _vkCreateRenderPass2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkRenderPassCreateInfo2,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pRenderPass: Any = None,
+    ) -> VkRenderPass: ...
+vkCreateRenderPass2: _vkCreateRenderPass2
+
+class _vkCreateRenderPass2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkRenderPassCreateInfo2,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pRenderPass: Any = None,
+    ) -> VkRenderPass: ...
+vkCreateRenderPass2KHR: _vkCreateRenderPass2KHR
+
+class _vkCreateSampler(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkSamplerCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSampler: Any = None,
+    ) -> VkSampler: ...
+vkCreateSampler: _vkCreateSampler
+
+class _vkCreateSamplerYcbcrConversion(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkSamplerYcbcrConversionCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pYcbcrConversion: Any = None,
+    ) -> VkSamplerYcbcrConversion: ...
+vkCreateSamplerYcbcrConversion: _vkCreateSamplerYcbcrConversion
+
+class _vkCreateSamplerYcbcrConversionKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkSamplerYcbcrConversionCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pYcbcrConversion: Any = None,
+    ) -> VkSamplerYcbcrConversion: ...
+vkCreateSamplerYcbcrConversionKHR: _vkCreateSamplerYcbcrConversionKHR
+
+class _vkCreateScreenSurfaceQNX(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkScreenSurfaceCreateInfoQNX,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateScreenSurfaceQNX: _vkCreateScreenSurfaceQNX
+
+class _vkCreateSemaphore(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkSemaphoreCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSemaphore: Any = None,
+    ) -> VkSemaphore: ...
+vkCreateSemaphore: _vkCreateSemaphore
+
+class _vkCreateShaderInstrumentationARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkShaderInstrumentationCreateInfoARM,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pInstrumentation: Any = None,
+    ) -> VkShaderInstrumentationARM: ...
+vkCreateShaderInstrumentationARM: _vkCreateShaderInstrumentationARM
+
+class _vkCreateShaderModule(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkShaderModuleCreateInfo,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pShaderModule: Any = None,
+    ) -> VkShaderModule: ...
+vkCreateShaderModule: _vkCreateShaderModule
+
+class _vkCreateShadersEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        createInfoCount: int,
+        pCreateInfos: Sequence[VkShaderCreateInfoEXT] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pShaders: Any = None,
+    ) -> tuple[VkResult, list[VkShaderEXT]]: ...
+vkCreateShadersEXT: _vkCreateShadersEXT
+
+class _vkCreateSharedSwapchainsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchainCount: int,
+        pCreateInfos: Sequence[VkSwapchainCreateInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSwapchains: Any = None,
+    ) -> list[VkSwapchainKHR]: ...
+vkCreateSharedSwapchainsKHR: _vkCreateSharedSwapchainsKHR
+
+class _vkCreateStreamDescriptorSurfaceGGP(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkStreamDescriptorSurfaceCreateInfoGGP,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateStreamDescriptorSurfaceGGP: _vkCreateStreamDescriptorSurfaceGGP
+
+class _vkCreateSurfaceOHOS(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkSurfaceCreateInfoOHOS,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateSurfaceOHOS: _vkCreateSurfaceOHOS
+
+class _vkCreateSwapchainKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkSwapchainCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSwapchain: Any = None,
+    ) -> VkSwapchainKHR: ...
+vkCreateSwapchainKHR: _vkCreateSwapchainKHR
+
+class _vkCreateTensorARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkTensorCreateInfoARM,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pTensor: Any = None,
+    ) -> VkTensorARM: ...
+vkCreateTensorARM: _vkCreateTensorARM
+
+class _vkCreateTensorViewARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkTensorViewCreateInfoARM,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pView: Any = None,
+    ) -> VkTensorViewARM: ...
+vkCreateTensorViewARM: _vkCreateTensorViewARM
+
+class _vkCreateUbmSurfaceSEC(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkUbmSurfaceCreateInfoSEC,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateUbmSurfaceSEC: _vkCreateUbmSurfaceSEC
+
+class _vkCreateValidationCacheEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkValidationCacheCreateInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pValidationCache: Any = None,
+    ) -> VkValidationCacheEXT: ...
+vkCreateValidationCacheEXT: _vkCreateValidationCacheEXT
+
+class _vkCreateViSurfaceNN(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkViSurfaceCreateInfoNN,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateViSurfaceNN: _vkCreateViSurfaceNN
+
+class _vkCreateVideoSessionKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkVideoSessionCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pVideoSession: Any = None,
+    ) -> VkVideoSessionKHR: ...
+vkCreateVideoSessionKHR: _vkCreateVideoSessionKHR
+
+class _vkCreateVideoSessionParametersKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkVideoSessionParametersCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pVideoSessionParameters: Any = None,
+    ) -> VkVideoSessionParametersKHR: ...
+vkCreateVideoSessionParametersKHR: _vkCreateVideoSessionParametersKHR
+
+class _vkCreateWaylandSurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkWaylandSurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateWaylandSurfaceKHR: _vkCreateWaylandSurfaceKHR
+
+class _vkCreateWin32SurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkWin32SurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateWin32SurfaceKHR: _vkCreateWin32SurfaceKHR
+
+class _vkCreateXcbSurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkXcbSurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateXcbSurfaceKHR: _vkCreateXcbSurfaceKHR
+
+class _vkCreateXlibSurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pCreateInfo: VkXlibSurfaceCreateInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pSurface: Any = None,
+    ) -> VkSurfaceKHR: ...
+vkCreateXlibSurfaceKHR: _vkCreateXlibSurfaceKHR
+
+class _vkDebugMarkerSetObjectNameEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pNameInfo: VkDebugMarkerObjectNameInfoEXT,
+    ) -> VkResult: ...
+vkDebugMarkerSetObjectNameEXT: _vkDebugMarkerSetObjectNameEXT
+
+class _vkDebugMarkerSetObjectTagEXT(_Command):
+    def __call__(self, device: VkDevice | int, pTagInfo: VkDebugMarkerObjectTagInfoEXT) -> VkResult: ...
+vkDebugMarkerSetObjectTagEXT: _vkDebugMarkerSetObjectTagEXT
+
+class _vkDebugReportMessageEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        flags: VkDebugReportFlagsEXT,
+        objectType: VkDebugReportObjectTypeEXT,
+        object: int,
+        location: int,
+        messageCode: int,
+        pLayerPrefix: str | bytes | None,
+        pMessage: str | bytes | None,
+    ) -> None: ...
+vkDebugReportMessageEXT: _vkDebugReportMessageEXT
+
+class _vkDeferredOperationJoinKHR(_Command):
+    def __call__(self, device: VkDevice | int, operation: VkDeferredOperationKHR | int) -> VkResult: ...
+vkDeferredOperationJoinKHR: _vkDeferredOperationJoinKHR
+
+class _vkDestroyAccelerationStructureKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        accelerationStructure: VkAccelerationStructureKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyAccelerationStructureKHR: _vkDestroyAccelerationStructureKHR
+
+class _vkDestroyAccelerationStructureNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        accelerationStructure: VkAccelerationStructureNV | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyAccelerationStructureNV: _vkDestroyAccelerationStructureNV
+
+class _vkDestroyBuffer(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: VkBuffer | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyBuffer: _vkDestroyBuffer
+
+class _vkDestroyBufferCollectionFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        collection: VkBufferCollectionFUCHSIA | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyBufferCollectionFUCHSIA: _vkDestroyBufferCollectionFUCHSIA
+
+class _vkDestroyBufferView(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        bufferView: VkBufferView | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyBufferView: _vkDestroyBufferView
+
+class _vkDestroyCommandPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        commandPool: VkCommandPool | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyCommandPool: _vkDestroyCommandPool
+
+class _vkDestroyCuFunctionNVX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        function: VkCuFunctionNVX | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyCuFunctionNVX: _vkDestroyCuFunctionNVX
+
+class _vkDestroyCuModuleNVX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        module: VkCuModuleNVX | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyCuModuleNVX: _vkDestroyCuModuleNVX
+
+class _vkDestroyCudaFunctionNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        function: VkCudaFunctionNV | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyCudaFunctionNV: _vkDestroyCudaFunctionNV
+
+class _vkDestroyCudaModuleNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        module: VkCudaModuleNV | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyCudaModuleNV: _vkDestroyCudaModuleNV
+
+class _vkDestroyDataGraphPipelineSessionARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        session: VkDataGraphPipelineSessionARM | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDataGraphPipelineSessionARM: _vkDestroyDataGraphPipelineSessionARM
+
+class _vkDestroyDebugReportCallbackEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        callback: VkDebugReportCallbackEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDebugReportCallbackEXT: _vkDestroyDebugReportCallbackEXT
+
+class _vkDestroyDebugUtilsMessengerEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        messenger: VkDebugUtilsMessengerEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDebugUtilsMessengerEXT: _vkDestroyDebugUtilsMessengerEXT
+
+class _vkDestroyDeferredOperationKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        operation: VkDeferredOperationKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDeferredOperationKHR: _vkDestroyDeferredOperationKHR
+
+class _vkDestroyDescriptorPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorPool: VkDescriptorPool | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDescriptorPool: _vkDestroyDescriptorPool
+
+class _vkDestroyDescriptorSetLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorSetLayout: VkDescriptorSetLayout | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDescriptorSetLayout: _vkDestroyDescriptorSetLayout
+
+class _vkDestroyDescriptorUpdateTemplate(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDescriptorUpdateTemplate: _vkDestroyDescriptorUpdateTemplate
+
+class _vkDestroyDescriptorUpdateTemplateKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDescriptorUpdateTemplateKHR: _vkDestroyDescriptorUpdateTemplateKHR
+
+class _vkDestroyDevice(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyDevice: _vkDestroyDevice
+
+class _vkDestroyEvent(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        event: VkEvent | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyEvent: _vkDestroyEvent
+
+class _vkDestroyExternalComputeQueueNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        externalQueue: VkExternalComputeQueueNV | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyExternalComputeQueueNV: _vkDestroyExternalComputeQueueNV
+
+class _vkDestroyFence(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        fence: VkFence | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyFence: _vkDestroyFence
+
+class _vkDestroyFramebuffer(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        framebuffer: VkFramebuffer | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyFramebuffer: _vkDestroyFramebuffer
+
+class _vkDestroyGpaSessionAMD(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        gpaSession: VkGpaSessionAMD | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyGpaSessionAMD: _vkDestroyGpaSessionAMD
+
+class _vkDestroyImage(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyImage: _vkDestroyImage
+
+class _vkDestroyImageView(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        imageView: VkImageView | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyImageView: _vkDestroyImageView
+
+class _vkDestroyIndirectCommandsLayoutEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        indirectCommandsLayout: VkIndirectCommandsLayoutEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyIndirectCommandsLayoutEXT: _vkDestroyIndirectCommandsLayoutEXT
+
+class _vkDestroyIndirectCommandsLayoutNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        indirectCommandsLayout: VkIndirectCommandsLayoutNV | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyIndirectCommandsLayoutNV: _vkDestroyIndirectCommandsLayoutNV
+
+class _vkDestroyIndirectExecutionSetEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        indirectExecutionSet: VkIndirectExecutionSetEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyIndirectExecutionSetEXT: _vkDestroyIndirectExecutionSetEXT
+
+class _vkDestroyInstance(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyInstance: _vkDestroyInstance
+
+class _vkDestroyMicromapEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        micromap: VkMicromapEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyMicromapEXT: _vkDestroyMicromapEXT
+
+class _vkDestroyOpticalFlowSessionNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        session: VkOpticalFlowSessionNV | int,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyOpticalFlowSessionNV: _vkDestroyOpticalFlowSessionNV
+
+class _vkDestroyPipeline(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPipeline: _vkDestroyPipeline
+
+class _vkDestroyPipelineBinaryKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineBinary: VkPipelineBinaryKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPipelineBinaryKHR: _vkDestroyPipelineBinaryKHR
+
+class _vkDestroyPipelineCache(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPipelineCache: _vkDestroyPipelineCache
+
+class _vkDestroyPipelineLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineLayout: VkPipelineLayout | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPipelineLayout: _vkDestroyPipelineLayout
+
+class _vkDestroyPrivateDataSlot(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        privateDataSlot: VkPrivateDataSlot | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPrivateDataSlot: _vkDestroyPrivateDataSlot
+
+class _vkDestroyPrivateDataSlotEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        privateDataSlot: VkPrivateDataSlot | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyPrivateDataSlotEXT: _vkDestroyPrivateDataSlotEXT
+
+class _vkDestroyQueryPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        queryPool: VkQueryPool | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyQueryPool: _vkDestroyQueryPool
+
+class _vkDestroyRenderPass(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        renderPass: VkRenderPass | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyRenderPass: _vkDestroyRenderPass
+
+class _vkDestroySampler(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        sampler: VkSampler | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySampler: _vkDestroySampler
+
+class _vkDestroySamplerYcbcrConversion(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        ycbcrConversion: VkSamplerYcbcrConversion | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySamplerYcbcrConversion: _vkDestroySamplerYcbcrConversion
+
+class _vkDestroySamplerYcbcrConversionKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        ycbcrConversion: VkSamplerYcbcrConversion | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySamplerYcbcrConversionKHR: _vkDestroySamplerYcbcrConversionKHR
+
+class _vkDestroySemaphore(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        semaphore: VkSemaphore | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySemaphore: _vkDestroySemaphore
+
+class _vkDestroyShaderEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        shader: VkShaderEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyShaderEXT: _vkDestroyShaderEXT
+
+class _vkDestroyShaderInstrumentationARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        instrumentation: VkShaderInstrumentationARM | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyShaderInstrumentationARM: _vkDestroyShaderInstrumentationARM
+
+class _vkDestroyShaderModule(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        shaderModule: VkShaderModule | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyShaderModule: _vkDestroyShaderModule
+
+class _vkDestroySurfaceKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        surface: VkSurfaceKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySurfaceKHR: _vkDestroySurfaceKHR
+
+class _vkDestroySwapchainKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroySwapchainKHR: _vkDestroySwapchainKHR
+
+class _vkDestroyTensorARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        tensor: VkTensorARM | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyTensorARM: _vkDestroyTensorARM
+
+class _vkDestroyTensorViewARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        tensorView: VkTensorViewARM | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyTensorViewARM: _vkDestroyTensorViewARM
+
+class _vkDestroyValidationCacheEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        validationCache: VkValidationCacheEXT | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyValidationCacheEXT: _vkDestroyValidationCacheEXT
+
+class _vkDestroyVideoSessionKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        videoSession: VkVideoSessionKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyVideoSessionKHR: _vkDestroyVideoSessionKHR
+
+class _vkDestroyVideoSessionParametersKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        videoSessionParameters: VkVideoSessionParametersKHR | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkDestroyVideoSessionParametersKHR: _vkDestroyVideoSessionParametersKHR
+
+class _vkDeviceWaitIdle(_Command):
+    def __call__(self, device: VkDevice | int) -> VkResult: ...
+vkDeviceWaitIdle: _vkDeviceWaitIdle
+
+class _vkDisplayPowerControlEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        display: VkDisplayKHR | int,
+        pDisplayPowerInfo: VkDisplayPowerInfoEXT,
+    ) -> VkResult: ...
+vkDisplayPowerControlEXT: _vkDisplayPowerControlEXT
+
+class _vkEndCommandBuffer(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int) -> VkResult: ...
+vkEndCommandBuffer: _vkEndCommandBuffer
+
+class _vkEnumerateDeviceExtensionProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pLayerName: str | bytes | None,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkExtensionProperties]: ...
+vkEnumerateDeviceExtensionProperties: _vkEnumerateDeviceExtensionProperties
+
+class _vkEnumerateDeviceLayerProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkLayerProperties]: ...
+vkEnumerateDeviceLayerProperties: _vkEnumerateDeviceLayerProperties
+
+class _vkEnumerateInstanceExtensionProperties(_Command):
+    def __call__(
+        self,
+        pLayerName: str | bytes | None,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkExtensionProperties]: ...
+vkEnumerateInstanceExtensionProperties: _vkEnumerateInstanceExtensionProperties
+
+class _vkEnumerateInstanceLayerProperties(_Command):
+    def __call__(
+        self,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkLayerProperties]: ...
+vkEnumerateInstanceLayerProperties: _vkEnumerateInstanceLayerProperties
+
+class _vkEnumerateInstanceVersion(_Command):
+    def __call__(self, pApiVersion: Any = None) -> int: ...
+vkEnumerateInstanceVersion: _vkEnumerateInstanceVersion
+
+class _vkEnumeratePhysicalDeviceGroups(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pPhysicalDeviceGroupCount: Any = None,
+        pPhysicalDeviceGroupProperties: Any = None,
+    ) -> list[VkPhysicalDeviceGroupProperties]: ...
+vkEnumeratePhysicalDeviceGroups: _vkEnumeratePhysicalDeviceGroups
+
+class _vkEnumeratePhysicalDeviceGroupsKHR(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pPhysicalDeviceGroupCount: Any = None,
+        pPhysicalDeviceGroupProperties: Any = None,
+    ) -> list[VkPhysicalDeviceGroupProperties]: ...
+vkEnumeratePhysicalDeviceGroupsKHR: _vkEnumeratePhysicalDeviceGroupsKHR
+
+class _vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        pCounterCount: Any = None,
+        pCounters: Any = None,
+        pCounterDescriptions: Any = None,
+    ) -> tuple[list[VkPerformanceCounterARM], list[VkPerformanceCounterDescriptionARM]]: ...
+vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM: _vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM
+
+class _vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        pCounterCount: Any = None,
+        pCounters: Any = None,
+        pCounterDescriptions: Any = None,
+    ) -> tuple[list[VkPerformanceCounterKHR], list[VkPerformanceCounterDescriptionKHR]]: ...
+vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR: _vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR
+
+class _vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pDescriptionCount: Any = None,
+        pDescriptions: Any = None,
+    ) -> list[VkShaderInstrumentationMetricDescriptionARM]: ...
+vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM: _vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM
+
+class _vkEnumeratePhysicalDevices(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        pPhysicalDeviceCount: Any = None,
+        pPhysicalDevices: Any = None,
+    ) -> list[VkPhysicalDevice]: ...
+vkEnumeratePhysicalDevices: _vkEnumeratePhysicalDevices
+
+class _vkExportMetalObjectsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pMetalObjectsInfo: Any = None,
+    ) -> VkExportMetalObjectsInfoEXT: ...
+vkExportMetalObjectsEXT: _vkExportMetalObjectsEXT
+
+class _vkFlushMappedMemoryRanges(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memoryRangeCount: int,
+        pMemoryRanges: Sequence[VkMappedMemoryRange] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkFlushMappedMemoryRanges: _vkFlushMappedMemoryRanges
+
+class _vkFreeCommandBuffers(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        commandPool: VkCommandPool | int,
+        commandBufferCount: int,
+        pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkFreeCommandBuffers: _vkFreeCommandBuffers
+
+class _vkFreeDescriptorSets(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorPool: VkDescriptorPool | int,
+        descriptorSetCount: int,
+        pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkFreeDescriptorSets: _vkFreeDescriptorSets
+
+class _vkFreeMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memory: VkDeviceMemory | int | None,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> None: ...
+vkFreeMemory: _vkFreeMemory
+
+class _vkGetAccelerationStructureBuildSizesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buildType: VkAccelerationStructureBuildTypeKHR,
+        pBuildInfo: VkAccelerationStructureBuildGeometryInfoKHR,
+        pMaxPrimitiveCounts: Sequence[int] | Buffer | ctypes.Array[Any] | None,
+        pSizeInfo: Any = None,
+    ) -> VkAccelerationStructureBuildSizesInfoKHR: ...
+vkGetAccelerationStructureBuildSizesKHR: _vkGetAccelerationStructureBuildSizesKHR
+
+class _vkGetAccelerationStructureDeviceAddressKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkAccelerationStructureDeviceAddressInfoKHR,
+    ) -> int: ...
+vkGetAccelerationStructureDeviceAddressKHR: _vkGetAccelerationStructureDeviceAddressKHR
+
+class _vkGetAccelerationStructureHandleNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        accelerationStructure: VkAccelerationStructureNV | int,
+        dataSize: int,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetAccelerationStructureHandleNV: _vkGetAccelerationStructureHandleNV
+
+class _vkGetAccelerationStructureMemoryRequirementsNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkAccelerationStructureMemoryRequirementsInfoNV,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetAccelerationStructureMemoryRequirementsNV: _vkGetAccelerationStructureMemoryRequirementsNV
+
+class _vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkAccelerationStructureCaptureDescriptorDataInfoEXT,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT: _vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT
+
+class _vkGetAndroidHardwareBufferPropertiesANDROID(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: Any,
+        pProperties: Any = None,
+    ) -> VkAndroidHardwareBufferPropertiesANDROID: ...
+vkGetAndroidHardwareBufferPropertiesANDROID: _vkGetAndroidHardwareBufferPropertiesANDROID
+
+class _vkGetBufferCollectionPropertiesFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        collection: VkBufferCollectionFUCHSIA | int,
+        pProperties: Any = None,
+    ) -> VkBufferCollectionPropertiesFUCHSIA: ...
+vkGetBufferCollectionPropertiesFUCHSIA: _vkGetBufferCollectionPropertiesFUCHSIA
+
+class _vkGetBufferDeviceAddress(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
+vkGetBufferDeviceAddress: _vkGetBufferDeviceAddress
+
+class _vkGetBufferDeviceAddressEXT(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
+vkGetBufferDeviceAddressEXT: _vkGetBufferDeviceAddressEXT
+
+class _vkGetBufferDeviceAddressKHR(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
+vkGetBufferDeviceAddressKHR: _vkGetBufferDeviceAddressKHR
+
+class _vkGetBufferMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: VkBuffer | int,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements: ...
+vkGetBufferMemoryRequirements: _vkGetBufferMemoryRequirements
+
+class _vkGetBufferMemoryRequirements2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkBufferMemoryRequirementsInfo2,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetBufferMemoryRequirements2: _vkGetBufferMemoryRequirements2
+
+class _vkGetBufferMemoryRequirements2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkBufferMemoryRequirementsInfo2,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetBufferMemoryRequirements2KHR: _vkGetBufferMemoryRequirements2KHR
+
+class _vkGetBufferOpaqueCaptureAddress(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
+vkGetBufferOpaqueCaptureAddress: _vkGetBufferOpaqueCaptureAddress
+
+class _vkGetBufferOpaqueCaptureAddressKHR(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkBufferDeviceAddressInfo) -> int: ...
+vkGetBufferOpaqueCaptureAddressKHR: _vkGetBufferOpaqueCaptureAddressKHR
+
+class _vkGetBufferOpaqueCaptureDescriptorDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkBufferCaptureDescriptorDataInfoEXT,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetBufferOpaqueCaptureDescriptorDataEXT: _vkGetBufferOpaqueCaptureDescriptorDataEXT
+
+class _vkGetCalibratedTimestampsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        timestampCount: int,
+        pTimestampInfos: Sequence[VkCalibratedTimestampInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        pTimestamps: Any = None,
+        pMaxDeviation: Any = None,
+    ) -> tuple[list[int], int]: ...
+vkGetCalibratedTimestampsEXT: _vkGetCalibratedTimestampsEXT
+
+class _vkGetCalibratedTimestampsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        timestampCount: int,
+        pTimestampInfos: Sequence[VkCalibratedTimestampInfoKHR] | Buffer | ctypes.Array[Any] | None,
+        pTimestamps: Any = None,
+        pMaxDeviation: Any = None,
+    ) -> tuple[list[int], int]: ...
+vkGetCalibratedTimestampsKHR: _vkGetCalibratedTimestampsKHR
+
+class _vkGetClusterAccelerationStructureBuildSizesNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkClusterAccelerationStructureInputInfoNV,
+        pSizeInfo: Any = None,
+    ) -> VkAccelerationStructureBuildSizesInfoKHR: ...
+vkGetClusterAccelerationStructureBuildSizesNV: _vkGetClusterAccelerationStructureBuildSizesNV
+
+class _vkGetCommandBufferInternalHandleNV(_Command):
+    def __call__(self, commandBuffer: VkCommandBuffer | int, pHandle: Any = None) -> int | None: ...
+vkGetCommandBufferInternalHandleNV: _vkGetCommandBufferInternalHandleNV
+
+class _vkGetCudaModuleCacheNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        module: VkCudaModuleNV | int,
+        pCacheSize: Any = None,
+        pCacheData: Any = None,
+    ) -> bytes: ...
+vkGetCudaModuleCacheNV: _vkGetCudaModuleCacheNV
+
+class _vkGetDataGraphPipelineAvailablePropertiesARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPipelineInfo: VkDataGraphPipelineInfoARM,
+        pPropertiesCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDataGraphPipelinePropertyARM]: ...
+vkGetDataGraphPipelineAvailablePropertiesARM: _vkGetDataGraphPipelineAvailablePropertiesARM
+
+class _vkGetDataGraphPipelinePropertiesARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPipelineInfo: VkDataGraphPipelineInfoARM,
+        propertiesCount: int,
+        pProperties: Any = None,
+    ) -> list[VkDataGraphPipelinePropertyQueryResultARM]: ...
+vkGetDataGraphPipelinePropertiesARM: _vkGetDataGraphPipelinePropertiesARM
+
+class _vkGetDataGraphPipelineSessionBindPointRequirementsARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDataGraphPipelineSessionBindPointRequirementsInfoARM,
+        pBindPointRequirementCount: Any = None,
+        pBindPointRequirements: Any = None,
+    ) -> list[VkDataGraphPipelineSessionBindPointRequirementARM]: ...
+vkGetDataGraphPipelineSessionBindPointRequirementsARM: _vkGetDataGraphPipelineSessionBindPointRequirementsARM
+
+class _vkGetDataGraphPipelineSessionMemoryRequirementsARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDataGraphPipelineSessionMemoryRequirementsInfoARM,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDataGraphPipelineSessionMemoryRequirementsARM: _vkGetDataGraphPipelineSessionMemoryRequirementsARM
+
+class _vkGetDeferredOperationMaxConcurrencyKHR(_Command):
+    def __call__(self, device: VkDevice | int, operation: VkDeferredOperationKHR | int) -> int: ...
+vkGetDeferredOperationMaxConcurrencyKHR: _vkGetDeferredOperationMaxConcurrencyKHR
+
+class _vkGetDeferredOperationResultKHR(_Command):
+    def __call__(self, device: VkDevice | int, operation: VkDeferredOperationKHR | int) -> VkResult: ...
+vkGetDeferredOperationResultKHR: _vkGetDeferredOperationResultKHR
+
+class _vkGetDescriptorEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pDescriptorInfo: VkDescriptorGetInfoEXT,
+        dataSize: int,
+        pDescriptor: Any = None,
+    ) -> bytes: ...
+vkGetDescriptorEXT: _vkGetDescriptorEXT
+
+class _vkGetDescriptorSetHostMappingVALVE(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorSet: VkDescriptorSet | int,
+        ppData: Any = None,
+    ) -> int: ...
+vkGetDescriptorSetHostMappingVALVE: _vkGetDescriptorSetHostMappingVALVE
+
+class _vkGetDescriptorSetLayoutBindingOffsetEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        layout: VkDescriptorSetLayout | int,
+        binding: int,
+        pOffset: Any = None,
+    ) -> int: ...
+vkGetDescriptorSetLayoutBindingOffsetEXT: _vkGetDescriptorSetLayoutBindingOffsetEXT
+
+class _vkGetDescriptorSetLayoutHostMappingInfoVALVE(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pBindingReference: VkDescriptorSetBindingReferenceVALVE,
+        pHostMapping: Any = None,
+    ) -> VkDescriptorSetLayoutHostMappingInfoVALVE: ...
+vkGetDescriptorSetLayoutHostMappingInfoVALVE: _vkGetDescriptorSetLayoutHostMappingInfoVALVE
+
+class _vkGetDescriptorSetLayoutSizeEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        layout: VkDescriptorSetLayout | int,
+        pLayoutSizeInBytes: Any = None,
+    ) -> int: ...
+vkGetDescriptorSetLayoutSizeEXT: _vkGetDescriptorSetLayoutSizeEXT
+
+class _vkGetDescriptorSetLayoutSupport(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorSetLayoutCreateInfo,
+        pSupport: Any = None,
+    ) -> VkDescriptorSetLayoutSupport: ...
+vkGetDescriptorSetLayoutSupport: _vkGetDescriptorSetLayoutSupport
+
+class _vkGetDescriptorSetLayoutSupportKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkDescriptorSetLayoutCreateInfo,
+        pSupport: Any = None,
+    ) -> VkDescriptorSetLayoutSupport: ...
+vkGetDescriptorSetLayoutSupportKHR: _vkGetDescriptorSetLayoutSupportKHR
+
+class _vkGetDeviceAccelerationStructureCompatibilityKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pVersionInfo: VkAccelerationStructureVersionInfoKHR,
+        pCompatibility: Any = None,
+    ) -> VkAccelerationStructureCompatibilityKHR: ...
+vkGetDeviceAccelerationStructureCompatibilityKHR: _vkGetDeviceAccelerationStructureCompatibilityKHR
+
+class _vkGetDeviceBufferMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceBufferMemoryRequirements,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDeviceBufferMemoryRequirements: _vkGetDeviceBufferMemoryRequirements
+
+class _vkGetDeviceBufferMemoryRequirementsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceBufferMemoryRequirements,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDeviceBufferMemoryRequirementsKHR: _vkGetDeviceBufferMemoryRequirementsKHR
+
+class _vkGetDeviceCombinedImageSamplerIndexNVX(_Command):
+    def __call__(self, device: VkDevice | int, imageViewIndex: int, samplerIndex: int) -> int: ...
+vkGetDeviceCombinedImageSamplerIndexNVX: _vkGetDeviceCombinedImageSamplerIndexNVX
+
+class _vkGetDeviceFaultDebugInfoKHR(_Command):
+    def __call__(self, device: VkDevice | int, pDebugInfo: Any = None) -> VkDeviceFaultDebugInfoKHR: ...
+vkGetDeviceFaultDebugInfoKHR: _vkGetDeviceFaultDebugInfoKHR
+
+class _vkGetDeviceFaultInfoEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pFaultCounts: Any = None,
+        pFaultInfo: Any = None,
+    ) -> tuple[VkDeviceFaultCountsEXT, VkDeviceFaultInfoEXT]: ...
+vkGetDeviceFaultInfoEXT: _vkGetDeviceFaultInfoEXT
+
+class _vkGetDeviceFaultReportsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        timeout: int,
+        pFaultCounts: Any = None,
+        pFaultInfo: Any = None,
+    ) -> list[VkDeviceFaultInfoKHR]: ...
+vkGetDeviceFaultReportsKHR: _vkGetDeviceFaultReportsKHR
+
+class _vkGetDeviceGroupPeerMemoryFeatures(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        heapIndex: int,
+        localDeviceIndex: int,
+        remoteDeviceIndex: int,
+        pPeerMemoryFeatures: Any = None,
+    ) -> VkPeerMemoryFeatureFlags: ...
+vkGetDeviceGroupPeerMemoryFeatures: _vkGetDeviceGroupPeerMemoryFeatures
+
+class _vkGetDeviceGroupPeerMemoryFeaturesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        heapIndex: int,
+        localDeviceIndex: int,
+        remoteDeviceIndex: int,
+        pPeerMemoryFeatures: Any = None,
+    ) -> VkPeerMemoryFeatureFlags: ...
+vkGetDeviceGroupPeerMemoryFeaturesKHR: _vkGetDeviceGroupPeerMemoryFeaturesKHR
+
+class _vkGetDeviceGroupPresentCapabilitiesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pDeviceGroupPresentCapabilities: Any = None,
+    ) -> VkDeviceGroupPresentCapabilitiesKHR: ...
+vkGetDeviceGroupPresentCapabilitiesKHR: _vkGetDeviceGroupPresentCapabilitiesKHR
+
+class _vkGetDeviceGroupSurfacePresentModes2EXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
+        pModes: Any = None,
+    ) -> VkDeviceGroupPresentModeFlagsKHR: ...
+vkGetDeviceGroupSurfacePresentModes2EXT: _vkGetDeviceGroupSurfacePresentModes2EXT
+
+class _vkGetDeviceGroupSurfacePresentModesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        surface: VkSurfaceKHR | int,
+        pModes: Any = None,
+    ) -> VkDeviceGroupPresentModeFlagsKHR: ...
+vkGetDeviceGroupSurfacePresentModesKHR: _vkGetDeviceGroupSurfacePresentModesKHR
+
+class _vkGetDeviceImageMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageMemoryRequirements,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDeviceImageMemoryRequirements: _vkGetDeviceImageMemoryRequirements
+
+class _vkGetDeviceImageMemoryRequirementsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageMemoryRequirements,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDeviceImageMemoryRequirementsKHR: _vkGetDeviceImageMemoryRequirementsKHR
+
+class _vkGetDeviceImageSparseMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageMemoryRequirements,
+        pSparseMemoryRequirementCount: Any = None,
+        pSparseMemoryRequirements: Any = None,
+    ) -> list[VkSparseImageMemoryRequirements2]: ...
+vkGetDeviceImageSparseMemoryRequirements: _vkGetDeviceImageSparseMemoryRequirements
+
+class _vkGetDeviceImageSparseMemoryRequirementsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageMemoryRequirements,
+        pSparseMemoryRequirementCount: Any = None,
+        pSparseMemoryRequirements: Any = None,
+    ) -> list[VkSparseImageMemoryRequirements2]: ...
+vkGetDeviceImageSparseMemoryRequirementsKHR: _vkGetDeviceImageSparseMemoryRequirementsKHR
+
+class _vkGetDeviceImageSubresourceLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageSubresourceInfo,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout2: ...
+vkGetDeviceImageSubresourceLayout: _vkGetDeviceImageSubresourceLayout
+
+class _vkGetDeviceImageSubresourceLayoutKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceImageSubresourceInfo,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout2: ...
+vkGetDeviceImageSubresourceLayoutKHR: _vkGetDeviceImageSubresourceLayoutKHR
+
+class _vkGetDeviceInternalHandleNV(_Command):
+    def __call__(self, device: VkDevice | int, pHandle: Any = None) -> int | None: ...
+vkGetDeviceInternalHandleNV: _vkGetDeviceInternalHandleNV
+
+class _vkGetDeviceMemoryCommitment(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memory: VkDeviceMemory | int,
+        pCommittedMemoryInBytes: Any = None,
+    ) -> int: ...
+vkGetDeviceMemoryCommitment: _vkGetDeviceMemoryCommitment
+
+class _vkGetDeviceMemoryOpaqueCaptureAddress(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceMemoryOpaqueCaptureAddressInfo,
+    ) -> int: ...
+vkGetDeviceMemoryOpaqueCaptureAddress: _vkGetDeviceMemoryOpaqueCaptureAddress
+
+class _vkGetDeviceMemoryOpaqueCaptureAddressKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceMemoryOpaqueCaptureAddressInfo,
+    ) -> int: ...
+vkGetDeviceMemoryOpaqueCaptureAddressKHR: _vkGetDeviceMemoryOpaqueCaptureAddressKHR
+
+class _vkGetDeviceMicromapCompatibilityEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pVersionInfo: VkMicromapVersionInfoEXT,
+        pCompatibility: Any = None,
+    ) -> VkAccelerationStructureCompatibilityKHR: ...
+vkGetDeviceMicromapCompatibilityEXT: _vkGetDeviceMicromapCompatibilityEXT
+
+class _vkGetDeviceProcAddr(_Command):
+    def __call__(self, device: VkDevice | int, pName: str | bytes | None) -> Any: ...
+vkGetDeviceProcAddr: _vkGetDeviceProcAddr
+
+class _vkGetDeviceQueue(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        queueFamilyIndex: int,
+        queueIndex: int,
+        pQueue: Any = None,
+    ) -> VkQueue: ...
+vkGetDeviceQueue: _vkGetDeviceQueue
+
+class _vkGetDeviceQueue2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pQueueInfo: VkDeviceQueueInfo2,
+        pQueue: Any = None,
+    ) -> VkQueue: ...
+vkGetDeviceQueue2: _vkGetDeviceQueue2
+
+class _vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        renderpass: VkRenderPass | int,
+        pMaxWorkgroupSize: Any = None,
+    ) -> VkExtent2D: ...
+vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI: _vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI
+
+class _vkGetDeviceTensorMemoryRequirementsARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkDeviceTensorMemoryRequirementsARM,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetDeviceTensorMemoryRequirementsARM: _vkGetDeviceTensorMemoryRequirementsARM
+
+class _vkGetDisplayModeProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        display: VkDisplayKHR | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayModeProperties2KHR]: ...
+vkGetDisplayModeProperties2KHR: _vkGetDisplayModeProperties2KHR
+
+class _vkGetDisplayModePropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        display: VkDisplayKHR | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayModePropertiesKHR]: ...
+vkGetDisplayModePropertiesKHR: _vkGetDisplayModePropertiesKHR
+
+class _vkGetDisplayPlaneCapabilities2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pDisplayPlaneInfo: VkDisplayPlaneInfo2KHR,
+        pCapabilities: Any = None,
+    ) -> VkDisplayPlaneCapabilities2KHR: ...
+vkGetDisplayPlaneCapabilities2KHR: _vkGetDisplayPlaneCapabilities2KHR
+
+class _vkGetDisplayPlaneCapabilitiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        mode: VkDisplayModeKHR | int,
+        planeIndex: int,
+        pCapabilities: Any = None,
+    ) -> VkDisplayPlaneCapabilitiesKHR: ...
+vkGetDisplayPlaneCapabilitiesKHR: _vkGetDisplayPlaneCapabilitiesKHR
+
+class _vkGetDisplayPlaneSupportedDisplaysKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        planeIndex: int,
+        pDisplayCount: Any = None,
+        pDisplays: Any = None,
+    ) -> list[VkDisplayKHR]: ...
+vkGetDisplayPlaneSupportedDisplaysKHR: _vkGetDisplayPlaneSupportedDisplaysKHR
+
+class _vkGetDrmDisplayEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        drmFd: int,
+        connectorId: int,
+        display: Any = None,
+    ) -> VkDisplayKHR: ...
+vkGetDrmDisplayEXT: _vkGetDrmDisplayEXT
+
+class _vkGetDynamicRenderingTilePropertiesQCOM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pRenderingInfo: VkRenderingInfo,
+        pProperties: Any = None,
+    ) -> VkTilePropertiesQCOM: ...
+vkGetDynamicRenderingTilePropertiesQCOM: _vkGetDynamicRenderingTilePropertiesQCOM
+
+class _vkGetEncodedVideoSessionParametersKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pVideoSessionParametersInfo: VkVideoEncodeSessionParametersGetInfoKHR,
+        pFeedbackInfo: Any = None,
+        pDataSize: Any = None,
+        pData: Any = None,
+    ) -> tuple[VkVideoEncodeSessionParametersFeedbackInfoKHR, bytes]: ...
+vkGetEncodedVideoSessionParametersKHR: _vkGetEncodedVideoSessionParametersKHR
+
+class _vkGetEventStatus(_Command):
+    def __call__(self, device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
+vkGetEventStatus: _vkGetEventStatus
+
+class _vkGetExecutionGraphPipelineNodeIndexAMDX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        executionGraph: VkPipeline | int,
+        pNodeInfo: VkPipelineShaderStageNodeCreateInfoAMDX,
+        pNodeIndex: Any = None,
+    ) -> int: ...
+vkGetExecutionGraphPipelineNodeIndexAMDX: _vkGetExecutionGraphPipelineNodeIndexAMDX
+
+class _vkGetExecutionGraphPipelineScratchSizeAMDX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        executionGraph: VkPipeline | int,
+        pSizeInfo: Any = None,
+    ) -> VkExecutionGraphPipelineScratchSizeAMDX: ...
+vkGetExecutionGraphPipelineScratchSizeAMDX: _vkGetExecutionGraphPipelineScratchSizeAMDX
+
+class _vkGetExternalComputeQueueDataNV(_Command):
+    def __call__(
+        self,
+        externalQueue: VkExternalComputeQueueNV | int,
+        params: Any,
+        pData: Any,
+    ) -> None: ...
+vkGetExternalComputeQueueDataNV: _vkGetExternalComputeQueueDataNV
+
+class _vkGetFenceFdKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetFdInfo: VkFenceGetFdInfoKHR,
+        pFd: Any = None,
+    ) -> int: ...
+vkGetFenceFdKHR: _vkGetFenceFdKHR
+
+class _vkGetFenceStatus(_Command):
+    def __call__(self, device: VkDevice | int, fence: VkFence | int) -> VkResult: ...
+vkGetFenceStatus: _vkGetFenceStatus
+
+class _vkGetFenceWin32HandleKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetWin32HandleInfo: VkFenceGetWin32HandleInfoKHR,
+        pHandle: Any = None,
+    ) -> int | None: ...
+vkGetFenceWin32HandleKHR: _vkGetFenceWin32HandleKHR
+
+class _vkGetFramebufferTilePropertiesQCOM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        framebuffer: VkFramebuffer | int,
+        pPropertiesCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkTilePropertiesQCOM]: ...
+vkGetFramebufferTilePropertiesQCOM: _vkGetFramebufferTilePropertiesQCOM
+
+class _vkGetGeneratedCommandsMemoryRequirementsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkGeneratedCommandsMemoryRequirementsInfoEXT,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetGeneratedCommandsMemoryRequirementsEXT: _vkGetGeneratedCommandsMemoryRequirementsEXT
+
+class _vkGetGeneratedCommandsMemoryRequirementsNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkGeneratedCommandsMemoryRequirementsInfoNV,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetGeneratedCommandsMemoryRequirementsNV: _vkGetGeneratedCommandsMemoryRequirementsNV
+
+class _vkGetGpaDeviceClockInfoAMD(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: Any = None) -> VkGpaDeviceGetClockInfoAMD: ...
+vkGetGpaDeviceClockInfoAMD: _vkGetGpaDeviceClockInfoAMD
+
+class _vkGetGpaSessionResultsAMD(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        gpaSession: VkGpaSessionAMD | int,
+        sampleID: int,
+        pSizeInBytes: Any = None,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetGpaSessionResultsAMD: _vkGetGpaSessionResultsAMD
+
+class _vkGetGpaSessionStatusAMD(_Command):
+    def __call__(self, device: VkDevice | int, gpaSession: VkGpaSessionAMD | int) -> VkResult: ...
+vkGetGpaSessionStatusAMD: _vkGetGpaSessionStatusAMD
+
+class _vkGetImageDrmFormatModifierPropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pProperties: Any = None,
+    ) -> VkImageDrmFormatModifierPropertiesEXT: ...
+vkGetImageDrmFormatModifierPropertiesEXT: _vkGetImageDrmFormatModifierPropertiesEXT
+
+class _vkGetImageMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements: ...
+vkGetImageMemoryRequirements: _vkGetImageMemoryRequirements
+
+class _vkGetImageMemoryRequirements2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageMemoryRequirementsInfo2,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetImageMemoryRequirements2: _vkGetImageMemoryRequirements2
+
+class _vkGetImageMemoryRequirements2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageMemoryRequirementsInfo2,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetImageMemoryRequirements2KHR: _vkGetImageMemoryRequirements2KHR
+
+class _vkGetImageOpaqueCaptureDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        imageCount: int,
+        pImages: Sequence[VkImage | int] | Buffer | ctypes.Array[Any] | None,
+        pDatas: Any = None,
+    ) -> list[VkHostAddressRangeEXT]: ...
+vkGetImageOpaqueCaptureDataEXT: _vkGetImageOpaqueCaptureDataEXT
+
+class _vkGetImageOpaqueCaptureDescriptorDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageCaptureDescriptorDataInfoEXT,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetImageOpaqueCaptureDescriptorDataEXT: _vkGetImageOpaqueCaptureDescriptorDataEXT
+
+class _vkGetImageSparseMemoryRequirements(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pSparseMemoryRequirementCount: Any = None,
+        pSparseMemoryRequirements: Any = None,
+    ) -> list[VkSparseImageMemoryRequirements]: ...
+vkGetImageSparseMemoryRequirements: _vkGetImageSparseMemoryRequirements
+
+class _vkGetImageSparseMemoryRequirements2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageSparseMemoryRequirementsInfo2,
+        pSparseMemoryRequirementCount: Any = None,
+        pSparseMemoryRequirements: Any = None,
+    ) -> list[VkSparseImageMemoryRequirements2]: ...
+vkGetImageSparseMemoryRequirements2: _vkGetImageSparseMemoryRequirements2
+
+class _vkGetImageSparseMemoryRequirements2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageSparseMemoryRequirementsInfo2,
+        pSparseMemoryRequirementCount: Any = None,
+        pSparseMemoryRequirements: Any = None,
+    ) -> list[VkSparseImageMemoryRequirements2]: ...
+vkGetImageSparseMemoryRequirements2KHR: _vkGetImageSparseMemoryRequirements2KHR
+
+class _vkGetImageSubresourceLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pSubresource: VkImageSubresource,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout: ...
+vkGetImageSubresourceLayout: _vkGetImageSubresourceLayout
+
+class _vkGetImageSubresourceLayout2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pSubresource: VkImageSubresource2,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout2: ...
+vkGetImageSubresourceLayout2: _vkGetImageSubresourceLayout2
+
+class _vkGetImageSubresourceLayout2EXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pSubresource: VkImageSubresource2,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout2: ...
+vkGetImageSubresourceLayout2EXT: _vkGetImageSubresourceLayout2EXT
+
+class _vkGetImageSubresourceLayout2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        image: VkImage | int,
+        pSubresource: VkImageSubresource2,
+        pLayout: Any = None,
+    ) -> VkSubresourceLayout2: ...
+vkGetImageSubresourceLayout2KHR: _vkGetImageSubresourceLayout2KHR
+
+class _vkGetImageViewAddressNVX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        imageView: VkImageView | int,
+        pProperties: Any = None,
+    ) -> VkImageViewAddressPropertiesNVX: ...
+vkGetImageViewAddressNVX: _vkGetImageViewAddressNVX
+
+class _vkGetImageViewHandle64NVX(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkImageViewHandleInfoNVX) -> int: ...
+vkGetImageViewHandle64NVX: _vkGetImageViewHandle64NVX
+
+class _vkGetImageViewHandleNVX(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkImageViewHandleInfoNVX) -> int: ...
+vkGetImageViewHandleNVX: _vkGetImageViewHandleNVX
+
+class _vkGetImageViewOpaqueCaptureDescriptorDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkImageViewCaptureDescriptorDataInfoEXT,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetImageViewOpaqueCaptureDescriptorDataEXT: _vkGetImageViewOpaqueCaptureDescriptorDataEXT
+
+class _vkGetInstanceProcAddr(_Command):
+    def __call__(self, instance: VkInstance | int | None, pName: str | bytes | None) -> Any: ...
+vkGetInstanceProcAddr: _vkGetInstanceProcAddr
+
+class _vkGetLatencyTimingsLegacyNV(_Command):
+    def __call__(self, device: VkDevice | int, pTimings: Any) -> None: ...
+vkGetLatencyTimingsLegacyNV: _vkGetLatencyTimingsLegacyNV
+
+class _vkGetLatencyTimingsNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pLatencyMarkerInfo: Any = None,
+    ) -> VkGetLatencyMarkerInfoNV: ...
+vkGetLatencyTimingsNV: _vkGetLatencyTimingsNV
+
+class _vkGetMemoryAndroidHardwareBufferANDROID(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkMemoryGetAndroidHardwareBufferInfoANDROID,
+        pBuffer: Any = None,
+    ) -> int: ...
+vkGetMemoryAndroidHardwareBufferANDROID: _vkGetMemoryAndroidHardwareBufferANDROID
+
+class _vkGetMemoryFdKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetFdInfo: VkMemoryGetFdInfoKHR,
+        pFd: Any = None,
+    ) -> int: ...
+vkGetMemoryFdKHR: _vkGetMemoryFdKHR
+
+class _vkGetMemoryFdPropertiesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        handleType: VkExternalMemoryHandleTypeFlagBits,
+        fd: int,
+        pMemoryFdProperties: Any = None,
+    ) -> VkMemoryFdPropertiesKHR: ...
+vkGetMemoryFdPropertiesKHR: _vkGetMemoryFdPropertiesKHR
+
+class _vkGetMemoryHostPointerPropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        handleType: VkExternalMemoryHandleTypeFlagBits,
+        pHostPointer: Buffer | ctypes.Array[Any] | int | None,
+        pMemoryHostPointerProperties: Any = None,
+    ) -> VkMemoryHostPointerPropertiesEXT: ...
+vkGetMemoryHostPointerPropertiesEXT: _vkGetMemoryHostPointerPropertiesEXT
+
+class _vkGetMemoryMetalHandleEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetMetalHandleInfo: VkMemoryGetMetalHandleInfoEXT,
+        pHandle: Any = None,
+    ) -> int: ...
+vkGetMemoryMetalHandleEXT: _vkGetMemoryMetalHandleEXT
+
+class _vkGetMemoryMetalHandlePropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        handleType: VkExternalMemoryHandleTypeFlagBits,
+        pHandle: Buffer | ctypes.Array[Any] | int | None,
+        pMemoryMetalHandleProperties: Any = None,
+    ) -> VkMemoryMetalHandlePropertiesEXT: ...
+vkGetMemoryMetalHandlePropertiesEXT: _vkGetMemoryMetalHandlePropertiesEXT
+
+class _vkGetMemoryNativeBufferOHOS(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkMemoryGetNativeBufferInfoOHOS,
+        pBuffer: Any = None,
+    ) -> int: ...
+vkGetMemoryNativeBufferOHOS: _vkGetMemoryNativeBufferOHOS
+
+class _vkGetMemoryRemoteAddressNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pMemoryGetRemoteAddressInfo: VkMemoryGetRemoteAddressInfoNV,
+        pAddress: Any = None,
+    ) -> int: ...
+vkGetMemoryRemoteAddressNV: _vkGetMemoryRemoteAddressNV
+
+class _vkGetMemoryWin32HandleKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetWin32HandleInfo: VkMemoryGetWin32HandleInfoKHR,
+        pHandle: Any = None,
+    ) -> int | None: ...
+vkGetMemoryWin32HandleKHR: _vkGetMemoryWin32HandleKHR
+
+class _vkGetMemoryWin32HandleNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memory: VkDeviceMemory | int,
+        handleType: VkExternalMemoryHandleTypeFlagsNV,
+        pHandle: Any = None,
+    ) -> int | None: ...
+vkGetMemoryWin32HandleNV: _vkGetMemoryWin32HandleNV
+
+class _vkGetMemoryWin32HandlePropertiesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        handleType: VkExternalMemoryHandleTypeFlagBits,
+        handle: int | None,
+        pMemoryWin32HandleProperties: Any = None,
+    ) -> VkMemoryWin32HandlePropertiesKHR: ...
+vkGetMemoryWin32HandlePropertiesKHR: _vkGetMemoryWin32HandlePropertiesKHR
+
+class _vkGetMemoryZirconHandleFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetZirconHandleInfo: VkMemoryGetZirconHandleInfoFUCHSIA,
+        pZirconHandle: Any = None,
+    ) -> int: ...
+vkGetMemoryZirconHandleFUCHSIA: _vkGetMemoryZirconHandleFUCHSIA
+
+class _vkGetMemoryZirconHandlePropertiesFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        handleType: VkExternalMemoryHandleTypeFlagBits,
+        zirconHandle: int,
+        pMemoryZirconHandleProperties: Any = None,
+    ) -> VkMemoryZirconHandlePropertiesFUCHSIA: ...
+vkGetMemoryZirconHandlePropertiesFUCHSIA: _vkGetMemoryZirconHandlePropertiesFUCHSIA
+
+class _vkGetMicromapBuildSizesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buildType: VkAccelerationStructureBuildTypeKHR,
+        pBuildInfo: VkMicromapBuildInfoEXT,
+        pSizeInfo: Any = None,
+    ) -> VkMicromapBuildSizesInfoEXT: ...
+vkGetMicromapBuildSizesEXT: _vkGetMicromapBuildSizesEXT
+
+class _vkGetNativeBufferPropertiesOHOS(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: Any,
+        pProperties: Any = None,
+    ) -> VkNativeBufferPropertiesOHOS: ...
+vkGetNativeBufferPropertiesOHOS: _vkGetNativeBufferPropertiesOHOS
+
+class _vkGetPartitionedAccelerationStructuresBuildSizesNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkPartitionedAccelerationStructureInstancesInputNV,
+        pSizeInfo: Any = None,
+    ) -> VkAccelerationStructureBuildSizesInfoKHR: ...
+vkGetPartitionedAccelerationStructuresBuildSizesNV: _vkGetPartitionedAccelerationStructuresBuildSizesNV
+
+class _vkGetPastPresentationTimingEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPastPresentationTimingInfo: VkPastPresentationTimingInfoEXT,
+        pPastPresentationTimingProperties: Any = None,
+    ) -> VkPastPresentationTimingPropertiesEXT: ...
+vkGetPastPresentationTimingEXT: _vkGetPastPresentationTimingEXT
+
+class _vkGetPastPresentationTimingGOOGLE(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pPresentationTimingCount: Any = None,
+        pPresentationTimings: Any = None,
+    ) -> list[VkPastPresentationTimingGOOGLE]: ...
+vkGetPastPresentationTimingGOOGLE: _vkGetPastPresentationTimingGOOGLE
+
+class _vkGetPerformanceParameterINTEL(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        parameter: VkPerformanceParameterTypeINTEL,
+        pValue: Any = None,
+    ) -> VkPerformanceValueINTEL: ...
+vkGetPerformanceParameterINTEL: _vkGetPerformanceParameterINTEL
+
+class _vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pTimeDomainCount: Any = None,
+        pTimeDomains: Any = None,
+    ) -> list[VkTimeDomainKHR]: ...
+vkGetPhysicalDeviceCalibrateableTimeDomainsEXT: _vkGetPhysicalDeviceCalibrateableTimeDomainsEXT
+
+class _vkGetPhysicalDeviceCalibrateableTimeDomainsKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pTimeDomainCount: Any = None,
+        pTimeDomains: Any = None,
+    ) -> list[VkTimeDomainKHR]: ...
+vkGetPhysicalDeviceCalibrateableTimeDomainsKHR: _vkGetPhysicalDeviceCalibrateableTimeDomainsKHR
+
+class _vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeMatrixFlexibleDimensionsPropertiesNV]: ...
+vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV: _vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV
+
+class _vkGetPhysicalDeviceCooperativeMatrixProperties2EXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pCooperativeMatrixInfo: VkPhysicalDeviceCooperativeMatrixInfo2EXT,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeMatrixProperties2EXT]: ...
+vkGetPhysicalDeviceCooperativeMatrixProperties2EXT: _vkGetPhysicalDeviceCooperativeMatrixProperties2EXT
+
+class _vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeMatrixPropertiesKHR]: ...
+vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR: _vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR
+
+class _vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeMatrixPropertiesNV]: ...
+vkGetPhysicalDeviceCooperativeMatrixPropertiesNV: _vkGetPhysicalDeviceCooperativeMatrixPropertiesNV
+
+class _vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeVectorPropertiesEXT]: ...
+vkGetPhysicalDeviceCooperativeVectorPropertiesEXT: _vkGetPhysicalDeviceCooperativeVectorPropertiesEXT
+
+class _vkGetPhysicalDeviceCooperativeVectorPropertiesNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkCooperativeVectorPropertiesEXT]: ...
+vkGetPhysicalDeviceCooperativeVectorPropertiesNV: _vkGetPhysicalDeviceCooperativeVectorPropertiesNV
+
+class _vkGetPhysicalDeviceDescriptorSizeEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        descriptorType: VkDescriptorType,
+    ) -> int: ...
+vkGetPhysicalDeviceDescriptorSizeEXT: _vkGetPhysicalDeviceDescriptorSizeEXT
+
+class _vkGetPhysicalDeviceDirectFBPresentationSupportEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        dfb: Any,
+    ) -> int: ...
+vkGetPhysicalDeviceDirectFBPresentationSupportEXT: _vkGetPhysicalDeviceDirectFBPresentationSupportEXT
+
+class _vkGetPhysicalDeviceDisplayPlaneProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayPlaneProperties2KHR]: ...
+vkGetPhysicalDeviceDisplayPlaneProperties2KHR: _vkGetPhysicalDeviceDisplayPlaneProperties2KHR
+
+class _vkGetPhysicalDeviceDisplayPlanePropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayPlanePropertiesKHR]: ...
+vkGetPhysicalDeviceDisplayPlanePropertiesKHR: _vkGetPhysicalDeviceDisplayPlanePropertiesKHR
+
+class _vkGetPhysicalDeviceDisplayProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayProperties2KHR]: ...
+vkGetPhysicalDeviceDisplayProperties2KHR: _vkGetPhysicalDeviceDisplayProperties2KHR
+
+class _vkGetPhysicalDeviceDisplayPropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkDisplayPropertiesKHR]: ...
+vkGetPhysicalDeviceDisplayPropertiesKHR: _vkGetPhysicalDeviceDisplayPropertiesKHR
+
+class _vkGetPhysicalDeviceExternalBufferProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalBufferInfo: VkPhysicalDeviceExternalBufferInfo,
+        pExternalBufferProperties: Any = None,
+    ) -> VkExternalBufferProperties: ...
+vkGetPhysicalDeviceExternalBufferProperties: _vkGetPhysicalDeviceExternalBufferProperties
+
+class _vkGetPhysicalDeviceExternalBufferPropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalBufferInfo: VkPhysicalDeviceExternalBufferInfo,
+        pExternalBufferProperties: Any = None,
+    ) -> VkExternalBufferProperties: ...
+vkGetPhysicalDeviceExternalBufferPropertiesKHR: _vkGetPhysicalDeviceExternalBufferPropertiesKHR
+
+class _vkGetPhysicalDeviceExternalFenceProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalFenceInfo: VkPhysicalDeviceExternalFenceInfo,
+        pExternalFenceProperties: Any = None,
+    ) -> VkExternalFenceProperties: ...
+vkGetPhysicalDeviceExternalFenceProperties: _vkGetPhysicalDeviceExternalFenceProperties
+
+class _vkGetPhysicalDeviceExternalFencePropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalFenceInfo: VkPhysicalDeviceExternalFenceInfo,
+        pExternalFenceProperties: Any = None,
+    ) -> VkExternalFenceProperties: ...
+vkGetPhysicalDeviceExternalFencePropertiesKHR: _vkGetPhysicalDeviceExternalFencePropertiesKHR
+
+class _vkGetPhysicalDeviceExternalImageFormatPropertiesNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        type: VkImageType,
+        tiling: VkImageTiling,
+        usage: VkImageUsageFlags,
+        flags: VkImageCreateFlags | None,
+        externalHandleType: VkExternalMemoryHandleTypeFlagsNV | None,
+        pExternalImageFormatProperties: Any = None,
+    ) -> VkExternalImageFormatPropertiesNV: ...
+vkGetPhysicalDeviceExternalImageFormatPropertiesNV: _vkGetPhysicalDeviceExternalImageFormatPropertiesNV
+
+class _vkGetPhysicalDeviceExternalSemaphoreProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalSemaphoreInfo: VkPhysicalDeviceExternalSemaphoreInfo,
+        pExternalSemaphoreProperties: Any = None,
+    ) -> VkExternalSemaphoreProperties: ...
+vkGetPhysicalDeviceExternalSemaphoreProperties: _vkGetPhysicalDeviceExternalSemaphoreProperties
+
+class _vkGetPhysicalDeviceExternalSemaphorePropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalSemaphoreInfo: VkPhysicalDeviceExternalSemaphoreInfo,
+        pExternalSemaphoreProperties: Any = None,
+    ) -> VkExternalSemaphoreProperties: ...
+vkGetPhysicalDeviceExternalSemaphorePropertiesKHR: _vkGetPhysicalDeviceExternalSemaphorePropertiesKHR
+
+class _vkGetPhysicalDeviceExternalTensorPropertiesARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pExternalTensorInfo: VkPhysicalDeviceExternalTensorInfoARM,
+        pExternalTensorProperties: Any = None,
+    ) -> VkExternalTensorPropertiesARM: ...
+vkGetPhysicalDeviceExternalTensorPropertiesARM: _vkGetPhysicalDeviceExternalTensorPropertiesARM
+
+class _vkGetPhysicalDeviceFeatures(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFeatures: Any = None,
+    ) -> VkPhysicalDeviceFeatures: ...
+vkGetPhysicalDeviceFeatures: _vkGetPhysicalDeviceFeatures
+
+class _vkGetPhysicalDeviceFeatures2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFeatures: Any = None,
+    ) -> VkPhysicalDeviceFeatures2: ...
+vkGetPhysicalDeviceFeatures2: _vkGetPhysicalDeviceFeatures2
+
+class _vkGetPhysicalDeviceFeatures2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFeatures: Any = None,
+    ) -> VkPhysicalDeviceFeatures2: ...
+vkGetPhysicalDeviceFeatures2KHR: _vkGetPhysicalDeviceFeatures2KHR
+
+class _vkGetPhysicalDeviceFormatProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        pFormatProperties: Any = None,
+    ) -> VkFormatProperties: ...
+vkGetPhysicalDeviceFormatProperties: _vkGetPhysicalDeviceFormatProperties
+
+class _vkGetPhysicalDeviceFormatProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        pFormatProperties: Any = None,
+    ) -> VkFormatProperties2: ...
+vkGetPhysicalDeviceFormatProperties2: _vkGetPhysicalDeviceFormatProperties2
+
+class _vkGetPhysicalDeviceFormatProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        pFormatProperties: Any = None,
+    ) -> VkFormatProperties2: ...
+vkGetPhysicalDeviceFormatProperties2KHR: _vkGetPhysicalDeviceFormatProperties2KHR
+
+class _vkGetPhysicalDeviceFragmentShadingRatesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFragmentShadingRateCount: Any = None,
+        pFragmentShadingRates: Any = None,
+    ) -> list[VkPhysicalDeviceFragmentShadingRateKHR]: ...
+vkGetPhysicalDeviceFragmentShadingRatesKHR: _vkGetPhysicalDeviceFragmentShadingRatesKHR
+
+class _vkGetPhysicalDeviceImageFormatProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        type: VkImageType,
+        tiling: VkImageTiling,
+        usage: VkImageUsageFlags,
+        flags: VkImageCreateFlags | None,
+        pImageFormatProperties: Any = None,
+    ) -> VkImageFormatProperties: ...
+vkGetPhysicalDeviceImageFormatProperties: _vkGetPhysicalDeviceImageFormatProperties
+
+class _vkGetPhysicalDeviceImageFormatProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pImageFormatInfo: VkPhysicalDeviceImageFormatInfo2,
+        pImageFormatProperties: Any = None,
+    ) -> VkImageFormatProperties2: ...
+vkGetPhysicalDeviceImageFormatProperties2: _vkGetPhysicalDeviceImageFormatProperties2
+
+class _vkGetPhysicalDeviceImageFormatProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pImageFormatInfo: VkPhysicalDeviceImageFormatInfo2,
+        pImageFormatProperties: Any = None,
+    ) -> VkImageFormatProperties2: ...
+vkGetPhysicalDeviceImageFormatProperties2KHR: _vkGetPhysicalDeviceImageFormatProperties2KHR
+
+class _vkGetPhysicalDeviceInternalHandleNV(_Command):
+    def __call__(self, physicalDevice: VkPhysicalDevice | int, pHandle: Any = None) -> int | None: ...
+vkGetPhysicalDeviceInternalHandleNV: _vkGetPhysicalDeviceInternalHandleNV
+
+class _vkGetPhysicalDeviceMemoryProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pMemoryProperties: Any = None,
+    ) -> VkPhysicalDeviceMemoryProperties: ...
+vkGetPhysicalDeviceMemoryProperties: _vkGetPhysicalDeviceMemoryProperties
+
+class _vkGetPhysicalDeviceMemoryProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pMemoryProperties: Any = None,
+    ) -> VkPhysicalDeviceMemoryProperties2: ...
+vkGetPhysicalDeviceMemoryProperties2: _vkGetPhysicalDeviceMemoryProperties2
+
+class _vkGetPhysicalDeviceMemoryProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pMemoryProperties: Any = None,
+    ) -> VkPhysicalDeviceMemoryProperties2: ...
+vkGetPhysicalDeviceMemoryProperties2KHR: _vkGetPhysicalDeviceMemoryProperties2KHR
+
+class _vkGetPhysicalDeviceMultisamplePropertiesEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        samples: VkSampleCountFlagBits,
+        pMultisampleProperties: Any = None,
+    ) -> VkMultisamplePropertiesEXT: ...
+vkGetPhysicalDeviceMultisamplePropertiesEXT: _vkGetPhysicalDeviceMultisamplePropertiesEXT
+
+class _vkGetPhysicalDeviceOpticalFlowImageFormatsNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pOpticalFlowImageFormatInfo: VkOpticalFlowImageFormatInfoNV,
+        pFormatCount: Any = None,
+        pImageFormatProperties: Any = None,
+    ) -> list[VkOpticalFlowImageFormatPropertiesNV]: ...
+vkGetPhysicalDeviceOpticalFlowImageFormatsNV: _vkGetPhysicalDeviceOpticalFlowImageFormatsNV
+
+class _vkGetPhysicalDevicePresentRectanglesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        surface: VkSurfaceKHR | int,
+        pRectCount: Any = None,
+        pRects: Any = None,
+    ) -> list[VkRect2D]: ...
+vkGetPhysicalDevicePresentRectanglesKHR: _vkGetPhysicalDevicePresentRectanglesKHR
+
+class _vkGetPhysicalDeviceProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pProperties: Any = None,
+    ) -> VkPhysicalDeviceProperties: ...
+vkGetPhysicalDeviceProperties: _vkGetPhysicalDeviceProperties
+
+class _vkGetPhysicalDeviceProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pProperties: Any = None,
+    ) -> VkPhysicalDeviceProperties2: ...
+vkGetPhysicalDeviceProperties2: _vkGetPhysicalDeviceProperties2
+
+class _vkGetPhysicalDeviceProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pProperties: Any = None,
+    ) -> VkPhysicalDeviceProperties2: ...
+vkGetPhysicalDeviceProperties2KHR: _vkGetPhysicalDeviceProperties2KHR
+
+class _vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        pQueueFamilyDataGraphProperties: VkQueueFamilyDataGraphPropertiesARM,
+        pProperties: VkBaseOutStructure,
+    ) -> VkResult: ...
+vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM: _vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM
+
+class _vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        pQueueFamilyDataGraphProperties: VkQueueFamilyDataGraphPropertiesARM,
+        pOpticalFlowImageFormatInfo: VkDataGraphOpticalFlowImageFormatInfoARM,
+        pFormatCount: Any = None,
+        pImageFormatProperties: Any = None,
+    ) -> list[VkDataGraphOpticalFlowImageFormatPropertiesARM]: ...
+vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM: _vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM
+
+class _vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pQueueFamilyDataGraphProcessingEngineInfo: VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM,
+        pQueueFamilyDataGraphProcessingEngineProperties: Any = None,
+    ) -> VkQueueFamilyDataGraphProcessingEnginePropertiesARM: ...
+vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM: _vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM
+
+class _vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        pQueueFamilyDataGraphPropertyCount: Any = None,
+        pQueueFamilyDataGraphProperties: Any = None,
+    ) -> list[VkQueueFamilyDataGraphPropertiesARM]: ...
+vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM: _vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM
+
+class _vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pPerformanceQueryCreateInfo: VkQueryPoolPerformanceCreateInfoKHR,
+        pNumPasses: Any = None,
+    ) -> int: ...
+vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR: _vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR
+
+class _vkGetPhysicalDeviceQueueFamilyProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pQueueFamilyPropertyCount: Any = None,
+        pQueueFamilyProperties: Any = None,
+    ) -> list[VkQueueFamilyProperties]: ...
+vkGetPhysicalDeviceQueueFamilyProperties: _vkGetPhysicalDeviceQueueFamilyProperties
+
+class _vkGetPhysicalDeviceQueueFamilyProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pQueueFamilyPropertyCount: Any = None,
+        pQueueFamilyProperties: Any = None,
+    ) -> list[VkQueueFamilyProperties2]: ...
+vkGetPhysicalDeviceQueueFamilyProperties2: _vkGetPhysicalDeviceQueueFamilyProperties2
+
+class _vkGetPhysicalDeviceQueueFamilyProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pQueueFamilyPropertyCount: Any = None,
+        pQueueFamilyProperties: Any = None,
+    ) -> list[VkQueueFamilyProperties2]: ...
+vkGetPhysicalDeviceQueueFamilyProperties2KHR: _vkGetPhysicalDeviceQueueFamilyProperties2KHR
+
+class _vkGetPhysicalDeviceScreenPresentationSupportQNX(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        window: Any,
+    ) -> int: ...
+vkGetPhysicalDeviceScreenPresentationSupportQNX: _vkGetPhysicalDeviceScreenPresentationSupportQNX
+
+class _vkGetPhysicalDeviceSparseImageFormatProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        format: VkFormat,
+        type: VkImageType,
+        samples: VkSampleCountFlagBits,
+        usage: VkImageUsageFlags,
+        tiling: VkImageTiling,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkSparseImageFormatProperties]: ...
+vkGetPhysicalDeviceSparseImageFormatProperties: _vkGetPhysicalDeviceSparseImageFormatProperties
+
+class _vkGetPhysicalDeviceSparseImageFormatProperties2(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFormatInfo: VkPhysicalDeviceSparseImageFormatInfo2,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkSparseImageFormatProperties2]: ...
+vkGetPhysicalDeviceSparseImageFormatProperties2: _vkGetPhysicalDeviceSparseImageFormatProperties2
+
+class _vkGetPhysicalDeviceSparseImageFormatProperties2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pFormatInfo: VkPhysicalDeviceSparseImageFormatInfo2,
+        pPropertyCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkSparseImageFormatProperties2]: ...
+vkGetPhysicalDeviceSparseImageFormatProperties2KHR: _vkGetPhysicalDeviceSparseImageFormatProperties2KHR
+
+class _vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pCombinationCount: Any = None,
+        pCombinations: Any = None,
+    ) -> list[VkFramebufferMixedSamplesCombinationNV]: ...
+vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV: _vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV
+
+class _vkGetPhysicalDeviceSurfaceCapabilities2EXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        surface: VkSurfaceKHR | int,
+        pSurfaceCapabilities: Any = None,
+    ) -> VkSurfaceCapabilities2EXT: ...
+vkGetPhysicalDeviceSurfaceCapabilities2EXT: _vkGetPhysicalDeviceSurfaceCapabilities2EXT
+
+class _vkGetPhysicalDeviceSurfaceCapabilities2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
+        pSurfaceCapabilities: Any = None,
+    ) -> VkSurfaceCapabilities2KHR: ...
+vkGetPhysicalDeviceSurfaceCapabilities2KHR: _vkGetPhysicalDeviceSurfaceCapabilities2KHR
+
+class _vkGetPhysicalDeviceSurfaceCapabilitiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        surface: VkSurfaceKHR | int,
+        pSurfaceCapabilities: Any = None,
+    ) -> VkSurfaceCapabilitiesKHR: ...
+vkGetPhysicalDeviceSurfaceCapabilitiesKHR: _vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+
+class _vkGetPhysicalDeviceSurfaceFormats2KHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
+        pSurfaceFormatCount: Any = None,
+        pSurfaceFormats: Any = None,
+    ) -> list[VkSurfaceFormat2KHR]: ...
+vkGetPhysicalDeviceSurfaceFormats2KHR: _vkGetPhysicalDeviceSurfaceFormats2KHR
+
+class _vkGetPhysicalDeviceSurfaceFormatsKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        surface: VkSurfaceKHR | int | None,
+        pSurfaceFormatCount: Any = None,
+        pSurfaceFormats: Any = None,
+    ) -> list[VkSurfaceFormatKHR]: ...
+vkGetPhysicalDeviceSurfaceFormatsKHR: _vkGetPhysicalDeviceSurfaceFormatsKHR
+
+class _vkGetPhysicalDeviceSurfacePresentModes2EXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pSurfaceInfo: VkPhysicalDeviceSurfaceInfo2KHR,
+        pPresentModeCount: Any = None,
+        pPresentModes: Any = None,
+    ) -> list[VkPresentModeKHR]: ...
+vkGetPhysicalDeviceSurfacePresentModes2EXT: _vkGetPhysicalDeviceSurfacePresentModes2EXT
+
+class _vkGetPhysicalDeviceSurfacePresentModesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        surface: VkSurfaceKHR | int | None,
+        pPresentModeCount: Any = None,
+        pPresentModes: Any = None,
+    ) -> list[VkPresentModeKHR]: ...
+vkGetPhysicalDeviceSurfacePresentModesKHR: _vkGetPhysicalDeviceSurfacePresentModesKHR
+
+class _vkGetPhysicalDeviceSurfaceSupportKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        surface: VkSurfaceKHR | int,
+        pSupported: Any = None,
+    ) -> int: ...
+vkGetPhysicalDeviceSurfaceSupportKHR: _vkGetPhysicalDeviceSurfaceSupportKHR
+
+class _vkGetPhysicalDeviceToolProperties(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pToolCount: Any = None,
+        pToolProperties: Any = None,
+    ) -> list[VkPhysicalDeviceToolProperties]: ...
+vkGetPhysicalDeviceToolProperties: _vkGetPhysicalDeviceToolProperties
+
+class _vkGetPhysicalDeviceToolPropertiesEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pToolCount: Any = None,
+        pToolProperties: Any = None,
+    ) -> list[VkPhysicalDeviceToolProperties]: ...
+vkGetPhysicalDeviceToolPropertiesEXT: _vkGetPhysicalDeviceToolPropertiesEXT
+
+class _vkGetPhysicalDeviceUbmPresentationSupportSEC(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        device: Any,
+    ) -> int: ...
+vkGetPhysicalDeviceUbmPresentationSupportSEC: _vkGetPhysicalDeviceUbmPresentationSupportSEC
+
+class _vkGetPhysicalDeviceVideoCapabilitiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pVideoProfile: VkVideoProfileInfoKHR,
+        pCapabilities: Any = None,
+    ) -> VkVideoCapabilitiesKHR: ...
+vkGetPhysicalDeviceVideoCapabilitiesKHR: _vkGetPhysicalDeviceVideoCapabilitiesKHR
+
+class _vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pQualityLevelInfo: VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR,
+        pQualityLevelProperties: Any = None,
+    ) -> VkVideoEncodeQualityLevelPropertiesKHR: ...
+vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR: _vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR
+
+class _vkGetPhysicalDeviceVideoFormatPropertiesKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        pVideoFormatInfo: VkPhysicalDeviceVideoFormatInfoKHR,
+        pVideoFormatPropertyCount: Any = None,
+        pVideoFormatProperties: Any = None,
+    ) -> list[VkVideoFormatPropertiesKHR]: ...
+vkGetPhysicalDeviceVideoFormatPropertiesKHR: _vkGetPhysicalDeviceVideoFormatPropertiesKHR
+
+class _vkGetPhysicalDeviceWaylandPresentationSupportKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        display: Any,
+    ) -> int: ...
+vkGetPhysicalDeviceWaylandPresentationSupportKHR: _vkGetPhysicalDeviceWaylandPresentationSupportKHR
+
+class _vkGetPhysicalDeviceWin32PresentationSupportKHR(_Command):
+    def __call__(self, physicalDevice: VkPhysicalDevice | int, queueFamilyIndex: int) -> int: ...
+vkGetPhysicalDeviceWin32PresentationSupportKHR: _vkGetPhysicalDeviceWin32PresentationSupportKHR
+
+class _vkGetPhysicalDeviceXcbPresentationSupportKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        connection: Any,
+        visual_id: int,
+    ) -> int: ...
+vkGetPhysicalDeviceXcbPresentationSupportKHR: _vkGetPhysicalDeviceXcbPresentationSupportKHR
+
+class _vkGetPhysicalDeviceXlibPresentationSupportKHR(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        queueFamilyIndex: int,
+        dpy: Any,
+        visualID: int,
+    ) -> int: ...
+vkGetPhysicalDeviceXlibPresentationSupportKHR: _vkGetPhysicalDeviceXlibPresentationSupportKHR
+
+class _vkGetPipelineBinaryDataKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkPipelineBinaryDataInfoKHR,
+        pPipelineBinaryKey: Any = None,
+        pPipelineBinaryDataSize: Any = None,
+        pPipelineBinaryData: Any = None,
+    ) -> tuple[VkPipelineBinaryKeyKHR, bytes]: ...
+vkGetPipelineBinaryDataKHR: _vkGetPipelineBinaryDataKHR
+
+class _vkGetPipelineCacheData(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipelineCache: VkPipelineCache | int,
+        pDataSize: Any = None,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetPipelineCacheData: _vkGetPipelineCacheData
+
+class _vkGetPipelineExecutableInternalRepresentationsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pExecutableInfo: VkPipelineExecutableInfoKHR,
+        pInternalRepresentationCount: Any = None,
+        pInternalRepresentations: Any = None,
+    ) -> list[VkPipelineExecutableInternalRepresentationKHR]: ...
+vkGetPipelineExecutableInternalRepresentationsKHR: _vkGetPipelineExecutableInternalRepresentationsKHR
+
+class _vkGetPipelineExecutablePropertiesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPipelineInfo: VkPipelineInfoKHR,
+        pExecutableCount: Any = None,
+        pProperties: Any = None,
+    ) -> list[VkPipelineExecutablePropertiesKHR]: ...
+vkGetPipelineExecutablePropertiesKHR: _vkGetPipelineExecutablePropertiesKHR
+
+class _vkGetPipelineExecutableStatisticsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pExecutableInfo: VkPipelineExecutableInfoKHR,
+        pStatisticCount: Any = None,
+        pStatistics: Any = None,
+    ) -> list[VkPipelineExecutableStatisticKHR]: ...
+vkGetPipelineExecutableStatisticsKHR: _vkGetPipelineExecutableStatisticsKHR
+
+class _vkGetPipelineIndirectDeviceAddressNV(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: VkPipelineIndirectDeviceAddressInfoNV) -> int: ...
+vkGetPipelineIndirectDeviceAddressNV: _vkGetPipelineIndirectDeviceAddressNV
+
+class _vkGetPipelineIndirectMemoryRequirementsNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkComputePipelineCreateInfo,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetPipelineIndirectMemoryRequirementsNV: _vkGetPipelineIndirectMemoryRequirementsNV
+
+class _vkGetPipelineKeyKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPipelineCreateInfo: VkPipelineCreateInfoKHR | None,
+        pPipelineKey: Any = None,
+    ) -> VkPipelineBinaryKeyKHR: ...
+vkGetPipelineKeyKHR: _vkGetPipelineKeyKHR
+
+class _vkGetPipelinePropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pPipelineInfo: VkPipelineInfoKHR,
+        pPipelineProperties: VkBaseOutStructure,
+    ) -> VkResult: ...
+vkGetPipelinePropertiesEXT: _vkGetPipelinePropertiesEXT
+
+class _vkGetPrivateData(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        objectType: VkObjectType,
+        objectHandle: int,
+        privateDataSlot: VkPrivateDataSlot | int,
+        pData: Any = None,
+    ) -> int: ...
+vkGetPrivateData: _vkGetPrivateData
+
+class _vkGetPrivateDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        objectType: VkObjectType,
+        objectHandle: int,
+        privateDataSlot: VkPrivateDataSlot | int,
+        pData: Any = None,
+    ) -> int: ...
+vkGetPrivateDataEXT: _vkGetPrivateDataEXT
+
+class _vkGetQueryPoolResults(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+        dataSize: int,
+        pData: Any,
+        stride: int,
+        flags: VkQueryResultFlags | None,
+    ) -> VkResult: ...
+vkGetQueryPoolResults: _vkGetQueryPoolResults
+
+class _vkGetQueueCheckpointData2NV(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        pCheckpointDataCount: Any = None,
+        pCheckpointData: Any = None,
+    ) -> list[VkCheckpointData2NV]: ...
+vkGetQueueCheckpointData2NV: _vkGetQueueCheckpointData2NV
+
+class _vkGetQueueCheckpointDataNV(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        pCheckpointDataCount: Any = None,
+        pCheckpointData: Any = None,
+    ) -> list[VkCheckpointDataNV]: ...
+vkGetQueueCheckpointDataNV: _vkGetQueueCheckpointDataNV
+
+class _vkGetQueueInternalHandleNV(_Command):
+    def __call__(self, queue: VkQueue | int, pHandle: Any = None) -> int | None: ...
+vkGetQueueInternalHandleNV: _vkGetQueueInternalHandleNV
+
+class _vkGetRandROutputDisplayEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        dpy: Any,
+        rrOutput: int,
+        pDisplay: Any = None,
+    ) -> VkDisplayKHR: ...
+vkGetRandROutputDisplayEXT: _vkGetRandROutputDisplayEXT
+
+class _vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int,
+        firstGroup: int,
+        groupCount: int,
+        dataSize: int,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetRayTracingCaptureReplayShaderGroupHandlesKHR: _vkGetRayTracingCaptureReplayShaderGroupHandlesKHR
+
+class _vkGetRayTracingShaderGroupHandlesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int,
+        firstGroup: int,
+        groupCount: int,
+        dataSize: int,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetRayTracingShaderGroupHandlesKHR: _vkGetRayTracingShaderGroupHandlesKHR
+
+class _vkGetRayTracingShaderGroupHandlesNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int,
+        firstGroup: int,
+        groupCount: int,
+        dataSize: int,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetRayTracingShaderGroupHandlesNV: _vkGetRayTracingShaderGroupHandlesNV
+
+class _vkGetRayTracingShaderGroupStackSizeKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int,
+        group: int,
+        groupShader: VkShaderGroupShaderKHR,
+    ) -> int: ...
+vkGetRayTracingShaderGroupStackSizeKHR: _vkGetRayTracingShaderGroupStackSizeKHR
+
+class _vkGetRefreshCycleDurationGOOGLE(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pDisplayTimingProperties: Any = None,
+    ) -> VkRefreshCycleDurationGOOGLE: ...
+vkGetRefreshCycleDurationGOOGLE: _vkGetRefreshCycleDurationGOOGLE
+
+class _vkGetRenderAreaGranularity(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        renderPass: VkRenderPass | int,
+        pGranularity: Any = None,
+    ) -> VkExtent2D: ...
+vkGetRenderAreaGranularity: _vkGetRenderAreaGranularity
+
+class _vkGetRenderingAreaGranularity(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pRenderingAreaInfo: VkRenderingAreaInfo,
+        pGranularity: Any = None,
+    ) -> VkExtent2D: ...
+vkGetRenderingAreaGranularity: _vkGetRenderingAreaGranularity
+
+class _vkGetRenderingAreaGranularityKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pRenderingAreaInfo: VkRenderingAreaInfo,
+        pGranularity: Any = None,
+    ) -> VkExtent2D: ...
+vkGetRenderingAreaGranularityKHR: _vkGetRenderingAreaGranularityKHR
+
+class _vkGetSamplerOpaqueCaptureDescriptorDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkSamplerCaptureDescriptorDataInfoEXT,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetSamplerOpaqueCaptureDescriptorDataEXT: _vkGetSamplerOpaqueCaptureDescriptorDataEXT
+
+class _vkGetScreenBufferPropertiesQNX(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        buffer: Any,
+        pProperties: Any = None,
+    ) -> VkScreenBufferPropertiesQNX: ...
+vkGetScreenBufferPropertiesQNX: _vkGetScreenBufferPropertiesQNX
+
+class _vkGetSemaphoreCounterValue(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        semaphore: VkSemaphore | int,
+        pValue: Any = None,
+    ) -> int: ...
+vkGetSemaphoreCounterValue: _vkGetSemaphoreCounterValue
+
+class _vkGetSemaphoreCounterValueKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        semaphore: VkSemaphore | int,
+        pValue: Any = None,
+    ) -> int: ...
+vkGetSemaphoreCounterValueKHR: _vkGetSemaphoreCounterValueKHR
+
+class _vkGetSemaphoreFdKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetFdInfo: VkSemaphoreGetFdInfoKHR,
+        pFd: Any = None,
+    ) -> int: ...
+vkGetSemaphoreFdKHR: _vkGetSemaphoreFdKHR
+
+class _vkGetSemaphoreWin32HandleKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetWin32HandleInfo: VkSemaphoreGetWin32HandleInfoKHR,
+        pHandle: Any = None,
+    ) -> int | None: ...
+vkGetSemaphoreWin32HandleKHR: _vkGetSemaphoreWin32HandleKHR
+
+class _vkGetSemaphoreZirconHandleFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pGetZirconHandleInfo: VkSemaphoreGetZirconHandleInfoFUCHSIA,
+        pZirconHandle: Any = None,
+    ) -> int: ...
+vkGetSemaphoreZirconHandleFUCHSIA: _vkGetSemaphoreZirconHandleFUCHSIA
+
+class _vkGetShaderBinaryDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        shader: VkShaderEXT | int,
+        pDataSize: Any = None,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetShaderBinaryDataEXT: _vkGetShaderBinaryDataEXT
+
+class _vkGetShaderInfoAMD(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pipeline: VkPipeline | int,
+        shaderStage: VkShaderStageFlagBits,
+        infoType: VkShaderInfoTypeAMD,
+        pInfoSize: Any = None,
+        pInfo: Any = None,
+    ) -> bytes: ...
+vkGetShaderInfoAMD: _vkGetShaderInfoAMD
+
+class _vkGetShaderInstrumentationValuesARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        instrumentation: VkShaderInstrumentationARM | int,
+        pMetricBlockCount: Any,
+        pMetricValues: Any,
+        flags: VkShaderInstrumentationValuesFlagsARM | None,
+    ) -> VkResult: ...
+vkGetShaderInstrumentationValuesARM: _vkGetShaderInstrumentationValuesARM
+
+class _vkGetShaderModuleCreateInfoIdentifierEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pCreateInfo: VkShaderModuleCreateInfo,
+        pIdentifier: Any = None,
+    ) -> VkShaderModuleIdentifierEXT: ...
+vkGetShaderModuleCreateInfoIdentifierEXT: _vkGetShaderModuleCreateInfoIdentifierEXT
+
+class _vkGetShaderModuleIdentifierEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        shaderModule: VkShaderModule | int,
+        pIdentifier: Any = None,
+    ) -> VkShaderModuleIdentifierEXT: ...
+vkGetShaderModuleIdentifierEXT: _vkGetShaderModuleIdentifierEXT
+
+class _vkGetSleepStatusLegacyNV(_Command):
+    def __call__(self, device: VkDevice | int, pLowLatencyMode: Any = None) -> int: ...
+vkGetSleepStatusLegacyNV: _vkGetSleepStatusLegacyNV
+
+class _vkGetSwapchainCounterEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        counter: VkSurfaceCounterFlagBitsEXT,
+        pCounterValue: Any = None,
+    ) -> int: ...
+vkGetSwapchainCounterEXT: _vkGetSwapchainCounterEXT
+
+class _vkGetSwapchainImagesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pSwapchainImageCount: Any = None,
+        pSwapchainImages: Any = None,
+    ) -> list[VkImage]: ...
+vkGetSwapchainImagesKHR: _vkGetSwapchainImagesKHR
+
+class _vkGetSwapchainStatusKHR(_Command):
+    def __call__(self, device: VkDevice | int, swapchain: VkSwapchainKHR | int) -> VkResult: ...
+vkGetSwapchainStatusKHR: _vkGetSwapchainStatusKHR
+
+class _vkGetSwapchainTimeDomainPropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pSwapchainTimeDomainProperties: Any = None,
+        pTimeDomainsCounter: Any = None,
+    ) -> tuple[VkSwapchainTimeDomainPropertiesEXT, int]: ...
+vkGetSwapchainTimeDomainPropertiesEXT: _vkGetSwapchainTimeDomainPropertiesEXT
+
+class _vkGetSwapchainTimingPropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pSwapchainTimingProperties: Any = None,
+        pSwapchainTimingPropertiesCounter: Any = None,
+    ) -> tuple[VkResult, VkSwapchainTimingPropertiesEXT, int]: ...
+vkGetSwapchainTimingPropertiesEXT: _vkGetSwapchainTimingPropertiesEXT
+
+class _vkGetTensorMemoryRequirementsARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkTensorMemoryRequirementsInfoARM,
+        pMemoryRequirements: Any = None,
+    ) -> VkMemoryRequirements2: ...
+vkGetTensorMemoryRequirementsARM: _vkGetTensorMemoryRequirementsARM
+
+class _vkGetTensorOpaqueCaptureDataARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        tensorCount: int,
+        pTensors: Sequence[VkTensorARM | int] | Buffer | ctypes.Array[Any] | None,
+        pDatas: Any = None,
+    ) -> list[VkHostAddressRangeEXT]: ...
+vkGetTensorOpaqueCaptureDataARM: _vkGetTensorOpaqueCaptureDataARM
+
+class _vkGetTensorOpaqueCaptureDescriptorDataARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkTensorCaptureDescriptorDataInfoARM,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetTensorOpaqueCaptureDescriptorDataARM: _vkGetTensorOpaqueCaptureDescriptorDataARM
+
+class _vkGetTensorViewOpaqueCaptureDescriptorDataARM(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkTensorViewCaptureDescriptorDataInfoARM,
+        pData: Any,
+    ) -> VkResult: ...
+vkGetTensorViewOpaqueCaptureDescriptorDataARM: _vkGetTensorViewOpaqueCaptureDescriptorDataARM
+
+class _vkGetValidationCacheDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        validationCache: VkValidationCacheEXT | int,
+        pDataSize: Any = None,
+        pData: Any = None,
+    ) -> bytes: ...
+vkGetValidationCacheDataEXT: _vkGetValidationCacheDataEXT
+
+class _vkGetVideoSessionMemoryRequirementsKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        videoSession: VkVideoSessionKHR | int,
+        pMemoryRequirementsCount: Any = None,
+        pMemoryRequirements: Any = None,
+    ) -> list[VkVideoSessionMemoryRequirementsKHR]: ...
+vkGetVideoSessionMemoryRequirementsKHR: _vkGetVideoSessionMemoryRequirementsKHR
+
+class _vkGetWinrtDisplayNV(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        deviceRelativeId: int,
+        pDisplay: Any = None,
+    ) -> VkDisplayKHR: ...
+vkGetWinrtDisplayNV: _vkGetWinrtDisplayNV
+
+class _vkImportFenceFdKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pImportFenceFdInfo: VkImportFenceFdInfoKHR,
+    ) -> VkResult: ...
+vkImportFenceFdKHR: _vkImportFenceFdKHR
+
+class _vkImportFenceWin32HandleKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pImportFenceWin32HandleInfo: VkImportFenceWin32HandleInfoKHR,
+    ) -> VkResult: ...
+vkImportFenceWin32HandleKHR: _vkImportFenceWin32HandleKHR
+
+class _vkImportSemaphoreFdKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pImportSemaphoreFdInfo: VkImportSemaphoreFdInfoKHR,
+    ) -> VkResult: ...
+vkImportSemaphoreFdKHR: _vkImportSemaphoreFdKHR
+
+class _vkImportSemaphoreWin32HandleKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pImportSemaphoreWin32HandleInfo: VkImportSemaphoreWin32HandleInfoKHR,
+    ) -> VkResult: ...
+vkImportSemaphoreWin32HandleKHR: _vkImportSemaphoreWin32HandleKHR
+
+class _vkImportSemaphoreZirconHandleFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pImportSemaphoreZirconHandleInfo: VkImportSemaphoreZirconHandleInfoFUCHSIA,
+    ) -> VkResult: ...
+vkImportSemaphoreZirconHandleFUCHSIA: _vkImportSemaphoreZirconHandleFUCHSIA
+
+class _vkInitializePerformanceApiINTEL(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInitializeInfo: VkInitializePerformanceApiInfoINTEL,
+    ) -> VkResult: ...
+vkInitializePerformanceApiINTEL: _vkInitializePerformanceApiINTEL
+
+class _vkInvalidateMappedMemoryRanges(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memoryRangeCount: int,
+        pMemoryRanges: Sequence[VkMappedMemoryRange] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkInvalidateMappedMemoryRanges: _vkInvalidateMappedMemoryRanges
+
+class _vkLatencySleepLegacyNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        signalSemaphore: VkSemaphore | int,
+        value: int,
+    ) -> None: ...
+vkLatencySleepLegacyNV: _vkLatencySleepLegacyNV
+
+class _vkLatencySleepNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pSleepInfo: VkLatencySleepInfoNV,
+    ) -> VkResult: ...
+vkLatencySleepNV: _vkLatencySleepNV
+
+class _vkMapMemory(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memory: VkDeviceMemory | int,
+        offset: int,
+        size: int,
+        flags: VkMemoryMapFlags | None,
+        ppData: Any = None,
+    ) -> int: ...
+vkMapMemory: _vkMapMemory
+
+class _vkMapMemory2(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pMemoryMapInfo: VkMemoryMapInfo,
+        ppData: Any = None,
+    ) -> int: ...
+vkMapMemory2: _vkMapMemory2
+
+class _vkMapMemory2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pMemoryMapInfo: VkMemoryMapInfo,
+        ppData: Any = None,
+    ) -> int: ...
+vkMapMemory2KHR: _vkMapMemory2KHR
+
+class _vkMergePipelineCaches(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        dstCache: VkPipelineCache | int,
+        srcCacheCount: int,
+        pSrcCaches: Sequence[VkPipelineCache | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkMergePipelineCaches: _vkMergePipelineCaches
+
+class _vkMergeValidationCachesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        dstCache: VkValidationCacheEXT | int,
+        srcCacheCount: int,
+        pSrcCaches: Sequence[VkValidationCacheEXT | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkMergeValidationCachesEXT: _vkMergeValidationCachesEXT
+
+class _vkQueueBeginDebugUtilsLabelEXT(_Command):
+    def __call__(self, queue: VkQueue | int, pLabelInfo: VkDebugUtilsLabelEXT) -> None: ...
+vkQueueBeginDebugUtilsLabelEXT: _vkQueueBeginDebugUtilsLabelEXT
+
+class _vkQueueBindSparse(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        bindInfoCount: int | None,
+        pBindInfo: Sequence[VkBindSparseInfo] | Buffer | ctypes.Array[Any] | None,
+        fence: VkFence | int | None,
+    ) -> VkResult: ...
+vkQueueBindSparse: _vkQueueBindSparse
+
+class _vkQueueEndDebugUtilsLabelEXT(_Command):
+    def __call__(self, queue: VkQueue | int) -> None: ...
+vkQueueEndDebugUtilsLabelEXT: _vkQueueEndDebugUtilsLabelEXT
+
+class _vkQueueInsertDebugUtilsLabelEXT(_Command):
+    def __call__(self, queue: VkQueue | int, pLabelInfo: VkDebugUtilsLabelEXT) -> None: ...
+vkQueueInsertDebugUtilsLabelEXT: _vkQueueInsertDebugUtilsLabelEXT
+
+class _vkQueueNotifyOutOfBandLegacyNV(_Command):
+    def __call__(self, queue: VkQueue | int, queueType: int) -> None: ...
+vkQueueNotifyOutOfBandLegacyNV: _vkQueueNotifyOutOfBandLegacyNV
+
+class _vkQueueNotifyOutOfBandNV(_Command):
+    def __call__(self, queue: VkQueue | int, pQueueTypeInfo: VkOutOfBandQueueTypeInfoNV) -> None: ...
+vkQueueNotifyOutOfBandNV: _vkQueueNotifyOutOfBandNV
+
+class _vkQueuePresentKHR(_Command):
+    def __call__(self, queue: VkQueue | int, pPresentInfo: VkPresentInfoKHR) -> VkResult: ...
+vkQueuePresentKHR: _vkQueuePresentKHR
+
+class _vkQueueSetPerfHintQCOM(_Command):
+    def __call__(self, queue: VkQueue | int, pPerfHintInfo: VkPerfHintInfoQCOM) -> VkResult: ...
+vkQueueSetPerfHintQCOM: _vkQueueSetPerfHintQCOM
+
+class _vkQueueSetPerformanceConfigurationINTEL(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        configuration: VkPerformanceConfigurationINTEL | int,
+    ) -> VkResult: ...
+vkQueueSetPerformanceConfigurationINTEL: _vkQueueSetPerformanceConfigurationINTEL
+
+class _vkQueueSubmit(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        submitCount: int | None,
+        pSubmits: Sequence[VkSubmitInfo] | Buffer | ctypes.Array[Any] | None,
+        fence: VkFence | int | None,
+    ) -> VkResult: ...
+vkQueueSubmit: _vkQueueSubmit
+
+class _vkQueueSubmit2(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        submitCount: int | None,
+        pSubmits: Sequence[VkSubmitInfo2] | Buffer | ctypes.Array[Any] | None,
+        fence: VkFence | int | None,
+    ) -> VkResult: ...
+vkQueueSubmit2: _vkQueueSubmit2
+
+class _vkQueueSubmit2KHR(_Command):
+    def __call__(
+        self,
+        queue: VkQueue | int,
+        submitCount: int | None,
+        pSubmits: Sequence[VkSubmitInfo2] | Buffer | ctypes.Array[Any] | None,
+        fence: VkFence | int | None,
+    ) -> VkResult: ...
+vkQueueSubmit2KHR: _vkQueueSubmit2KHR
+
+class _vkQueueWaitIdle(_Command):
+    def __call__(self, queue: VkQueue | int) -> VkResult: ...
+vkQueueWaitIdle: _vkQueueWaitIdle
+
+class _vkRegisterCustomBorderColorEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pBorderColor: VkSamplerCustomBorderColorCreateInfoEXT,
+        requestIndex: int,
+        pIndex: Any = None,
+    ) -> int: ...
+vkRegisterCustomBorderColorEXT: _vkRegisterCustomBorderColorEXT
+
+class _vkRegisterDeviceEventEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pDeviceEventInfo: VkDeviceEventInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFence: Any = None,
+    ) -> VkFence: ...
+vkRegisterDeviceEventEXT: _vkRegisterDeviceEventEXT
+
+class _vkRegisterDisplayEventEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        display: VkDisplayKHR | int,
+        pDisplayEventInfo: VkDisplayEventInfoEXT,
+        pAllocator: VkAllocationCallbacks | None = None,
+        pFence: Any = None,
+    ) -> VkFence: ...
+vkRegisterDisplayEventEXT: _vkRegisterDisplayEventEXT
+
+class _vkReleaseCapturedPipelineDataKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pInfo: VkReleaseCapturedPipelineDataInfoKHR,
+        pAllocator: VkAllocationCallbacks | None = None,
+    ) -> VkResult: ...
+vkReleaseCapturedPipelineDataKHR: _vkReleaseCapturedPipelineDataKHR
+
+class _vkReleaseDisplayEXT(_Command):
+    def __call__(
+        self,
+        physicalDevice: VkPhysicalDevice | int,
+        display: VkDisplayKHR | int,
+    ) -> VkResult: ...
+vkReleaseDisplayEXT: _vkReleaseDisplayEXT
+
+class _vkReleaseFullScreenExclusiveModeEXT(_Command):
+    def __call__(self, device: VkDevice | int, swapchain: VkSwapchainKHR | int) -> VkResult: ...
+vkReleaseFullScreenExclusiveModeEXT: _vkReleaseFullScreenExclusiveModeEXT
+
+class _vkReleasePerformanceConfigurationINTEL(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        configuration: VkPerformanceConfigurationINTEL | int | None,
+    ) -> VkResult: ...
+vkReleasePerformanceConfigurationINTEL: _vkReleasePerformanceConfigurationINTEL
+
+class _vkReleaseProfilingLockKHR(_Command):
+    def __call__(self, device: VkDevice | int) -> None: ...
+vkReleaseProfilingLockKHR: _vkReleaseProfilingLockKHR
+
+class _vkReleaseSwapchainImagesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pReleaseInfo: VkReleaseSwapchainImagesInfoKHR,
+    ) -> VkResult: ...
+vkReleaseSwapchainImagesEXT: _vkReleaseSwapchainImagesEXT
+
+class _vkReleaseSwapchainImagesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pReleaseInfo: VkReleaseSwapchainImagesInfoKHR,
+    ) -> VkResult: ...
+vkReleaseSwapchainImagesKHR: _vkReleaseSwapchainImagesKHR
+
+class _vkResetCommandBuffer(_Command):
+    def __call__(
+        self,
+        commandBuffer: VkCommandBuffer | int,
+        flags: VkCommandBufferResetFlags | None,
+    ) -> VkResult: ...
+vkResetCommandBuffer: _vkResetCommandBuffer
+
+class _vkResetCommandPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        commandPool: VkCommandPool | int,
+        flags: VkCommandPoolResetFlags | None,
+    ) -> VkResult: ...
+vkResetCommandPool: _vkResetCommandPool
+
+class _vkResetDescriptorPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorPool: VkDescriptorPool | int,
+        flags: VkDescriptorPoolResetFlags | None,
+    ) -> VkResult: ...
+vkResetDescriptorPool: _vkResetDescriptorPool
+
+class _vkResetEvent(_Command):
+    def __call__(self, device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
+vkResetEvent: _vkResetEvent
+
+class _vkResetFences(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        fenceCount: int,
+        pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkResetFences: _vkResetFences
+
+class _vkResetGpaSessionAMD(_Command):
+    def __call__(self, device: VkDevice | int, gpaSession: VkGpaSessionAMD | int) -> VkResult: ...
+vkResetGpaSessionAMD: _vkResetGpaSessionAMD
+
+class _vkResetQueryPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+    ) -> None: ...
+vkResetQueryPool: _vkResetQueryPool
+
+class _vkResetQueryPoolEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        queryPool: VkQueryPool | int,
+        firstQuery: int,
+        queryCount: int,
+    ) -> None: ...
+vkResetQueryPoolEXT: _vkResetQueryPoolEXT
+
+class _vkSetBufferCollectionBufferConstraintsFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        collection: VkBufferCollectionFUCHSIA | int,
+        pBufferConstraintsInfo: VkBufferConstraintsInfoFUCHSIA,
+    ) -> VkResult: ...
+vkSetBufferCollectionBufferConstraintsFUCHSIA: _vkSetBufferCollectionBufferConstraintsFUCHSIA
+
+class _vkSetBufferCollectionImageConstraintsFUCHSIA(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        collection: VkBufferCollectionFUCHSIA | int,
+        pImageConstraintsInfo: VkImageConstraintsInfoFUCHSIA,
+    ) -> VkResult: ...
+vkSetBufferCollectionImageConstraintsFUCHSIA: _vkSetBufferCollectionImageConstraintsFUCHSIA
+
+class _vkSetDebugUtilsObjectNameEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pNameInfo: VkDebugUtilsObjectNameInfoEXT,
+    ) -> VkResult: ...
+vkSetDebugUtilsObjectNameEXT: _vkSetDebugUtilsObjectNameEXT
+
+class _vkSetDebugUtilsObjectTagEXT(_Command):
+    def __call__(self, device: VkDevice | int, pTagInfo: VkDebugUtilsObjectTagInfoEXT) -> VkResult: ...
+vkSetDebugUtilsObjectTagEXT: _vkSetDebugUtilsObjectTagEXT
+
+class _vkSetDeviceMemoryPriorityEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        memory: VkDeviceMemory | int,
+        priority: float,
+    ) -> None: ...
+vkSetDeviceMemoryPriorityEXT: _vkSetDeviceMemoryPriorityEXT
+
+class _vkSetEvent(_Command):
+    def __call__(self, device: VkDevice | int, event: VkEvent | int) -> VkResult: ...
+vkSetEvent: _vkSetEvent
+
+class _vkSetGpaDeviceClockModeAMD(_Command):
+    def __call__(self, device: VkDevice | int, pInfo: Any = None) -> VkGpaDeviceClockModeInfoAMD: ...
+vkSetGpaDeviceClockModeAMD: _vkSetGpaDeviceClockModeAMD
+
+class _vkSetHdrMetadataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchainCount: int,
+        pSwapchains: Sequence[VkSwapchainKHR | int] | Buffer | ctypes.Array[Any] | None,
+        pMetadata: Sequence[VkHdrMetadataEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkSetHdrMetadataEXT: _vkSetHdrMetadataEXT
+
+class _vkSetLatencyMarkerLegacyNV(_Command):
+    def __call__(self, device: VkDevice | int, frameID: int, marker: int) -> None: ...
+vkSetLatencyMarkerLegacyNV: _vkSetLatencyMarkerLegacyNV
+
+class _vkSetLatencyMarkerNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pLatencyMarkerInfo: VkSetLatencyMarkerInfoNV,
+    ) -> None: ...
+vkSetLatencyMarkerNV: _vkSetLatencyMarkerNV
+
+class _vkSetLatencySleepModeLegacyNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        lowLatencyMode: int,
+        lowLatencyBoost: int,
+        minimumIntervalUs: int,
+    ) -> None: ...
+vkSetLatencySleepModeLegacyNV: _vkSetLatencySleepModeLegacyNV
+
+class _vkSetLatencySleepModeNV(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pSleepModeInfo: VkLatencySleepModeInfoNV,
+    ) -> VkResult: ...
+vkSetLatencySleepModeNV: _vkSetLatencySleepModeNV
+
+class _vkSetLocalDimmingAMD(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapChain: VkSwapchainKHR | int,
+        localDimmingEnable: int,
+    ) -> None: ...
+vkSetLocalDimmingAMD: _vkSetLocalDimmingAMD
+
+class _vkSetPrivateData(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        objectType: VkObjectType,
+        objectHandle: int,
+        privateDataSlot: VkPrivateDataSlot | int,
+        data: int,
+    ) -> VkResult: ...
+vkSetPrivateData: _vkSetPrivateData
+
+class _vkSetPrivateDataEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        objectType: VkObjectType,
+        objectHandle: int,
+        privateDataSlot: VkPrivateDataSlot | int,
+        data: int,
+    ) -> VkResult: ...
+vkSetPrivateDataEXT: _vkSetPrivateDataEXT
+
+class _vkSetSwapchainPresentTimingQueueSizeEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        size: int,
+    ) -> VkResult: ...
+vkSetSwapchainPresentTimingQueueSizeEXT: _vkSetSwapchainPresentTimingQueueSizeEXT
+
+class _vkShutdownLatencyDeviceLegacyNV(_Command):
+    def __call__(self, device: VkDevice | int) -> None: ...
+vkShutdownLatencyDeviceLegacyNV: _vkShutdownLatencyDeviceLegacyNV
+
+class _vkSignalSemaphore(_Command):
+    def __call__(self, device: VkDevice | int, pSignalInfo: VkSemaphoreSignalInfo) -> VkResult: ...
+vkSignalSemaphore: _vkSignalSemaphore
+
+class _vkSignalSemaphoreKHR(_Command):
+    def __call__(self, device: VkDevice | int, pSignalInfo: VkSemaphoreSignalInfo) -> VkResult: ...
+vkSignalSemaphoreKHR: _vkSignalSemaphoreKHR
+
+class _vkSubmitDebugUtilsMessageEXT(_Command):
+    def __call__(
+        self,
+        instance: VkInstance | int,
+        messageSeverity: VkDebugUtilsMessageSeverityFlagBitsEXT,
+        messageTypes: VkDebugUtilsMessageTypeFlagsEXT,
+        pCallbackData: VkDebugUtilsMessengerCallbackDataEXT,
+    ) -> None: ...
+vkSubmitDebugUtilsMessageEXT: _vkSubmitDebugUtilsMessageEXT
+
+class _vkTransitionImageLayout(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        transitionCount: int,
+        pTransitions: Sequence[VkHostImageLayoutTransitionInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkTransitionImageLayout: _vkTransitionImageLayout
+
+class _vkTransitionImageLayoutEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        transitionCount: int,
+        pTransitions: Sequence[VkHostImageLayoutTransitionInfo] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkTransitionImageLayoutEXT: _vkTransitionImageLayoutEXT
+
+class _vkTrimCommandPool(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        commandPool: VkCommandPool | int,
+        flags: VkCommandPoolTrimFlags | None,
+    ) -> None: ...
+vkTrimCommandPool: _vkTrimCommandPool
+
+class _vkTrimCommandPoolKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        commandPool: VkCommandPool | int,
+        flags: VkCommandPoolTrimFlags | None,
+    ) -> None: ...
+vkTrimCommandPoolKHR: _vkTrimCommandPoolKHR
+
+class _vkUninitializePerformanceApiINTEL(_Command):
+    def __call__(self, device: VkDevice | int) -> None: ...
+vkUninitializePerformanceApiINTEL: _vkUninitializePerformanceApiINTEL
+
+class _vkUnmapMemory(_Command):
+    def __call__(self, device: VkDevice | int, memory: VkDeviceMemory | int) -> None: ...
+vkUnmapMemory: _vkUnmapMemory
+
+class _vkUnmapMemory2(_Command):
+    def __call__(self, device: VkDevice | int, pMemoryUnmapInfo: VkMemoryUnmapInfo) -> VkResult: ...
+vkUnmapMemory2: _vkUnmapMemory2
+
+class _vkUnmapMemory2KHR(_Command):
+    def __call__(self, device: VkDevice | int, pMemoryUnmapInfo: VkMemoryUnmapInfo) -> VkResult: ...
+vkUnmapMemory2KHR: _vkUnmapMemory2KHR
+
+class _vkUnregisterCustomBorderColorEXT(_Command):
+    def __call__(self, device: VkDevice | int, index: int) -> None: ...
+vkUnregisterCustomBorderColorEXT: _vkUnregisterCustomBorderColorEXT
+
+class _vkUpdateDescriptorSetWithTemplate(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorSet: VkDescriptorSet | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkUpdateDescriptorSetWithTemplate: _vkUpdateDescriptorSetWithTemplate
+
+class _vkUpdateDescriptorSetWithTemplateKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorSet: VkDescriptorSet | int,
+        descriptorUpdateTemplate: VkDescriptorUpdateTemplate | int,
+        pData: Buffer | ctypes.Array[Any] | int | None,
+    ) -> None: ...
+vkUpdateDescriptorSetWithTemplateKHR: _vkUpdateDescriptorSetWithTemplateKHR
+
+class _vkUpdateDescriptorSets(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        descriptorWriteCount: int | None,
+        pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any] | None,
+        descriptorCopyCount: int | None,
+        pDescriptorCopies: Sequence[VkCopyDescriptorSet] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkUpdateDescriptorSets: _vkUpdateDescriptorSets
+
+class _vkUpdateIndirectExecutionSetPipelineEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        indirectExecutionSet: VkIndirectExecutionSetEXT | int,
+        executionSetWriteCount: int,
+        pExecutionSetWrites: Sequence[VkWriteIndirectExecutionSetPipelineEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkUpdateIndirectExecutionSetPipelineEXT: _vkUpdateIndirectExecutionSetPipelineEXT
+
+class _vkUpdateIndirectExecutionSetShaderEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        indirectExecutionSet: VkIndirectExecutionSetEXT | int,
+        executionSetWriteCount: int,
+        pExecutionSetWrites: Sequence[VkWriteIndirectExecutionSetShaderEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> None: ...
+vkUpdateIndirectExecutionSetShaderEXT: _vkUpdateIndirectExecutionSetShaderEXT
+
+class _vkUpdateVideoSessionParametersKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        videoSessionParameters: VkVideoSessionParametersKHR | int,
+        pUpdateInfo: VkVideoSessionParametersUpdateInfoKHR,
+    ) -> VkResult: ...
+vkUpdateVideoSessionParametersKHR: _vkUpdateVideoSessionParametersKHR
+
+class _vkWaitForFences(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        fenceCount: int,
+        pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any] | None,
+        waitAll: int,
+        timeout: int,
+    ) -> VkResult: ...
+vkWaitForFences: _vkWaitForFences
+
+class _vkWaitForPresent2KHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        pPresentWait2Info: VkPresentWait2InfoKHR,
+    ) -> VkResult: ...
+vkWaitForPresent2KHR: _vkWaitForPresent2KHR
+
+class _vkWaitForPresentKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        swapchain: VkSwapchainKHR | int,
+        presentId: int,
+        timeout: int,
+    ) -> VkResult: ...
+vkWaitForPresentKHR: _vkWaitForPresentKHR
+
+class _vkWaitSemaphores(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pWaitInfo: VkSemaphoreWaitInfo,
+        timeout: int,
+    ) -> VkResult: ...
+vkWaitSemaphores: _vkWaitSemaphores
+
+class _vkWaitSemaphoresKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        pWaitInfo: VkSemaphoreWaitInfo,
+        timeout: int,
+    ) -> VkResult: ...
+vkWaitSemaphoresKHR: _vkWaitSemaphoresKHR
+
+class _vkWriteAccelerationStructuresPropertiesKHR(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        accelerationStructureCount: int,
+        pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any] | None,
+        queryType: VkQueryType,
+        dataSize: int,
+        pData: Any,
+        stride: int,
+    ) -> VkResult: ...
+vkWriteAccelerationStructuresPropertiesKHR: _vkWriteAccelerationStructuresPropertiesKHR
+
+class _vkWriteMicromapsPropertiesEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        micromapCount: int,
+        pMicromaps: Sequence[VkMicromapEXT | int] | Buffer | ctypes.Array[Any] | None,
+        queryType: VkQueryType,
+        dataSize: int,
+        pData: Any,
+        stride: int,
+    ) -> VkResult: ...
+vkWriteMicromapsPropertiesEXT: _vkWriteMicromapsPropertiesEXT
+
+class _vkWriteResourceDescriptorsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        resourceCount: int,
+        pResources: Sequence[VkResourceDescriptorInfoEXT] | Buffer | ctypes.Array[Any] | None,
+        pDescriptors: Sequence[VkHostAddressRangeEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkWriteResourceDescriptorsEXT: _vkWriteResourceDescriptorsEXT
+
+class _vkWriteSamplerDescriptorsEXT(_Command):
+    def __call__(
+        self,
+        device: VkDevice | int,
+        samplerCount: int,
+        pSamplers: Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None,
+        pDescriptors: Sequence[VkHostAddressRangeEXT] | Buffer | ctypes.Array[Any] | None,
+    ) -> VkResult: ...
+vkWriteSamplerDescriptorsEXT: _vkWriteSamplerDescriptorsEXT

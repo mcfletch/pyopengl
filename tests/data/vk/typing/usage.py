@@ -59,3 +59,9 @@ assert_type(vk.VK_KHR_SWAPCHAIN_EXTENSION_NAME, str)
 counted = ctypes.c_uint32(3)
 assert_type(vkInitSwapchainKHR(physical_devices[0]), bool)
 assert vkCreateSwapchainKHR is vk.vkCreateSwapchainKHR
+assert_type(vk.vkCreateBuffer.available(device), bool)
+assert_type(vk.vkCreateBuffer.address(), int)
+assert_type(vk.vkCreateBuffer.__name__, str)
+vk.vkCmdPipelineBarrier(
+    0, vk.VK_PIPELINE_STAGE_TRANSFER_BIT, vk.VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, None, 0, None, 0, None
+)

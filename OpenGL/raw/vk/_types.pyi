@@ -1067,8 +1067,8 @@ class StdVideoAV1SequenceHeader(ctypes.Structure):
         seq_force_integer_mv: int = ...,
         seq_force_screen_content_tools: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pColorConfig: StdVideoAV1ColorConfig | Sequence[StdVideoAV1ColorConfig] | Buffer | ctypes.Array[Any] | None = ...,
-        pTimingInfo: StdVideoAV1TimingInfo | Sequence[StdVideoAV1TimingInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorConfig: StdVideoAV1ColorConfig | Sequence[StdVideoAV1ColorConfig] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTimingInfo: StdVideoAV1TimingInfo | Sequence[StdVideoAV1TimingInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoAV1SequenceHeaderFlags(ctypes.Structure):
@@ -1135,10 +1135,10 @@ class StdVideoAV1TileInfo(ctypes.Structure):
         context_update_tile_id: int = ...,
         tile_size_bytes_minus_1: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pMiColStarts: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pMiRowStarts: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pWidthInSbsMinus1: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pHeightInSbsMinus1: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pMiColStarts: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pMiRowStarts: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pWidthInSbsMinus1: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pHeightInSbsMinus1: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoAV1TileInfoFlags(ctypes.Structure):
@@ -1207,14 +1207,14 @@ class StdVideoDecodeAV1PictureInfo(ctypes.Structure):
         reserved2: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         OrderHints: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         expectedFrameId: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pTileInfo: StdVideoAV1TileInfo | Sequence[StdVideoAV1TileInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pQuantization: StdVideoAV1Quantization | Sequence[StdVideoAV1Quantization] | Buffer | ctypes.Array[Any] | None = ...,
-        pSegmentation: StdVideoAV1Segmentation | Sequence[StdVideoAV1Segmentation] | Buffer | ctypes.Array[Any] | None = ...,
-        pLoopFilter: StdVideoAV1LoopFilter | Sequence[StdVideoAV1LoopFilter] | Buffer | ctypes.Array[Any] | None = ...,
-        pCDEF: StdVideoAV1CDEF | Sequence[StdVideoAV1CDEF] | Buffer | ctypes.Array[Any] | None = ...,
-        pLoopRestoration: StdVideoAV1LoopRestoration | Sequence[StdVideoAV1LoopRestoration] | Buffer | ctypes.Array[Any] | None = ...,
-        pGlobalMotion: StdVideoAV1GlobalMotion | Sequence[StdVideoAV1GlobalMotion] | Buffer | ctypes.Array[Any] | None = ...,
-        pFilmGrain: StdVideoAV1FilmGrain | Sequence[StdVideoAV1FilmGrain] | Buffer | ctypes.Array[Any] | None = ...,
+        pTileInfo: StdVideoAV1TileInfo | Sequence[StdVideoAV1TileInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pQuantization: StdVideoAV1Quantization | Sequence[StdVideoAV1Quantization] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSegmentation: StdVideoAV1Segmentation | Sequence[StdVideoAV1Segmentation] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLoopFilter: StdVideoAV1LoopFilter | Sequence[StdVideoAV1LoopFilter] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pCDEF: StdVideoAV1CDEF | Sequence[StdVideoAV1CDEF] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLoopRestoration: StdVideoAV1LoopRestoration | Sequence[StdVideoAV1LoopRestoration] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pGlobalMotion: StdVideoAV1GlobalMotion | Sequence[StdVideoAV1GlobalMotion] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pFilmGrain: StdVideoAV1FilmGrain | Sequence[StdVideoAV1FilmGrain] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoDecodeAV1PictureInfoFlags(ctypes.Structure):
@@ -1466,9 +1466,9 @@ class StdVideoDecodeVP9PictureInfo(ctypes.Structure):
         tile_cols_log2: int = ...,
         tile_rows_log2: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pColorConfig: StdVideoVP9ColorConfig | Sequence[StdVideoVP9ColorConfig] | Buffer | ctypes.Array[Any] | None = ...,
-        pLoopFilter: StdVideoVP9LoopFilter | Sequence[StdVideoVP9LoopFilter] | Buffer | ctypes.Array[Any] | None = ...,
-        pSegmentation: StdVideoVP9Segmentation | Sequence[StdVideoVP9Segmentation] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorConfig: StdVideoVP9ColorConfig | Sequence[StdVideoVP9ColorConfig] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLoopFilter: StdVideoVP9LoopFilter | Sequence[StdVideoVP9LoopFilter] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSegmentation: StdVideoVP9Segmentation | Sequence[StdVideoVP9Segmentation] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoDecodeVP9PictureInfoFlags(ctypes.Structure):
@@ -1594,15 +1594,15 @@ class StdVideoEncodeAV1PictureInfo(ctypes.Structure):
         ref_frame_idx: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         delta_frame_id_minus_1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pTileInfo: StdVideoAV1TileInfo | Sequence[StdVideoAV1TileInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pQuantization: StdVideoAV1Quantization | Sequence[StdVideoAV1Quantization] | Buffer | ctypes.Array[Any] | None = ...,
-        pSegmentation: StdVideoAV1Segmentation | Sequence[StdVideoAV1Segmentation] | Buffer | ctypes.Array[Any] | None = ...,
-        pLoopFilter: StdVideoAV1LoopFilter | Sequence[StdVideoAV1LoopFilter] | Buffer | ctypes.Array[Any] | None = ...,
-        pCDEF: StdVideoAV1CDEF | Sequence[StdVideoAV1CDEF] | Buffer | ctypes.Array[Any] | None = ...,
-        pLoopRestoration: StdVideoAV1LoopRestoration | Sequence[StdVideoAV1LoopRestoration] | Buffer | ctypes.Array[Any] | None = ...,
-        pGlobalMotion: StdVideoAV1GlobalMotion | Sequence[StdVideoAV1GlobalMotion] | Buffer | ctypes.Array[Any] | None = ...,
-        pExtensionHeader: StdVideoEncodeAV1ExtensionHeader | Sequence[StdVideoEncodeAV1ExtensionHeader] | Buffer | ctypes.Array[Any] | None = ...,
-        pBufferRemovalTimes: int | Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pTileInfo: StdVideoAV1TileInfo | Sequence[StdVideoAV1TileInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pQuantization: StdVideoAV1Quantization | Sequence[StdVideoAV1Quantization] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSegmentation: StdVideoAV1Segmentation | Sequence[StdVideoAV1Segmentation] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLoopFilter: StdVideoAV1LoopFilter | Sequence[StdVideoAV1LoopFilter] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pCDEF: StdVideoAV1CDEF | Sequence[StdVideoAV1CDEF] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLoopRestoration: StdVideoAV1LoopRestoration | Sequence[StdVideoAV1LoopRestoration] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pGlobalMotion: StdVideoAV1GlobalMotion | Sequence[StdVideoAV1GlobalMotion] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pExtensionHeader: StdVideoEncodeAV1ExtensionHeader | Sequence[StdVideoEncodeAV1ExtensionHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pBufferRemovalTimes: int | Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeAV1PictureInfoFlags(ctypes.Structure):
@@ -1684,7 +1684,7 @@ class StdVideoEncodeAV1ReferenceInfo(ctypes.Structure):
         frame_type: StdVideoAV1FrameType = ...,
         OrderHint: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pExtensionHeader: StdVideoEncodeAV1ExtensionHeader | Sequence[StdVideoEncodeAV1ExtensionHeader] | Buffer | ctypes.Array[Any] | None = ...,
+        pExtensionHeader: StdVideoEncodeAV1ExtensionHeader | Sequence[StdVideoEncodeAV1ExtensionHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeAV1ReferenceInfoFlags(ctypes.Structure):
@@ -1720,7 +1720,7 @@ class StdVideoEncodeH264PictureInfo(ctypes.Structure):
         PicOrderCnt: int = ...,
         temporal_id: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pRefLists: StdVideoEncodeH264ReferenceListsInfo | Sequence[StdVideoEncodeH264ReferenceListsInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pRefLists: StdVideoEncodeH264ReferenceListsInfo | Sequence[StdVideoEncodeH264ReferenceListsInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeH264PictureInfoFlags(ctypes.Structure):
@@ -1814,9 +1814,9 @@ class StdVideoEncodeH264ReferenceListsInfo(ctypes.Structure):
         refList1ModOpCount: int = ...,
         refPicMarkingOpCount: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pRefList0ModOperations: Sequence[StdVideoEncodeH264RefListModEntry] | Buffer | ctypes.Array[Any] | None = ...,
-        pRefList1ModOperations: Sequence[StdVideoEncodeH264RefListModEntry] | Buffer | ctypes.Array[Any] | None = ...,
-        pRefPicMarkingOperations: Sequence[StdVideoEncodeH264RefPicMarkingEntry] | Buffer | ctypes.Array[Any] | None = ...,
+        pRefList0ModOperations: Sequence[StdVideoEncodeH264RefListModEntry] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pRefList1ModOperations: Sequence[StdVideoEncodeH264RefListModEntry] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pRefPicMarkingOperations: Sequence[StdVideoEncodeH264RefPicMarkingEntry] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeH264ReferenceListsInfoFlags(ctypes.Structure):
@@ -1852,7 +1852,7 @@ class StdVideoEncodeH264SliceHeader(ctypes.Structure):
         reserved1: int = ...,
         cabac_init_idc: StdVideoH264CabacInitIdc = ...,
         disable_deblocking_filter_idc: StdVideoH264DisableDeblockingFilterIdc = ...,
-        pWeightTable: StdVideoEncodeH264WeightTable | Sequence[StdVideoEncodeH264WeightTable] | Buffer | ctypes.Array[Any] | None = ...,
+        pWeightTable: StdVideoEncodeH264WeightTable | Sequence[StdVideoEncodeH264WeightTable] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeH264SliceHeaderFlags(ctypes.Structure):
@@ -1949,9 +1949,9 @@ class StdVideoEncodeH265PictureInfo(ctypes.Structure):
         PicOrderCntVal: int = ...,
         TemporalId: int = ...,
         reserved1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pRefLists: StdVideoEncodeH265ReferenceListsInfo | Sequence[StdVideoEncodeH265ReferenceListsInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pShortTermRefPicSet: StdVideoH265ShortTermRefPicSet | Sequence[StdVideoH265ShortTermRefPicSet] | Buffer | ctypes.Array[Any] | None = ...,
-        pLongTermRefPics: StdVideoEncodeH265LongTermRefPics | Sequence[StdVideoEncodeH265LongTermRefPics] | Buffer | ctypes.Array[Any] | None = ...,
+        pRefLists: StdVideoEncodeH265ReferenceListsInfo | Sequence[StdVideoEncodeH265ReferenceListsInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pShortTermRefPicSet: StdVideoH265ShortTermRefPicSet | Sequence[StdVideoH265ShortTermRefPicSet] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLongTermRefPics: StdVideoEncodeH265LongTermRefPics | Sequence[StdVideoEncodeH265LongTermRefPics] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeH265PictureInfoFlags(ctypes.Structure):
@@ -2065,7 +2065,7 @@ class StdVideoEncodeH265SliceSegmentHeader(ctypes.Structure):
         slice_act_cr_qp_offset: int = ...,
         slice_qp_delta: int = ...,
         reserved1: int = ...,
-        pWeightTable: StdVideoEncodeH265WeightTable | Sequence[StdVideoEncodeH265WeightTable] | Buffer | ctypes.Array[Any] | None = ...,
+        pWeightTable: StdVideoEncodeH265WeightTable | Sequence[StdVideoEncodeH265WeightTable] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoEncodeH265SliceSegmentHeaderFlags(ctypes.Structure):
@@ -2190,7 +2190,7 @@ class StdVideoH264PictureParameterSet(ctypes.Structure):
         pic_init_qs_minus26: int = ...,
         chroma_qp_index_offset: int = ...,
         second_chroma_qp_index_offset: int = ...,
-        pScalingLists: StdVideoH264ScalingLists | Sequence[StdVideoH264ScalingLists] | Buffer | ctypes.Array[Any] | None = ...,
+        pScalingLists: StdVideoH264ScalingLists | Sequence[StdVideoH264ScalingLists] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH264PpsFlags(ctypes.Structure):
@@ -2277,9 +2277,9 @@ class StdVideoH264SequenceParameterSet(ctypes.Structure):
         frame_crop_top_offset: int = ...,
         frame_crop_bottom_offset: int = ...,
         reserved2: int = ...,
-        pOffsetForRefFrame: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pScalingLists: StdVideoH264ScalingLists | Sequence[StdVideoH264ScalingLists] | Buffer | ctypes.Array[Any] | None = ...,
-        pSequenceParameterSetVui: StdVideoH264SequenceParameterSetVui | Sequence[StdVideoH264SequenceParameterSetVui] | Buffer | ctypes.Array[Any] | None = ...,
+        pOffsetForRefFrame: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pScalingLists: StdVideoH264ScalingLists | Sequence[StdVideoH264ScalingLists] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSequenceParameterSetVui: StdVideoH264SequenceParameterSetVui | Sequence[StdVideoH264SequenceParameterSetVui] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH264SequenceParameterSetVui(ctypes.Structure):
@@ -2316,7 +2316,7 @@ class StdVideoH264SequenceParameterSetVui(ctypes.Structure):
         chroma_sample_loc_type_top_field: int = ...,
         chroma_sample_loc_type_bottom_field: int = ...,
         reserved1: int = ...,
-        pHrdParameters: StdVideoH264HrdParameters | Sequence[StdVideoH264HrdParameters] | Buffer | ctypes.Array[Any] | None = ...,
+        pHrdParameters: StdVideoH264HrdParameters | Sequence[StdVideoH264HrdParameters] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH264SpsFlags(ctypes.Structure):
@@ -2446,8 +2446,8 @@ class StdVideoH265HrdParameters(ctypes.Structure):
         cpb_cnt_minus1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         elemental_duration_in_tc_minus1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         reserved: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
-        pSubLayerHrdParametersNal: Sequence[StdVideoH265SubLayerHrdParameters] | Buffer | ctypes.Array[Any] | None = ...,
-        pSubLayerHrdParametersVcl: Sequence[StdVideoH265SubLayerHrdParameters] | Buffer | ctypes.Array[Any] | None = ...,
+        pSubLayerHrdParametersNal: Sequence[StdVideoH265SubLayerHrdParameters] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSubLayerHrdParametersVcl: Sequence[StdVideoH265SubLayerHrdParameters] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH265LongTermRefPicsSps(ctypes.Structure):
@@ -2532,8 +2532,8 @@ class StdVideoH265PictureParameterSet(ctypes.Structure):
         column_width_minus1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         row_height_minus1: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         reserved3: int = ...,
-        pScalingLists: StdVideoH265ScalingLists | Sequence[StdVideoH265ScalingLists] | Buffer | ctypes.Array[Any] | None = ...,
-        pPredictorPaletteEntries: StdVideoH265PredictorPaletteEntries | Sequence[StdVideoH265PredictorPaletteEntries] | Buffer | ctypes.Array[Any] | None = ...,
+        pScalingLists: StdVideoH265ScalingLists | Sequence[StdVideoH265ScalingLists] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pPredictorPaletteEntries: StdVideoH265PredictorPaletteEntries | Sequence[StdVideoH265PredictorPaletteEntries] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH265PpsFlags(ctypes.Structure):
@@ -2727,13 +2727,13 @@ class StdVideoH265SequenceParameterSet(ctypes.Structure):
         conf_win_right_offset: int = ...,
         conf_win_top_offset: int = ...,
         conf_win_bottom_offset: int = ...,
-        pProfileTierLevel: StdVideoH265ProfileTierLevel | Sequence[StdVideoH265ProfileTierLevel] | Buffer | ctypes.Array[Any] | None = ...,
-        pDecPicBufMgr: StdVideoH265DecPicBufMgr | Sequence[StdVideoH265DecPicBufMgr] | Buffer | ctypes.Array[Any] | None = ...,
-        pScalingLists: StdVideoH265ScalingLists | Sequence[StdVideoH265ScalingLists] | Buffer | ctypes.Array[Any] | None = ...,
-        pShortTermRefPicSet: Sequence[StdVideoH265ShortTermRefPicSet] | Buffer | ctypes.Array[Any] | None = ...,
-        pLongTermRefPicsSps: StdVideoH265LongTermRefPicsSps | Sequence[StdVideoH265LongTermRefPicsSps] | Buffer | ctypes.Array[Any] | None = ...,
-        pSequenceParameterSetVui: StdVideoH265SequenceParameterSetVui | Sequence[StdVideoH265SequenceParameterSetVui] | Buffer | ctypes.Array[Any] | None = ...,
-        pPredictorPaletteEntries: StdVideoH265PredictorPaletteEntries | Sequence[StdVideoH265PredictorPaletteEntries] | Buffer | ctypes.Array[Any] | None = ...,
+        pProfileTierLevel: StdVideoH265ProfileTierLevel | Sequence[StdVideoH265ProfileTierLevel] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDecPicBufMgr: StdVideoH265DecPicBufMgr | Sequence[StdVideoH265DecPicBufMgr] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pScalingLists: StdVideoH265ScalingLists | Sequence[StdVideoH265ScalingLists] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pShortTermRefPicSet: Sequence[StdVideoH265ShortTermRefPicSet] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLongTermRefPicsSps: StdVideoH265LongTermRefPicsSps | Sequence[StdVideoH265LongTermRefPicsSps] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSequenceParameterSetVui: StdVideoH265SequenceParameterSetVui | Sequence[StdVideoH265SequenceParameterSetVui] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pPredictorPaletteEntries: StdVideoH265PredictorPaletteEntries | Sequence[StdVideoH265PredictorPaletteEntries] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH265SequenceParameterSetVui(ctypes.Structure):
@@ -2790,7 +2790,7 @@ class StdVideoH265SequenceParameterSetVui(ctypes.Structure):
         max_bits_per_min_cu_denom: int = ...,
         log2_max_mv_length_horizontal: int = ...,
         log2_max_mv_length_vertical: int = ...,
-        pHrdParameters: StdVideoH265HrdParameters | Sequence[StdVideoH265HrdParameters] | Buffer | ctypes.Array[Any] | None = ...,
+        pHrdParameters: StdVideoH265HrdParameters | Sequence[StdVideoH265HrdParameters] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH265ShortTermRefPicSet(ctypes.Structure):
@@ -2980,9 +2980,9 @@ class StdVideoH265VideoParameterSet(ctypes.Structure):
         vps_time_scale: int = ...,
         vps_num_ticks_poc_diff_one_minus1: int = ...,
         reserved3: int = ...,
-        pDecPicBufMgr: StdVideoH265DecPicBufMgr | Sequence[StdVideoH265DecPicBufMgr] | Buffer | ctypes.Array[Any] | None = ...,
-        pHrdParameters: StdVideoH265HrdParameters | Sequence[StdVideoH265HrdParameters] | Buffer | ctypes.Array[Any] | None = ...,
-        pProfileTierLevel: StdVideoH265ProfileTierLevel | Sequence[StdVideoH265ProfileTierLevel] | Buffer | ctypes.Array[Any] | None = ...,
+        pDecPicBufMgr: StdVideoH265DecPicBufMgr | Sequence[StdVideoH265DecPicBufMgr] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pHrdParameters: StdVideoH265HrdParameters | Sequence[StdVideoH265HrdParameters] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pProfileTierLevel: StdVideoH265ProfileTierLevel | Sequence[StdVideoH265ProfileTierLevel] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class StdVideoH265VpsFlags(ctypes.Structure):
@@ -3103,8 +3103,8 @@ class VkAccelerationStructureBuildGeometryInfoKHR(ctypes.Structure):
     type: VkAccelerationStructureTypeKHR
     flags: VkBuildAccelerationStructureFlagsKHR
     mode: VkBuildAccelerationStructureModeKHR
-    srcAccelerationStructure: VkAccelerationStructureKHR
-    dstAccelerationStructure: VkAccelerationStructureKHR
+    srcAccelerationStructure: int
+    dstAccelerationStructure: int
     geometryCount: int
     pGeometries: Any
     ppGeometries: Any
@@ -3119,7 +3119,7 @@ class VkAccelerationStructureBuildGeometryInfoKHR(ctypes.Structure):
         srcAccelerationStructure: VkAccelerationStructureKHR | int = ...,
         dstAccelerationStructure: VkAccelerationStructureKHR | int = ...,
         geometryCount: int = ...,
-        pGeometries: Sequence[VkAccelerationStructureGeometryKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pGeometries: Sequence[VkAccelerationStructureGeometryKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         ppGeometries: Any = ...,
         scratchData: VkDeviceOrHostAddressKHR = ...,
     ) -> None: ...
@@ -3155,8 +3155,8 @@ class VkAccelerationStructureBuildSizesInfoKHR(ctypes.Structure):
 class VkAccelerationStructureCaptureDescriptorDataInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    accelerationStructure: VkAccelerationStructureKHR
-    accelerationStructureNV: VkAccelerationStructureNV
+    accelerationStructure: int
+    accelerationStructureNV: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3186,7 +3186,7 @@ class VkAccelerationStructureCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     createFlags: VkAccelerationStructureCreateFlagsKHR
-    buffer: VkBuffer
+    buffer: int
     offset: int
     size: int
     type: VkAccelerationStructureTypeKHR
@@ -3242,7 +3242,7 @@ class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX(ctypes.Structu
 class VkAccelerationStructureDeviceAddressInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    accelerationStructure: VkAccelerationStructureKHR
+    accelerationStructure: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3347,7 +3347,7 @@ class VkAccelerationStructureGeometryMicromapDataKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         usageCountsCount: int = ...,
-        pUsageCounts: Sequence[VkMicromapUsageKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pUsageCounts: Sequence[VkMicromapUsageKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         ppUsageCounts: Any = ...,
         data: int = ...,
         triangleArray: int = ...,
@@ -3431,7 +3431,7 @@ class VkAccelerationStructureInfoNV(ctypes.Structure):
         flags: VkBuildAccelerationStructureFlagsKHR = ...,
         instanceCount: int = ...,
         geometryCount: int = ...,
-        pGeometries: Sequence[VkGeometryNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pGeometries: Sequence[VkGeometryNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkAccelerationStructureInstanceKHR(ctypes.Structure):
@@ -3474,7 +3474,7 @@ class VkAccelerationStructureMemoryRequirementsInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     type: VkAccelerationStructureMemoryRequirementsTypeNV
-    accelerationStructure: VkAccelerationStructureNV
+    accelerationStructure: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3555,7 +3555,7 @@ class VkAccelerationStructureTrianglesDisplacementMicromapNV(ctypes.Structure):
     usageCountsCount: int
     pUsageCounts: Any
     ppUsageCounts: Any
-    micromap: VkMicromapEXT
+    micromap: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3573,7 +3573,7 @@ class VkAccelerationStructureTrianglesDisplacementMicromapNV(ctypes.Structure):
         indexStride: int = ...,
         baseTriangle: int = ...,
         usageCountsCount: int = ...,
-        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         ppUsageCounts: Any = ...,
         micromap: VkMicromapEXT | int = ...,
     ) -> None: ...
@@ -3588,7 +3588,7 @@ class VkAccelerationStructureTrianglesOpacityMicromapEXT(ctypes.Structure):
     usageCountsCount: int
     pUsageCounts: Any
     ppUsageCounts: Any
-    micromap: VkMicromapEXT
+    micromap: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3598,7 +3598,7 @@ class VkAccelerationStructureTrianglesOpacityMicromapEXT(ctypes.Structure):
         indexStride: int = ...,
         baseTriangle: int = ...,
         usageCountsCount: int = ...,
-        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         ppUsageCounts: Any = ...,
         micromap: VkMicromapEXT | int = ...,
     ) -> None: ...
@@ -3610,7 +3610,7 @@ class VkAccelerationStructureTrianglesOpacityMicromapKHR(ctypes.Structure):
     indexBuffer: int
     indexStride: int
     baseTriangle: int
-    micromap: VkAccelerationStructureKHR
+    micromap: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -3630,16 +3630,16 @@ class VkAccelerationStructureVersionInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pVersionData: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pVersionData: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkAcquireNextImageInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    swapchain: VkSwapchainKHR
+    swapchain: int
     timeout: int
-    semaphore: VkSemaphore
-    fence: VkFence
+    semaphore: int
+    fence: int
     deviceMask: int
     def __init__(
         self,
@@ -3805,7 +3805,7 @@ class VkAntiLagDataAMD(ctypes.Structure):
         pNext: Any = ...,
         mode: VkAntiLagModeAMD = ...,
         maxFPS: int = ...,
-        pPresentationInfo: VkAntiLagPresentationInfoAMD | Sequence[VkAntiLagPresentationInfoAMD] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentationInfo: VkAntiLagPresentationInfoAMD | Sequence[VkAntiLagPresentationInfoAMD] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkAntiLagPresentationInfoAMD(ctypes.Structure):
@@ -3833,9 +3833,9 @@ class VkApplicationInfo(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pApplicationName: str | bytes | None = ...,
+        pApplicationName: str | bytes | int | None = ...,
         applicationVersion: int = ...,
-        pEngineName: str | bytes | None = ...,
+        pEngineName: str | bytes | int | None = ...,
         engineVersion: int = ...,
         apiVersion: int = ...,
     ) -> None: ...
@@ -3956,7 +3956,7 @@ class VkAttachmentSampleCountInfoAMD(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentSamples: Sequence[VkSampleCountFlagBits] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentSamples: Sequence[VkSampleCountFlagBits] | Buffer | ctypes.Array[Any] | int | None = ...,
         depthStencilAttachmentSamples: VkSampleCountFlagBits = ...,
     ) -> None: ...
 
@@ -3975,7 +3975,7 @@ class VkBaseInStructure(ctypes.Structure):
     def __init__(
         self,
         sType: VkStructureType = ...,
-        pNext: VkBaseInStructure | Sequence[VkBaseInStructure] | Buffer | ctypes.Array[Any] | None = ...,
+        pNext: VkBaseInStructure | Sequence[VkBaseInStructure] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBaseOutStructure(ctypes.Structure):
@@ -3984,7 +3984,7 @@ class VkBaseOutStructure(ctypes.Structure):
     def __init__(
         self,
         sType: VkStructureType = ...,
-        pNext: VkBaseOutStructure | Sequence[VkBaseOutStructure] | Buffer | ctypes.Array[Any] | None = ...,
+        pNext: VkBaseOutStructure | Sequence[VkBaseOutStructure] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBeginCustomResolveInfoEXT(ctypes.Structure):
@@ -3995,8 +3995,8 @@ class VkBeginCustomResolveInfoEXT(ctypes.Structure):
 class VkBindAccelerationStructureMemoryInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    accelerationStructure: VkAccelerationStructureNV
-    memory: VkDeviceMemory
+    accelerationStructure: int
+    memory: int
     memoryOffset: int
     deviceIndexCount: int
     pDeviceIndices: Any
@@ -4008,7 +4008,7 @@ class VkBindAccelerationStructureMemoryInfoNV(ctypes.Structure):
         memory: VkDeviceMemory | int = ...,
         memoryOffset: int = ...,
         deviceIndexCount: int = ...,
-        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindBufferMemoryDeviceGroupInfo(ctypes.Structure):
@@ -4021,14 +4021,14 @@ class VkBindBufferMemoryDeviceGroupInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         deviceIndexCount: int = ...,
-        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindBufferMemoryInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
-    memory: VkDeviceMemory
+    buffer: int
+    memory: int
     memoryOffset: int
     def __init__(
         self,
@@ -4042,10 +4042,10 @@ class VkBindBufferMemoryInfo(ctypes.Structure):
 class VkBindDataGraphPipelineSessionMemoryInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    session: VkDataGraphPipelineSessionARM
+    session: int
     bindPoint: VkDataGraphPipelineSessionBindPointARM
     objectIndex: int
-    memory: VkDeviceMemory
+    memory: int
     memoryOffset: int
     def __init__(
         self,
@@ -4062,7 +4062,7 @@ class VkBindDescriptorBufferEmbeddedSamplersInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     stageFlags: VkShaderStageFlags
-    layout: VkPipelineLayout
+    layout: int
     set: int
     def __init__(
         self,
@@ -4077,7 +4077,7 @@ class VkBindDescriptorSetsInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     stageFlags: VkShaderStageFlags
-    layout: VkPipelineLayout
+    layout: int
     firstSet: int
     descriptorSetCount: int
     pDescriptorSets: Any
@@ -4091,9 +4091,9 @@ class VkBindDescriptorSetsInfo(ctypes.Structure):
         layout: VkPipelineLayout | int = ...,
         firstSet: int = ...,
         descriptorSetCount: int = ...,
-        pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescriptorSets: Sequence[VkDescriptorSet | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         dynamicOffsetCount: int = ...,
-        pDynamicOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDynamicOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindHeapInfoEXT(ctypes.Structure):
@@ -4123,16 +4123,16 @@ class VkBindImageMemoryDeviceGroupInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         deviceIndexCount: int = ...,
-        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         splitInstanceBindRegionCount: int = ...,
-        pSplitInstanceBindRegions: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pSplitInstanceBindRegions: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindImageMemoryInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
-    memory: VkDeviceMemory
+    image: int
+    memory: int
     memoryOffset: int
     def __init__(
         self,
@@ -4146,7 +4146,7 @@ class VkBindImageMemoryInfo(ctypes.Structure):
 class VkBindImageMemorySwapchainInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    swapchain: VkSwapchainKHR
+    swapchain: int
     imageIndex: int
     def __init__(
         self,
@@ -4212,7 +4212,7 @@ class VkBindMemoryStatus(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pResult: VkResult | Sequence[VkResult] | Buffer | ctypes.Array[Any] | None = ...,
+        pResult: VkResult | Sequence[VkResult] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindPipelineIndirectCommandNV(ctypes.Structure):
@@ -4241,22 +4241,22 @@ class VkBindSparseInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreCount: int = ...,
-        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         bufferBindCount: int = ...,
-        pBufferBinds: Sequence[VkSparseBufferMemoryBindInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pBufferBinds: Sequence[VkSparseBufferMemoryBindInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         imageOpaqueBindCount: int = ...,
-        pImageOpaqueBinds: Sequence[VkSparseImageOpaqueMemoryBindInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageOpaqueBinds: Sequence[VkSparseImageOpaqueMemoryBindInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         imageBindCount: int = ...,
-        pImageBinds: Sequence[VkSparseImageMemoryBindInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageBinds: Sequence[VkSparseImageMemoryBindInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreCount: int = ...,
-        pSignalSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBindTensorMemoryInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensor: VkTensorARM
-    memory: VkDeviceMemory
+    tensor: int
+    memory: int
     memoryOffset: int
     def __init__(
         self,
@@ -4311,7 +4311,7 @@ class VkBindVideoSessionMemoryInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     memoryBindIndex: int
-    memory: VkDeviceMemory
+    memory: int
     memoryOffset: int
     memorySize: int
     def __init__(
@@ -4338,9 +4338,9 @@ class VkBlitImageCubicWeightsInfoQCOM(ctypes.Structure):
 class VkBlitImageInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -4354,14 +4354,14 @@ class VkBlitImageInfo2(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkImageBlit2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkImageBlit2] | Buffer | ctypes.Array[Any] | int | None = ...,
         filter: VkFilter = ...,
     ) -> None: ...
 
 class VkBufferCaptureDescriptorDataInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -4372,7 +4372,7 @@ class VkBufferCaptureDescriptorDataInfoEXT(ctypes.Structure):
 class VkBufferCollectionBufferCreateInfoFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    collection: VkBufferCollectionFUCHSIA
+    collection: int
     index: int
     def __init__(
         self,
@@ -4415,7 +4415,7 @@ class VkBufferCollectionCreateInfoFUCHSIA(ctypes.Structure):
 class VkBufferCollectionImageCreateInfoFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    collection: VkBufferCollectionFUCHSIA
+    collection: int
     index: int
     def __init__(
         self,
@@ -4510,7 +4510,7 @@ class VkBufferCreateInfo(ctypes.Structure):
         usage: VkBufferUsageFlags = ...,
         sharingMode: VkSharingMode = ...,
         queueFamilyIndexCount: int = ...,
-        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkBufferDeviceAddressAlignmentAllocateInfoVALVE(ctypes.Structure):
@@ -4538,7 +4538,7 @@ class VkBufferDeviceAddressCreateInfoEXT(ctypes.Structure):
 class VkBufferDeviceAddressInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -4591,7 +4591,7 @@ class VkBufferMemoryBarrier(ctypes.Structure):
     dstAccessMask: VkAccessFlags
     srcQueueFamilyIndex: int
     dstQueueFamilyIndex: int
-    buffer: VkBuffer
+    buffer: int
     offset: int
     size: int
     def __init__(
@@ -4616,7 +4616,7 @@ class VkBufferMemoryBarrier2(ctypes.Structure):
     dstAccessMask: VkAccessFlags2
     srcQueueFamilyIndex: int
     dstQueueFamilyIndex: int
-    buffer: VkBuffer
+    buffer: int
     offset: int
     size: int
     def __init__(
@@ -4637,7 +4637,7 @@ class VkBufferMemoryBarrier2(ctypes.Structure):
 class VkBufferMemoryRequirementsInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -4671,7 +4671,7 @@ class VkBufferViewCreateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkBufferViewCreateFlags
-    buffer: VkBuffer
+    buffer: int
     format: VkFormat
     offset: int
     range: int
@@ -5005,9 +5005,9 @@ class VkClusterAccelerationStructureOpInputNV(ctypes.Union):
     pMoveObjects: Any
     def __init__(
         self,
-        pClustersBottomLevel: VkClusterAccelerationStructureClustersBottomLevelInputNV | Sequence[VkClusterAccelerationStructureClustersBottomLevelInputNV] | Buffer | ctypes.Array[Any] | None = ...,
-        pTriangleClusters: VkClusterAccelerationStructureTriangleClusterInputNV | Sequence[VkClusterAccelerationStructureTriangleClusterInputNV] | Buffer | ctypes.Array[Any] | None = ...,
-        pMoveObjects: VkClusterAccelerationStructureMoveObjectsInputNV | Sequence[VkClusterAccelerationStructureMoveObjectsInputNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pClustersBottomLevel: VkClusterAccelerationStructureClustersBottomLevelInputNV | Sequence[VkClusterAccelerationStructureClustersBottomLevelInputNV] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTriangleClusters: VkClusterAccelerationStructureTriangleClusterInputNV | Sequence[VkClusterAccelerationStructureTriangleClusterInputNV] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pMoveObjects: VkClusterAccelerationStructureMoveObjectsInputNV | Sequence[VkClusterAccelerationStructureMoveObjectsInputNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkClusterAccelerationStructureTriangleClusterInputNV(ctypes.Structure):
@@ -5051,7 +5051,7 @@ class VkCoarseSampleOrderCustomNV(ctypes.Structure):
         shadingRate: VkShadingRatePaletteEntryNV = ...,
         sampleCount: int = ...,
         sampleLocationCount: int = ...,
-        pSampleLocations: Sequence[VkCoarseSampleLocationNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pSampleLocations: Sequence[VkCoarseSampleLocationNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkColorBlendAdvancedEXT(ctypes.Structure):
@@ -5089,7 +5089,7 @@ class VkColorBlendEquationEXT(ctypes.Structure):
 class VkCommandBufferAllocateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    commandPool: VkCommandPool
+    commandPool: int
     level: VkCommandBufferLevel
     commandBufferCount: int
     def __init__(
@@ -5111,7 +5111,7 @@ class VkCommandBufferBeginInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         flags: VkCommandBufferUsageFlags = ...,
-        pInheritanceInfo: VkCommandBufferInheritanceInfo | Sequence[VkCommandBufferInheritanceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pInheritanceInfo: VkCommandBufferInheritanceInfo | Sequence[VkCommandBufferInheritanceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCommandBufferInheritanceConditionalRenderingInfoEXT(ctypes.Structure):
@@ -5134,16 +5134,16 @@ class VkCommandBufferInheritanceDescriptorHeapInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pSamplerHeapBindInfo: VkBindHeapInfoEXT | Sequence[VkBindHeapInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pResourceHeapBindInfo: VkBindHeapInfoEXT | Sequence[VkBindHeapInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pSamplerHeapBindInfo: VkBindHeapInfoEXT | Sequence[VkBindHeapInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pResourceHeapBindInfo: VkBindHeapInfoEXT | Sequence[VkBindHeapInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCommandBufferInheritanceInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    renderPass: VkRenderPass
+    renderPass: int
     subpass: int
-    framebuffer: VkFramebuffer
+    framebuffer: int
     occlusionQueryEnable: int
     queryFlags: VkQueryControlFlags
     pipelineStatistics: VkQueryPipelineStatisticFlags
@@ -5189,7 +5189,7 @@ class VkCommandBufferInheritanceRenderingInfo(ctypes.Structure):
         flags: VkRenderingFlags = ...,
         viewMask: int = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
         depthAttachmentFormat: VkFormat = ...,
         stencilAttachmentFormat: VkFormat = ...,
         rasterizationSamples: VkSampleCountFlagBits = ...,
@@ -5207,13 +5207,13 @@ class VkCommandBufferInheritanceViewportScissorInfoNV(ctypes.Structure):
         pNext: Any = ...,
         viewportScissor2D: int = ...,
         viewportDepthCount: int = ...,
-        pViewportDepths: VkViewport | Sequence[VkViewport] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewportDepths: VkViewport | Sequence[VkViewport] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCommandBufferSubmitInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    commandBuffer: VkCommandBuffer
+    commandBuffer: int
     deviceMask: int
     def __init__(
         self,
@@ -5267,8 +5267,8 @@ class VkComputePipelineCreateInfo(ctypes.Structure):
     pNext: Any
     flags: VkPipelineCreateFlags
     stage: VkPipelineShaderStageCreateInfo
-    layout: VkPipelineLayout
-    basePipelineHandle: VkPipeline
+    layout: int
+    basePipelineHandle: int
     basePipelineIndex: int
     def __init__(
         self,
@@ -5314,7 +5314,7 @@ class VkConditionalRenderingBeginInfo2EXT(ctypes.Structure):
 class VkConditionalRenderingBeginInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
+    buffer: int
     offset: int
     flags: VkConditionalRenderingFlagsEXT
     def __init__(
@@ -5360,7 +5360,7 @@ class VkConvertCooperativeVectorMatrixInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         srcSize: int = ...,
         srcData: VkDeviceOrHostAddressConstKHR = ...,
-        pDstSize: int | Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDstSize: int | Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         dstData: VkDeviceOrHostAddressKHR = ...,
         srcComponentType: VkComponentTypeKHR = ...,
         dstComponentType: VkComponentTypeKHR = ...,
@@ -5500,8 +5500,8 @@ class VkCooperativeVectorPropertiesEXT(ctypes.Structure):
 class VkCopyAccelerationStructureInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    src: VkAccelerationStructureKHR
-    dst: VkAccelerationStructureKHR
+    src: int
+    dst: int
     mode: VkCopyAccelerationStructureModeKHR
     def __init__(
         self,
@@ -5515,7 +5515,7 @@ class VkCopyAccelerationStructureInfoKHR(ctypes.Structure):
 class VkCopyAccelerationStructureToMemoryInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    src: VkAccelerationStructureKHR
+    src: int
     dst: VkDeviceOrHostAddressKHR
     mode: VkCopyAccelerationStructureModeKHR
     def __init__(
@@ -5530,8 +5530,8 @@ class VkCopyAccelerationStructureToMemoryInfoKHR(ctypes.Structure):
 class VkCopyBufferInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcBuffer: VkBuffer
-    dstBuffer: VkBuffer
+    srcBuffer: int
+    dstBuffer: int
     regionCount: int
     pRegions: Any
     def __init__(
@@ -5541,14 +5541,14 @@ class VkCopyBufferInfo2(ctypes.Structure):
         srcBuffer: VkBuffer | int = ...,
         dstBuffer: VkBuffer | int = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkBufferCopy2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkBufferCopy2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyBufferToImageInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcBuffer: VkBuffer
-    dstImage: VkImage
+    srcBuffer: int
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -5560,7 +5560,7 @@ class VkCopyBufferToImageInfo2(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkBufferImageCopy2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkBufferImageCopy2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyCommandTransformInfoQCOM(ctypes.Structure):
@@ -5577,10 +5577,10 @@ class VkCopyCommandTransformInfoQCOM(ctypes.Structure):
 class VkCopyDescriptorSet(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcSet: VkDescriptorSet
+    srcSet: int
     srcBinding: int
     srcArrayElement: int
-    dstSet: VkDescriptorSet
+    dstSet: int
     dstBinding: int
     dstArrayElement: int
     descriptorCount: int
@@ -5600,7 +5600,7 @@ class VkCopyDescriptorSet(ctypes.Structure):
 class VkCopyDeviceMemoryImageInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     regionCount: int
     pRegions: Any
     def __init__(
@@ -5609,7 +5609,7 @@ class VkCopyDeviceMemoryImageInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         image: VkImage | int = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkDeviceMemoryImageCopyKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkDeviceMemoryImageCopyKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyDeviceMemoryInfoKHR(ctypes.Structure):
@@ -5622,15 +5622,15 @@ class VkCopyDeviceMemoryInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkDeviceMemoryCopyKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkDeviceMemoryCopyKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyImageInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -5643,15 +5643,15 @@ class VkCopyImageInfo2(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkImageCopy2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkImageCopy2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyImageToBufferInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
-    dstBuffer: VkBuffer
+    dstBuffer: int
     regionCount: int
     pRegions: Any
     def __init__(
@@ -5662,16 +5662,16 @@ class VkCopyImageToBufferInfo2(ctypes.Structure):
         srcImageLayout: VkImageLayout = ...,
         dstBuffer: VkBuffer | int = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkBufferImageCopy2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkBufferImageCopy2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyImageToImageInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkHostImageCopyFlags
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -5685,14 +5685,14 @@ class VkCopyImageToImageInfo(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkImageCopy2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkImageCopy2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyImageToMemoryInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkHostImageCopyFlags
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -5704,7 +5704,7 @@ class VkCopyImageToMemoryInfo(ctypes.Structure):
         srcImage: VkImage | int = ...,
         srcImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkImageToMemoryCopy] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkImageToMemoryCopy] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyMemoryIndirectCommandKHR(ctypes.Structure):
@@ -5734,7 +5734,7 @@ class VkCopyMemoryToAccelerationStructureInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     src: VkDeviceOrHostAddressConstKHR
-    dst: VkAccelerationStructureKHR
+    dst: int
     mode: VkCopyAccelerationStructureModeKHR
     def __init__(
         self,
@@ -5768,7 +5768,7 @@ class VkCopyMemoryToImageIndirectInfoKHR(ctypes.Structure):
     srcCopyFlags: VkAddressCopyFlagsKHR
     copyCount: int
     copyAddressRange: VkStridedDeviceAddressRangeKHR
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     pImageSubresources: Any
     def __init__(
@@ -5780,14 +5780,14 @@ class VkCopyMemoryToImageIndirectInfoKHR(ctypes.Structure):
         copyAddressRange: VkStridedDeviceAddressRangeKHR = ...,
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
-        pImageSubresources: Sequence[VkImageSubresourceLayers] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageSubresources: Sequence[VkImageSubresourceLayers] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyMemoryToImageInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkHostImageCopyFlags
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -5799,14 +5799,14 @@ class VkCopyMemoryToImageInfo(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkMemoryToImageCopy] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkMemoryToImageCopy] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCopyMemoryToMicromapInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     src: VkDeviceOrHostAddressConstKHR
-    dst: VkMicromapEXT
+    dst: int
     mode: VkCopyMicromapModeEXT
     def __init__(
         self,
@@ -5820,8 +5820,8 @@ class VkCopyMemoryToMicromapInfoEXT(ctypes.Structure):
 class VkCopyMicromapInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    src: VkMicromapEXT
-    dst: VkMicromapEXT
+    src: int
+    dst: int
     mode: VkCopyMicromapModeEXT
     def __init__(
         self,
@@ -5835,7 +5835,7 @@ class VkCopyMicromapInfoEXT(ctypes.Structure):
 class VkCopyMicromapToMemoryInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    src: VkMicromapEXT
+    src: int
     dst: VkDeviceOrHostAddressKHR
     mode: VkCopyMicromapModeEXT
     def __init__(
@@ -5850,8 +5850,8 @@ class VkCopyMicromapToMemoryInfoEXT(ctypes.Structure):
 class VkCopyTensorInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcTensor: VkTensorARM
-    dstTensor: VkTensorARM
+    srcTensor: int
+    dstTensor: int
     regionCount: int
     pRegions: Any
     def __init__(
@@ -5861,26 +5861,26 @@ class VkCopyTensorInfoARM(ctypes.Structure):
         srcTensor: VkTensorARM | int = ...,
         dstTensor: VkTensorARM | int = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkTensorCopyARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkTensorCopyARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkCuFunctionCreateInfoNVX(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    module: VkCuModuleNVX
+    module: int
     pName: Any
     def __init__(
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
         module: VkCuModuleNVX | int = ...,
-        pName: str | bytes | None = ...,
+        pName: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkCuLaunchInfoNVX(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    function: VkCuFunctionNVX
+    function: int
     gridDimX: int
     gridDimY: int
     gridDimZ: int
@@ -5937,20 +5937,20 @@ class VkCuModuleTexturingModeCreateInfoNVX(ctypes.Structure):
 class VkCudaFunctionCreateInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    module: VkCudaModuleNV
+    module: int
     pName: Any
     def __init__(
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
         module: VkCudaModuleNV | int = ...,
-        pName: str | bytes | None = ...,
+        pName: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkCudaLaunchInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    function: VkCudaFunctionNV
+    function: int
     gridDimX: int
     gridDimY: int
     gridDimZ: int
@@ -6007,7 +6007,7 @@ class VkCustomResolveCreateInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         customResolve: int = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
         depthAttachmentFormat: VkFormat = ...,
         stencilAttachmentFormat: VkFormat = ...,
     ) -> None: ...
@@ -6024,9 +6024,9 @@ class VkD3D12FenceSubmitInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreValuesCount: int = ...,
-        pWaitSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreValuesCount: int = ...,
-        pSignalSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphOpticalFlowImageFormatInfoARM(ctypes.Structure):
@@ -6059,7 +6059,7 @@ class VkDataGraphPipelineBuiltinModelCreateInfoQCOM(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pOperation: VkPhysicalDeviceDataGraphOperationSupportARM | Sequence[VkPhysicalDeviceDataGraphOperationSupportARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pOperation: VkPhysicalDeviceDataGraphOperationSupportARM | Sequence[VkPhysicalDeviceDataGraphOperationSupportARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphPipelineCompilerControlCreateInfoARM(ctypes.Structure):
@@ -6070,7 +6070,7 @@ class VkDataGraphPipelineCompilerControlCreateInfoARM(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pVendorOptions: str | bytes | None = ...,
+        pVendorOptions: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphPipelineConstantARM(ctypes.Structure):
@@ -6105,7 +6105,7 @@ class VkDataGraphPipelineCreateInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkPipelineCreateFlags2
-    layout: VkPipelineLayout
+    layout: int
     resourceInfoCount: int
     pResourceInfos: Any
     def __init__(
@@ -6115,7 +6115,7 @@ class VkDataGraphPipelineCreateInfoARM(ctypes.Structure):
         flags: VkPipelineCreateFlags2 = ...,
         layout: VkPipelineLayout | int = ...,
         resourceInfoCount: int = ...,
-        pResourceInfos: Sequence[VkDataGraphPipelineResourceInfoARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pResourceInfos: Sequence[VkDataGraphPipelineResourceInfoARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphPipelineDispatchInfoARM(ctypes.Structure):
@@ -6139,13 +6139,13 @@ class VkDataGraphPipelineIdentifierCreateInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         identifierSize: int = ...,
-        pIdentifier: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pIdentifier: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphPipelineInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    dataGraphPipeline: VkPipeline
+    dataGraphPipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6265,7 +6265,7 @@ class VkDataGraphPipelineSessionBindPointRequirementARM(ctypes.Structure):
 class VkDataGraphPipelineSessionBindPointRequirementsInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    session: VkDataGraphPipelineSessionARM
+    session: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6277,7 +6277,7 @@ class VkDataGraphPipelineSessionCreateInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkDataGraphPipelineSessionCreateFlagsARM
-    dataGraphPipeline: VkPipeline
+    dataGraphPipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6289,7 +6289,7 @@ class VkDataGraphPipelineSessionCreateInfoARM(ctypes.Structure):
 class VkDataGraphPipelineSessionMemoryRequirementsInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    session: VkDataGraphPipelineSessionARM
+    session: int
     bindPoint: VkDataGraphPipelineSessionBindPointARM
     objectIndex: int
     def __init__(
@@ -6315,7 +6315,7 @@ class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(ctypes.Structure):
 class VkDataGraphPipelineShaderModuleCreateInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    module: VkShaderModule
+    module: int
     pName: Any
     pSpecializationInfo: Any
     constantCount: int
@@ -6325,10 +6325,10 @@ class VkDataGraphPipelineShaderModuleCreateInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         module: VkShaderModule | int = ...,
-        pName: str | bytes | None = ...,
-        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pName: str | bytes | int | None = ...,
+        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         constantCount: int = ...,
-        pConstants: Sequence[VkDataGraphPipelineConstantARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pConstants: Sequence[VkDataGraphPipelineConstantARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphPipelineSingleNodeConnectionARM(ctypes.Structure):
@@ -6358,7 +6358,7 @@ class VkDataGraphPipelineSingleNodeCreateInfoARM(ctypes.Structure):
         pNext: Any = ...,
         nodeType: VkDataGraphPipelineNodeTypeARM = ...,
         connectionCount: int = ...,
-        pConnections: Sequence[VkDataGraphPipelineSingleNodeConnectionARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pConnections: Sequence[VkDataGraphPipelineSingleNodeConnectionARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphProcessingEngineCreateInfoARM(ctypes.Structure):
@@ -6371,7 +6371,7 @@ class VkDataGraphProcessingEngineCreateInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         processingEngineCount: int = ...,
-        pProcessingEngines: Sequence[VkPhysicalDeviceDataGraphProcessingEngineARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pProcessingEngines: Sequence[VkPhysicalDeviceDataGraphProcessingEngineARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDataGraphTOSANameQualityARM(ctypes.Structure):
@@ -6392,7 +6392,7 @@ class VkDebugMarkerMarkerInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pMarkerName: str | bytes | None = ...,
+        pMarkerName: str | bytes | int | None = ...,
         color: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
     ) -> None: ...
 
@@ -6408,7 +6408,7 @@ class VkDebugMarkerObjectNameInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         objectType: VkDebugReportObjectTypeEXT = ...,
         object: int = ...,
-        pObjectName: str | bytes | None = ...,
+        pObjectName: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkDebugMarkerObjectTagInfoEXT(ctypes.Structure):
@@ -6454,7 +6454,7 @@ class VkDebugUtilsLabelEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pLabelName: str | bytes | None = ...,
+        pLabelName: str | bytes | int | None = ...,
         color: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
     ) -> None: ...
 
@@ -6476,15 +6476,15 @@ class VkDebugUtilsMessengerCallbackDataEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         flags: VkDebugUtilsMessengerCallbackDataFlagsEXT = ...,
-        pMessageIdName: str | bytes | None = ...,
+        pMessageIdName: str | bytes | int | None = ...,
         messageIdNumber: int = ...,
-        pMessage: str | bytes | None = ...,
+        pMessage: str | bytes | int | None = ...,
         queueLabelCount: int = ...,
-        pQueueLabels: Sequence[VkDebugUtilsLabelEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueLabels: Sequence[VkDebugUtilsLabelEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         cmdBufLabelCount: int = ...,
-        pCmdBufLabels: Sequence[VkDebugUtilsLabelEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pCmdBufLabels: Sequence[VkDebugUtilsLabelEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         objectCount: int = ...,
-        pObjects: Sequence[VkDebugUtilsObjectNameInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pObjects: Sequence[VkDebugUtilsObjectNameInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDebugUtilsMessengerCreateInfoEXT(ctypes.Structure):
@@ -6518,7 +6518,7 @@ class VkDebugUtilsObjectNameInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         objectType: VkObjectType = ...,
         objectHandle: int = ...,
-        pObjectName: str | bytes | None = ...,
+        pObjectName: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkDebugUtilsObjectTagInfoEXT(ctypes.Structure):
@@ -6552,7 +6552,7 @@ class VkDecompressMemoryInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         decompressionMethod: VkMemoryDecompressionMethodFlagsEXT = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkDecompressMemoryRegionEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkDecompressMemoryRegionEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDecompressMemoryRegionEXT(ctypes.Structure):
@@ -6608,8 +6608,8 @@ class VkDedicatedAllocationImageCreateInfoNV(ctypes.Structure):
 class VkDedicatedAllocationMemoryAllocateInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
-    buffer: VkBuffer
+    image: int
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6634,11 +6634,11 @@ class VkDependencyInfo(ctypes.Structure):
         pNext: Any = ...,
         dependencyFlags: VkDependencyFlags = ...,
         memoryBarrierCount: int = ...,
-        pMemoryBarriers: Sequence[VkMemoryBarrier2] | Buffer | ctypes.Array[Any] | None = ...,
+        pMemoryBarriers: Sequence[VkMemoryBarrier2] | Buffer | ctypes.Array[Any] | int | None = ...,
         bufferMemoryBarrierCount: int = ...,
-        pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier2] | Buffer | ctypes.Array[Any] | None = ...,
+        pBufferMemoryBarriers: Sequence[VkBufferMemoryBarrier2] | Buffer | ctypes.Array[Any] | int | None = ...,
         imageMemoryBarrierCount: int = ...,
-        pImageMemoryBarriers: Sequence[VkImageMemoryBarrier2] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageMemoryBarriers: Sequence[VkImageMemoryBarrier2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDepthBiasInfoEXT(ctypes.Structure):
@@ -6705,7 +6705,7 @@ class VkDescriptorBufferBindingInfoEXT(ctypes.Structure):
 class VkDescriptorBufferBindingPushDescriptorBufferHandleEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    buffer: VkBuffer
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6714,7 +6714,7 @@ class VkDescriptorBufferBindingPushDescriptorBufferHandleEXT(ctypes.Structure):
     ) -> None: ...
 
 class VkDescriptorBufferInfo(ctypes.Structure):
-    buffer: VkBuffer
+    buffer: int
     offset: int
     range: int
     def __init__(self, buffer: VkBuffer | int = ..., offset: int = ..., range: int = ...) -> None: ...
@@ -6732,15 +6732,15 @@ class VkDescriptorDataEXT(ctypes.Union):
     accelerationStructure: int
     def __init__(
         self,
-        pSampler: VkSampler | int | Sequence[VkSampler | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pCombinedImageSampler: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pInputAttachmentImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pSampledImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pStorageImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pUniformTexelBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pStorageTexelBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pUniformBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pStorageBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pSampler: VkSampler | int | Sequence[VkSampler | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pCombinedImageSampler: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pInputAttachmentImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSampledImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStorageImage: VkDescriptorImageInfo | Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pUniformTexelBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStorageTexelBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pUniformBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStorageBuffer: VkDescriptorAddressInfoEXT | Sequence[VkDescriptorAddressInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         accelerationStructure: int = ...,
     ) -> None: ...
 
@@ -6760,7 +6760,7 @@ class VkDescriptorGetInfoEXT(ctypes.Structure):
 class VkDescriptorGetTensorInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensorView: VkTensorViewARM
+    tensorView: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -6769,8 +6769,8 @@ class VkDescriptorGetTensorInfoARM(ctypes.Structure):
     ) -> None: ...
 
 class VkDescriptorImageInfo(ctypes.Structure):
-    sampler: VkSampler
-    imageView: VkImageView
+    sampler: int
+    imageView: int
     imageLayout: VkImageLayout
     def __init__(
         self,
@@ -6789,7 +6789,7 @@ class VkDescriptorMappingSourceConstantOffsetEXT(ctypes.Structure):
         self,
         heapOffset: int = ...,
         heapArrayStride: int = ...,
-        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         samplerHeapOffset: int = ...,
         samplerHeapArrayStride: int = ...,
     ) -> None: ...
@@ -6848,7 +6848,7 @@ class VkDescriptorMappingSourceIndirectIndexArrayEXT(ctypes.Structure):
         pushOffset: int = ...,
         addressOffset: int = ...,
         heapIndexStride: int = ...,
-        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         useCombinedImageSamplerIndex: int = ...,
         samplerHeapOffset: int = ...,
         samplerPushOffset: int = ...,
@@ -6876,7 +6876,7 @@ class VkDescriptorMappingSourceIndirectIndexEXT(ctypes.Structure):
         addressOffset: int = ...,
         heapIndexStride: int = ...,
         heapArrayStride: int = ...,
-        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         useCombinedImageSamplerIndex: int = ...,
         samplerHeapOffset: int = ...,
         samplerPushOffset: int = ...,
@@ -6902,7 +6902,7 @@ class VkDescriptorMappingSourcePushIndexEXT(ctypes.Structure):
         pushOffset: int = ...,
         heapIndexStride: int = ...,
         heapArrayStride: int = ...,
-        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         useCombinedImageSamplerIndex: int = ...,
         samplerHeapOffset: int = ...,
         samplerPushOffset: int = ...,
@@ -6927,7 +6927,7 @@ class VkDescriptorMappingSourceShaderRecordIndexEXT(ctypes.Structure):
         shaderRecordOffset: int = ...,
         heapIndexStride: int = ...,
         heapArrayStride: int = ...,
-        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pEmbeddedSampler: VkSamplerCreateInfo | Sequence[VkSamplerCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         useCombinedImageSamplerIndex: int = ...,
         samplerHeapOffset: int = ...,
         samplerShaderRecordOffset: int = ...,
@@ -6949,7 +6949,7 @@ class VkDescriptorPoolCreateInfo(ctypes.Structure):
         flags: VkDescriptorPoolCreateFlags = ...,
         maxSets: int = ...,
         poolSizeCount: int = ...,
-        pPoolSizes: Sequence[VkDescriptorPoolSize] | Buffer | ctypes.Array[Any] | None = ...,
+        pPoolSizes: Sequence[VkDescriptorPoolSize] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorPoolInlineUniformBlockCreateInfo(ctypes.Structure):
@@ -6971,7 +6971,7 @@ class VkDescriptorPoolSize(ctypes.Structure):
 class VkDescriptorSetAllocateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    descriptorPool: VkDescriptorPool
+    descriptorPool: int
     descriptorSetCount: int
     pSetLayouts: Any
     def __init__(
@@ -6980,7 +6980,7 @@ class VkDescriptorSetAllocateInfo(ctypes.Structure):
         pNext: Any = ...,
         descriptorPool: VkDescriptorPool | int = ...,
         descriptorSetCount: int = ...,
-        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorSetAndBindingMappingEXT(ctypes.Structure):
@@ -7007,7 +7007,7 @@ class VkDescriptorSetAndBindingMappingEXT(ctypes.Structure):
 class VkDescriptorSetBindingReferenceVALVE(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    descriptorSetLayout: VkDescriptorSetLayout
+    descriptorSetLayout: int
     binding: int
     def __init__(
         self,
@@ -7029,7 +7029,7 @@ class VkDescriptorSetLayoutBinding(ctypes.Structure):
         descriptorType: VkDescriptorType = ...,
         descriptorCount: int = ...,
         stageFlags: VkShaderStageFlags = ...,
-        pImmutableSamplers: Sequence[VkSampler | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pImmutableSamplers: Sequence[VkSampler | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorSetLayoutBindingFlagsCreateInfo(ctypes.Structure):
@@ -7042,7 +7042,7 @@ class VkDescriptorSetLayoutBindingFlagsCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         bindingCount: int = ...,
-        pBindingFlags: Sequence[VkDescriptorBindingFlags] | Buffer | ctypes.Array[Any] | None = ...,
+        pBindingFlags: Sequence[VkDescriptorBindingFlags] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorSetLayoutCreateInfo(ctypes.Structure):
@@ -7057,7 +7057,7 @@ class VkDescriptorSetLayoutCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkDescriptorSetLayoutCreateFlags = ...,
         bindingCount: int = ...,
-        pBindings: Sequence[VkDescriptorSetLayoutBinding] | Buffer | ctypes.Array[Any] | None = ...,
+        pBindings: Sequence[VkDescriptorSetLayoutBinding] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorSetLayoutHostMappingInfoVALVE(ctypes.Structure):
@@ -7094,7 +7094,7 @@ class VkDescriptorSetVariableDescriptorCountAllocateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         descriptorSetCount: int = ...,
-        pDescriptorCounts: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescriptorCounts: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDescriptorSetVariableDescriptorCountLayoutSupport(ctypes.Structure):
@@ -7115,9 +7115,9 @@ class VkDescriptorUpdateTemplateCreateInfo(ctypes.Structure):
     descriptorUpdateEntryCount: int
     pDescriptorUpdateEntries: Any
     templateType: VkDescriptorUpdateTemplateType
-    descriptorSetLayout: VkDescriptorSetLayout
+    descriptorSetLayout: int
     pipelineBindPoint: VkPipelineBindPoint
-    pipelineLayout: VkPipelineLayout
+    pipelineLayout: int
     set: int
     def __init__(
         self,
@@ -7125,7 +7125,7 @@ class VkDescriptorUpdateTemplateCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkDescriptorUpdateTemplateCreateFlags = ...,
         descriptorUpdateEntryCount: int = ...,
-        pDescriptorUpdateEntries: Sequence[VkDescriptorUpdateTemplateEntry] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescriptorUpdateEntries: Sequence[VkDescriptorUpdateTemplateEntry] | Buffer | ctypes.Array[Any] | int | None = ...,
         templateType: VkDescriptorUpdateTemplateType = ...,
         descriptorSetLayout: VkDescriptorSetLayout | int = ...,
         pipelineBindPoint: VkPipelineBindPoint = ...,
@@ -7180,7 +7180,7 @@ class VkDeviceBufferMemoryRequirements(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pCreateInfo: VkBufferCreateInfo | Sequence[VkBufferCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pCreateInfo: VkBufferCreateInfo | Sequence[VkBufferCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceCreateInfo(ctypes.Structure):
@@ -7200,12 +7200,12 @@ class VkDeviceCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkDeviceCreateFlags = ...,
         queueCreateInfoCount: int = ...,
-        pQueueCreateInfos: Sequence[VkDeviceQueueCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueCreateInfos: Sequence[VkDeviceQueueCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         enabledLayerCount: int = ...,
-        ppEnabledLayerNames: Sequence[str | bytes] | None = ...,
+        ppEnabledLayerNames: Sequence[str | bytes] | int | None = ...,
         enabledExtensionCount: int = ...,
-        ppEnabledExtensionNames: Sequence[str | bytes] | None = ...,
-        pEnabledFeatures: VkPhysicalDeviceFeatures | Sequence[VkPhysicalDeviceFeatures] | Buffer | ctypes.Array[Any] | None = ...,
+        ppEnabledExtensionNames: Sequence[str | bytes] | int | None = ...,
+        pEnabledFeatures: VkPhysicalDeviceFeatures | Sequence[VkPhysicalDeviceFeatures] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceDeviceMemoryReportCreateInfoEXT(ctypes.Structure):
@@ -7296,8 +7296,8 @@ class VkDeviceFaultInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         description: bytes | str = ...,
-        pAddressInfos: VkDeviceFaultAddressInfoKHR | Sequence[VkDeviceFaultAddressInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pVendorInfos: VkDeviceFaultVendorInfoKHR | Sequence[VkDeviceFaultVendorInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pAddressInfos: VkDeviceFaultAddressInfoKHR | Sequence[VkDeviceFaultAddressInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pVendorInfos: VkDeviceFaultVendorInfoKHR | Sequence[VkDeviceFaultVendorInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         pVendorBinaryData: Any = ...,
     ) -> None: ...
 
@@ -7407,7 +7407,7 @@ class VkDeviceGroupDeviceCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         physicalDeviceCount: int = ...,
-        pPhysicalDevices: Sequence[VkPhysicalDevice | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPhysicalDevices: Sequence[VkPhysicalDevice | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceGroupPresentCapabilitiesKHR(ctypes.Structure):
@@ -7434,7 +7434,7 @@ class VkDeviceGroupPresentInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pDeviceMasks: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDeviceMasks: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         mode: VkDeviceGroupPresentModeFlagBitsKHR = ...,
     ) -> None: ...
 
@@ -7450,7 +7450,7 @@ class VkDeviceGroupRenderPassBeginInfo(ctypes.Structure):
         pNext: Any = ...,
         deviceMask: int = ...,
         deviceRenderAreaCount: int = ...,
-        pDeviceRenderAreas: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pDeviceRenderAreas: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceGroupSubmitInfo(ctypes.Structure):
@@ -7467,11 +7467,11 @@ class VkDeviceGroupSubmitInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreCount: int = ...,
-        pWaitSemaphoreDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphoreDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         commandBufferCount: int = ...,
-        pCommandBufferDeviceMasks: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCommandBufferDeviceMasks: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreCount: int = ...,
-        pSignalSemaphoreDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphoreDeviceIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceGroupSwapchainCreateInfoKHR(ctypes.Structure):
@@ -7494,7 +7494,7 @@ class VkDeviceImageMemoryRequirements(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pCreateInfo: VkImageCreateInfo | Sequence[VkImageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pCreateInfo: VkImageCreateInfo | Sequence[VkImageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         planeAspect: VkImageAspectFlagBits = ...,
     ) -> None: ...
 
@@ -7507,8 +7507,8 @@ class VkDeviceImageSubresourceInfo(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pCreateInfo: VkImageCreateInfo | Sequence[VkImageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pSubresource: VkImageSubresource2 | Sequence[VkImageSubresource2] | Buffer | ctypes.Array[Any] | None = ...,
+        pCreateInfo: VkImageCreateInfo | Sequence[VkImageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSubresource: VkImageSubresource2 | Sequence[VkImageSubresource2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceMemoryCopyKHR(ctypes.Structure):
@@ -7556,7 +7556,7 @@ class VkDeviceMemoryImageCopyKHR(ctypes.Structure):
 class VkDeviceMemoryOpaqueCaptureAddressInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -7649,7 +7649,7 @@ class VkDeviceQueueCreateInfo(ctypes.Structure):
         flags: VkDeviceQueueCreateFlags = ...,
         queueFamilyIndex: int = ...,
         queueCount: int = ...,
-        pQueuePriorities: Sequence[float] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueuePriorities: Sequence[float] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDeviceQueueGlobalPriorityCreateInfo(ctypes.Structure):
@@ -7697,7 +7697,7 @@ class VkDeviceTensorMemoryRequirementsARM(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pCreateInfo: VkTensorCreateInfoARM | Sequence[VkTensorCreateInfoARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pCreateInfo: VkTensorCreateInfoARM | Sequence[VkTensorCreateInfoARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDirectDriverLoadingInfoLUNARG(ctypes.Structure):
@@ -7725,7 +7725,7 @@ class VkDirectDriverLoadingListLUNARG(ctypes.Structure):
         pNext: Any = ...,
         mode: VkDirectDriverLoadingModeLUNARG = ...,
         driverCount: int = ...,
-        pDrivers: Sequence[VkDirectDriverLoadingInfoLUNARG] | Buffer | ctypes.Array[Any] | None = ...,
+        pDrivers: Sequence[VkDirectDriverLoadingInfoLUNARG] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDirectFBSurfaceCreateInfoEXT(ctypes.Structure):
@@ -7847,7 +7847,7 @@ class VkDisplayModeProperties2KHR(ctypes.Structure):
     ) -> None: ...
 
 class VkDisplayModePropertiesKHR(ctypes.Structure):
-    displayMode: VkDisplayModeKHR
+    displayMode: int
     parameters: VkDisplayModeParametersKHR
     def __init__(
         self,
@@ -7914,7 +7914,7 @@ class VkDisplayPlaneCapabilitiesKHR(ctypes.Structure):
 class VkDisplayPlaneInfo2KHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    mode: VkDisplayModeKHR
+    mode: int
     planeIndex: int
     def __init__(
         self,
@@ -7936,7 +7936,7 @@ class VkDisplayPlaneProperties2KHR(ctypes.Structure):
     ) -> None: ...
 
 class VkDisplayPlanePropertiesKHR(ctypes.Structure):
-    currentDisplay: VkDisplayKHR
+    currentDisplay: int
     currentStackIndex: int
     def __init__(
         self,
@@ -7982,7 +7982,7 @@ class VkDisplayProperties2KHR(ctypes.Structure):
     ) -> None: ...
 
 class VkDisplayPropertiesKHR(ctypes.Structure):
-    display: VkDisplayKHR
+    display: int
     displayName: Any
     physicalDimensions: VkExtent2D
     physicalResolution: VkExtent2D
@@ -7992,7 +7992,7 @@ class VkDisplayPropertiesKHR(ctypes.Structure):
     def __init__(
         self,
         display: VkDisplayKHR | int = ...,
-        displayName: str | bytes | None = ...,
+        displayName: str | bytes | int | None = ...,
         physicalDimensions: VkExtent2D = ...,
         physicalResolution: VkExtent2D = ...,
         supportedTransforms: VkSurfaceTransformFlagsKHR = ...,
@@ -8004,7 +8004,7 @@ class VkDisplaySurfaceCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkDisplaySurfaceCreateFlagsKHR
-    displayMode: VkDisplayModeKHR
+    displayMode: int
     planeIndex: int
     planeStackIndex: int
     transform: VkSurfaceTransformFlagBitsKHR
@@ -8157,7 +8157,7 @@ class VkDrmFormatModifierPropertiesList2EXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         drmFormatModifierCount: int = ...,
-        pDrmFormatModifierProperties: Sequence[VkDrmFormatModifierProperties2EXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pDrmFormatModifierProperties: Sequence[VkDrmFormatModifierProperties2EXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkDrmFormatModifierPropertiesListEXT(ctypes.Structure):
@@ -8170,7 +8170,7 @@ class VkDrmFormatModifierPropertiesListEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         drmFormatModifierCount: int = ...,
-        pDrmFormatModifierProperties: Sequence[VkDrmFormatModifierPropertiesEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pDrmFormatModifierProperties: Sequence[VkDrmFormatModifierPropertiesEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkEventCreateInfo(ctypes.Structure):
@@ -8191,8 +8191,8 @@ class VkExecutionGraphPipelineCreateInfoAMDX(ctypes.Structure):
     stageCount: int
     pStages: Any
     pLibraryInfo: Any
-    layout: VkPipelineLayout
-    basePipelineHandle: VkPipeline
+    layout: int
+    basePipelineHandle: int
     basePipelineIndex: int
     def __init__(
         self,
@@ -8200,8 +8200,8 @@ class VkExecutionGraphPipelineCreateInfoAMDX(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineCreateFlags = ...,
         stageCount: int = ...,
-        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pLibraryInfo: VkPipelineLibraryCreateInfoKHR | Sequence[VkPipelineLibraryCreateInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLibraryInfo: VkPipelineLibraryCreateInfoKHR | Sequence[VkPipelineLibraryCreateInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         layout: VkPipelineLayout | int = ...,
         basePipelineHandle: VkPipeline | int = ...,
         basePipelineIndex: int = ...,
@@ -8245,7 +8245,7 @@ class VkExportFenceWin32HandleInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         pAttributes: Any = ...,
         dwAccess: int = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkExportMemoryAllocateInfo(ctypes.Structure):
@@ -8282,7 +8282,7 @@ class VkExportMemoryWin32HandleInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         pAttributes: Any = ...,
         dwAccess: int = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkExportMemoryWin32HandleInfoNV(ctypes.Structure):
@@ -8301,7 +8301,7 @@ class VkExportMemoryWin32HandleInfoNV(ctypes.Structure):
 class VkExportMetalBufferInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     mtlBuffer: int | None
     def __init__(
         self,
@@ -8314,7 +8314,7 @@ class VkExportMetalBufferInfoEXT(ctypes.Structure):
 class VkExportMetalCommandQueueInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    queue: VkQueue
+    queue: int
     mtlCommandQueue: int | None
     def __init__(
         self,
@@ -8338,7 +8338,7 @@ class VkExportMetalDeviceInfoEXT(ctypes.Structure):
 class VkExportMetalIOSurfaceInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     ioSurface: int | None
     def __init__(
         self,
@@ -8367,8 +8367,8 @@ class VkExportMetalObjectsInfoEXT(ctypes.Structure):
 class VkExportMetalSharedEventInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
-    event: VkEvent
+    semaphore: int
+    event: int
     mtlSharedEvent: int | None
     def __init__(
         self,
@@ -8382,9 +8382,9 @@ class VkExportMetalSharedEventInfoEXT(ctypes.Structure):
 class VkExportMetalTextureInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
-    imageView: VkImageView
-    bufferView: VkBufferView
+    image: int
+    imageView: int
+    bufferView: int
     plane: VkImageAspectFlagBits
     mtlTexture: int | None
     def __init__(
@@ -8421,7 +8421,7 @@ class VkExportSemaphoreWin32HandleInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         pAttributes: Any = ...,
         dwAccess: int = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkExtensionProperties(ctypes.Structure):
@@ -8454,7 +8454,7 @@ class VkExternalBufferProperties(ctypes.Structure):
 class VkExternalComputeQueueCreateInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    preferredQueue: VkQueue
+    preferredQueue: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -8662,7 +8662,7 @@ class VkFenceCreateInfo(ctypes.Structure):
 class VkFenceGetFdInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    fence: VkFence
+    fence: int
     handleType: VkExternalFenceHandleTypeFlagBits
     def __init__(
         self,
@@ -8675,7 +8675,7 @@ class VkFenceGetFdInfoKHR(ctypes.Structure):
 class VkFenceGetWin32HandleInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    fence: VkFence
+    fence: int
     handleType: VkExternalFenceHandleTypeFlagBits
     def __init__(
         self,
@@ -8759,7 +8759,7 @@ class VkFragmentShadingRateAttachmentInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pFragmentShadingRateAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
+        pFragmentShadingRateAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
         shadingRateAttachmentTexelSize: VkExtent2D = ...,
     ) -> None: ...
 
@@ -8782,9 +8782,9 @@ class VkFrameBoundaryEXT(ctypes.Structure):
         flags: VkFrameBoundaryFlagsEXT = ...,
         frameID: int = ...,
         imageCount: int = ...,
-        pImages: Sequence[VkImage | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pImages: Sequence[VkImage | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         bufferCount: int = ...,
-        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pBuffers: Sequence[VkBuffer | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         tagName: int = ...,
         tagSize: int = ...,
         pTag: Any = ...,
@@ -8800,7 +8800,7 @@ class VkFrameBoundaryTensorsARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         tensorCount: int = ...,
-        pTensors: Sequence[VkTensorARM | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pTensors: Sequence[VkTensorARM | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkFramebufferAttachmentImageInfo(ctypes.Structure):
@@ -8823,7 +8823,7 @@ class VkFramebufferAttachmentImageInfo(ctypes.Structure):
         height: int = ...,
         layerCount: int = ...,
         viewFormatCount: int = ...,
-        pViewFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkFramebufferAttachmentsCreateInfo(ctypes.Structure):
@@ -8836,14 +8836,14 @@ class VkFramebufferAttachmentsCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         attachmentImageInfoCount: int = ...,
-        pAttachmentImageInfos: Sequence[VkFramebufferAttachmentImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachmentImageInfos: Sequence[VkFramebufferAttachmentImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkFramebufferCreateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkFramebufferCreateFlags
-    renderPass: VkRenderPass
+    renderPass: int
     attachmentCount: int
     pAttachments: Any
     width: int
@@ -8856,7 +8856,7 @@ class VkFramebufferCreateInfo(ctypes.Structure):
         flags: VkFramebufferCreateFlags = ...,
         renderPass: VkRenderPass | int = ...,
         attachmentCount: int = ...,
-        pAttachments: Sequence[VkImageView | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachments: Sequence[VkImageView | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         width: int = ...,
         height: int = ...,
         layers: int = ...,
@@ -8883,8 +8883,8 @@ class VkGeneratedCommandsInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     shaderStages: VkShaderStageFlags
-    indirectExecutionSet: VkIndirectExecutionSetEXT
-    indirectCommandsLayout: VkIndirectCommandsLayoutEXT
+    indirectExecutionSet: int
+    indirectCommandsLayout: int
     indirectAddress: int
     indirectAddressSize: int
     preprocessAddress: int
@@ -8912,17 +8912,17 @@ class VkGeneratedCommandsInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     pipelineBindPoint: VkPipelineBindPoint
-    pipeline: VkPipeline
-    indirectCommandsLayout: VkIndirectCommandsLayoutNV
+    pipeline: int
+    indirectCommandsLayout: int
     streamCount: int
     pStreams: Any
     sequencesCount: int
-    preprocessBuffer: VkBuffer
+    preprocessBuffer: int
     preprocessOffset: int
     preprocessSize: int
-    sequencesCountBuffer: VkBuffer
+    sequencesCountBuffer: int
     sequencesCountOffset: int
-    sequencesIndexBuffer: VkBuffer
+    sequencesIndexBuffer: int
     sequencesIndexOffset: int
     def __init__(
         self,
@@ -8932,7 +8932,7 @@ class VkGeneratedCommandsInfoNV(ctypes.Structure):
         pipeline: VkPipeline | int = ...,
         indirectCommandsLayout: VkIndirectCommandsLayoutNV | int = ...,
         streamCount: int = ...,
-        pStreams: Sequence[VkIndirectCommandsStreamNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pStreams: Sequence[VkIndirectCommandsStreamNV] | Buffer | ctypes.Array[Any] | int | None = ...,
         sequencesCount: int = ...,
         preprocessBuffer: VkBuffer | int = ...,
         preprocessOffset: int = ...,
@@ -8946,8 +8946,8 @@ class VkGeneratedCommandsInfoNV(ctypes.Structure):
 class VkGeneratedCommandsMemoryRequirementsInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    indirectExecutionSet: VkIndirectExecutionSetEXT
-    indirectCommandsLayout: VkIndirectCommandsLayoutEXT
+    indirectExecutionSet: int
+    indirectCommandsLayout: int
     maxSequenceCount: int
     maxDrawCount: int
     def __init__(
@@ -8964,8 +8964,8 @@ class VkGeneratedCommandsMemoryRequirementsInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     pipelineBindPoint: VkPipelineBindPoint
-    pipeline: VkPipeline
-    indirectCommandsLayout: VkIndirectCommandsLayoutNV
+    pipeline: int
+    indirectCommandsLayout: int
     maxSequencesCount: int
     def __init__(
         self,
@@ -8980,7 +8980,7 @@ class VkGeneratedCommandsMemoryRequirementsInfoNV(ctypes.Structure):
 class VkGeneratedCommandsPipelineInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    pipeline: VkPipeline
+    pipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -8998,13 +8998,13 @@ class VkGeneratedCommandsShaderInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         shaderCount: int = ...,
-        pShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkGeometryAABBNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    aabbData: VkBuffer
+    aabbData: int
     numAABBs: int
     stride: int
     offset: int
@@ -9045,16 +9045,16 @@ class VkGeometryNV(ctypes.Structure):
 class VkGeometryTrianglesNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    vertexData: VkBuffer
+    vertexData: int
     vertexOffset: int
     vertexCount: int
     vertexStride: int
     vertexFormat: VkFormat
-    indexData: VkBuffer
+    indexData: int
     indexOffset: int
     indexCount: int
     indexType: VkIndexType
-    transformData: VkBuffer
+    transformData: int
     transformOffset: int
     def __init__(
         self,
@@ -9083,7 +9083,7 @@ class VkGetLatencyMarkerInfoNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         timingCount: int = ...,
-        pTimings: Sequence[VkLatencyTimingsFrameReportNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pTimings: Sequence[VkLatencyTimingsFrameReportNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkGpaDeviceClockModeInfoAMD(ctypes.Structure):
@@ -9175,7 +9175,7 @@ class VkGpaSampleBeginInfoAMD(ctypes.Structure):
         sqShaderMaskEnable: int = ...,
         sqShaderMask: VkGpaSqShaderStageFlagsAMD = ...,
         perfCounterCount: int = ...,
-        pPerfCounters: Sequence[VkGpaPerfCounterAMD] | Buffer | ctypes.Array[Any] | None = ...,
+        pPerfCounters: Sequence[VkGpaPerfCounterAMD] | Buffer | ctypes.Array[Any] | int | None = ...,
         streamingPerfTraceSampleInterval: int = ...,
         perfCounterDeviceMemoryLimit: int = ...,
         sqThreadTraceEnable: int = ...,
@@ -9188,7 +9188,7 @@ class VkGpaSampleBeginInfoAMD(ctypes.Structure):
 class VkGpaSessionCreateInfoAMD(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    secondaryCopySource: VkGpaSessionAMD
+    secondaryCopySource: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9211,10 +9211,10 @@ class VkGraphicsPipelineCreateInfo(ctypes.Structure):
     pDepthStencilState: Any
     pColorBlendState: Any
     pDynamicState: Any
-    layout: VkPipelineLayout
-    renderPass: VkRenderPass
+    layout: int
+    renderPass: int
     subpass: int
-    basePipelineHandle: VkPipeline
+    basePipelineHandle: int
     basePipelineIndex: int
     def __init__(
         self,
@@ -9222,16 +9222,16 @@ class VkGraphicsPipelineCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineCreateFlags = ...,
         stageCount: int = ...,
-        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pVertexInputState: VkPipelineVertexInputStateCreateInfo | Sequence[VkPipelineVertexInputStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pInputAssemblyState: VkPipelineInputAssemblyStateCreateInfo | Sequence[VkPipelineInputAssemblyStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pTessellationState: VkPipelineTessellationStateCreateInfo | Sequence[VkPipelineTessellationStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pViewportState: VkPipelineViewportStateCreateInfo | Sequence[VkPipelineViewportStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pRasterizationState: VkPipelineRasterizationStateCreateInfo | Sequence[VkPipelineRasterizationStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pMultisampleState: VkPipelineMultisampleStateCreateInfo | Sequence[VkPipelineMultisampleStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pDepthStencilState: VkPipelineDepthStencilStateCreateInfo | Sequence[VkPipelineDepthStencilStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pColorBlendState: VkPipelineColorBlendStateCreateInfo | Sequence[VkPipelineColorBlendStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pDynamicState: VkPipelineDynamicStateCreateInfo | Sequence[VkPipelineDynamicStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pVertexInputState: VkPipelineVertexInputStateCreateInfo | Sequence[VkPipelineVertexInputStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pInputAssemblyState: VkPipelineInputAssemblyStateCreateInfo | Sequence[VkPipelineInputAssemblyStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTessellationState: VkPipelineTessellationStateCreateInfo | Sequence[VkPipelineTessellationStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pViewportState: VkPipelineViewportStateCreateInfo | Sequence[VkPipelineViewportStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pRasterizationState: VkPipelineRasterizationStateCreateInfo | Sequence[VkPipelineRasterizationStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pMultisampleState: VkPipelineMultisampleStateCreateInfo | Sequence[VkPipelineMultisampleStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDepthStencilState: VkPipelineDepthStencilStateCreateInfo | Sequence[VkPipelineDepthStencilStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pColorBlendState: VkPipelineColorBlendStateCreateInfo | Sequence[VkPipelineColorBlendStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDynamicState: VkPipelineDynamicStateCreateInfo | Sequence[VkPipelineDynamicStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         layout: VkPipelineLayout | int = ...,
         renderPass: VkRenderPass | int = ...,
         subpass: int = ...,
@@ -9262,9 +9262,9 @@ class VkGraphicsPipelineShaderGroupsCreateInfoNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         groupCount: int = ...,
-        pGroups: Sequence[VkGraphicsShaderGroupCreateInfoNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pGroups: Sequence[VkGraphicsShaderGroupCreateInfoNV] | Buffer | ctypes.Array[Any] | int | None = ...,
         pipelineCount: int = ...,
-        pPipelines: Sequence[VkPipeline | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelines: Sequence[VkPipeline | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkGraphicsShaderGroupCreateInfoNV(ctypes.Structure):
@@ -9279,9 +9279,9 @@ class VkGraphicsShaderGroupCreateInfoNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stageCount: int = ...,
-        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pVertexInputState: VkPipelineVertexInputStateCreateInfo | Sequence[VkPipelineVertexInputStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pTessellationState: VkPipelineTessellationStateCreateInfo | Sequence[VkPipelineTessellationStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pVertexInputState: VkPipelineVertexInputStateCreateInfo | Sequence[VkPipelineVertexInputStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTessellationState: VkPipelineTessellationStateCreateInfo | Sequence[VkPipelineTessellationStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkHdrMetadataEXT(ctypes.Structure):
@@ -9374,7 +9374,7 @@ class VkHostImageCopyDevicePerformanceQuery(ctypes.Structure):
 class VkHostImageLayoutTransitionInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     oldLayout: VkImageLayout
     newLayout: VkImageLayout
     subresourceRange: VkImageSubresourceRange
@@ -9445,7 +9445,7 @@ class VkImageBlit2(ctypes.Structure):
 class VkImageCaptureDescriptorDataInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9465,7 +9465,7 @@ class VkImageCompressionControlEXT(ctypes.Structure):
         pNext: Any = ...,
         flags: VkImageCompressionFlagsEXT = ...,
         compressionControlPlaneCount: int = ...,
-        pFixedRateFlags: Sequence[VkImageCompressionFixedRateFlagsEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pFixedRateFlags: Sequence[VkImageCompressionFixedRateFlagsEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImageCompressionPropertiesEXT(ctypes.Structure):
@@ -9493,7 +9493,7 @@ class VkImageConstraintsInfoFUCHSIA(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         formatConstraintsCount: int = ...,
-        pFormatConstraints: Sequence[VkImageFormatConstraintsInfoFUCHSIA] | Buffer | ctypes.Array[Any] | None = ...,
+        pFormatConstraints: Sequence[VkImageFormatConstraintsInfoFUCHSIA] | Buffer | ctypes.Array[Any] | int | None = ...,
         bufferCollectionConstraints: VkBufferCollectionConstraintsInfoFUCHSIA = ...,
         flags: VkImageConstraintsInfoFlagsFUCHSIA = ...,
     ) -> None: ...
@@ -9574,7 +9574,7 @@ class VkImageCreateInfo(ctypes.Structure):
         usage: VkImageUsageFlags = ...,
         sharingMode: VkSharingMode = ...,
         queueFamilyIndexCount: int = ...,
-        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         initialLayout: VkImageLayout = ...,
     ) -> None: ...
 
@@ -9587,7 +9587,7 @@ class VkImageDescriptorInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pView: VkImageViewCreateInfo | Sequence[VkImageViewCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pView: VkImageViewCreateInfo | Sequence[VkImageViewCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         layout: VkImageLayout = ...,
     ) -> None: ...
 
@@ -9603,7 +9603,7 @@ class VkImageDrmFormatModifierExplicitCreateInfoEXT(ctypes.Structure):
         pNext: Any = ...,
         drmFormatModifier: int = ...,
         drmFormatModifierPlaneCount: int = ...,
-        pPlaneLayouts: Sequence[VkSubresourceLayout] | Buffer | ctypes.Array[Any] | None = ...,
+        pPlaneLayouts: Sequence[VkSubresourceLayout] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImageDrmFormatModifierListCreateInfoEXT(ctypes.Structure):
@@ -9616,7 +9616,7 @@ class VkImageDrmFormatModifierListCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         drmFormatModifierCount: int = ...,
-        pDrmFormatModifiers: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDrmFormatModifiers: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImageDrmFormatModifierPropertiesEXT(ctypes.Structure):
@@ -9648,7 +9648,7 @@ class VkImageFormatConstraintsInfoFUCHSIA(ctypes.Structure):
         flags: VkImageFormatConstraintsFlagsFUCHSIA = ...,
         sysmemPixelFormat: int = ...,
         colorSpaceCount: int = ...,
-        pColorSpaces: Sequence[VkSysmemColorSpaceFUCHSIA] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorSpaces: Sequence[VkSysmemColorSpaceFUCHSIA] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImageFormatListCreateInfo(ctypes.Structure):
@@ -9661,7 +9661,7 @@ class VkImageFormatListCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         viewFormatCount: int = ...,
-        pViewFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImageFormatProperties(ctypes.Structure):
@@ -9699,7 +9699,7 @@ class VkImageMemoryBarrier(ctypes.Structure):
     newLayout: VkImageLayout
     srcQueueFamilyIndex: int
     dstQueueFamilyIndex: int
-    image: VkImage
+    image: int
     subresourceRange: VkImageSubresourceRange
     def __init__(
         self,
@@ -9726,7 +9726,7 @@ class VkImageMemoryBarrier2(ctypes.Structure):
     newLayout: VkImageLayout
     srcQueueFamilyIndex: int
     dstQueueFamilyIndex: int
-    image: VkImage
+    image: int
     subresourceRange: VkImageSubresourceRange
     def __init__(
         self,
@@ -9747,7 +9747,7 @@ class VkImageMemoryBarrier2(ctypes.Structure):
 class VkImageMemoryRequirementsInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9816,7 +9816,7 @@ class VkImageResolve2(ctypes.Structure):
 class VkImageSparseMemoryRequirementsInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
+    image: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9899,7 +9899,7 @@ class VkImageSubresourceRange(ctypes.Structure):
 class VkImageSwapchainCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    swapchain: VkSwapchainKHR
+    swapchain: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9977,7 +9977,7 @@ class VkImageViewAddressPropertiesNVX(ctypes.Structure):
 class VkImageViewCaptureDescriptorDataInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    imageView: VkImageView
+    imageView: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -9989,7 +9989,7 @@ class VkImageViewCreateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkImageViewCreateFlags
-    image: VkImage
+    image: int
     viewType: VkImageViewType
     format: VkFormat
     components: VkComponentMapping
@@ -10009,9 +10009,9 @@ class VkImageViewCreateInfo(ctypes.Structure):
 class VkImageViewHandleInfoNVX(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    imageView: VkImageView
+    imageView: int
     descriptorType: VkDescriptorType
-    sampler: VkSampler
+    sampler: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -10086,7 +10086,7 @@ class VkImportAndroidHardwareBufferInfoANDROID(ctypes.Structure):
 class VkImportFenceFdInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    fence: VkFence
+    fence: int
     flags: VkFenceImportFlags
     handleType: VkExternalFenceHandleTypeFlagBits
     fd: int
@@ -10103,7 +10103,7 @@ class VkImportFenceFdInfoKHR(ctypes.Structure):
 class VkImportFenceWin32HandleInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    fence: VkFence
+    fence: int
     flags: VkFenceImportFlags
     handleType: VkExternalFenceHandleTypeFlagBits
     handle: int | None
@@ -10116,13 +10116,13 @@ class VkImportFenceWin32HandleInfoKHR(ctypes.Structure):
         flags: VkFenceImportFlags = ...,
         handleType: VkExternalFenceHandleTypeFlagBits = ...,
         handle: int | None = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImportMemoryBufferCollectionFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    collection: VkBufferCollectionFUCHSIA
+    collection: int
     index: int
     def __init__(
         self,
@@ -10183,7 +10183,7 @@ class VkImportMemoryWin32HandleInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         handleType: VkExternalMemoryHandleTypeFlagBits = ...,
         handle: int | None = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImportMemoryWin32HandleInfoNV(ctypes.Structure):
@@ -10273,7 +10273,7 @@ class VkImportScreenBufferInfoQNX(ctypes.Structure):
 class VkImportSemaphoreFdInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     flags: VkSemaphoreImportFlags
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     fd: int
@@ -10290,7 +10290,7 @@ class VkImportSemaphoreFdInfoKHR(ctypes.Structure):
 class VkImportSemaphoreWin32HandleInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     flags: VkSemaphoreImportFlags
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     handle: int | None
@@ -10303,13 +10303,13 @@ class VkImportSemaphoreWin32HandleInfoKHR(ctypes.Structure):
         flags: VkSemaphoreImportFlags = ...,
         handleType: VkExternalSemaphoreHandleTypeFlagBits = ...,
         handle: int | None = ...,
-        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | None = ...,
+        name: str | Sequence[str] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkImportSemaphoreZirconHandleInfoFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     flags: VkSemaphoreImportFlags
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     zirconHandle: int
@@ -10342,7 +10342,7 @@ class VkIndirectCommandsLayoutCreateInfoEXT(ctypes.Structure):
     flags: VkIndirectCommandsLayoutUsageFlagsEXT
     shaderStages: VkShaderStageFlags
     indirectStride: int
-    pipelineLayout: VkPipelineLayout
+    pipelineLayout: int
     tokenCount: int
     pTokens: Any
     def __init__(
@@ -10354,7 +10354,7 @@ class VkIndirectCommandsLayoutCreateInfoEXT(ctypes.Structure):
         indirectStride: int = ...,
         pipelineLayout: VkPipelineLayout | int = ...,
         tokenCount: int = ...,
-        pTokens: Sequence[VkIndirectCommandsLayoutTokenEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pTokens: Sequence[VkIndirectCommandsLayoutTokenEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectCommandsLayoutCreateInfoNV(ctypes.Structure):
@@ -10373,9 +10373,9 @@ class VkIndirectCommandsLayoutCreateInfoNV(ctypes.Structure):
         flags: VkIndirectCommandsLayoutUsageFlagsNV = ...,
         pipelineBindPoint: VkPipelineBindPoint = ...,
         tokenCount: int = ...,
-        pTokens: Sequence[VkIndirectCommandsLayoutTokenNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pTokens: Sequence[VkIndirectCommandsLayoutTokenNV] | Buffer | ctypes.Array[Any] | int | None = ...,
         streamCount: int = ...,
-        pStreamStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pStreamStrides: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectCommandsLayoutPushDataTokenNV(ctypes.Structure):
@@ -10414,7 +10414,7 @@ class VkIndirectCommandsLayoutTokenNV(ctypes.Structure):
     offset: int
     vertexBindingUnit: int
     vertexDynamicStride: int
-    pushconstantPipelineLayout: VkPipelineLayout
+    pushconstantPipelineLayout: int
     pushconstantShaderStageFlags: VkShaderStageFlags
     pushconstantOffset: int
     pushconstantSize: int
@@ -10437,8 +10437,8 @@ class VkIndirectCommandsLayoutTokenNV(ctypes.Structure):
         pushconstantSize: int = ...,
         indirectStateFlags: VkIndirectStateFlagsNV = ...,
         indexTypeCount: int = ...,
-        pIndexTypes: Sequence[VkIndexType] | Buffer | ctypes.Array[Any] | None = ...,
-        pIndexTypeValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pIndexTypes: Sequence[VkIndexType] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pIndexTypeValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectCommandsPushConstantTokenEXT(ctypes.Structure):
@@ -10446,7 +10446,7 @@ class VkIndirectCommandsPushConstantTokenEXT(ctypes.Structure):
     def __init__(self, updateRange: VkPushConstantRange = ...) -> None: ...
 
 class VkIndirectCommandsStreamNV(ctypes.Structure):
-    buffer: VkBuffer
+    buffer: int
     offset: int
     def __init__(self, buffer: VkBuffer | int = ..., offset: int = ...) -> None: ...
 
@@ -10457,10 +10457,10 @@ class VkIndirectCommandsTokenDataEXT(ctypes.Union):
     pExecutionSet: Any
     def __init__(
         self,
-        pPushConstant: VkIndirectCommandsPushConstantTokenEXT | Sequence[VkIndirectCommandsPushConstantTokenEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pVertexBuffer: VkIndirectCommandsVertexBufferTokenEXT | Sequence[VkIndirectCommandsVertexBufferTokenEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pIndexBuffer: VkIndirectCommandsIndexBufferTokenEXT | Sequence[VkIndirectCommandsIndexBufferTokenEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pExecutionSet: VkIndirectCommandsExecutionSetTokenEXT | Sequence[VkIndirectCommandsExecutionSetTokenEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pPushConstant: VkIndirectCommandsPushConstantTokenEXT | Sequence[VkIndirectCommandsPushConstantTokenEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pVertexBuffer: VkIndirectCommandsVertexBufferTokenEXT | Sequence[VkIndirectCommandsVertexBufferTokenEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pIndexBuffer: VkIndirectCommandsIndexBufferTokenEXT | Sequence[VkIndirectCommandsIndexBufferTokenEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pExecutionSet: VkIndirectCommandsExecutionSetTokenEXT | Sequence[VkIndirectCommandsExecutionSetTokenEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectCommandsVertexBufferTokenEXT(ctypes.Structure):
@@ -10485,14 +10485,14 @@ class VkIndirectExecutionSetInfoEXT(ctypes.Union):
     pShaderInfo: Any
     def __init__(
         self,
-        pPipelineInfo: VkIndirectExecutionSetPipelineInfoEXT | Sequence[VkIndirectExecutionSetPipelineInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pShaderInfo: VkIndirectExecutionSetShaderInfoEXT | Sequence[VkIndirectExecutionSetShaderInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineInfo: VkIndirectExecutionSetPipelineInfoEXT | Sequence[VkIndirectExecutionSetPipelineInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pShaderInfo: VkIndirectExecutionSetShaderInfoEXT | Sequence[VkIndirectExecutionSetShaderInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectExecutionSetPipelineInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    initialPipeline: VkPipeline
+    initialPipeline: int
     maxPipelineCount: int
     def __init__(
         self,
@@ -10516,11 +10516,11 @@ class VkIndirectExecutionSetShaderInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         shaderCount: int = ...,
-        pInitialShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pSetLayoutInfos: Sequence[VkIndirectExecutionSetShaderLayoutInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pInitialShaders: Sequence[VkShaderEXT | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSetLayoutInfos: Sequence[VkIndirectExecutionSetShaderLayoutInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         maxShaderCount: int = ...,
         pushConstantRangeCount: int = ...,
-        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | None = ...,
+        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkIndirectExecutionSetShaderLayoutInfoEXT(ctypes.Structure):
@@ -10533,7 +10533,7 @@ class VkIndirectExecutionSetShaderLayoutInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         setLayoutCount: int = ...,
-        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkInitializePerformanceApiInfoINTEL(ctypes.Structure):
@@ -10572,17 +10572,17 @@ class VkInstanceCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         flags: VkInstanceCreateFlags = ...,
-        pApplicationInfo: VkApplicationInfo | Sequence[VkApplicationInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pApplicationInfo: VkApplicationInfo | Sequence[VkApplicationInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         enabledLayerCount: int = ...,
-        ppEnabledLayerNames: Sequence[str | bytes] | None = ...,
+        ppEnabledLayerNames: Sequence[str | bytes] | int | None = ...,
         enabledExtensionCount: int = ...,
-        ppEnabledExtensionNames: Sequence[str | bytes] | None = ...,
+        ppEnabledExtensionNames: Sequence[str | bytes] | int | None = ...,
     ) -> None: ...
 
 class VkLatencySleepInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    signalSemaphore: VkSemaphore
+    signalSemaphore: int
     value: int
     def __init__(
         self,
@@ -10628,7 +10628,7 @@ class VkLatencySurfaceCapabilitiesNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         presentModeCount: int = ...,
-        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkLatencyTimingsFrameReportNV(ctypes.Structure):
@@ -10689,8 +10689,8 @@ class VkLayerSettingEXT(ctypes.Structure):
     pValues: Any
     def __init__(
         self,
-        pLayerName: str | bytes | None = ...,
-        pSettingName: str | bytes | None = ...,
+        pLayerName: str | bytes | int | None = ...,
+        pSettingName: str | bytes | int | None = ...,
         type: VkLayerSettingTypeEXT = ...,
         valueCount: int = ...,
         pValues: Any = ...,
@@ -10706,7 +10706,7 @@ class VkLayerSettingsCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         settingCount: int = ...,
-        pSettings: Sequence[VkLayerSettingEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pSettings: Sequence[VkLayerSettingEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkMacOSSurfaceCreateInfoMVK(ctypes.Structure):
@@ -10725,7 +10725,7 @@ class VkMacOSSurfaceCreateInfoMVK(ctypes.Structure):
 class VkMappedMemoryRange(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     offset: int
     size: int
     def __init__(
@@ -10809,8 +10809,8 @@ class VkMemoryBarrierAccessFlags3KHR(ctypes.Structure):
 class VkMemoryDedicatedAllocateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    image: VkImage
-    buffer: VkBuffer
+    image: int
+    buffer: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -10822,7 +10822,7 @@ class VkMemoryDedicatedAllocateInfo(ctypes.Structure):
 class VkMemoryDedicatedAllocateInfoTensorARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensor: VkTensorARM
+    tensor: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -10857,7 +10857,7 @@ class VkMemoryFdPropertiesKHR(ctypes.Structure):
 class VkMemoryGetAndroidHardwareBufferInfoANDROID(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -10868,7 +10868,7 @@ class VkMemoryGetAndroidHardwareBufferInfoANDROID(ctypes.Structure):
 class VkMemoryGetFdInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     handleType: VkExternalMemoryHandleTypeFlagBits
     def __init__(
         self,
@@ -10881,7 +10881,7 @@ class VkMemoryGetFdInfoKHR(ctypes.Structure):
 class VkMemoryGetMetalHandleInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     handleType: VkExternalMemoryHandleTypeFlagBits
     def __init__(
         self,
@@ -10894,7 +10894,7 @@ class VkMemoryGetMetalHandleInfoEXT(ctypes.Structure):
 class VkMemoryGetNativeBufferInfoOHOS(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -10905,7 +10905,7 @@ class VkMemoryGetNativeBufferInfoOHOS(ctypes.Structure):
 class VkMemoryGetRemoteAddressInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     handleType: VkExternalMemoryHandleTypeFlagBits
     def __init__(
         self,
@@ -10918,7 +10918,7 @@ class VkMemoryGetRemoteAddressInfoNV(ctypes.Structure):
 class VkMemoryGetWin32HandleInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     handleType: VkExternalMemoryHandleTypeFlagBits
     def __init__(
         self,
@@ -10931,7 +10931,7 @@ class VkMemoryGetWin32HandleInfoKHR(ctypes.Structure):
 class VkMemoryGetZirconHandleInfoFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     handleType: VkExternalMemoryHandleTypeFlagBits
     def __init__(
         self,
@@ -10961,7 +10961,7 @@ class VkMemoryMapInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkMemoryMapFlags
-    memory: VkDeviceMemory
+    memory: int
     offset: int
     size: int
     def __init__(
@@ -11070,7 +11070,7 @@ class VkMemoryRangeBarriersInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         memoryRangeBarrierCount: int = ...,
-        pMemoryRangeBarriers: Sequence[VkMemoryRangeBarrierKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pMemoryRangeBarriers: Sequence[VkMemoryRangeBarrierKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkMemoryRequirements(ctypes.Structure):
@@ -11120,7 +11120,7 @@ class VkMemoryUnmapInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkMemoryUnmapFlags
-    memory: VkDeviceMemory
+    memory: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -11170,7 +11170,7 @@ class VkMicromapBuildInfoEXT(ctypes.Structure):
     type: VkMicromapTypeEXT
     flags: VkBuildMicromapFlagsEXT
     mode: VkBuildMicromapModeEXT
-    dstMicromap: VkMicromapEXT
+    dstMicromap: int
     usageCountsCount: int
     pUsageCounts: Any
     ppUsageCounts: Any
@@ -11187,7 +11187,7 @@ class VkMicromapBuildInfoEXT(ctypes.Structure):
         mode: VkBuildMicromapModeEXT = ...,
         dstMicromap: VkMicromapEXT | int = ...,
         usageCountsCount: int = ...,
-        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pUsageCounts: Sequence[VkMicromapUsageEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         ppUsageCounts: Any = ...,
         data: VkDeviceOrHostAddressConstKHR = ...,
         scratchData: VkDeviceOrHostAddressKHR = ...,
@@ -11214,7 +11214,7 @@ class VkMicromapCreateInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     createFlags: VkMicromapCreateFlagsEXT
-    buffer: VkBuffer
+    buffer: int
     offset: int
     size: int
     type: VkMicromapTypeEXT
@@ -11267,7 +11267,7 @@ class VkMicromapVersionInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pVersionData: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pVersionData: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkMultiDrawIndexedInfoEXT(ctypes.Structure):
@@ -11333,7 +11333,7 @@ class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         perViewRenderAreaCount: int = ...,
-        pPerViewRenderAreas: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pPerViewRenderAreas: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkMutableDescriptorTypeCreateInfoEXT(ctypes.Structure):
@@ -11346,7 +11346,7 @@ class VkMutableDescriptorTypeCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         mutableDescriptorTypeListCount: int = ...,
-        pMutableDescriptorTypeLists: Sequence[VkMutableDescriptorTypeListEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pMutableDescriptorTypeLists: Sequence[VkMutableDescriptorTypeListEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkMutableDescriptorTypeListEXT(ctypes.Structure):
@@ -11355,7 +11355,7 @@ class VkMutableDescriptorTypeListEXT(ctypes.Structure):
     def __init__(
         self,
         descriptorTypeCount: int = ...,
-        pDescriptorTypes: Sequence[VkDescriptorType] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescriptorTypes: Sequence[VkDescriptorType] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkNativeBufferFormatPropertiesOHOS(ctypes.Structure):
@@ -11426,7 +11426,7 @@ class VkOpaqueCaptureDataCreateInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pData: VkHostAddressRangeConstEXT | Sequence[VkHostAddressRangeConstEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pData: VkHostAddressRangeConstEXT | Sequence[VkHostAddressRangeConstEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkOpaqueCaptureDescriptorDataCreateInfoEXT(ctypes.Structure):
@@ -11452,7 +11452,7 @@ class VkOpticalFlowExecuteInfoNV(ctypes.Structure):
         pNext: Any = ...,
         flags: VkOpticalFlowExecuteFlagsNV = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkOpticalFlowImageFormatInfoNV(ctypes.Structure):
@@ -11620,7 +11620,7 @@ class VkPastPresentationTimingEXT(ctypes.Structure):
         presentId: int = ...,
         targetTime: int = ...,
         presentStageCount: int = ...,
-        pPresentStages: Sequence[VkPresentStageTimeEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentStages: Sequence[VkPresentStageTimeEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         timeDomain: VkTimeDomainKHR = ...,
         timeDomainId: int = ...,
         reportComplete: int = ...,
@@ -11645,7 +11645,7 @@ class VkPastPresentationTimingInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkPastPresentationTimingFlagsEXT
-    swapchain: VkSwapchainKHR
+    swapchain: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -11668,7 +11668,7 @@ class VkPastPresentationTimingPropertiesEXT(ctypes.Structure):
         timingPropertiesCounter: int = ...,
         timeDomainsCounter: int = ...,
         presentationTimingCount: int = ...,
-        pPresentationTimings: Sequence[VkPastPresentationTimingEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentationTimings: Sequence[VkPastPresentationTimingEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPerTileBeginInfoQCOM(ctypes.Structure):
@@ -11830,7 +11830,7 @@ class VkPerformanceValueDataINTEL(ctypes.Union):
         value64: int = ...,
         valueFloat: float = ...,
         valueBool: int = ...,
-        valueString: str | bytes | None = ...,
+        valueString: str | bytes | int | None = ...,
     ) -> None: ...
 
 class VkPerformanceValueINTEL(ctypes.Structure):
@@ -13659,7 +13659,7 @@ class VkPhysicalDeviceExternalTensorInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         flags: VkTensorCreateFlagsARM = ...,
-        pDescription: VkTensorDescriptionARM | Sequence[VkTensorDescriptionARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescription: VkTensorDescriptionARM | Sequence[VkTensorDescriptionARM] | Buffer | ctypes.Array[Any] | int | None = ...,
         handleType: VkExternalMemoryHandleTypeFlagBits = ...,
     ) -> None: ...
 
@@ -14186,7 +14186,7 @@ class VkPhysicalDeviceGpaPropertiesAMD(ctypes.Structure):
         maxSqttSeBufferSize: int = ...,
         shaderEngineCount: int = ...,
         perfBlockCount: int = ...,
-        pPerfBlocks: Sequence[VkGpaPerfBlockPropertiesAMD] | Buffer | ctypes.Array[Any] | None = ...,
+        pPerfBlocks: Sequence[VkGpaPerfBlockPropertiesAMD] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT(ctypes.Structure):
@@ -14270,9 +14270,9 @@ class VkPhysicalDeviceHostImageCopyProperties(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         copySrcLayoutCount: int = ...,
-        pCopySrcLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | None = ...,
+        pCopySrcLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | int | None = ...,
         copyDstLayoutCount: int = ...,
-        pCopyDstLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | None = ...,
+        pCopyDstLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | int | None = ...,
         optimalTilingLayoutUUID: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         identicalMemoryTypeRequirements: int = ...,
     ) -> None: ...
@@ -14378,7 +14378,7 @@ class VkPhysicalDeviceImageDrmFormatModifierInfoEXT(ctypes.Structure):
         drmFormatModifier: int = ...,
         sharingMode: VkSharingMode = ...,
         queueFamilyIndexCount: int = ...,
-        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPhysicalDeviceImageFormatInfo2(ctypes.Structure):
@@ -14648,7 +14648,7 @@ class VkPhysicalDeviceLayeredApiPropertiesListKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         layeredApiCount: int = ...,
-        pLayeredApis: Sequence[VkPhysicalDeviceLayeredApiPropertiesKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pLayeredApis: Sequence[VkPhysicalDeviceLayeredApiPropertiesKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPhysicalDeviceLayeredApiVulkanPropertiesKHR(ctypes.Structure):
@@ -17646,7 +17646,7 @@ class VkPhysicalDeviceSubpassShadingPropertiesHUAWEI(ctypes.Structure):
 class VkPhysicalDeviceSurfaceInfo2KHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    surface: VkSurfaceKHR
+    surface: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -18125,7 +18125,7 @@ class VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pVideoProfile: VkVideoProfileInfoKHR | Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pVideoProfile: VkVideoProfileInfoKHR | Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         qualityLevel: int = ...,
     ) -> None: ...
 
@@ -18713,9 +18713,9 @@ class VkPhysicalDeviceVulkan14Properties(ctypes.Structure):
         defaultRobustnessVertexInputs: VkPipelineRobustnessBufferBehavior = ...,
         defaultRobustnessImages: VkPipelineRobustnessImageBehavior = ...,
         copySrcLayoutCount: int = ...,
-        pCopySrcLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | None = ...,
+        pCopySrcLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | int | None = ...,
         copyDstLayoutCount: int = ...,
-        pCopyDstLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | None = ...,
+        pCopyDstLayouts: Sequence[VkImageLayout] | Buffer | ctypes.Array[Any] | int | None = ...,
         optimalTilingLayoutUUID: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         identicalMemoryTypeRequirements: int = ...,
     ) -> None: ...
@@ -18822,21 +18822,21 @@ class VkPipelineBinaryCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     pKeysAndDataInfo: Any
-    pipeline: VkPipeline
+    pipeline: int
     pPipelineCreateInfo: Any
     def __init__(
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pKeysAndDataInfo: VkPipelineBinaryKeysAndDataKHR | Sequence[VkPipelineBinaryKeysAndDataKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pKeysAndDataInfo: VkPipelineBinaryKeysAndDataKHR | Sequence[VkPipelineBinaryKeysAndDataKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         pipeline: VkPipeline | int = ...,
-        pPipelineCreateInfo: VkPipelineCreateInfoKHR | Sequence[VkPipelineCreateInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineCreateInfo: VkPipelineCreateInfoKHR | Sequence[VkPipelineCreateInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineBinaryDataInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    pipelineBinary: VkPipelineBinaryKHR
+    pipelineBinary: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -18859,7 +18859,7 @@ class VkPipelineBinaryHandlesInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         pipelineBinaryCount: int = ...,
-        pPipelineBinaries: Sequence[VkPipelineBinaryKHR | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineBinaries: Sequence[VkPipelineBinaryKHR | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineBinaryInfoKHR(ctypes.Structure):
@@ -18872,7 +18872,7 @@ class VkPipelineBinaryInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         binaryCount: int = ...,
-        pPipelineBinaries: Sequence[VkPipelineBinaryKHR | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineBinaries: Sequence[VkPipelineBinaryKHR | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineBinaryKeyKHR(ctypes.Structure):
@@ -18895,8 +18895,8 @@ class VkPipelineBinaryKeysAndDataKHR(ctypes.Structure):
     def __init__(
         self,
         binaryCount: int = ...,
-        pPipelineBinaryKeys: Sequence[VkPipelineBinaryKeyKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pPipelineBinaryData: Sequence[VkPipelineBinaryDataKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineBinaryKeys: Sequence[VkPipelineBinaryKeyKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pPipelineBinaryData: Sequence[VkPipelineBinaryDataKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineCacheCreateInfo(ctypes.Structure):
@@ -18997,7 +18997,7 @@ class VkPipelineColorBlendStateCreateInfo(ctypes.Structure):
         logicOpEnable: int = ...,
         logicOp: VkLogicOp = ...,
         attachmentCount: int = ...,
-        pAttachments: Sequence[VkPipelineColorBlendAttachmentState] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachments: Sequence[VkPipelineColorBlendAttachmentState] | Buffer | ctypes.Array[Any] | int | None = ...,
         blendConstants: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
     ) -> None: ...
 
@@ -19011,7 +19011,7 @@ class VkPipelineColorWriteCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         attachmentCount: int = ...,
-        pColorWriteEnables: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorWriteEnables: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineCompilerControlCreateInfoAMD(ctypes.Structure):
@@ -19041,7 +19041,7 @@ class VkPipelineCoverageModulationStateCreateInfoNV(ctypes.Structure):
         coverageModulationMode: VkCoverageModulationModeNV = ...,
         coverageModulationTableEnable: int = ...,
         coverageModulationTableCount: int = ...,
-        pCoverageModulationTable: Sequence[float] | Buffer | ctypes.Array[Any] | None = ...,
+        pCoverageModulationTable: Sequence[float] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineCoverageReductionStateCreateInfoNV(ctypes.Structure):
@@ -19103,9 +19103,9 @@ class VkPipelineCreationFeedbackCreateInfo(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pPipelineCreationFeedback: VkPipelineCreationFeedback | Sequence[VkPipelineCreationFeedback] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineCreationFeedback: VkPipelineCreationFeedback | Sequence[VkPipelineCreationFeedback] | Buffer | ctypes.Array[Any] | int | None = ...,
         pipelineStageCreationFeedbackCount: int = ...,
-        pPipelineStageCreationFeedbacks: Sequence[VkPipelineCreationFeedback] | Buffer | ctypes.Array[Any] | None = ...,
+        pPipelineStageCreationFeedbacks: Sequence[VkPipelineCreationFeedback] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineDepthStencilStateCreateInfo(ctypes.Structure):
@@ -19151,7 +19151,7 @@ class VkPipelineDiscardRectangleStateCreateInfoEXT(ctypes.Structure):
         flags: VkPipelineDiscardRectangleStateCreateFlagsEXT = ...,
         discardRectangleMode: VkDiscardRectangleModeEXT = ...,
         discardRectangleCount: int = ...,
-        pDiscardRectangles: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pDiscardRectangles: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineDynamicStateCreateInfo(ctypes.Structure):
@@ -19166,13 +19166,13 @@ class VkPipelineDynamicStateCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineDynamicStateCreateFlags = ...,
         dynamicStateCount: int = ...,
-        pDynamicStates: Sequence[VkDynamicState] | Buffer | ctypes.Array[Any] | None = ...,
+        pDynamicStates: Sequence[VkDynamicState] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineExecutableInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    pipeline: VkPipeline
+    pipeline: int
     executableIndex: int
     def __init__(
         self,
@@ -19285,7 +19285,7 @@ class VkPipelineIndirectDeviceAddressInfoNV(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     pipelineBindPoint: VkPipelineBindPoint
-    pipeline: VkPipeline
+    pipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -19297,7 +19297,7 @@ class VkPipelineIndirectDeviceAddressInfoNV(ctypes.Structure):
 class VkPipelineInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    pipeline: VkPipeline
+    pipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -19334,9 +19334,9 @@ class VkPipelineLayoutCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineLayoutCreateFlags = ...,
         setLayoutCount: int = ...,
-        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         pushConstantRangeCount: int = ...,
-        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | None = ...,
+        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineLibraryCreateInfoKHR(ctypes.Structure):
@@ -19349,7 +19349,7 @@ class VkPipelineLibraryCreateInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         libraryCount: int = ...,
-        pLibraries: Sequence[VkPipeline | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pLibraries: Sequence[VkPipeline | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineMultisampleStateCreateInfo(ctypes.Structure):
@@ -19370,7 +19370,7 @@ class VkPipelineMultisampleStateCreateInfo(ctypes.Structure):
         rasterizationSamples: VkSampleCountFlagBits = ...,
         sampleShadingEnable: int = ...,
         minSampleShading: float = ...,
-        pSampleMask: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSampleMask: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         alphaToCoverageEnable: int = ...,
         alphaToOneEnable: int = ...,
     ) -> None: ...
@@ -19511,7 +19511,7 @@ class VkPipelineRenderingCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         viewMask: int = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
         depthAttachmentFormat: VkFormat = ...,
         stencilAttachmentFormat: VkFormat = ...,
     ) -> None: ...
@@ -19562,7 +19562,7 @@ class VkPipelineShaderStageCreateInfo(ctypes.Structure):
     pNext: Any
     flags: VkPipelineShaderStageCreateFlags
     stage: VkShaderStageFlagBits
-    module: VkShaderModule
+    module: int
     pName: Any
     pSpecializationInfo: Any
     def __init__(
@@ -19572,8 +19572,8 @@ class VkPipelineShaderStageCreateInfo(ctypes.Structure):
         flags: VkPipelineShaderStageCreateFlags = ...,
         stage: VkShaderStageFlagBits = ...,
         module: VkShaderModule | int = ...,
-        pName: str | bytes | None = ...,
-        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pName: str | bytes | int | None = ...,
+        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineShaderStageModuleIdentifierCreateInfoEXT(ctypes.Structure):
@@ -19586,7 +19586,7 @@ class VkPipelineShaderStageModuleIdentifierCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         identifierSize: int = ...,
-        pIdentifier: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pIdentifier: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineShaderStageNodeCreateInfoAMDX(ctypes.Structure):
@@ -19598,7 +19598,7 @@ class VkPipelineShaderStageNodeCreateInfoAMDX(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pName: str | bytes | None = ...,
+        pName: str | bytes | int | None = ...,
         index: int = ...,
     ) -> None: ...
 
@@ -19647,7 +19647,7 @@ class VkPipelineVertexInputDivisorStateCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         vertexBindingDivisorCount: int = ...,
-        pVertexBindingDivisors: Sequence[VkVertexInputBindingDivisorDescription] | Buffer | ctypes.Array[Any] | None = ...,
+        pVertexBindingDivisors: Sequence[VkVertexInputBindingDivisorDescription] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineVertexInputStateCreateInfo(ctypes.Structure):
@@ -19664,9 +19664,9 @@ class VkPipelineVertexInputStateCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineVertexInputStateCreateFlags = ...,
         vertexBindingDescriptionCount: int = ...,
-        pVertexBindingDescriptions: Sequence[VkVertexInputBindingDescription] | Buffer | ctypes.Array[Any] | None = ...,
+        pVertexBindingDescriptions: Sequence[VkVertexInputBindingDescription] | Buffer | ctypes.Array[Any] | int | None = ...,
         vertexAttributeDescriptionCount: int = ...,
-        pVertexAttributeDescriptions: Sequence[VkVertexInputAttributeDescription] | Buffer | ctypes.Array[Any] | None = ...,
+        pVertexAttributeDescriptions: Sequence[VkVertexInputAttributeDescription] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(ctypes.Structure):
@@ -19681,7 +19681,7 @@ class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(ctypes.Structure):
         pNext: Any = ...,
         sampleOrderType: VkCoarseSampleOrderTypeNV = ...,
         customSampleOrderCount: int = ...,
-        pCustomSampleOrders: Sequence[VkCoarseSampleOrderCustomNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pCustomSampleOrders: Sequence[VkCoarseSampleOrderCustomNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportDepthClampControlCreateInfoEXT(ctypes.Structure):
@@ -19694,7 +19694,7 @@ class VkPipelineViewportDepthClampControlCreateInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         depthClampMode: VkDepthClampModeEXT = ...,
-        pDepthClampRange: VkDepthClampRangeEXT | Sequence[VkDepthClampRangeEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pDepthClampRange: VkDepthClampRangeEXT | Sequence[VkDepthClampRangeEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportDepthClipControlCreateInfoEXT(ctypes.Structure):
@@ -19718,7 +19718,7 @@ class VkPipelineViewportExclusiveScissorStateCreateInfoNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         exclusiveScissorCount: int = ...,
-        pExclusiveScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pExclusiveScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportShadingRateImageStateCreateInfoNV(ctypes.Structure):
@@ -19733,7 +19733,7 @@ class VkPipelineViewportShadingRateImageStateCreateInfoNV(ctypes.Structure):
         pNext: Any = ...,
         shadingRateImageEnable: int = ...,
         viewportCount: int = ...,
-        pShadingRatePalettes: Sequence[VkShadingRatePaletteNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pShadingRatePalettes: Sequence[VkShadingRatePaletteNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportStateCreateInfo(ctypes.Structure):
@@ -19750,9 +19750,9 @@ class VkPipelineViewportStateCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineViewportStateCreateFlags = ...,
         viewportCount: int = ...,
-        pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewports: Sequence[VkViewport] | Buffer | ctypes.Array[Any] | int | None = ...,
         scissorCount: int = ...,
-        pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pScissors: Sequence[VkRect2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportSwizzleStateCreateInfoNV(ctypes.Structure):
@@ -19767,7 +19767,7 @@ class VkPipelineViewportSwizzleStateCreateInfoNV(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineViewportSwizzleStateCreateFlagsNV = ...,
         viewportCount: int = ...,
-        pViewportSwizzles: Sequence[VkViewportSwizzleNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewportSwizzles: Sequence[VkViewportSwizzleNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPipelineViewportWScalingStateCreateInfoNV(ctypes.Structure):
@@ -19782,7 +19782,7 @@ class VkPipelineViewportWScalingStateCreateInfoNV(ctypes.Structure):
         pNext: Any = ...,
         viewportWScalingEnable: int = ...,
         viewportCount: int = ...,
-        pViewportWScalings: Sequence[VkViewportWScalingNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewportWScalings: Sequence[VkViewportWScalingNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentFrameTokenGGP(ctypes.Structure):
@@ -19806,7 +19806,7 @@ class VkPresentId2KHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pPresentIds: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentIds: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentIdKHR(ctypes.Structure):
@@ -19819,7 +19819,7 @@ class VkPresentIdKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pPresentIds: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentIds: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentInfoKHR(ctypes.Structure):
@@ -19836,11 +19836,11 @@ class VkPresentInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreCount: int = ...,
-        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         swapchainCount: int = ...,
-        pSwapchains: Sequence[VkSwapchainKHR | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pImageIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pResults: Sequence[VkResult] | Buffer | ctypes.Array[Any] | None = ...,
+        pSwapchains: Sequence[VkSwapchainKHR | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pImageIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pResults: Sequence[VkResult] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentRegionKHR(ctypes.Structure):
@@ -19849,7 +19849,7 @@ class VkPresentRegionKHR(ctypes.Structure):
     def __init__(
         self,
         rectangleCount: int = ...,
-        pRectangles: Sequence[VkRectLayerKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pRectangles: Sequence[VkRectLayerKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentRegionsKHR(ctypes.Structure):
@@ -19862,7 +19862,7 @@ class VkPresentRegionsKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pRegions: Sequence[VkPresentRegionKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkPresentRegionKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentStageTimeEXT(ctypes.Structure):
@@ -19885,7 +19885,7 @@ class VkPresentTimesInfoGOOGLE(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pTimes: Sequence[VkPresentTimeGOOGLE] | Buffer | ctypes.Array[Any] | None = ...,
+        pTimes: Sequence[VkPresentTimeGOOGLE] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentTimingInfoEXT(ctypes.Structure):
@@ -19934,7 +19934,7 @@ class VkPresentTimingsInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pTimingInfos: Sequence[VkPresentTimingInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pTimingInfos: Sequence[VkPresentTimingInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPresentWait2InfoKHR(ctypes.Structure):
@@ -19992,7 +19992,7 @@ class VkPushConstantRange(ctypes.Structure):
 class VkPushConstantsInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    layout: VkPipelineLayout
+    layout: int
     stageFlags: VkShaderStageFlags
     offset: int
     size: int
@@ -20025,7 +20025,7 @@ class VkPushDescriptorSetInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     stageFlags: VkShaderStageFlags
-    layout: VkPipelineLayout
+    layout: int
     set: int
     descriptorWriteCount: int
     pDescriptorWrites: Any
@@ -20037,14 +20037,14 @@ class VkPushDescriptorSetInfo(ctypes.Structure):
         layout: VkPipelineLayout | int = ...,
         set: int = ...,
         descriptorWriteCount: int = ...,
-        pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescriptorWrites: Sequence[VkWriteDescriptorSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkPushDescriptorSetWithTemplateInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    descriptorUpdateTemplate: VkDescriptorUpdateTemplate
-    layout: VkPipelineLayout
+    descriptorUpdateTemplate: int
+    layout: int
     set: int
     pData: Any
     def __init__(
@@ -20097,7 +20097,7 @@ class VkQueryPoolPerformanceCreateInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         queueFamilyIndex: int = ...,
         counterIndexCount: int = ...,
-        pCounterIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCounterIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkQueryPoolPerformanceQueryCreateInfoINTEL(ctypes.Structure):
@@ -20221,9 +20221,9 @@ class VkQueueFamilyDataGraphTOSAPropertiesARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         profileCount: int = ...,
-        pProfiles: Sequence[VkDataGraphTOSANameQualityARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pProfiles: Sequence[VkDataGraphTOSANameQualityARM] | Buffer | ctypes.Array[Any] | int | None = ...,
         extensionCount: int = ...,
-        pExtensions: Sequence[VkDataGraphTOSANameQualityARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pExtensions: Sequence[VkDataGraphTOSANameQualityARM] | Buffer | ctypes.Array[Any] | int | None = ...,
         level: VkDataGraphTOSALevelARM = ...,
     ) -> None: ...
 
@@ -20331,8 +20331,8 @@ class VkRayTracingPipelineCreateInfoKHR(ctypes.Structure):
     pLibraryInfo: Any
     pLibraryInterface: Any
     pDynamicState: Any
-    layout: VkPipelineLayout
-    basePipelineHandle: VkPipeline
+    layout: int
+    basePipelineHandle: int
     basePipelineIndex: int
     def __init__(
         self,
@@ -20340,13 +20340,13 @@ class VkRayTracingPipelineCreateInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineCreateFlags = ...,
         stageCount: int = ...,
-        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         groupCount: int = ...,
-        pGroups: Sequence[VkRayTracingShaderGroupCreateInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pGroups: Sequence[VkRayTracingShaderGroupCreateInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         maxPipelineRayRecursionDepth: int = ...,
-        pLibraryInfo: VkPipelineLibraryCreateInfoKHR | Sequence[VkPipelineLibraryCreateInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pLibraryInterface: VkRayTracingPipelineInterfaceCreateInfoKHR | Sequence[VkRayTracingPipelineInterfaceCreateInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pDynamicState: VkPipelineDynamicStateCreateInfo | Sequence[VkPipelineDynamicStateCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pLibraryInfo: VkPipelineLibraryCreateInfoKHR | Sequence[VkPipelineLibraryCreateInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pLibraryInterface: VkRayTracingPipelineInterfaceCreateInfoKHR | Sequence[VkRayTracingPipelineInterfaceCreateInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDynamicState: VkPipelineDynamicStateCreateInfo | Sequence[VkPipelineDynamicStateCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         layout: VkPipelineLayout | int = ...,
         basePipelineHandle: VkPipeline | int = ...,
         basePipelineIndex: int = ...,
@@ -20361,8 +20361,8 @@ class VkRayTracingPipelineCreateInfoNV(ctypes.Structure):
     groupCount: int
     pGroups: Any
     maxRecursionDepth: int
-    layout: VkPipelineLayout
-    basePipelineHandle: VkPipeline
+    layout: int
+    basePipelineHandle: int
     basePipelineIndex: int
     def __init__(
         self,
@@ -20370,9 +20370,9 @@ class VkRayTracingPipelineCreateInfoNV(ctypes.Structure):
         pNext: Any = ...,
         flags: VkPipelineCreateFlags = ...,
         stageCount: int = ...,
-        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStages: Sequence[VkPipelineShaderStageCreateInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         groupCount: int = ...,
-        pGroups: Sequence[VkRayTracingShaderGroupCreateInfoNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pGroups: Sequence[VkRayTracingShaderGroupCreateInfoNV] | Buffer | ctypes.Array[Any] | int | None = ...,
         maxRecursionDepth: int = ...,
         layout: VkPipelineLayout | int = ...,
         basePipelineHandle: VkPipeline | int = ...,
@@ -20455,7 +20455,7 @@ class VkRefreshCycleDurationGOOGLE(ctypes.Structure):
 class VkReleaseCapturedPipelineDataInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    pipeline: VkPipeline
+    pipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -20466,7 +20466,7 @@ class VkReleaseCapturedPipelineDataInfoKHR(ctypes.Structure):
 class VkReleaseSwapchainImagesInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    swapchain: VkSwapchainKHR
+    swapchain: int
     imageIndexCount: int
     pImageIndices: Any
     def __init__(
@@ -20475,7 +20475,7 @@ class VkReleaseSwapchainImagesInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         swapchain: VkSwapchainKHR | int = ...,
         imageIndexCount: int = ...,
-        pImageIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassAttachmentBeginInfo(ctypes.Structure):
@@ -20488,14 +20488,14 @@ class VkRenderPassAttachmentBeginInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         attachmentCount: int = ...,
-        pAttachments: Sequence[VkImageView | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachments: Sequence[VkImageView | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassBeginInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    renderPass: VkRenderPass
-    framebuffer: VkFramebuffer
+    renderPass: int
+    framebuffer: int
     renderArea: VkRect2D
     clearValueCount: int
     pClearValues: Any
@@ -20507,7 +20507,7 @@ class VkRenderPassBeginInfo(ctypes.Structure):
         framebuffer: VkFramebuffer | int = ...,
         renderArea: VkRect2D = ...,
         clearValueCount: int = ...,
-        pClearValues: Sequence[VkClearValue] | Buffer | ctypes.Array[Any] | None = ...,
+        pClearValues: Sequence[VkClearValue] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassCreateInfo(ctypes.Structure):
@@ -20526,11 +20526,11 @@ class VkRenderPassCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkRenderPassCreateFlags = ...,
         attachmentCount: int = ...,
-        pAttachments: Sequence[VkAttachmentDescription] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachments: Sequence[VkAttachmentDescription] | Buffer | ctypes.Array[Any] | int | None = ...,
         subpassCount: int = ...,
-        pSubpasses: Sequence[VkSubpassDescription] | Buffer | ctypes.Array[Any] | None = ...,
+        pSubpasses: Sequence[VkSubpassDescription] | Buffer | ctypes.Array[Any] | int | None = ...,
         dependencyCount: int = ...,
-        pDependencies: Sequence[VkSubpassDependency] | Buffer | ctypes.Array[Any] | None = ...,
+        pDependencies: Sequence[VkSubpassDependency] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassCreateInfo2(ctypes.Structure):
@@ -20551,13 +20551,13 @@ class VkRenderPassCreateInfo2(ctypes.Structure):
         pNext: Any = ...,
         flags: VkRenderPassCreateFlags = ...,
         attachmentCount: int = ...,
-        pAttachments: Sequence[VkAttachmentDescription2] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachments: Sequence[VkAttachmentDescription2] | Buffer | ctypes.Array[Any] | int | None = ...,
         subpassCount: int = ...,
-        pSubpasses: Sequence[VkSubpassDescription2] | Buffer | ctypes.Array[Any] | None = ...,
+        pSubpasses: Sequence[VkSubpassDescription2] | Buffer | ctypes.Array[Any] | int | None = ...,
         dependencyCount: int = ...,
-        pDependencies: Sequence[VkSubpassDependency2] | Buffer | ctypes.Array[Any] | None = ...,
+        pDependencies: Sequence[VkSubpassDependency2] | Buffer | ctypes.Array[Any] | int | None = ...,
         correlatedViewMaskCount: int = ...,
-        pCorrelatedViewMasks: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCorrelatedViewMasks: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassCreationControlEXT(ctypes.Structure):
@@ -20579,7 +20579,7 @@ class VkRenderPassCreationFeedbackCreateInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pRenderPassFeedback: VkRenderPassCreationFeedbackInfoEXT | Sequence[VkRenderPassCreationFeedbackInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pRenderPassFeedback: VkRenderPassCreationFeedbackInfoEXT | Sequence[VkRenderPassCreationFeedbackInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassCreationFeedbackInfoEXT(ctypes.Structure):
@@ -20607,7 +20607,7 @@ class VkRenderPassFragmentDensityMapOffsetEndInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         fragmentDensityOffsetCount: int = ...,
-        pFragmentDensityOffsets: Sequence[VkOffset2D] | Buffer | ctypes.Array[Any] | None = ...,
+        pFragmentDensityOffsets: Sequence[VkOffset2D] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassInputAttachmentAspectCreateInfo(ctypes.Structure):
@@ -20620,7 +20620,7 @@ class VkRenderPassInputAttachmentAspectCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         aspectReferenceCount: int = ...,
-        pAspectReferences: Sequence[VkInputAttachmentAspectReference] | Buffer | ctypes.Array[Any] | None = ...,
+        pAspectReferences: Sequence[VkInputAttachmentAspectReference] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassMultiviewCreateInfo(ctypes.Structure):
@@ -20637,11 +20637,11 @@ class VkRenderPassMultiviewCreateInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         subpassCount: int = ...,
-        pViewMasks: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewMasks: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         dependencyCount: int = ...,
-        pViewOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pViewOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         correlationMaskCount: int = ...,
-        pCorrelationMasks: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCorrelationMasks: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassPerformanceCountersByRegionBeginInfoARM(ctypes.Structure):
@@ -20657,10 +20657,10 @@ class VkRenderPassPerformanceCountersByRegionBeginInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         counterAddressCount: int = ...,
-        pCounterAddresses: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCounterAddresses: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         serializeRegions: int = ...,
         counterIndexCount: int = ...,
-        pCounterIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCounterIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassSampleLocationsBeginInfoEXT(ctypes.Structure):
@@ -20675,9 +20675,9 @@ class VkRenderPassSampleLocationsBeginInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         attachmentInitialSampleLocationsCount: int = ...,
-        pAttachmentInitialSampleLocations: Sequence[VkAttachmentSampleLocationsEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pAttachmentInitialSampleLocations: Sequence[VkAttachmentSampleLocationsEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         postSubpassSampleLocationsCount: int = ...,
-        pPostSubpassSampleLocations: Sequence[VkSubpassSampleLocationsEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pPostSubpassSampleLocations: Sequence[VkSubpassSampleLocationsEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassStripeBeginInfoARM(ctypes.Structure):
@@ -20690,7 +20690,7 @@ class VkRenderPassStripeBeginInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stripeInfoCount: int = ...,
-        pStripeInfos: Sequence[VkRenderPassStripeInfoARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pStripeInfos: Sequence[VkRenderPassStripeInfoARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassStripeInfoARM(ctypes.Structure):
@@ -20714,7 +20714,7 @@ class VkRenderPassStripeSubmitInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stripeSemaphoreInfoCount: int = ...,
-        pStripeSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStripeSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassSubpassFeedbackCreateInfoEXT(ctypes.Structure):
@@ -20725,7 +20725,7 @@ class VkRenderPassSubpassFeedbackCreateInfoEXT(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pSubpassFeedback: VkRenderPassSubpassFeedbackInfoEXT | Sequence[VkRenderPassSubpassFeedbackInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pSubpassFeedback: VkRenderPassSubpassFeedbackInfoEXT | Sequence[VkRenderPassSubpassFeedbackInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderPassSubpassFeedbackInfoEXT(ctypes.Structure):
@@ -20777,7 +20777,7 @@ class VkRenderingAreaInfo(ctypes.Structure):
         pNext: Any = ...,
         viewMask: int = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentFormats: Sequence[VkFormat] | Buffer | ctypes.Array[Any] | int | None = ...,
         depthAttachmentFormat: VkFormat = ...,
         stencilAttachmentFormat: VkFormat = ...,
     ) -> None: ...
@@ -20796,10 +20796,10 @@ class VkRenderingAttachmentFlagsInfoKHR(ctypes.Structure):
 class VkRenderingAttachmentInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    imageView: VkImageView
+    imageView: int
     imageLayout: VkImageLayout
     resolveMode: VkResolveModeFlagBits
-    resolveImageView: VkImageView
+    resolveImageView: int
     resolveImageLayout: VkImageLayout
     loadOp: VkAttachmentLoadOp
     storeOp: VkAttachmentStoreOp
@@ -20828,7 +20828,7 @@ class VkRenderingAttachmentLocationInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentLocations: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentLocations: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderingEndInfoKHR(ctypes.Structure):
@@ -20839,7 +20839,7 @@ class VkRenderingEndInfoKHR(ctypes.Structure):
 class VkRenderingFragmentDensityMapAttachmentInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    imageView: VkImageView
+    imageView: int
     imageLayout: VkImageLayout
     def __init__(
         self,
@@ -20852,7 +20852,7 @@ class VkRenderingFragmentDensityMapAttachmentInfoEXT(ctypes.Structure):
 class VkRenderingFragmentShadingRateAttachmentInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    imageView: VkImageView
+    imageView: int
     imageLayout: VkImageLayout
     shadingRateAttachmentTexelSize: VkExtent2D
     def __init__(
@@ -20884,9 +20884,9 @@ class VkRenderingInfo(ctypes.Structure):
         layerCount: int = ...,
         viewMask: int = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachments: Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pDepthAttachment: VkRenderingAttachmentInfo | Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pStencilAttachment: VkRenderingAttachmentInfo | Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachments: Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDepthAttachment: VkRenderingAttachmentInfo | Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStencilAttachment: VkRenderingAttachmentInfo | Sequence[VkRenderingAttachmentInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkRenderingInputAttachmentIndexInfo(ctypes.Structure):
@@ -20901,17 +20901,17 @@ class VkRenderingInputAttachmentIndexInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachmentInputIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pDepthInputAttachmentIndex: int | Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pStencilInputAttachmentIndex: int | Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachmentInputIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDepthInputAttachmentIndex: int | Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStencilInputAttachmentIndex: int | Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkResolveImageInfo2(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    srcImage: VkImage
+    srcImage: int
     srcImageLayout: VkImageLayout
-    dstImage: VkImage
+    dstImage: int
     dstImageLayout: VkImageLayout
     regionCount: int
     pRegions: Any
@@ -20924,7 +20924,7 @@ class VkResolveImageInfo2(ctypes.Structure):
         dstImage: VkImage | int = ...,
         dstImageLayout: VkImageLayout = ...,
         regionCount: int = ...,
-        pRegions: Sequence[VkImageResolve2] | Buffer | ctypes.Array[Any] | None = ...,
+        pRegions: Sequence[VkImageResolve2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkResolveImageModeInfoKHR(ctypes.Structure):
@@ -20949,10 +20949,10 @@ class VkResourceDescriptorDataEXT(ctypes.Union):
     pTensorARM: Any
     def __init__(
         self,
-        pImage: VkImageDescriptorInfoEXT | Sequence[VkImageDescriptorInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pTexelBuffer: VkTexelBufferDescriptorInfoEXT | Sequence[VkTexelBufferDescriptorInfoEXT] | Buffer | ctypes.Array[Any] | None = ...,
-        pAddressRange: VkDeviceAddressRangeKHR | Sequence[VkDeviceAddressRangeKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pTensorARM: VkTensorViewCreateInfoARM | Sequence[VkTensorViewCreateInfoARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pImage: VkImageDescriptorInfoEXT | Sequence[VkImageDescriptorInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTexelBuffer: VkTexelBufferDescriptorInfoEXT | Sequence[VkTexelBufferDescriptorInfoEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pAddressRange: VkDeviceAddressRangeKHR | Sequence[VkDeviceAddressRangeKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTensorARM: VkTensorViewCreateInfoARM | Sequence[VkTensorViewCreateInfoARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkResourceDescriptorInfoEXT(ctypes.Structure):
@@ -21024,7 +21024,7 @@ class VkSampleLocationsInfoEXT(ctypes.Structure):
         sampleLocationsPerPixel: VkSampleCountFlagBits = ...,
         sampleLocationGridSize: VkExtent2D = ...,
         sampleLocationsCount: int = ...,
-        pSampleLocations: Sequence[VkSampleLocationEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pSampleLocations: Sequence[VkSampleLocationEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSamplerBlockMatchWindowCreateInfoQCOM(ctypes.Structure):
@@ -21056,7 +21056,7 @@ class VkSamplerBorderColorComponentMappingCreateInfoEXT(ctypes.Structure):
 class VkSamplerCaptureDescriptorDataInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    sampler: VkSampler
+    sampler: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -21185,7 +21185,7 @@ class VkSamplerYcbcrConversionImageFormatProperties(ctypes.Structure):
 class VkSamplerYcbcrConversionInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    conversion: VkSamplerYcbcrConversion
+    conversion: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -21275,7 +21275,7 @@ class VkSemaphoreCreateInfo(ctypes.Structure):
 class VkSemaphoreGetFdInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     def __init__(
         self,
@@ -21288,7 +21288,7 @@ class VkSemaphoreGetFdInfoKHR(ctypes.Structure):
 class VkSemaphoreGetWin32HandleInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     def __init__(
         self,
@@ -21301,7 +21301,7 @@ class VkSemaphoreGetWin32HandleInfoKHR(ctypes.Structure):
 class VkSemaphoreGetZirconHandleInfoFUCHSIA(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     handleType: VkExternalSemaphoreHandleTypeFlagBits
     def __init__(
         self,
@@ -21314,7 +21314,7 @@ class VkSemaphoreGetZirconHandleInfoFUCHSIA(ctypes.Structure):
 class VkSemaphoreSignalInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     value: int
     def __init__(
         self,
@@ -21327,7 +21327,7 @@ class VkSemaphoreSignalInfo(ctypes.Structure):
 class VkSemaphoreSubmitInfo(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    semaphore: VkSemaphore
+    semaphore: int
     value: int
     stageMask: VkPipelineStageFlags2
     deviceIndex: int
@@ -21367,15 +21367,15 @@ class VkSemaphoreWaitInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkSemaphoreWaitFlags = ...,
         semaphoreCount: int = ...,
-        pSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSetDescriptorBufferOffsetsInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     stageFlags: VkShaderStageFlags
-    layout: VkPipelineLayout
+    layout: int
     firstSet: int
     setCount: int
     pBufferIndices: Any
@@ -21388,8 +21388,8 @@ class VkSetDescriptorBufferOffsetsInfoEXT(ctypes.Structure):
         layout: VkPipelineLayout | int = ...,
         firstSet: int = ...,
         setCount: int = ...,
-        pBufferIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pBufferIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSetLatencyMarkerInfoNV(ctypes.Structure):
@@ -21447,12 +21447,12 @@ class VkShaderCreateInfoEXT(ctypes.Structure):
         codeType: VkShaderCodeTypeEXT = ...,
         codeSize: int = ...,
         pCode: Any = ...,
-        pName: str | bytes | None = ...,
+        pName: str | bytes | int | None = ...,
         setLayoutCount: int = ...,
-        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetLayouts: Sequence[VkDescriptorSetLayout | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         pushConstantRangeCount: int = ...,
-        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | None = ...,
-        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pPushConstantRanges: Sequence[VkPushConstantRange] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pSpecializationInfo: VkSpecializationInfo | Sequence[VkSpecializationInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkShaderDescriptorSetAndBindingMappingInfoEXT(ctypes.Structure):
@@ -21465,7 +21465,7 @@ class VkShaderDescriptorSetAndBindingMappingInfoEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         mappingCount: int = ...,
-        pMappings: Sequence[VkDescriptorSetAndBindingMappingEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pMappings: Sequence[VkDescriptorSetAndBindingMappingEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkShaderInstrumentationCreateInfoARM(ctypes.Structure):
@@ -21511,7 +21511,7 @@ class VkShaderModuleCreateInfo(ctypes.Structure):
         pNext: Any = ...,
         flags: VkShaderModuleCreateFlags = ...,
         codeSize: int = ...,
-        pCode: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCode: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkShaderModuleIdentifierEXT(ctypes.Structure):
@@ -21530,7 +21530,7 @@ class VkShaderModuleIdentifierEXT(ctypes.Structure):
 class VkShaderModuleValidationCacheCreateInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    validationCache: VkValidationCacheEXT
+    validationCache: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -21578,7 +21578,7 @@ class VkShadingRatePaletteNV(ctypes.Structure):
     def __init__(
         self,
         shadingRatePaletteEntryCount: int = ...,
-        pShadingRatePaletteEntries: Sequence[VkShadingRatePaletteEntryNV] | Buffer | ctypes.Array[Any] | None = ...,
+        pShadingRatePaletteEntries: Sequence[VkShadingRatePaletteEntryNV] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSharedPresentSurfaceCapabilities2KHR(ctypes.Structure):
@@ -21604,14 +21604,14 @@ class VkSharedPresentSurfaceCapabilitiesKHR(ctypes.Structure):
     ) -> None: ...
 
 class VkSparseBufferMemoryBindInfo(ctypes.Structure):
-    buffer: VkBuffer
+    buffer: int
     bindCount: int
     pBinds: Any
     def __init__(
         self,
         buffer: VkBuffer | int = ...,
         bindCount: int = ...,
-        pBinds: Sequence[VkSparseMemoryBind] | Buffer | ctypes.Array[Any] | None = ...,
+        pBinds: Sequence[VkSparseMemoryBind] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSparseImageFormatProperties(ctypes.Structure):
@@ -21640,7 +21640,7 @@ class VkSparseImageMemoryBind(ctypes.Structure):
     subresource: VkImageSubresource
     offset: VkOffset3D
     extent: VkExtent3D
-    memory: VkDeviceMemory
+    memory: int
     memoryOffset: int
     flags: VkSparseMemoryBindFlags
     def __init__(
@@ -21654,14 +21654,14 @@ class VkSparseImageMemoryBind(ctypes.Structure):
     ) -> None: ...
 
 class VkSparseImageMemoryBindInfo(ctypes.Structure):
-    image: VkImage
+    image: int
     bindCount: int
     pBinds: Any
     def __init__(
         self,
         image: VkImage | int = ...,
         bindCount: int = ...,
-        pBinds: Sequence[VkSparseImageMemoryBind] | Buffer | ctypes.Array[Any] | None = ...,
+        pBinds: Sequence[VkSparseImageMemoryBind] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSparseImageMemoryRequirements(ctypes.Structure):
@@ -21691,20 +21691,20 @@ class VkSparseImageMemoryRequirements2(ctypes.Structure):
     ) -> None: ...
 
 class VkSparseImageOpaqueMemoryBindInfo(ctypes.Structure):
-    image: VkImage
+    image: int
     bindCount: int
     pBinds: Any
     def __init__(
         self,
         image: VkImage | int = ...,
         bindCount: int = ...,
-        pBinds: Sequence[VkSparseMemoryBind] | Buffer | ctypes.Array[Any] | None = ...,
+        pBinds: Sequence[VkSparseMemoryBind] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSparseMemoryBind(ctypes.Structure):
     resourceOffset: int
     size: int
-    memory: VkDeviceMemory
+    memory: int
     memoryOffset: int
     flags: VkSparseMemoryBindFlags
     def __init__(
@@ -21724,7 +21724,7 @@ class VkSpecializationInfo(ctypes.Structure):
     def __init__(
         self,
         mapEntryCount: int = ...,
-        pMapEntries: Sequence[VkSpecializationMapEntry] | Buffer | ctypes.Array[Any] | None = ...,
+        pMapEntries: Sequence[VkSpecializationMapEntry] | Buffer | ctypes.Array[Any] | int | None = ...,
         dataSize: int = ...,
         pData: Any = ...,
     ) -> None: ...
@@ -21799,12 +21799,12 @@ class VkSubmitInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreCount: int = ...,
-        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pWaitDstStageMask: Sequence[VkPipelineStageFlags] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pWaitDstStageMask: Sequence[VkPipelineStageFlags] | Buffer | ctypes.Array[Any] | int | None = ...,
         commandBufferCount: int = ...,
-        pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pCommandBuffers: Sequence[VkCommandBuffer | int] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreCount: int = ...,
-        pSignalSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphores: Sequence[VkSemaphore | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSubmitInfo2(ctypes.Structure):
@@ -21823,11 +21823,11 @@ class VkSubmitInfo2(ctypes.Structure):
         pNext: Any = ...,
         flags: VkSubmitFlags = ...,
         waitSemaphoreInfoCount: int = ...,
-        pWaitSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         commandBufferInfoCount: int = ...,
-        pCommandBufferInfos: Sequence[VkCommandBufferSubmitInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pCommandBufferInfos: Sequence[VkCommandBufferSubmitInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreInfoCount: int = ...,
-        pSignalSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphoreInfos: Sequence[VkSemaphoreSubmitInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSubpassBeginInfo(ctypes.Structure):
@@ -21901,13 +21901,13 @@ class VkSubpassDescription(ctypes.Structure):
         flags: VkSubpassDescriptionFlags = ...,
         pipelineBindPoint: VkPipelineBindPoint = ...,
         inputAttachmentCount: int = ...,
-        pInputAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | None = ...,
+        pInputAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | int | None = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | None = ...,
-        pResolveAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | None = ...,
-        pDepthStencilAttachment: VkAttachmentReference | Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pResolveAttachments: Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDepthStencilAttachment: VkAttachmentReference | Sequence[VkAttachmentReference] | Buffer | ctypes.Array[Any] | int | None = ...,
         preserveAttachmentCount: int = ...,
-        pPreserveAttachments: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPreserveAttachments: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSubpassDescription2(ctypes.Structure):
@@ -21932,13 +21932,13 @@ class VkSubpassDescription2(ctypes.Structure):
         pipelineBindPoint: VkPipelineBindPoint = ...,
         viewMask: int = ...,
         inputAttachmentCount: int = ...,
-        pInputAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
+        pInputAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
         colorAttachmentCount: int = ...,
-        pColorAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
-        pResolveAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
-        pDepthStencilAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
+        pColorAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pResolveAttachments: Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDepthStencilAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
         preserveAttachmentCount: int = ...,
-        pPreserveAttachments: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pPreserveAttachments: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSubpassDescriptionDepthStencilResolve(ctypes.Structure):
@@ -21953,7 +21953,7 @@ class VkSubpassDescriptionDepthStencilResolve(ctypes.Structure):
         pNext: Any = ...,
         depthResolveMode: VkResolveModeFlagBits = ...,
         stencilResolveMode: VkResolveModeFlagBits = ...,
-        pDepthStencilResolveAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | None = ...,
+        pDepthStencilResolveAttachment: VkAttachmentReference2 | Sequence[VkAttachmentReference2] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSubpassEndInfo(ctypes.Structure):
@@ -21979,7 +21979,7 @@ class VkSubpassSampleLocationsEXT(ctypes.Structure):
 class VkSubpassShadingPipelineCreateInfoHUAWEI(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    renderPass: VkRenderPass
+    renderPass: int
     subpass: int
     def __init__(
         self,
@@ -22215,7 +22215,7 @@ class VkSurfacePresentModeCompatibilityKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         presentModeCount: int = ...,
-        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSurfacePresentModeKHR(ctypes.Structure):
@@ -22262,7 +22262,7 @@ class VkSurfaceProtectedCapabilitiesKHR(ctypes.Structure):
 class VkSwapchainCalibratedTimestampInfoEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    swapchain: VkSwapchainKHR
+    swapchain: int
     presentStage: VkPresentStageFlagsEXT
     timeDomainId: int
     def __init__(
@@ -22289,7 +22289,7 @@ class VkSwapchainCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkSwapchainCreateFlagsKHR
-    surface: VkSurfaceKHR
+    surface: int
     minImageCount: int
     imageFormat: VkFormat
     imageColorSpace: VkColorSpaceKHR
@@ -22303,7 +22303,7 @@ class VkSwapchainCreateInfoKHR(ctypes.Structure):
     compositeAlpha: VkCompositeAlphaFlagBitsKHR
     presentMode: VkPresentModeKHR
     clipped: int
-    oldSwapchain: VkSwapchainKHR
+    oldSwapchain: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22318,7 +22318,7 @@ class VkSwapchainCreateInfoKHR(ctypes.Structure):
         imageUsage: VkImageUsageFlags = ...,
         imageSharingMode: VkSharingMode = ...,
         queueFamilyIndexCount: int = ...,
-        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         preTransform: VkSurfaceTransformFlagBitsKHR = ...,
         compositeAlpha: VkCompositeAlphaFlagBitsKHR = ...,
         presentMode: VkPresentModeKHR = ...,
@@ -22380,7 +22380,7 @@ class VkSwapchainPresentFenceInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pFences: Sequence[VkFence | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSwapchainPresentModeInfoKHR(ctypes.Structure):
@@ -22393,7 +22393,7 @@ class VkSwapchainPresentModeInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         swapchainCount: int = ...,
-        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSwapchainPresentModesCreateInfoKHR(ctypes.Structure):
@@ -22406,7 +22406,7 @@ class VkSwapchainPresentModesCreateInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         presentModeCount: int = ...,
-        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPresentModes: Sequence[VkPresentModeKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSwapchainPresentScalingCreateInfoKHR(ctypes.Structure):
@@ -22435,8 +22435,8 @@ class VkSwapchainTimeDomainPropertiesEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         timeDomainCount: int = ...,
-        pTimeDomains: Sequence[VkTimeDomainKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pTimeDomainIds: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pTimeDomains: Sequence[VkTimeDomainKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTimeDomainIds: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkSwapchainTimingPropertiesEXT(ctypes.Structure):
@@ -22466,7 +22466,7 @@ class VkSysmemColorSpaceFUCHSIA(ctypes.Structure):
 class VkTensorCaptureDescriptorDataInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensor: VkTensorARM
+    tensor: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22486,9 +22486,9 @@ class VkTensorCopyARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         dimensionCount: int = ...,
-        pSrcOffset: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pDstOffset: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pExtent: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSrcOffset: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pDstOffset: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pExtent: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkTensorCreateInfoARM(ctypes.Structure):
@@ -22504,10 +22504,10 @@ class VkTensorCreateInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         flags: VkTensorCreateFlagsARM = ...,
-        pDescription: VkTensorDescriptionARM | Sequence[VkTensorDescriptionARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pDescription: VkTensorDescriptionARM | Sequence[VkTensorDescriptionARM] | Buffer | ctypes.Array[Any] | int | None = ...,
         sharingMode: VkSharingMode = ...,
         queueFamilyIndexCount: int = ...,
-        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pQueueFamilyIndices: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkTensorDependencyInfoARM(ctypes.Structure):
@@ -22520,7 +22520,7 @@ class VkTensorDependencyInfoARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         tensorMemoryBarrierCount: int = ...,
-        pTensorMemoryBarriers: Sequence[VkTensorMemoryBarrierARM] | Buffer | ctypes.Array[Any] | None = ...,
+        pTensorMemoryBarriers: Sequence[VkTensorMemoryBarrierARM] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkTensorDescriptionARM(ctypes.Structure):
@@ -22539,8 +22539,8 @@ class VkTensorDescriptionARM(ctypes.Structure):
         tiling: VkTensorTilingARM = ...,
         format: VkFormat = ...,
         dimensionCount: int = ...,
-        pDimensions: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pDimensions: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStrides: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         usage: VkTensorUsageFlagsARM = ...,
     ) -> None: ...
 
@@ -22585,7 +22585,7 @@ class VkTensorMemoryBarrierARM(ctypes.Structure):
     dstAccessMask: VkAccessFlags2
     srcQueueFamilyIndex: int
     dstQueueFamilyIndex: int
-    tensor: VkTensorARM
+    tensor: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22602,7 +22602,7 @@ class VkTensorMemoryBarrierARM(ctypes.Structure):
 class VkTensorMemoryRequirementsInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensor: VkTensorARM
+    tensor: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22624,7 +22624,7 @@ class VkTensorRollingBackingCreateInfoARM(ctypes.Structure):
 class VkTensorViewCaptureDescriptorDataInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    tensorView: VkTensorViewARM
+    tensorView: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22636,7 +22636,7 @@ class VkTensorViewCreateInfoARM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkTensorViewCreateFlagsARM
-    tensor: VkTensorARM
+    tensor: int
     format: VkFormat
     def __init__(
         self,
@@ -22685,7 +22685,7 @@ class VkThrottleHintSubmitInfoSEC(ctypes.Structure):
 class VkTileMemoryBindInfoQCOM(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    memory: VkDeviceMemory
+    memory: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -22739,9 +22739,9 @@ class VkTimelineSemaphoreSubmitInfo(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         waitSemaphoreValueCount: int = ...,
-        pWaitSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pWaitSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         signalSemaphoreValueCount: int = ...,
-        pSignalSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSignalSemaphoreValues: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkTraceRaysIndirectCommand2KHR(ctypes.Structure):
@@ -22829,9 +22829,9 @@ class VkValidationFeaturesEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         enabledValidationFeatureCount: int = ...,
-        pEnabledValidationFeatures: Sequence[VkValidationFeatureEnableEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pEnabledValidationFeatures: Sequence[VkValidationFeatureEnableEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
         disabledValidationFeatureCount: int = ...,
-        pDisabledValidationFeatures: Sequence[VkValidationFeatureDisableEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pDisabledValidationFeatures: Sequence[VkValidationFeatureDisableEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkValidationFlagsEXT(ctypes.Structure):
@@ -22844,7 +22844,7 @@ class VkValidationFlagsEXT(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         disabledValidationCheckCount: int = ...,
-        pDisabledValidationChecks: Sequence[VkValidationCheckEXT] | Buffer | ctypes.Array[Any] | None = ...,
+        pDisabledValidationChecks: Sequence[VkValidationCheckEXT] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVertexInputAttributeDescription(ctypes.Structure):
@@ -22927,8 +22927,8 @@ class VkVideoBeginCodingInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkVideoBeginCodingFlagsKHR
-    videoSession: VkVideoSessionKHR
-    videoSessionParameters: VkVideoSessionParametersKHR
+    videoSession: int
+    videoSessionParameters: int
     referenceSlotCount: int
     pReferenceSlots: Any
     def __init__(
@@ -22939,7 +22939,7 @@ class VkVideoBeginCodingInfoKHR(ctypes.Structure):
         videoSession: VkVideoSessionKHR | int = ...,
         videoSessionParameters: VkVideoSessionParametersKHR | int = ...,
         referenceSlotCount: int = ...,
-        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoCapabilitiesKHR(ctypes.Structure):
@@ -22999,7 +22999,7 @@ class VkVideoDecodeAV1DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoDecodeAV1ReferenceInfo | Sequence[StdVideoDecodeAV1ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoDecodeAV1ReferenceInfo | Sequence[StdVideoDecodeAV1ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeAV1InlineSessionParametersInfoKHR(ctypes.Structure):
@@ -23010,7 +23010,7 @@ class VkVideoDecodeAV1InlineSessionParametersInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeAV1PictureInfoKHR(ctypes.Structure):
@@ -23026,12 +23026,12 @@ class VkVideoDecodeAV1PictureInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdPictureInfo: StdVideoDecodeAV1PictureInfo | Sequence[StdVideoDecodeAV1PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPictureInfo: StdVideoDecodeAV1PictureInfo | Sequence[StdVideoDecodeAV1PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         referenceNameSlotIndices: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         frameHeaderOffset: int = ...,
         tileCount: int = ...,
-        pTileOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pTileSizes: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pTileOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTileSizes: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeAV1ProfileInfoKHR(ctypes.Structure):
@@ -23055,7 +23055,7 @@ class VkVideoDecodeAV1SessionParametersCreateInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeCapabilitiesKHR(ctypes.Structure):
@@ -23090,7 +23090,7 @@ class VkVideoDecodeH264DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoDecodeH264ReferenceInfo | Sequence[StdVideoDecodeH264ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoDecodeH264ReferenceInfo | Sequence[StdVideoDecodeH264ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH264InlineSessionParametersInfoKHR(ctypes.Structure):
@@ -23102,8 +23102,8 @@ class VkVideoDecodeH264InlineSessionParametersInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdSPS: StdVideoH264SequenceParameterSet | Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdPPS: StdVideoH264PictureParameterSet | Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSPS: StdVideoH264SequenceParameterSet | Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdPPS: StdVideoH264PictureParameterSet | Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH264PictureInfoKHR(ctypes.Structure):
@@ -23116,9 +23116,9 @@ class VkVideoDecodeH264PictureInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdPictureInfo: StdVideoDecodeH264PictureInfo | Sequence[StdVideoDecodeH264PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPictureInfo: StdVideoDecodeH264PictureInfo | Sequence[StdVideoDecodeH264PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         sliceCount: int = ...,
-        pSliceOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSliceOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH264ProfileInfoKHR(ctypes.Structure):
@@ -23146,9 +23146,9 @@ class VkVideoDecodeH264SessionParametersAddInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stdSPSCount: int = ...,
-        pStdSPSs: Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSPSs: Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdPPSCount: int = ...,
-        pStdPPSs: Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPPSs: Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH264SessionParametersCreateInfoKHR(ctypes.Structure):
@@ -23163,7 +23163,7 @@ class VkVideoDecodeH264SessionParametersCreateInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         maxStdSPSCount: int = ...,
         maxStdPPSCount: int = ...,
-        pParametersAddInfo: VkVideoDecodeH264SessionParametersAddInfoKHR | Sequence[VkVideoDecodeH264SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pParametersAddInfo: VkVideoDecodeH264SessionParametersAddInfoKHR | Sequence[VkVideoDecodeH264SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH265CapabilitiesKHR(ctypes.Structure):
@@ -23185,7 +23185,7 @@ class VkVideoDecodeH265DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoDecodeH265ReferenceInfo | Sequence[StdVideoDecodeH265ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoDecodeH265ReferenceInfo | Sequence[StdVideoDecodeH265ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH265InlineSessionParametersInfoKHR(ctypes.Structure):
@@ -23198,9 +23198,9 @@ class VkVideoDecodeH265InlineSessionParametersInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdVPS: StdVideoH265VideoParameterSet | Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdSPS: StdVideoH265SequenceParameterSet | Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdPPS: StdVideoH265PictureParameterSet | Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdVPS: StdVideoH265VideoParameterSet | Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdSPS: StdVideoH265SequenceParameterSet | Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdPPS: StdVideoH265PictureParameterSet | Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH265PictureInfoKHR(ctypes.Structure):
@@ -23213,9 +23213,9 @@ class VkVideoDecodeH265PictureInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdPictureInfo: StdVideoDecodeH265PictureInfo | Sequence[StdVideoDecodeH265PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPictureInfo: StdVideoDecodeH265PictureInfo | Sequence[StdVideoDecodeH265PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         sliceSegmentCount: int = ...,
-        pSliceSegmentOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pSliceSegmentOffsets: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH265ProfileInfoKHR(ctypes.Structure):
@@ -23243,11 +23243,11 @@ class VkVideoDecodeH265SessionParametersAddInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stdVPSCount: int = ...,
-        pStdVPSs: Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdVPSs: Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdSPSCount: int = ...,
-        pStdSPSs: Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSPSs: Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdPPSCount: int = ...,
-        pStdPPSs: Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPPSs: Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeH265SessionParametersCreateInfoKHR(ctypes.Structure):
@@ -23264,14 +23264,14 @@ class VkVideoDecodeH265SessionParametersCreateInfoKHR(ctypes.Structure):
         maxStdVPSCount: int = ...,
         maxStdSPSCount: int = ...,
         maxStdPPSCount: int = ...,
-        pParametersAddInfo: VkVideoDecodeH265SessionParametersAddInfoKHR | Sequence[VkVideoDecodeH265SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pParametersAddInfo: VkVideoDecodeH265SessionParametersAddInfoKHR | Sequence[VkVideoDecodeH265SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkVideoDecodeFlagsKHR
-    srcBuffer: VkBuffer
+    srcBuffer: int
     srcBufferOffset: int
     srcBufferRange: int
     dstPictureResource: VkVideoPictureResourceInfoKHR
@@ -23287,9 +23287,9 @@ class VkVideoDecodeInfoKHR(ctypes.Structure):
         srcBufferOffset: int = ...,
         srcBufferRange: int = ...,
         dstPictureResource: VkVideoPictureResourceInfoKHR = ...,
-        pSetupReferenceSlot: VkVideoReferenceSlotInfoKHR | Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetupReferenceSlot: VkVideoReferenceSlotInfoKHR | Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         referenceSlotCount: int = ...,
-        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoDecodeUsageInfoKHR(ctypes.Structure):
@@ -23326,7 +23326,7 @@ class VkVideoDecodeVP9PictureInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdPictureInfo: StdVideoDecodeVP9PictureInfo | Sequence[StdVideoDecodeVP9PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPictureInfo: StdVideoDecodeVP9PictureInfo | Sequence[StdVideoDecodeVP9PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         referenceNameSlotIndices: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         uncompressedHeaderOffset: int = ...,
         compressedHeaderOffset: int = ...,
@@ -23409,7 +23409,7 @@ class VkVideoEncodeAV1DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoEncodeAV1ReferenceInfo | Sequence[StdVideoEncodeAV1ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoEncodeAV1ReferenceInfo | Sequence[StdVideoEncodeAV1ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeAV1FrameSizeKHR(ctypes.Structure):
@@ -23457,7 +23457,7 @@ class VkVideoEncodeAV1PictureInfoKHR(ctypes.Structure):
         predictionMode: VkVideoEncodeAV1PredictionModeKHR = ...,
         rateControlGroup: VkVideoEncodeAV1RateControlGroupKHR = ...,
         constantQIndex: int = ...,
-        pStdPictureInfo: StdVideoEncodeAV1PictureInfo | Sequence[StdVideoEncodeAV1PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPictureInfo: StdVideoEncodeAV1PictureInfo | Sequence[StdVideoEncodeAV1PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         referenceNameSlotIndices: Sequence[Any] | Buffer | ctypes.Array[Any] = ...,
         primaryReferenceCdfOnly: int = ...,
         generateObuExtensionHeader: int = ...,
@@ -23601,10 +23601,10 @@ class VkVideoEncodeAV1SessionParametersCreateInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdDecoderModelInfo: StdVideoEncodeAV1DecoderModelInfo | Sequence[StdVideoEncodeAV1DecoderModelInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSequenceHeader: StdVideoAV1SequenceHeader | Sequence[StdVideoAV1SequenceHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdDecoderModelInfo: StdVideoEncodeAV1DecoderModelInfo | Sequence[StdVideoEncodeAV1DecoderModelInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdOperatingPointCount: int = ...,
-        pStdOperatingPoints: Sequence[StdVideoEncodeAV1OperatingPointInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdOperatingPoints: Sequence[StdVideoEncodeAV1OperatingPointInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeCapabilitiesKHR(ctypes.Structure):
@@ -23686,7 +23686,7 @@ class VkVideoEncodeH264DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoEncodeH264ReferenceInfo | Sequence[StdVideoEncodeH264ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoEncodeH264ReferenceInfo | Sequence[StdVideoEncodeH264ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH264FrameSizeKHR(ctypes.Structure):
@@ -23722,7 +23722,7 @@ class VkVideoEncodeH264NaluSliceInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         constantQp: int = ...,
-        pStdSliceHeader: StdVideoEncodeH264SliceHeader | Sequence[StdVideoEncodeH264SliceHeader] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSliceHeader: StdVideoEncodeH264SliceHeader | Sequence[StdVideoEncodeH264SliceHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH264PictureInfoKHR(ctypes.Structure):
@@ -23737,8 +23737,8 @@ class VkVideoEncodeH264PictureInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         naluSliceEntryCount: int = ...,
-        pNaluSliceEntries: Sequence[VkVideoEncodeH264NaluSliceInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdPictureInfo: StdVideoEncodeH264PictureInfo | Sequence[StdVideoEncodeH264PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pNaluSliceEntries: Sequence[VkVideoEncodeH264NaluSliceInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdPictureInfo: StdVideoEncodeH264PictureInfo | Sequence[StdVideoEncodeH264PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
         generatePrefixNalu: int = ...,
     ) -> None: ...
 
@@ -23864,9 +23864,9 @@ class VkVideoEncodeH264SessionParametersAddInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stdSPSCount: int = ...,
-        pStdSPSs: Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSPSs: Sequence[StdVideoH264SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdPPSCount: int = ...,
-        pStdPPSs: Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPPSs: Sequence[StdVideoH264PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH264SessionParametersCreateInfoKHR(ctypes.Structure):
@@ -23881,7 +23881,7 @@ class VkVideoEncodeH264SessionParametersCreateInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         maxStdSPSCount: int = ...,
         maxStdPPSCount: int = ...,
-        pParametersAddInfo: VkVideoEncodeH264SessionParametersAddInfoKHR | Sequence[VkVideoEncodeH264SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pParametersAddInfo: VkVideoEncodeH264SessionParametersAddInfoKHR | Sequence[VkVideoEncodeH264SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH264SessionParametersFeedbackInfoKHR(ctypes.Structure):
@@ -23963,7 +23963,7 @@ class VkVideoEncodeH265DpbSlotInfoKHR(ctypes.Structure):
         self,
         sType: VkStructureType = ...,
         pNext: Any = ...,
-        pStdReferenceInfo: StdVideoEncodeH265ReferenceInfo | Sequence[StdVideoEncodeH265ReferenceInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdReferenceInfo: StdVideoEncodeH265ReferenceInfo | Sequence[StdVideoEncodeH265ReferenceInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH265FrameSizeKHR(ctypes.Structure):
@@ -23999,7 +23999,7 @@ class VkVideoEncodeH265NaluSliceSegmentInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         constantQp: int = ...,
-        pStdSliceSegmentHeader: StdVideoEncodeH265SliceSegmentHeader | Sequence[StdVideoEncodeH265SliceSegmentHeader] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSliceSegmentHeader: StdVideoEncodeH265SliceSegmentHeader | Sequence[StdVideoEncodeH265SliceSegmentHeader] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH265PictureInfoKHR(ctypes.Structure):
@@ -24013,8 +24013,8 @@ class VkVideoEncodeH265PictureInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         naluSliceSegmentEntryCount: int = ...,
-        pNaluSliceSegmentEntries: Sequence[VkVideoEncodeH265NaluSliceSegmentInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
-        pStdPictureInfo: StdVideoEncodeH265PictureInfo | Sequence[StdVideoEncodeH265PictureInfo] | Buffer | ctypes.Array[Any] | None = ...,
+        pNaluSliceSegmentEntries: Sequence[VkVideoEncodeH265NaluSliceSegmentInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pStdPictureInfo: StdVideoEncodeH265PictureInfo | Sequence[StdVideoEncodeH265PictureInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH265ProfileInfoKHR(ctypes.Structure):
@@ -24139,11 +24139,11 @@ class VkVideoEncodeH265SessionParametersAddInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         stdVPSCount: int = ...,
-        pStdVPSs: Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdVPSs: Sequence[StdVideoH265VideoParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdSPSCount: int = ...,
-        pStdSPSs: Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdSPSs: Sequence[StdVideoH265SequenceParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
         stdPPSCount: int = ...,
-        pStdPPSs: Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdPPSs: Sequence[StdVideoH265PictureParameterSet] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH265SessionParametersCreateInfoKHR(ctypes.Structure):
@@ -24160,7 +24160,7 @@ class VkVideoEncodeH265SessionParametersCreateInfoKHR(ctypes.Structure):
         maxStdVPSCount: int = ...,
         maxStdSPSCount: int = ...,
         maxStdPPSCount: int = ...,
-        pParametersAddInfo: VkVideoEncodeH265SessionParametersAddInfoKHR | Sequence[VkVideoEncodeH265SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pParametersAddInfo: VkVideoEncodeH265SessionParametersAddInfoKHR | Sequence[VkVideoEncodeH265SessionParametersAddInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoEncodeH265SessionParametersFeedbackInfoKHR(ctypes.Structure):
@@ -24203,7 +24203,7 @@ class VkVideoEncodeInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkVideoEncodeFlagsKHR
-    dstBuffer: VkBuffer
+    dstBuffer: int
     dstBufferOffset: int
     dstBufferRange: int
     srcPictureResource: VkVideoPictureResourceInfoKHR
@@ -24220,9 +24220,9 @@ class VkVideoEncodeInfoKHR(ctypes.Structure):
         dstBufferOffset: int = ...,
         dstBufferRange: int = ...,
         srcPictureResource: VkVideoPictureResourceInfoKHR = ...,
-        pSetupReferenceSlot: VkVideoReferenceSlotInfoKHR | Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pSetupReferenceSlot: VkVideoReferenceSlotInfoKHR | Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         referenceSlotCount: int = ...,
-        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pReferenceSlots: Sequence[VkVideoReferenceSlotInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         precedingExternallyEncodedBytes: int = ...,
     ) -> None: ...
 
@@ -24307,7 +24307,7 @@ class VkVideoEncodeQuantizationMapCapabilitiesKHR(ctypes.Structure):
 class VkVideoEncodeQuantizationMapInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    quantizationMap: VkImageView
+    quantizationMap: int
     quantizationMapExtent: VkExtent2D
     def __init__(
         self,
@@ -24344,7 +24344,7 @@ class VkVideoEncodeRateControlInfoKHR(ctypes.Structure):
         flags: VkVideoEncodeRateControlFlagsKHR = ...,
         rateControlMode: VkVideoEncodeRateControlModeFlagBitsKHR = ...,
         layerCount: int = ...,
-        pLayers: Sequence[VkVideoEncodeRateControlLayerInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pLayers: Sequence[VkVideoEncodeRateControlLayerInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         virtualBufferSizeInMs: int = ...,
         initialVirtualBufferSizeInMs: int = ...,
     ) -> None: ...
@@ -24408,7 +24408,7 @@ class VkVideoEncodeSessionParametersFeedbackInfoKHR(ctypes.Structure):
 class VkVideoEncodeSessionParametersGetInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    videoSessionParameters: VkVideoSessionParametersKHR
+    videoSessionParameters: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -24516,7 +24516,7 @@ class VkVideoFormatQuantizationMapPropertiesKHR(ctypes.Structure):
 class VkVideoInlineQueryInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    queryPool: VkQueryPool
+    queryPool: int
     firstQuery: int
     queryCount: int
     def __init__(
@@ -24534,7 +24534,7 @@ class VkVideoPictureResourceInfoKHR(ctypes.Structure):
     codedOffset: VkOffset2D
     codedExtent: VkExtent2D
     baseArrayLayer: int
-    imageViewBinding: VkImageView
+    imageViewBinding: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -24572,7 +24572,7 @@ class VkVideoProfileListInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         profileCount: int = ...,
-        pProfiles: Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pProfiles: Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoReferenceIntraRefreshInfoKHR(ctypes.Structure):
@@ -24596,7 +24596,7 @@ class VkVideoReferenceSlotInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         slotIndex: int = ...,
-        pPictureResource: VkVideoPictureResourceInfoKHR | Sequence[VkVideoPictureResourceInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pPictureResource: VkVideoPictureResourceInfoKHR | Sequence[VkVideoPictureResourceInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoSessionCreateInfoKHR(ctypes.Structure):
@@ -24617,13 +24617,13 @@ class VkVideoSessionCreateInfoKHR(ctypes.Structure):
         pNext: Any = ...,
         queueFamilyIndex: int = ...,
         flags: VkVideoSessionCreateFlagsKHR = ...,
-        pVideoProfile: VkVideoProfileInfoKHR | Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | None = ...,
+        pVideoProfile: VkVideoProfileInfoKHR | Sequence[VkVideoProfileInfoKHR] | Buffer | ctypes.Array[Any] | int | None = ...,
         pictureFormat: VkFormat = ...,
         maxCodedExtent: VkExtent2D = ...,
         referencePictureFormat: VkFormat = ...,
         maxDpbSlots: int = ...,
         maxActiveReferencePictures: int = ...,
-        pStdHeaderVersion: VkExtensionProperties | Sequence[VkExtensionProperties] | Buffer | ctypes.Array[Any] | None = ...,
+        pStdHeaderVersion: VkExtensionProperties | Sequence[VkExtensionProperties] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkVideoSessionMemoryRequirementsKHR(ctypes.Structure):
@@ -24643,8 +24643,8 @@ class VkVideoSessionParametersCreateInfoKHR(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     flags: VkVideoSessionParametersCreateFlagsKHR
-    videoSessionParametersTemplate: VkVideoSessionParametersKHR
-    videoSession: VkVideoSessionKHR
+    videoSessionParametersTemplate: int
+    videoSession: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -24730,12 +24730,12 @@ class VkWin32KeyedMutexAcquireReleaseInfoKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         acquireCount: int = ...,
-        pAcquireSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pAcquireKeys: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pAcquireTimeouts: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAcquireSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pAcquireKeys: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pAcquireTimeouts: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         releaseCount: int = ...,
-        pReleaseSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pReleaseKeys: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pReleaseSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pReleaseKeys: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWin32KeyedMutexAcquireReleaseInfoNV(ctypes.Structure):
@@ -24753,12 +24753,12 @@ class VkWin32KeyedMutexAcquireReleaseInfoNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         acquireCount: int = ...,
-        pAcquireSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pAcquireKeys: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
-        pAcquireTimeoutMilliseconds: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAcquireSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pAcquireKeys: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pAcquireTimeoutMilliseconds: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
         releaseCount: int = ...,
-        pReleaseSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | None = ...,
-        pReleaseKeys: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pReleaseSyncs: Sequence[VkDeviceMemory | int] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pReleaseKeys: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWin32SurfaceCreateInfoKHR(ctypes.Structure):
@@ -24779,7 +24779,7 @@ class VkWin32SurfaceCreateInfoKHR(ctypes.Structure):
 class VkWriteDescriptorSet(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
-    dstSet: VkDescriptorSet
+    dstSet: int
     dstBinding: int
     dstArrayElement: int
     descriptorCount: int
@@ -24796,9 +24796,9 @@ class VkWriteDescriptorSet(ctypes.Structure):
         dstArrayElement: int = ...,
         descriptorCount: int = ...,
         descriptorType: VkDescriptorType = ...,
-        pImageInfo: Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pBufferInfo: Sequence[VkDescriptorBufferInfo] | Buffer | ctypes.Array[Any] | None = ...,
-        pTexelBufferView: Sequence[VkBufferView | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pImageInfo: Sequence[VkDescriptorImageInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pBufferInfo: Sequence[VkDescriptorBufferInfo] | Buffer | ctypes.Array[Any] | int | None = ...,
+        pTexelBufferView: Sequence[VkBufferView | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWriteDescriptorSetAccelerationStructureKHR(ctypes.Structure):
@@ -24811,7 +24811,7 @@ class VkWriteDescriptorSetAccelerationStructureKHR(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         accelerationStructureCount: int = ...,
-        pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAccelerationStructures: Sequence[VkAccelerationStructureKHR | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWriteDescriptorSetAccelerationStructureNV(ctypes.Structure):
@@ -24824,7 +24824,7 @@ class VkWriteDescriptorSetAccelerationStructureNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         accelerationStructureCount: int = ...,
-        pAccelerationStructures: Sequence[VkAccelerationStructureNV | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAccelerationStructures: Sequence[VkAccelerationStructureNV | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWriteDescriptorSetInlineUniformBlock(ctypes.Structure):
@@ -24850,7 +24850,7 @@ class VkWriteDescriptorSetPartitionedAccelerationStructureNV(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         accelerationStructureCount: int = ...,
-        pAccelerationStructures: Sequence[int] | Buffer | ctypes.Array[Any] | None = ...,
+        pAccelerationStructures: Sequence[int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWriteDescriptorSetTensorARM(ctypes.Structure):
@@ -24863,14 +24863,14 @@ class VkWriteDescriptorSetTensorARM(ctypes.Structure):
         sType: VkStructureType = ...,
         pNext: Any = ...,
         tensorViewCount: int = ...,
-        pTensorViews: Sequence[VkTensorViewARM | int] | Buffer | ctypes.Array[Any] | None = ...,
+        pTensorViews: Sequence[VkTensorViewARM | int] | Buffer | ctypes.Array[Any] | int | None = ...,
     ) -> None: ...
 
 class VkWriteIndirectExecutionSetPipelineEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     index: int
-    pipeline: VkPipeline
+    pipeline: int
     def __init__(
         self,
         sType: VkStructureType = ...,
@@ -24883,7 +24883,7 @@ class VkWriteIndirectExecutionSetShaderEXT(ctypes.Structure):
     sType: VkStructureType
     pNext: Any
     index: int
-    shader: VkShaderEXT
+    shader: int
     def __init__(
         self,
         sType: VkStructureType = ...,

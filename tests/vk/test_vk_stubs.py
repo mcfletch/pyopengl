@@ -55,6 +55,16 @@ def _annotated(tree):
     }
 
 
+def _calls(tree):
+    """``{command: its __call__}``: each command is an object of a class of its own."""
+    found = {}
+    for name, node in _classes(tree).items():
+        calls = _functions(node)
+        if name.startswith('_vk') and '__call__' in calls:
+            found[name[1:]] = calls['__call__']
+    return found
+
+
 def _parameters(function):
     return [argument.arg for argument in function.args.args if argument.arg != 'self']
 
@@ -67,11 +77,19 @@ def _rename(name):
 
 
 class TestCommands:
-    def test_every_command_has_a_function(self, api_stub):
-        assert set(tables.data()['commands']) <= set(_functions(api_stub))
+    def test_every_command_is_an_object_that_can_be_called(self, api_stub):
+        commands = set(tables.data()['commands'])
+        assert commands <= set(_calls(api_stub))
+        assert commands <= set(_annotated(api_stub))
+
+    def test_a_command_says_whether_it_is_available_and_where_it_is(self, api_stub):
+        base = _functions(_classes(api_stub)['_Command'])
+        assert set(base) == {'address', 'available'}
+        assert ast.unparse(base['available'].returns) == 'bool'
+        assert ast.unparse(_annotated(api_stub)['vkCreateBuffer'].annotation) == '_vkCreateBuffer'
 
     def test_each_function_takes_the_parameters_of_its_command(self, api_stub):
-        functions = _functions(api_stub)
+        functions = _calls(api_stub)
         wrong = []
         for name, entry in tables.data()['commands'].items():
             expected = [_rename(parameter[0]) for parameter in entry[2]]
@@ -80,7 +98,7 @@ class TestCommands:
         assert not wrong, wrong[:10]
 
     def test_only_the_arguments_a_caller_may_leave_out_have_defaults(self, api_stub):
-        functions = _functions(api_stub)
+        functions = _calls(api_stub)
         wrong = []
         for name, entry in tables.data()['commands'].items():
             arguments = functions[name].args
@@ -90,11 +108,11 @@ class TestCommands:
         assert not wrong, wrong[:10]
 
     def test_a_command_the_loader_returns_a_handle_from_says_so(self, api_stub):
-        function = _functions(api_stub)['vkCreateBuffer']
+        function = _calls(api_stub)['vkCreateBuffer']
         assert ast.unparse(function.returns) == 'VkBuffer'
 
     def test_a_command_that_fills_an_array_returns_a_list(self, api_stub):
-        function = _functions(api_stub)['vkEnumeratePhysicalDevices']
+        function = _calls(api_stub)['vkEnumeratePhysicalDevices']
         assert ast.unparse(function.returns) == 'list[VkPhysicalDevice]'
 
 
