@@ -12,14 +12,15 @@ SIZE = 64
 EXTENSIONS = ('VK_KHR_acceleration_structure', 'VK_KHR_ray_tracing_pipeline', 'VK_KHR_deferred_host_operations')
 
 
-def ray_tracing_device(api, extensions=(), pipeline_features=None, **structure_features):
+def ray_tracing_device(api, extensions=(), pipeline_features=None, validation=True, **structure_features):
     """A device with acceleration structures and ray tracing pipelines enabled.  ``extensions`` and
     ``pipeline_features`` (a dictionary of feature members) add to what they enable, and
-    ``structure_features`` are further members of the acceleration structure feature structure."""
+    ``structure_features`` are further members of the acceleration structure feature structure.
+    ``validation=False`` leaves the validation layer out."""
     features = api.VkPhysicalDeviceAccelerationStructureFeaturesKHR(
         accelerationStructure=True, **structure_features,
         pNext=api.VkPhysicalDeviceRayTracingPipelineFeaturesKHR(rayTracingPipeline=True, **(pipeline_features or {})))
-    return Device(api, EXTENSIONS + tuple(extensions), features)
+    return Device(api, EXTENSIONS + tuple(extensions), features, validation=validation)
 
 
 def aligned(value, alignment):
