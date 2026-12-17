@@ -6,10 +6,16 @@ import pytest
 from vkharness import Device
 
 
+@pytest.fixture
+def atom(device):
+    """The non-coherent atom size of the device, in bytes: the size the mapped range
+    commands move at, which the tests work in multiples of."""
+    return device.properties.limits.nonCoherentAtomSize
+
+
 class TestMappedMemoryRanges:
-    def test_flushing_a_mapped_range_keeps_what_the_host_wrote(self, device, api):
+    def test_flushing_a_mapped_range_keeps_what_the_host_wrote(self, device, api, atom):
         """vkFlushMappedMemoryRanges answers VK_SUCCESS for every range it is given, and the bytes stay put."""
-        atom = device.properties.limits.nonCoherentAtomSize
         _, memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
         _, other_memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
         data = bytes(range(2 * atom))
@@ -32,9 +38,8 @@ class TestMappedMemoryRanges:
         assert device.read(memory, 2 * atom) == data
         assert device.read(other_memory, 2 * atom) == other_data
 
-    def test_invalidating_a_mapped_range_reads_what_the_queue_wrote(self, device, api):
+    def test_invalidating_a_mapped_range_reads_what_the_queue_wrote(self, device, api, atom):
         """A queue copies a pattern into a host-visible memory; invalidating the range lets the host read it."""
-        atom = device.properties.limits.nonCoherentAtomSize
         source, source_memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
         pattern = bytes(range(2 * atom))
         device.write(source_memory, pattern)

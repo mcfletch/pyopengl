@@ -5,9 +5,24 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, single_attachment_render_pass
 
-from vkharness import Device
+from vkharness import Device, silent
+
+#: The side of the square image the draw tests fill, in pixels.
+SIZE = 8
+
+#: The vertices the draw tests bind, two floats each: (-1, -1), (1, -1), (-1, 1) and (1, 1),
+#: the four corners of the image.
+CORNERS = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
+
+#: The indices of the two triangles of the image: the lower left one is 0, 1 and 2,
+#: the upper right one 1, 3 and 2.
+INDICES = array.array('I', [0, 1, 2, 1, 3, 2])
+
+#: The opaque white and the opaque red the fragment shader writes, four bytes each.
+WHITE = b'\xff\xff\xff\xff'
+RED = b'\xff\x00\x00\xff'
 
 
 @pytest.fixture
@@ -30,68 +45,94 @@ def supports(api, name):
         api.vkDestroyInstance(instance)
 
 
-def drawn_pixels(device, memory, size):
-    """The framebuffer positions whose colour is opaque white."""
-    pixels = device.read(memory, size * size * 4)
-    return {index for index in range(size * size)
-            if pixels[index * 4:index * 4 + 4] == b'\xff\xff\xff\xff'}
+class Scene:
+    """A square image to draw into, and the objects that draw into it: a render pass,
+    a pipeline drawing ``corners``, a framebuffer over the image, and a buffer the
+    image is copied back into."""
+
+    def __init__(self, device, api, corners=CORNERS, indices=None, render_pass=None):
+        self.api = api
+        self.device = device
+        self.size = SIZE
+        image, view = device.image(
+            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+        self.image = image
+        self.readback, self.memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        self.render_pass = (single_attachment_render_pass(device) if render_pass is None
+                            else device.own(api.vkDestroyRenderPass, render_pass))
+        self.pipeline, self.layout = flat_pipeline(device, SIZE, self.render_pass)
+        self.framebuffer = framebuffer_for(device, self.render_pass, [view], SIZE)
+        self.vertices = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
+        self.index_buffer = None
+        if indices is not None:
+            self.index_buffer = device.buffer(
+                len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)[0]
+
+    def pixels(self, colour):
+        """The positions of the readback buffer that hold ``colour``."""
+        return colour_pixels(self.device, self.memory, self.size, colour)
+
+    def record(self, contents, before=None, after=None, subpass_contents=None, bind=True):
+        """Submit a command buffer that opens a render pass over the image, binds the
+        pipeline and the vertices, runs ``contents(command_buffer)`` inside the pass,
+        and copies the image into the readback buffer.  ``before`` and ``after``, each
+        a function of the command buffer, are recorded around the render pass.  A pass
+        that runs secondary command buffers binds nothing itself: ``bind`` is false and
+        ``contents`` binds the states it draws with."""
+        api = self.api
+
+        def run(command_buffer):
+            if before is not None:
+                before(command_buffer)
+            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+                renderPass=self.render_pass, framebuffer=self.framebuffer,
+                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(SIZE, SIZE)),
+                clearValueCount=1,
+                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
+                    float32=(0.0, 0.0, 0.0, 0.0)))],
+            ), subpass_contents or api.VK_SUBPASS_CONTENTS_INLINE)
+            if bind:
+                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, self.pipeline)
+                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [self.vertices], [0])
+                api.vkCmdPushConstants(
+                    command_buffer, self.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            contents(command_buffer)
+            api.vkCmdEndRenderPass(command_buffer)
+            if after is not None:
+                after(command_buffer)
+            self.device.transition(
+                command_buffer, self.image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            self.device.copy_to_buffer(command_buffer, self.image, SIZE, SIZE, self.readback)
+
+        self.device.run(run)
 
 
 class TestDrawIndexed:
     def test_first_index_and_vertex_offset_choose_the_vertices_a_draw_uses(self, device, api):
         """One index buffer of two triangles drawn three ways: by first index, and by
         a vertex offset over the first three indices, each putting its own half on screen."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        indices = array.array('I', [0, 1, 2, 1, 3, 2])
-        index_buffer, _ = device.buffer(len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)
+        scene = Scene(device, api, indices=INDICES)
 
         def draw(first_index, vertex_offset):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdBindIndexBuffer(command_buffer, index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            def contents(command_buffer):
+                api.vkCmdBindIndexBuffer(command_buffer, scene.index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
                 api.vkCmdDrawIndexed(command_buffer, 3, 1, first_index, vertex_offset, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
-            return drawn_pixels(device, memory, size)
+            scene.record(contents)
+            return scene.pixels(WHITE)
 
-        try:
-            from_first_index = draw(3, 0)
-            from_vertex_offset = draw(0, 1)
-            # The first three indices name the lower-left triangle, the last three the
-            # upper-right, and the offset over the first three reaches the same vertices.
-            assert from_first_index and from_vertex_offset
-            assert from_first_index == from_vertex_offset
-            first, second = from_first_index, draw(0, 0)
-            assert first != second
-            assert first | second == set(range(size * size))
-            assert not first & second
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        from_first_index = draw(3, 0)
+        from_vertex_offset = draw(0, 1)
+        # The first three indices name the lower-left triangle, the last three the
+        # upper-right, and the offset over the first three reaches the same vertices.
+        assert from_first_index and from_vertex_offset
+        assert from_first_index == from_vertex_offset
+        first, second = from_first_index, draw(0, 0)
+        assert first != second
+        assert first | second == set(range(SIZE * SIZE))
+        assert not first & second
+        silent(device)
 
 
 class TestDrawIndexedIndirect:
@@ -100,60 +141,31 @@ class TestDrawIndexedIndirect:
         the framebuffer, drawing both paints the whole, and the stride skips the padding between them."""
         if not supports(api, 'multiDrawIndirect'):
             pytest.skip('the device does not offer multiDrawIndirect')
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        indices = array.array('I', [0, 1, 2, 1, 3, 2])
-        index_buffer, _ = device.buffer(len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)
+        scene = Scene(device, api, indices=INDICES)
         command = struct.pack('<IIIII', 3, 1, 0, 0, 0)
         second_command = struct.pack('<IIIII', 3, 1, 3, 0, 0)
+        # Each indirect command holds five uint32 plus eight bytes of padding before the next.
         stride = 24
         indirect, _ = device.buffer(
             2 * stride, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
             data=command + b'\0' * (stride - len(command)) + second_command + b'\0' * (stride - len(second_command)))
 
         def draw(draw_count):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdBindIndexBuffer(command_buffer, index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            def contents(command_buffer):
+                api.vkCmdBindIndexBuffer(command_buffer, scene.index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
                 api.vkCmdDrawIndexedIndirect(command_buffer, indirect, 0, draw_count, stride)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
-            return drawn_pixels(device, memory, size)
+            scene.record(contents)
+            return scene.pixels(WHITE)
 
-        try:
-            one = draw(1)
-            two = draw(2)
-            assert one and two
-            # The first command paints one triangle, the second command the other: drawing
-            # both leaves every pixel drawn, and each half is what one command drew.
-            assert one < two
-            assert two == set(range(size * size))
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        one = draw(1)
+        two = draw(2)
+        assert one and two
+        # The first command paints one triangle, the second command the other: drawing
+        # both leaves every pixel drawn, and each half is what one command drew.
+        assert one < two
+        assert two == set(range(SIZE * SIZE))
+        silent(device)
 
 
 class TestDrawIndirect:
@@ -162,171 +174,86 @@ class TestDrawIndirect:
         vertex, one from the second, each painting its own half of the framebuffer."""
         if not supports(api, 'multiDrawIndirect'):
             pytest.skip('the device does not offer multiDrawIndirect')
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        scene = Scene(device, api)
         indirect, _ = device.buffer(
             32, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
             data=struct.pack('<IIII', 3, 1, 0, 0) + struct.pack('<IIII', 3, 1, 1, 0))
 
         def draw(draw_count):
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            def contents(command_buffer):
                 api.vkCmdDrawIndirect(command_buffer, indirect, 0, draw_count, 16)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
-            return drawn_pixels(device, memory, size)
+            scene.record(contents)
+            return scene.pixels(WHITE)
 
-        try:
-            one = draw(1)
-            two = draw(2)
-            assert one and two
-            # The first command draws vertices 0, 1 and 2, the second draws vertices 1, 2
-            # and 3: drawing both leaves every pixel drawn.
-            assert one < two
-            assert two == set(range(size * size))
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        one = draw(1)
+        two = draw(2)
+        assert one and two
+        # The first command draws vertices 0, 1 and 2, the second draws vertices 1, 2
+        # and 3: drawing both leaves every pixel drawn.
+        assert one < two
+        assert two == set(range(SIZE * SIZE))
+        silent(device)
+
 
 class TestEndQuery:
     def test_end_query_stops_the_count_at_what_the_draw_wrote(self, device, api):
         """An occlusion query ended round a draw counts its samples; one begun and ended
         round nothing counts none, and the count stops where vkCmdEndQuery was recorded."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        scene = Scene(device, api)
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_OCCLUSION, queryCount=2))
         try:
-            def record(command_buffer):
+            def begin_query_0(command_buffer):
                 api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
                 api.vkCmdBeginQuery(command_buffer, pool, 0, 0)
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
+
+            def end_both_queries(command_buffer):
                 api.vkCmdEndQuery(command_buffer, pool, 0)
                 api.vkCmdBeginQuery(command_buffer, pool, 1, 0)
                 api.vkCmdEndQuery(command_buffer, pool, 1)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
+            def contents(command_buffer):
+                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+
+            scene.record(contents, before=begin_query_0, after=end_both_queries)
             results = (ctypes.c_uint64 * 2)()
             assert api.vkGetQueryPoolResults(
                 device.handle, pool, 0, 2, ctypes.sizeof(results), results,
                 ctypes.sizeof(ctypes.c_uint64), api.VK_QUERY_RESULT_64_BIT) == api.VK_SUCCESS
             assert results[0] > 0
             assert results[1] == 0
-            drawn = drawn_pixels(device, memory, size)
-            assert 0 < len(drawn) < size * size
+            drawn = scene.pixels(WHITE)
+            assert 0 < len(drawn) < SIZE * SIZE
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestEndRenderPass:
     def test_end_render_pass_stores_the_attachment_and_lets_recording_continue(self, device, api):
         """The colour a pass stores is what the attachment holds after vkCmdEndRenderPass,
         and the command buffer keeps recording transfer commands over it in the same submission."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        try:
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
+        scene = Scene(device, api)
 
-            device.run(record)
-            drawn = drawn_pixels(device, memory, size)
-            # The pass stored its attachment: the drawn triangle is in the readback and the
-            # pixels it did not cover hold the clear colour.
-            assert 0 < len(drawn) < size * size
-            pixels = device.read(memory, size * size * 4)
-            assert all(pixels[i * 4:i * 4 + 4] in (b'\xff\xff\xff\xff', b'\x00\x00\x00\x00')
-                       for i in range(size * size))
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        def contents(command_buffer):
+            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+
+        scene.record(contents)
+        # The pass stored its attachment: the drawn triangle is in the readback and the
+        # pixels it did not cover hold the clear colour.
+        drawn = scene.pixels(WHITE)
+        assert 0 < len(drawn) < SIZE * SIZE
+        pixels = device.read(scene.memory, SIZE * SIZE * 4)
+        assert all(pixels[i * 4:i * 4 + 4] in (WHITE, b'\x00\x00\x00\x00') for i in range(SIZE * SIZE))
+        silent(device)
 
 
 class TestExecuteCommands:
     def test_a_primary_command_buffer_runs_the_secondary_one(self, device, api):
         """A secondary command buffer holds the draw commands; the primary opens the render
         pass around it, executes it, and the framebuffer shows exactly what it drew."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device, owned=False)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        scene = Scene(device, api)
         [secondary] = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
             commandPool=device.pool, level=api.VK_COMMAND_BUFFER_LEVEL_SECONDARY, commandBufferCount=1))
         try:
@@ -334,37 +261,24 @@ class TestExecuteCommands:
                 flags=api.VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
                 | api.VK_COMMAND_BUFFER_USAGE_RENDER_PASS_CONTINUE_BIT,
                 pInheritanceInfo=api.VkCommandBufferInheritanceInfo(
-                    renderPass=render_pass, subpass=0, framebuffer=framebuffer)))
-            api.vkCmdBindPipeline(secondary, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-            api.vkCmdBindVertexBuffers(secondary, 0, 1, [vertices], [0])
+                    renderPass=scene.render_pass, subpass=0, framebuffer=scene.framebuffer)))
+            api.vkCmdBindPipeline(secondary, api.VK_PIPELINE_BIND_POINT_GRAPHICS, scene.pipeline)
+            api.vkCmdBindVertexBuffers(secondary, 0, 1, [scene.vertices], [0])
             api.vkCmdPushConstants(
-                secondary, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                secondary, scene.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
                 struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
             api.vkCmdDraw(secondary, 3, 1, 0, 0)
             api.vkEndCommandBuffer(secondary)
 
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS)
+            def contents(command_buffer):
                 api.vkCmdExecuteCommands(command_buffer, 1, [secondary])
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
 
-            device.run(record)
-            drawn = drawn_pixels(device, memory, size)
-            assert 0 < len(drawn) < size * size
+            scene.record(contents, subpass_contents=api.VK_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS, bind=False)
+            drawn = scene.pixels(WHITE)
+            assert 0 < len(drawn) < SIZE * SIZE
         finally:
             api.vkFreeCommandBuffers(device.handle, device.pool, 1, [secondary])
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestNextSubpass:
@@ -372,10 +286,6 @@ class TestNextSubpass:
         """A two-subpass render pass: the first subpass draws one triangle white, vkCmdNextSubpass
         moves the framebuffer to the second, and the triangle it draws comes out red. The two
         halves are disjoint and together cover the framebuffer."""
-        size = 8
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         reference = api.VkAttachmentReference(attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)
         render_pass = api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
             attachmentCount=1,
@@ -400,48 +310,30 @@ class TestNextSubpass:
                 dstAccessMask=api.VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
             )],
         ))
-        first, layout = flat_pipeline(device, size, render_pass, subpass=0)
-        second, _ = flat_pipeline(device, size, render_pass, subpass=1)
-        framebuffer = framebuffer_for(device, render_pass, [view], size, owned=False)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        try:
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, first)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-                api.vkCmdNextSubpass(command_buffer, api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, second)
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
-                api.vkCmdDraw(command_buffer, 3, 1, 1, 0)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
+        scene = Scene(device, api, render_pass=render_pass)
+        second, _ = flat_pipeline(device, SIZE, render_pass, subpass=1)
 
-            device.run(record)
-            pixels = device.read(memory, size * size * 4)
-            white = {i for i in range(size * size) if pixels[i * 4:i * 4 + 4] == b'\xff\xff\xff\xff'}
-            red = {i for i in range(size * size) if pixels[i * 4:i * 4 + 4] == b'\xff\x00\x00\xff'}
-            assert white and red
-            assert not white & red
-            assert white | red == set(range(size * size))
-        finally:
-            api.vkDestroyFramebuffer(device.handle, framebuffer)
-            api.vkDestroyRenderPass(device.handle, render_pass)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        def contents(command_buffer):
+            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, scene.pipeline)
+            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [scene.vertices], [0])
+            api.vkCmdPushConstants(
+                command_buffer, scene.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+            api.vkCmdNextSubpass(command_buffer, api.VK_SUBPASS_CONTENTS_INLINE)
+            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, second)
+            api.vkCmdPushConstants(
+                command_buffer, scene.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                struct.pack('ffff', 1.0, 0.0, 0.0, 1.0))
+            api.vkCmdDraw(command_buffer, 3, 1, 1, 0)
+
+        scene.record(contents, bind=False)
+        white = scene.pixels(WHITE)
+        red = scene.pixels(RED)
+        assert white and red
+        assert not white & red
+        assert white | red == set(range(SIZE * SIZE))
+        silent(device)
 
 
 class TestResetEvent:
@@ -455,16 +347,16 @@ class TestResetEvent:
             api.vkSetEvent(device.handle, second)
             assert api.vkGetEventStatus(device.handle, first) == api.VK_EVENT_SET
 
-            def record(command_buffer):
+            def contents(command_buffer):
                 api.vkCmdResetEvent(command_buffer, first, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT)
 
-            device.run(record)
+            device.run(contents)
             assert api.vkGetEventStatus(device.handle, first) == api.VK_EVENT_RESET
             assert api.vkGetEventStatus(device.handle, second) == api.VK_EVENT_SET
         finally:
             api.vkDestroyEvent(device.handle, first)
             api.vkDestroyEvent(device.handle, second)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestResetQueryPool:
@@ -476,14 +368,9 @@ class TestResetQueryPool:
         try:
             def write_all(command_buffer):
                 api.vkCmdResetQueryPool(command_buffer, pool, 0, 4)
-                api.vkCmdWriteTimestamp(
-                    command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 0)
-                api.vkCmdWriteTimestamp(
-                    command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 1)
-                api.vkCmdWriteTimestamp(
-                    command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 2)
-                api.vkCmdWriteTimestamp(
-                    command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 3)
+                for query in range(4):
+                    api.vkCmdWriteTimestamp(
+                        command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, query)
 
             device.run(write_all)
             results = (ctypes.c_uint64 * 4)()
@@ -498,28 +385,22 @@ class TestResetQueryPool:
 
             device.run(reset_middle)
             one = (ctypes.c_uint64 * 1)()
-            assert api.vkGetQueryPoolResults(
-                device.handle, pool, 0, 1, ctypes.sizeof(one), one, stride,
-                api.VK_QUERY_RESULT_64_BIT) == api.VK_SUCCESS
-            assert api.vkGetQueryPoolResults(
-                device.handle, pool, 1, 1, ctypes.sizeof(one), one, stride,
-                api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
-            assert api.vkGetQueryPoolResults(
-                device.handle, pool, 2, 1, ctypes.sizeof(one), one, stride,
-                api.VK_QUERY_RESULT_64_BIT) == api.VK_NOT_READY
-            assert api.vkGetQueryPoolResults(
-                device.handle, pool, 3, 1, ctypes.sizeof(one), one, stride,
-                api.VK_QUERY_RESULT_64_BIT) == api.VK_SUCCESS
+            for query, expected in [(0, api.VK_SUCCESS), (1, api.VK_NOT_READY),
+                                    (2, api.VK_NOT_READY), (3, api.VK_SUCCESS)]:
+                assert api.vkGetQueryPoolResults(
+                    device.handle, pool, query, 1, ctypes.sizeof(one), one, stride,
+                    api.VK_QUERY_RESULT_64_BIT) == expected
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestResolveImage:
     def test_resolve_averages_the_samples_of_only_the_region_it_is_given(self, device, api):
         """An MSAA image cleared white resolves into a quarter of an image pre-cleared red:
         the resolved quarter reads white, the other three quarters still read red."""
-        size = 8
+        size = SIZE
+        #: The resolved region covers a quarter of the image on each side.
         quarter = size // 2
         msaa = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
             imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
@@ -534,45 +415,42 @@ class TestResolveImage:
             size, size, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
             | api.VK_IMAGE_USAGE_SAMPLED_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        try:
-            def record(command_buffer):
-                device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_UNDEFINED,
-                                  api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
-                api.vkCmdClearColorImage(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                         api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)), 1,
-                                         [api.VkImageSubresourceRange(
-                                             aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                             levelCount=1, layerCount=1)])
-                device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                  api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_UNDEFINED,
-                                  api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
-                api.vkCmdClearColorImage(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                         api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
-                                         [api.VkImageSubresourceRange(
-                                             aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
-                                             levelCount=1, layerCount=1)])
-                api.vkCmdResolveImage(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                                       resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, [
-                                           api.VkImageResolve(
-                                               srcSubresource=api.VkImageSubresourceLayers(
-                                                   aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
-                                               srcOffset=api.VkOffset3D(0, 0, 0),
-                                               dstSubresource=api.VkImageSubresourceLayers(
-                                                   aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
-                                               dstOffset=api.VkOffset3D(0, 0, 0),
-                                               extent=api.VkExtent3D(quarter, quarter, 1))])
-                device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                  api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, resolved, size, size, readback)
 
-            device.run(record)
-            pixels = device.read(memory, size * size * 4)
-            white = {i for i in range(size * size) if pixels[i * 4:i * 4 + 4] == b'\xff\xff\xff\xff'}
-            red = {i for i in range(size * size) if pixels[i * 4:i * 4 + 4] == b'\xff\x00\x00\xff'}
-            assert not white & red
-            assert white | red == set(range(size * size))
-            assert len(white) == quarter * quarter
-        finally:
-            pass
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        def contents(command_buffer):
+            device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_UNDEFINED,
+                              api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
+            api.vkCmdClearColorImage(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                                      api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)), 1,
+                                      [api.VkImageSubresourceRange(
+                                          aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
+                                          levelCount=1, layerCount=1)])
+            device.transition(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                              api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_UNDEFINED,
+                              api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL)
+            api.vkCmdClearColorImage(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                                      api.VkClearColorValue(float32=(1.0, 0.0, 0.0, 1.0)), 1,
+                                      [api.VkImageSubresourceRange(
+                                          aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
+                                          levelCount=1, layerCount=1)])
+            api.vkCmdResolveImage(command_buffer, msaa, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                                  resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, [
+                                      api.VkImageResolve(
+                                          srcSubresource=api.VkImageSubresourceLayers(
+                                              aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
+                                          srcOffset=api.VkOffset3D(0, 0, 0),
+                                          dstSubresource=api.VkImageSubresourceLayers(
+                                              aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
+                                          dstOffset=api.VkOffset3D(0, 0, 0),
+                                          extent=api.VkExtent3D(quarter, quarter, 1))])
+            device.transition(command_buffer, resolved, api.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                              api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            device.copy_to_buffer(command_buffer, resolved, size, size, readback)
+
+        device.run(contents)
+        white = colour_pixels(device, memory, size, WHITE)
+        red = colour_pixels(device, memory, size, RED)
+        assert not white & red
+        assert white | red == set(range(size * size))
+        assert len(white) == quarter * quarter
+        silent(device)

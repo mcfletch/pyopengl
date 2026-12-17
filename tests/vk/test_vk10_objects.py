@@ -2,6 +2,21 @@
 
 import ctypes
 
+from vkharness import silent
+
+
+def write_timestamps(device, pool):
+    """Run a command buffer that resets the two queries of ``pool`` and writes a timestamp
+    into each, the first at the top of the pipe and the second at the bottom."""
+
+    def record(command_buffer):
+        api = device.api
+        api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
+        api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 0)
+        api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, pool, 1)
+
+    device.run(record)
+
 
 class TestSemaphores:
     def test_a_semaphore_is_made_as_a_typed_handle(self, device, api):
@@ -38,7 +53,7 @@ class TestSemaphores:
             api.vkDestroyFence(device.handle, fence)
             api.vkFreeCommandBuffers(device.handle, device.pool, 2, command_buffers)
             api.vkDestroySemaphore(device.handle, semaphore)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestFences:
@@ -91,7 +106,7 @@ class TestSamplers:
             )], 0, None)
         finally:
             api.vkDestroySampler(device.handle, sampler)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 def sampler_info(api):
@@ -139,7 +154,7 @@ class TestBufferViews:
         finally:
             for view in views:
                 api.vkDestroyBufferView(device.handle, view)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestQueryPools:
@@ -156,27 +171,17 @@ class TestQueryPools:
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=2))
         try:
-            def record(command_buffer):
-                api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
-                api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 0)
-                api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, pool, 1)
-
-            device.run(record)
+            write_timestamps(device, pool)
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_the_results_of_a_pool_are_read_back(self, device, api):
         """The two timestamps of one command buffer come back, and read the same twice."""
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=2))
         try:
-            def record(command_buffer):
-                api.vkCmdResetQueryPool(command_buffer, pool, 0, 2)
-                api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, pool, 0)
-                api.vkCmdWriteTimestamp(command_buffer, api.VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, pool, 1)
-
-            device.run(record)
+            write_timestamps(device, pool)
             results = (ctypes.c_uint64 * 2)()
             stride = ctypes.sizeof(ctypes.c_uint64)
             assert api.vkGetQueryPoolResults(

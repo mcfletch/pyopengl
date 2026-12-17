@@ -10,8 +10,21 @@ destroys it, or ``False`` leaves the test to destroy it itself.
 
 import array
 
-__all__ = ['compute_setup', 'depth_stencil_image', 'flat_pipeline', 'framebuffer_for',
-           'pipeline_layout', 'single_attachment_render_pass', 'triangle']
+__all__ = ['colour_pixels', 'compute_setup', 'depth_stencil_image', 'drawn_pixels', 'flat_pipeline',
+           'framebuffer_for', 'pipeline_layout', 'single_attachment_render_pass', 'triangle']
+
+
+def colour_pixels(device, memory, size, colour):
+    """The positions of the first ``size * size`` pixels of ``memory``, four bytes each,
+    that hold ``colour``."""
+    pixels = device.read(memory, size * size * 4)
+    return {index for index in range(size * size) if pixels[index * 4:index * 4 + 4] == colour}
+
+
+def drawn_pixels(device, memory, size):
+    """The positions of the first ``size * size`` pixels of ``memory`` that are opaque
+    white, the colour the fragment shader of flat.frag writes."""
+    return colour_pixels(device, memory, size, b'\xff\xff\xff\xff')
 
 
 def compute_setup(device, set_count=1, push=False):
