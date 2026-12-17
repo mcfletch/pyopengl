@@ -7,7 +7,7 @@ asked for.
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, generated_commands_device, require_device, shader
+from vkharness import Api, Heap, IMPLEMENTATIONS, generated_commands_device, require_device, shader
 
 GENERATED = 'VK_EXT_device_generated_commands'
 SHADER_OBJECT = 'VK_EXT_shader_object'
@@ -22,38 +22,6 @@ def api(request):
 def generated_device(api, extensions=(), features=()):
     """A device with the generated commands feature, a skip where no device has it."""
     return generated_commands_device(api, extensions, features)
-
-
-class Heap:
-    """Host allocation callbacks over ctypes buffers, holding the blocks still allocated.
-
-    A callback returns the address as an int: any other object fails ctypes'
-    conversion, and the driver receives an undefined pointer.
-    """
-
-    def __init__(self, api):
-        self.blocks = {}
-        self.callbacks = api.VkAllocationCallbacks(
-            pfnAllocation=api.PFN_vkAllocationFunction(self.allocate),
-            pfnReallocation=api.PFN_vkReallocationFunction(self.reallocate),
-            pfnFree=api.PFN_vkFreeFunction(self.free))
-
-    def allocate(self, _user, size, alignment, _scope):
-        buffer = ctypes.create_string_buffer(size + alignment)
-        start = ctypes.addressof(buffer)
-        address = start + (-start % alignment)
-        self.blocks[address] = (buffer, size)
-        return address
-
-    def reallocate(self, user, original, size, alignment, scope):
-        address = self.allocate(user, size, alignment, scope) if size else None
-        if original and address:
-            ctypes.memmove(address, original, min(size, self.blocks[original][1]))
-        self.free(user, original)
-        return address
-
-    def free(self, _user, address):
-        self.blocks.pop(address, None)
 
 
 def dispatch_token(api, offset):

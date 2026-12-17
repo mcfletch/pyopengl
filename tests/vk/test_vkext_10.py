@@ -4,7 +4,7 @@ each read back from what it does."""
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Api, Device, Heap, IMPLEMENTATIONS, require_device
 
 
 @pytest.fixture(params=IMPLEMENTATIONS)
@@ -35,38 +35,6 @@ def private(api):
     made = Device(api, extensions=('VK_EXT_private_data',), vulkan13={'privateData': True})
     yield made
     made.close()
-
-
-class Heap:
-    """Host allocation callbacks over ctypes buffers, holding the blocks still allocated.
-
-    A callback returns the address as an int: any other object fails ctypes'
-    conversion, and the driver receives an undefined pointer.
-    """
-
-    def __init__(self, api):
-        self.blocks = {}
-        self.callbacks = api.VkAllocationCallbacks(
-            pfnAllocation=api.PFN_vkAllocationFunction(self.allocate),
-            pfnReallocation=api.PFN_vkReallocationFunction(self.reallocate),
-            pfnFree=api.PFN_vkFreeFunction(self.free))
-
-    def allocate(self, _user, size, alignment, _scope):
-        buffer = ctypes.create_string_buffer(size + alignment)
-        start = ctypes.addressof(buffer)
-        address = start + (-start % alignment)
-        self.blocks[address] = (buffer, size)
-        return address
-
-    def reallocate(self, user, original, size, alignment, scope):
-        address = self.allocate(user, size, alignment, scope) if size else None
-        if original and address:
-            ctypes.memmove(address, original, min(size, self.blocks[original][1]))
-        self.free(user, original)
-        return address
-
-    def free(self, _user, address):
-        self.blocks.pop(address, None)
 
 
 class TestCmdWriteTimestamp2KHR:

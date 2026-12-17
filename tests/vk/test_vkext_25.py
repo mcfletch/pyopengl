@@ -11,7 +11,7 @@ by a storage buffer the mesh shader counts its invocations in.
 import ctypes
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Api, Device, Heap, IMPLEMENTATIONS, require_device
 
 HEADLESS = 'VK_EXT_headless_surface'
 DRM = 'VK_EXT_image_drm_format_modifier'
@@ -24,40 +24,6 @@ SWAPCHAIN = 'VK_KHR_swapchain'
 def api(request):
     require_device()
     return Api(request.param)
-
-
-class Heap:
-    """Host allocation callbacks over ctypes buffers, holding the blocks still allocated.
-
-    A callback returns the address as an int: any other object fails ctypes'
-    conversion, and the driver receives an undefined pointer.
-    """
-
-    def __init__(self, api):
-        self.blocks = {}
-        self.allocated = 0
-        self.callbacks = api.VkAllocationCallbacks(
-            pfnAllocation=api.PFN_vkAllocationFunction(self.allocate),
-            pfnReallocation=api.PFN_vkReallocationFunction(self.reallocate),
-            pfnFree=api.PFN_vkFreeFunction(self.free))
-
-    def allocate(self, _user, size, alignment, _scope):
-        buffer = ctypes.create_string_buffer(size + alignment)
-        start = ctypes.addressof(buffer)
-        address = start + (-start % alignment)
-        self.blocks[address] = (buffer, size)
-        self.allocated += 1
-        return address
-
-    def reallocate(self, user, original, size, alignment, scope):
-        address = self.allocate(user, size, alignment, scope) if size else None
-        if original and address:
-            ctypes.memmove(address, original, min(size, self.blocks[original][1]))
-        self.free(user, original)
-        return address
-
-    def free(self, _user, address):
-        self.blocks.pop(address, None)
 
 
 class TestCreateHeadlessSurfaceEXT:
