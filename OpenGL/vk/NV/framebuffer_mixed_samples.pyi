@@ -1,0 +1,18 @@
+"""The names VK_NV_framebuffer_mixed_samples declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_COVERAGE_MODULATION_MODE_ALPHA_NV as VK_COVERAGE_MODULATION_MODE_ALPHA_NV,
+    VK_COVERAGE_MODULATION_MODE_NONE_NV as VK_COVERAGE_MODULATION_MODE_NONE_NV,
+    VK_COVERAGE_MODULATION_MODE_RGBA_NV as VK_COVERAGE_MODULATION_MODE_RGBA_NV,
+    VK_COVERAGE_MODULATION_MODE_RGB_NV as VK_COVERAGE_MODULATION_MODE_RGB_NV,
+    VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME as VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME,
+    VK_NV_FRAMEBUFFER_MIXED_SAMPLES_SPEC_VERSION as VK_NV_FRAMEBUFFER_MIXED_SAMPLES_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_ATTACHMENT_SAMPLE_COUNT_INFO_NV as VK_STRUCTURE_TYPE_ATTACHMENT_SAMPLE_COUNT_INFO_NV,
+    VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV as VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV,
+    VkAttachmentSampleCountInfoNV as VkAttachmentSampleCountInfoNV,
+    VkCoverageModulationModeNV as VkCoverageModulationModeNV,
+    VkPipelineCoverageModulationStateCreateFlagsNV as VkPipelineCoverageModulationStateCreateFlagsNV,
+    VkPipelineCoverageModulationStateCreateInfoNV as VkPipelineCoverageModulationStateCreateInfoNV,
+)
+
+def vkInitFramebufferMixedSamplesNV(physicalDevice: int | None = None) -> bool: ...

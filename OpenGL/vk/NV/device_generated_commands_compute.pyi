@@ -1,0 +1,21 @@
+"""The names VK_NV_device_generated_commands_compute declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DESCRIPTOR_SET_LAYOUT_CREATE_INDIRECT_BINDABLE_BIT_NV as VK_DESCRIPTOR_SET_LAYOUT_CREATE_INDIRECT_BINDABLE_BIT_NV,
+    VK_INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_NV as VK_INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_NV,
+    VK_INDIRECT_COMMANDS_TOKEN_TYPE_PIPELINE_NV as VK_INDIRECT_COMMANDS_TOKEN_TYPE_PIPELINE_NV,
+    VK_NV_DEVICE_GENERATED_COMMANDS_COMPUTE_EXTENSION_NAME as VK_NV_DEVICE_GENERATED_COMMANDS_COMPUTE_EXTENSION_NAME,
+    VK_NV_DEVICE_GENERATED_COMMANDS_COMPUTE_SPEC_VERSION as VK_NV_DEVICE_GENERATED_COMMANDS_COMPUTE_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV as VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV,
+    VK_STRUCTURE_TYPE_PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV as VK_STRUCTURE_TYPE_PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV,
+    VkBindPipelineIndirectCommandNV as VkBindPipelineIndirectCommandNV,
+    VkComputePipelineIndirectBufferInfoNV as VkComputePipelineIndirectBufferInfoNV,
+    VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV as VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV,
+    VkPipelineIndirectDeviceAddressInfoNV as VkPipelineIndirectDeviceAddressInfoNV,
+    vkCmdUpdatePipelineIndirectBufferNV as vkCmdUpdatePipelineIndirectBufferNV,
+    vkGetPipelineIndirectDeviceAddressNV as vkGetPipelineIndirectDeviceAddressNV,
+    vkGetPipelineIndirectMemoryRequirementsNV as vkGetPipelineIndirectMemoryRequirementsNV,
+)
+
+def vkInitDeviceGeneratedCommandsComputeNV(physicalDevice: int | None = None) -> bool: ...

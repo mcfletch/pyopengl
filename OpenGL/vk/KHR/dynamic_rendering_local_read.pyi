@@ -1,0 +1,17 @@
+"""The names VK_KHR_dynamic_rendering_local_read declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ_KHR as VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ_KHR,
+    VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME as VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME,
+    VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_SPEC_VERSION as VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES_KHR,
+    VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_LOCATION_INFO_KHR as VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_LOCATION_INFO_KHR,
+    VK_STRUCTURE_TYPE_RENDERING_INPUT_ATTACHMENT_INDEX_INFO_KHR as VK_STRUCTURE_TYPE_RENDERING_INPUT_ATTACHMENT_INDEX_INFO_KHR,
+    VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR as VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR,
+    VkRenderingAttachmentLocationInfoKHR as VkRenderingAttachmentLocationInfoKHR,
+    VkRenderingInputAttachmentIndexInfoKHR as VkRenderingInputAttachmentIndexInfoKHR,
+    vkCmdSetRenderingAttachmentLocationsKHR as vkCmdSetRenderingAttachmentLocationsKHR,
+    vkCmdSetRenderingInputAttachmentIndicesKHR as vkCmdSetRenderingInputAttachmentIndicesKHR,
+)
+
+def vkInitDynamicRenderingLocalReadKHR(physicalDevice: int | None = None) -> bool: ...

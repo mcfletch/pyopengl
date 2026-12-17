@@ -1,0 +1,16 @@
+"""The names VK_EXT_vertex_input_dynamic_state declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DYNAMIC_STATE_VERTEX_INPUT_EXT as VK_DYNAMIC_STATE_VERTEX_INPUT_EXT,
+    VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME as VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME,
+    VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_SPEC_VERSION as VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT,
+    VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT as VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT,
+    VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT as VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT,
+    VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT as VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT,
+    VkVertexInputAttributeDescription2EXT as VkVertexInputAttributeDescription2EXT,
+    VkVertexInputBindingDescription2EXT as VkVertexInputBindingDescription2EXT,
+    vkCmdSetVertexInputEXT as vkCmdSetVertexInputEXT,
+)
+
+def vkInitVertexInputDynamicStateEXT(physicalDevice: int | None = None) -> bool: ...

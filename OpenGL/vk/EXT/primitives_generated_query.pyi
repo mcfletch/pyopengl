@@ -1,0 +1,11 @@
+"""The names VK_EXT_primitives_generated_query declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_EXT_PRIMITIVES_GENERATED_QUERY_EXTENSION_NAME as VK_EXT_PRIMITIVES_GENERATED_QUERY_EXTENSION_NAME,
+    VK_EXT_PRIMITIVES_GENERATED_QUERY_SPEC_VERSION as VK_EXT_PRIMITIVES_GENERATED_QUERY_SPEC_VERSION,
+    VK_QUERY_TYPE_PRIMITIVES_GENERATED_EXT as VK_QUERY_TYPE_PRIMITIVES_GENERATED_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT,
+    VkPhysicalDevicePrimitivesGeneratedQueryFeaturesEXT as VkPhysicalDevicePrimitivesGeneratedQueryFeaturesEXT,
+)
+
+def vkInitPrimitivesGeneratedQueryEXT(physicalDevice: int | None = None) -> bool: ...

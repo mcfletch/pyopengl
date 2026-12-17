@@ -1,0 +1,12 @@
+"""The names VK_NV_extended_sparse_address_space declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_NV_EXTENDED_SPARSE_ADDRESS_SPACE_EXTENSION_NAME as VK_NV_EXTENDED_SPARSE_ADDRESS_SPACE_EXTENSION_NAME,
+    VK_NV_EXTENDED_SPARSE_ADDRESS_SPACE_SPEC_VERSION as VK_NV_EXTENDED_SPARSE_ADDRESS_SPACE_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV,
+    VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV as VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV,
+    VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV as VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV,
+)
+
+def vkInitExtendedSparseAddressSpaceNV(physicalDevice: int | None = None) -> bool: ...

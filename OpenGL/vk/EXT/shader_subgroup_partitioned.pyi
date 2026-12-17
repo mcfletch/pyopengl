@@ -1,0 +1,11 @@
+"""The names VK_EXT_shader_subgroup_partitioned declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME as VK_EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME,
+    VK_EXT_SHADER_SUBGROUP_PARTITIONED_SPEC_VERSION as VK_EXT_SHADER_SUBGROUP_PARTITIONED_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT,
+    VK_SUBGROUP_FEATURE_PARTITIONED_BIT_EXT as VK_SUBGROUP_FEATURE_PARTITIONED_BIT_EXT,
+    VkPhysicalDeviceShaderSubgroupPartitionedFeaturesEXT as VkPhysicalDeviceShaderSubgroupPartitionedFeaturesEXT,
+)
+
+def vkInitShaderSubgroupPartitionedEXT(physicalDevice: int | None = None) -> bool: ...

@@ -534,8 +534,9 @@ Each file is named for what it tests: `test_vk10_*`, `test_vk11_*`, `test_vk12_*
 `test_vk_alias_*` for the KHR and EXT names of commands that reached core
 (called through the extension that names them), `test_vk_khr_*` and
 `test_vk_ext_*` for the commands of extensions that are not in core, and
-`test_vk_device.py`, `test_vk_headers.py`, `test_vk_modules.py` and
-`test_vk_raytracing.py` for the rest.
+`test_vk_device.py`, `test_vk_headers.py`, `test_vk_modules.py`,
+`test_vk_raytracing.py` and `test_vk_stubs.py` (the `.pyi` stubs against the
+tables, and mypy over the programs in `data/vk/typing/`) for the rest.
 Where a command cannot be run in the container the test
 says why in its docstring and checks that the command resolves on a device that
 enabled its extension.

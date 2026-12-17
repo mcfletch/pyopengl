@@ -1,0 +1,13 @@
+"""The names VK_EXT_global_priority_query declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_EXT_GLOBAL_PRIORITY_QUERY_EXTENSION_NAME as VK_EXT_GLOBAL_PRIORITY_QUERY_EXTENSION_NAME,
+    VK_EXT_GLOBAL_PRIORITY_QUERY_SPEC_VERSION as VK_EXT_GLOBAL_PRIORITY_QUERY_SPEC_VERSION,
+    VK_MAX_GLOBAL_PRIORITY_SIZE_EXT as VK_MAX_GLOBAL_PRIORITY_SIZE_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_EXT,
+    VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT as VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT,
+    VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT as VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT,
+    VkQueueFamilyGlobalPriorityPropertiesEXT as VkQueueFamilyGlobalPriorityPropertiesEXT,
+)
+
+def vkInitGlobalPriorityQueryEXT(physicalDevice: int | None = None) -> bool: ...

@@ -1,0 +1,16 @@
+"""The names VK_VALVE_descriptor_set_host_mapping declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_STRUCTURE_TYPE_DESCRIPTOR_SET_BINDING_REFERENCE_VALVE as VK_STRUCTURE_TYPE_DESCRIPTOR_SET_BINDING_REFERENCE_VALVE,
+    VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE as VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE,
+    VK_VALVE_DESCRIPTOR_SET_HOST_MAPPING_EXTENSION_NAME as VK_VALVE_DESCRIPTOR_SET_HOST_MAPPING_EXTENSION_NAME,
+    VK_VALVE_DESCRIPTOR_SET_HOST_MAPPING_SPEC_VERSION as VK_VALVE_DESCRIPTOR_SET_HOST_MAPPING_SPEC_VERSION,
+    VkDescriptorSetBindingReferenceVALVE as VkDescriptorSetBindingReferenceVALVE,
+    VkDescriptorSetLayoutHostMappingInfoVALVE as VkDescriptorSetLayoutHostMappingInfoVALVE,
+    VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE as VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE,
+    vkGetDescriptorSetHostMappingVALVE as vkGetDescriptorSetHostMappingVALVE,
+    vkGetDescriptorSetLayoutHostMappingInfoVALVE as vkGetDescriptorSetLayoutHostMappingInfoVALVE,
+)
+
+def vkInitDescriptorSetHostMappingVALVE(physicalDevice: int | None = None) -> bool: ...

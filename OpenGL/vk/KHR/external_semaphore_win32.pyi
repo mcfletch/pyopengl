@@ -1,0 +1,18 @@
+"""The names VK_KHR_external_semaphore_win32 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_EXTERNAL_SEMAPHORE_WIN32_EXTENSION_NAME as VK_KHR_EXTERNAL_SEMAPHORE_WIN32_EXTENSION_NAME,
+    VK_KHR_EXTERNAL_SEMAPHORE_WIN32_SPEC_VERSION as VK_KHR_EXTERNAL_SEMAPHORE_WIN32_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR as VK_STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR,
+    VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR,
+    VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR,
+    VK_STRUCTURE_TYPE_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR,
+    VkD3D12FenceSubmitInfoKHR as VkD3D12FenceSubmitInfoKHR,
+    VkExportSemaphoreWin32HandleInfoKHR as VkExportSemaphoreWin32HandleInfoKHR,
+    VkImportSemaphoreWin32HandleInfoKHR as VkImportSemaphoreWin32HandleInfoKHR,
+    VkSemaphoreGetWin32HandleInfoKHR as VkSemaphoreGetWin32HandleInfoKHR,
+    vkGetSemaphoreWin32HandleKHR as vkGetSemaphoreWin32HandleKHR,
+    vkImportSemaphoreWin32HandleKHR as vkImportSemaphoreWin32HandleKHR,
+)
+
+def vkInitExternalSemaphoreWin32KHR(physicalDevice: int | None = None) -> bool: ...

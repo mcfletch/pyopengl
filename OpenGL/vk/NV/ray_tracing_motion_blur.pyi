@@ -1,0 +1,28 @@
+"""The names VK_NV_ray_tracing_motion_blur declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV as VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV,
+    VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_MATRIX_MOTION_NV as VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_MATRIX_MOTION_NV,
+    VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_SRT_MOTION_NV as VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_SRT_MOTION_NV,
+    VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_STATIC_NV as VK_ACCELERATION_STRUCTURE_MOTION_INSTANCE_TYPE_STATIC_NV,
+    VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV as VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV,
+    VK_NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME as VK_NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME,
+    VK_NV_RAY_TRACING_MOTION_BLUR_SPEC_VERSION as VK_NV_RAY_TRACING_MOTION_BLUR_SPEC_VERSION,
+    VK_PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV as VK_PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV,
+    VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV as VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV,
+    VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_MOTION_INFO_NV as VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_MOTION_INFO_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV,
+    VkAccelerationStructureGeometryMotionTrianglesDataNV as VkAccelerationStructureGeometryMotionTrianglesDataNV,
+    VkAccelerationStructureMatrixMotionInstanceNV as VkAccelerationStructureMatrixMotionInstanceNV,
+    VkAccelerationStructureMotionInfoFlagsNV as VkAccelerationStructureMotionInfoFlagsNV,
+    VkAccelerationStructureMotionInfoNV as VkAccelerationStructureMotionInfoNV,
+    VkAccelerationStructureMotionInstanceDataNV as VkAccelerationStructureMotionInstanceDataNV,
+    VkAccelerationStructureMotionInstanceFlagsNV as VkAccelerationStructureMotionInstanceFlagsNV,
+    VkAccelerationStructureMotionInstanceNV as VkAccelerationStructureMotionInstanceNV,
+    VkAccelerationStructureMotionInstanceTypeNV as VkAccelerationStructureMotionInstanceTypeNV,
+    VkAccelerationStructureSRTMotionInstanceNV as VkAccelerationStructureSRTMotionInstanceNV,
+    VkPhysicalDeviceRayTracingMotionBlurFeaturesNV as VkPhysicalDeviceRayTracingMotionBlurFeaturesNV,
+    VkSRTDataNV as VkSRTDataNV,
+)
+
+def vkInitRayTracingMotionBlurNV(physicalDevice: int | None = None) -> bool: ...

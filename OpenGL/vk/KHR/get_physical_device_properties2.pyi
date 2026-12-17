@@ -1,0 +1,33 @@
+"""The names VK_KHR_get_physical_device_properties2 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME as VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME,
+    VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_SPEC_VERSION as VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2_KHR,
+    VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2_KHR,
+    VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2_KHR,
+    VK_STRUCTURE_TYPE_SPARSE_IMAGE_FORMAT_PROPERTIES_2_KHR as VK_STRUCTURE_TYPE_SPARSE_IMAGE_FORMAT_PROPERTIES_2_KHR,
+    VkFormatProperties2KHR as VkFormatProperties2KHR,
+    VkImageFormatProperties2KHR as VkImageFormatProperties2KHR,
+    VkPhysicalDeviceFeatures2KHR as VkPhysicalDeviceFeatures2KHR,
+    VkPhysicalDeviceImageFormatInfo2KHR as VkPhysicalDeviceImageFormatInfo2KHR,
+    VkPhysicalDeviceMemoryProperties2KHR as VkPhysicalDeviceMemoryProperties2KHR,
+    VkPhysicalDeviceProperties2KHR as VkPhysicalDeviceProperties2KHR,
+    VkPhysicalDeviceSparseImageFormatInfo2KHR as VkPhysicalDeviceSparseImageFormatInfo2KHR,
+    VkQueueFamilyProperties2KHR as VkQueueFamilyProperties2KHR,
+    VkSparseImageFormatProperties2KHR as VkSparseImageFormatProperties2KHR,
+    vkGetPhysicalDeviceFeatures2KHR as vkGetPhysicalDeviceFeatures2KHR,
+    vkGetPhysicalDeviceFormatProperties2KHR as vkGetPhysicalDeviceFormatProperties2KHR,
+    vkGetPhysicalDeviceImageFormatProperties2KHR as vkGetPhysicalDeviceImageFormatProperties2KHR,
+    vkGetPhysicalDeviceMemoryProperties2KHR as vkGetPhysicalDeviceMemoryProperties2KHR,
+    vkGetPhysicalDeviceProperties2KHR as vkGetPhysicalDeviceProperties2KHR,
+    vkGetPhysicalDeviceQueueFamilyProperties2KHR as vkGetPhysicalDeviceQueueFamilyProperties2KHR,
+    vkGetPhysicalDeviceSparseImageFormatProperties2KHR as vkGetPhysicalDeviceSparseImageFormatProperties2KHR,
+)
+
+def vkInitGetPhysicalDeviceProperties2KHR(physicalDevice: int | None = None) -> bool: ...

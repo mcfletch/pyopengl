@@ -1,0 +1,12 @@
+"""The names VK_QCOM_shader_multiple_wait_queues declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME as VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME,
+    VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_SPEC_VERSION as VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM,
+    VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM as VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM,
+    VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM as VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM,
+)
+
+def vkInitShaderMultipleWaitQueuesQCOM(physicalDevice: int | None = None) -> bool: ...

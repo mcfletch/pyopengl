@@ -1,0 +1,11 @@
+"""The names VK_KHR_present_mode_fifo_latest_ready declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_PRESENT_MODE_FIFO_LATEST_READY_EXTENSION_NAME as VK_KHR_PRESENT_MODE_FIFO_LATEST_READY_EXTENSION_NAME,
+    VK_KHR_PRESENT_MODE_FIFO_LATEST_READY_SPEC_VERSION as VK_KHR_PRESENT_MODE_FIFO_LATEST_READY_SPEC_VERSION,
+    VK_PRESENT_MODE_FIFO_LATEST_READY_KHR as VK_PRESENT_MODE_FIFO_LATEST_READY_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR,
+    VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR as VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR,
+)
+
+def vkInitPresentModeFifoLatestReadyKHR(physicalDevice: int | None = None) -> bool: ...

@@ -1,0 +1,11 @@
+"""The names VK_NV_private_data_base_handle declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_NV_PRIVATE_DATA_BASE_HANDLE_EXTENSION_NAME as VK_NV_PRIVATE_DATA_BASE_HANDLE_EXTENSION_NAME,
+    VK_NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION as VK_NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION,
+    VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV as VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV,
+    VkPhysicalDevicePrivateDataBaseHandleFeaturesNV as VkPhysicalDevicePrivateDataBaseHandleFeaturesNV,
+)
+
+def vkInitPrivateDataBaseHandleNV(physicalDevice: int | None = None) -> bool: ...

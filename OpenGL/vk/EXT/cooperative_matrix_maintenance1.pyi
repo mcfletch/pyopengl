@@ -1,0 +1,18 @@
+"""The names VK_EXT_cooperative_matrix_maintenance1 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_COOPERATIVE_MATRIX_SATURATING_ACCUMULATION_BIT_EXT as VK_COOPERATIVE_MATRIX_SATURATING_ACCUMULATION_BIT_EXT,
+    VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_EXTENSION_NAME as VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_EXTENSION_NAME,
+    VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_SPEC_VERSION as VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT as VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT,
+    VkCooperativeMatrixFlagBitsEXT as VkCooperativeMatrixFlagBitsEXT,
+    VkCooperativeMatrixFlagsEXT as VkCooperativeMatrixFlagsEXT,
+    VkCooperativeMatrixProperties2EXT as VkCooperativeMatrixProperties2EXT,
+    VkPhysicalDeviceCooperativeMatrixInfo2EXT as VkPhysicalDeviceCooperativeMatrixInfo2EXT,
+    VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT as VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT,
+    vkGetPhysicalDeviceCooperativeMatrixProperties2EXT as vkGetPhysicalDeviceCooperativeMatrixProperties2EXT,
+)
+
+def vkInitCooperativeMatrixMaintenance1EXT(physicalDevice: int | None = None) -> bool: ...

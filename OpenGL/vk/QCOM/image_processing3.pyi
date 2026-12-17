@@ -1,0 +1,11 @@
+"""The names VK_QCOM_image_processing3 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM as VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM,
+    VK_QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME as VK_QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME,
+    VK_QCOM_IMAGE_PROCESSING_3_SPEC_VERSION as VK_QCOM_IMAGE_PROCESSING_3_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM,
+    VkPhysicalDeviceImageProcessing3FeaturesQCOM as VkPhysicalDeviceImageProcessing3FeaturesQCOM,
+)
+
+def vkInitImageProcessing3QCOM(physicalDevice: int | None = None) -> bool: ...

@@ -1,0 +1,20 @@
+"""The names VK_EXT_extended_dynamic_state2 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DYNAMIC_STATE_DEPTH_BIAS_ENABLE_EXT as VK_DYNAMIC_STATE_DEPTH_BIAS_ENABLE_EXT,
+    VK_DYNAMIC_STATE_LOGIC_OP_EXT as VK_DYNAMIC_STATE_LOGIC_OP_EXT,
+    VK_DYNAMIC_STATE_PATCH_CONTROL_POINTS_EXT as VK_DYNAMIC_STATE_PATCH_CONTROL_POINTS_EXT,
+    VK_DYNAMIC_STATE_PRIMITIVE_RESTART_ENABLE_EXT as VK_DYNAMIC_STATE_PRIMITIVE_RESTART_ENABLE_EXT,
+    VK_DYNAMIC_STATE_RASTERIZER_DISCARD_ENABLE_EXT as VK_DYNAMIC_STATE_RASTERIZER_DISCARD_ENABLE_EXT,
+    VK_EXT_EXTENDED_DYNAMIC_STATE_2_EXTENSION_NAME as VK_EXT_EXTENDED_DYNAMIC_STATE_2_EXTENSION_NAME,
+    VK_EXT_EXTENDED_DYNAMIC_STATE_2_SPEC_VERSION as VK_EXT_EXTENDED_DYNAMIC_STATE_2_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT,
+    VkPhysicalDeviceExtendedDynamicState2FeaturesEXT as VkPhysicalDeviceExtendedDynamicState2FeaturesEXT,
+    vkCmdSetDepthBiasEnableEXT as vkCmdSetDepthBiasEnableEXT,
+    vkCmdSetLogicOpEXT as vkCmdSetLogicOpEXT,
+    vkCmdSetPatchControlPointsEXT as vkCmdSetPatchControlPointsEXT,
+    vkCmdSetPrimitiveRestartEnableEXT as vkCmdSetPrimitiveRestartEnableEXT,
+    vkCmdSetRasterizerDiscardEnableEXT as vkCmdSetRasterizerDiscardEnableEXT,
+)
+
+def vkInitExtendedDynamicState2EXT(physicalDevice: int | None = None) -> bool: ...

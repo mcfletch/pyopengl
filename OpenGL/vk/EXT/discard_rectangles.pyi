@@ -1,0 +1,22 @@
+"""The names VK_EXT_discard_rectangles declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DISCARD_RECTANGLE_MODE_EXCLUSIVE_EXT as VK_DISCARD_RECTANGLE_MODE_EXCLUSIVE_EXT,
+    VK_DISCARD_RECTANGLE_MODE_INCLUSIVE_EXT as VK_DISCARD_RECTANGLE_MODE_INCLUSIVE_EXT,
+    VK_DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT as VK_DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT,
+    VK_DYNAMIC_STATE_DISCARD_RECTANGLE_EXT as VK_DYNAMIC_STATE_DISCARD_RECTANGLE_EXT,
+    VK_DYNAMIC_STATE_DISCARD_RECTANGLE_MODE_EXT as VK_DYNAMIC_STATE_DISCARD_RECTANGLE_MODE_EXT,
+    VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME as VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME,
+    VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION as VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT,
+    VK_STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT as VK_STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT,
+    VkDiscardRectangleModeEXT as VkDiscardRectangleModeEXT,
+    VkPhysicalDeviceDiscardRectanglePropertiesEXT as VkPhysicalDeviceDiscardRectanglePropertiesEXT,
+    VkPipelineDiscardRectangleStateCreateFlagsEXT as VkPipelineDiscardRectangleStateCreateFlagsEXT,
+    VkPipelineDiscardRectangleStateCreateInfoEXT as VkPipelineDiscardRectangleStateCreateInfoEXT,
+    vkCmdSetDiscardRectangleEXT as vkCmdSetDiscardRectangleEXT,
+    vkCmdSetDiscardRectangleEnableEXT as vkCmdSetDiscardRectangleEnableEXT,
+    vkCmdSetDiscardRectangleModeEXT as vkCmdSetDiscardRectangleModeEXT,
+)
+
+def vkInitDiscardRectanglesEXT(physicalDevice: int | None = None) -> bool: ...

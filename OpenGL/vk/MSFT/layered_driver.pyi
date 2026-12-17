@@ -1,0 +1,13 @@
+"""The names VK_MSFT_layered_driver declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_LAYERED_DRIVER_UNDERLYING_API_D3D12_MSFT as VK_LAYERED_DRIVER_UNDERLYING_API_D3D12_MSFT,
+    VK_LAYERED_DRIVER_UNDERLYING_API_NONE_MSFT as VK_LAYERED_DRIVER_UNDERLYING_API_NONE_MSFT,
+    VK_MSFT_LAYERED_DRIVER_EXTENSION_NAME as VK_MSFT_LAYERED_DRIVER_EXTENSION_NAME,
+    VK_MSFT_LAYERED_DRIVER_SPEC_VERSION as VK_MSFT_LAYERED_DRIVER_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT,
+    VkLayeredDriverUnderlyingApiMSFT as VkLayeredDriverUnderlyingApiMSFT,
+    VkPhysicalDeviceLayeredDriverPropertiesMSFT as VkPhysicalDeviceLayeredDriverPropertiesMSFT,
+)
+
+def vkInitLayeredDriverMSFT(physicalDevice: int | None = None) -> bool: ...

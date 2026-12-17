@@ -3,6 +3,7 @@
 =============================================  =======================================
 ``OpenGL/raw/vk/_data/vk.dat``                 the tables both implementations read
 ``OpenGL/vk/<AUTHOR>/<name>.py``               a module per core version and extension
+``OpenGL/vk/**.pyi``, ``OpenGL/raw/vk/*.pyi``  the stubs of those modules and of the types
 ``accelerate/src/c/vk/generated/``             the C parameter rows and typed calls
 =============================================  =======================================
 """
@@ -11,7 +12,7 @@ import json
 import os
 import subprocess
 
-from . import emit_c, emit_data, emit_modules, model, registry as registry_
+from . import emit_c, emit_data, emit_modules, emit_pyi, model, registry as registry_
 
 __all__ = ['generate']
 
@@ -65,13 +66,15 @@ def generate(registry_directory, root):
     registry = registry_.load(registry_directory)
     tables = emit_data.build(registry)
     plans = model.plans(registry)
-    written = []
+    written: list[str] = []
     _write(os.path.join(root, 'OpenGL', 'raw', 'vk', '_data', 'vk.dat'), emit_data.dumps(tables), written)
     for relative, contents in sorted(emit_modules.files(registry).items()):
         path = os.path.join(root, *relative.split('/'))
         if not relative.endswith('__init__.py'):
             contents = _with_handwritten(path, contents)
         _write(path, contents, written)
+    for relative, contents in sorted(emit_pyi.files(registry, tables).items()):
+        _write(os.path.join(root, *relative.split('/')), contents, written)
     commit = _commit(registry_directory)
     header = _HEADER % (registry.header_version, commit or 'a source tree with no revision')
     generated = os.path.join(root, 'accelerate', 'src', 'c', 'vk', 'generated')
