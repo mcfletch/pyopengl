@@ -83,6 +83,20 @@ def require_device():
         vk.vkDestroyInstance(instance)
 
 
+def validation_layer_serves(api, version):
+    """Whether the validation layer can be enabled for a device of API ``version``.
+
+    A layer older than the version passes the commands it does not know to the
+    driver with its own stand-ins for the non-dispatchable handles, which crashes
+    the driver.  Such a layer is left out for a device of a newer version.
+    """
+    wanted = debug.VALIDATION_LAYER.encode('ascii')
+    for layer in api.vkEnumerateInstanceLayerProperties():
+        if layer.layerName == wanted:
+            return api.api_version_minor(layer.specVersion) >= api.api_version_minor(version)
+    return False
+
+
 def shader(name):
     """The SPIR-V of ``tests/data/vk/<name>.spv``."""
     with open(os.path.join(DATA, name + '.spv'), 'rb') as handle:
@@ -92,6 +106,7 @@ def shader(name):
 class Device:
     """An instance, a device with one graphics and compute queue, and the objects made on it.
 
+    The validation layer is enabled where it is at least as new as ``version``.
     :meth:`close` destroys them in the reverse order of their making, then the
     device and the instance, and raises where the validation layer reported an
     error.
@@ -104,12 +119,12 @@ class Device:
                  version=None, vulkan14=None):
         self.api = api
         self.owned = []
-        layers = [debug.VALIDATION_LAYER] if debug.validation_available() else []
         instance_extensions = []
         offered = [e.extensionName for e in api.vkEnumerateInstanceExtensionProperties(None)]
         if b'VK_EXT_debug_utils' in offered:
             instance_extensions.append('VK_EXT_debug_utils')
         self.version = version = version or api.VK_API_VERSION_1_3
+        layers = [debug.VALIDATION_LAYER] if validation_layer_serves(api, version) else []
         # A loader of 1.1 or later takes a newer apiVersion; the device must offer it.
         if api.instance_version() < api.VK_API_VERSION_1_3:
             pytest.skip('the loader provides Vulkan %s' % api.version_string(api.instance_version()))
