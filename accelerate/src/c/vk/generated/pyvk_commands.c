@@ -414,7 +414,7 @@ static const PyVkParam pyvk_params_vkCmdBeginTransformFeedbackEXT[] = {
     {"commandBuffer", PYVK_OP_DISPATCH, PYVK_T_DHANDLE, 0, PYVK_LEN_NONE, 0, 0u, NULL, 11},
     {"firstCounterBuffer", PYVK_OP_VALUE, PYVK_T_U32, 0, PYVK_LEN_NONE, 0, 0u, NULL, -1},
     {"counterBufferCount", PYVK_OP_VALUE, PYVK_T_U32, 1, PYVK_LEN_NONE, 0, 0u, NULL, -1},
-    {"pCounterBuffers", PYVK_OP_ARRAY, PYVK_T_HANDLE, 0, PYVK_LEN_ARG, 2, 0u, NULL, 20},
+    {"pCounterBuffers", PYVK_OP_ARRAY, PYVK_T_HANDLE, 1, PYVK_LEN_ARG, 2, 0u, NULL, 20},
     {"pCounterBufferOffsets", PYVK_OP_ARRAY, PYVK_T_U64, 1, PYVK_LEN_ARG, 2, 0u, NULL, -1},
 };
 static void pyvk_call_vkCmdBeginTransformFeedbackEXT(void *function, const PyVkValue *v, PyVkValue *result)
@@ -1796,7 +1796,7 @@ static const PyVkParam pyvk_params_vkCmdEndTransformFeedbackEXT[] = {
     {"commandBuffer", PYVK_OP_DISPATCH, PYVK_T_DHANDLE, 0, PYVK_LEN_NONE, 0, 0u, NULL, 11},
     {"firstCounterBuffer", PYVK_OP_VALUE, PYVK_T_U32, 0, PYVK_LEN_NONE, 0, 0u, NULL, -1},
     {"counterBufferCount", PYVK_OP_VALUE, PYVK_T_U32, 1, PYVK_LEN_NONE, 0, 0u, NULL, -1},
-    {"pCounterBuffers", PYVK_OP_ARRAY, PYVK_T_HANDLE, 0, PYVK_LEN_ARG, 2, 0u, NULL, 20},
+    {"pCounterBuffers", PYVK_OP_ARRAY, PYVK_T_HANDLE, 1, PYVK_LEN_ARG, 2, 0u, NULL, 20},
     {"pCounterBufferOffsets", PYVK_OP_ARRAY, PYVK_T_U64, 1, PYVK_LEN_ARG, 2, 0u, NULL, -1},
 };
 static void pyvk_call_vkCmdEndTransformFeedbackEXT(void *function, const PyVkValue *v, PyVkValue *result)
