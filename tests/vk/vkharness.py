@@ -134,6 +134,8 @@ class Device:
     :meth:`close` destroys them in the reverse order of their making, then the
     device and the instance, and raises where the validation layer reported an
     error.
+    ``extra_queues`` is a list of queue flag masks; the device gets a queue of the first family
+    with each (``extra_families``), and ``run(record, family)`` submits to it.
     ``extensions`` are device extensions and ``instance_extensions`` instance extensions, both
     required: the test is skipped where they are not offered.
     ``vulkan12``, ``vulkan13`` and ``vulkan14`` name more features of those
@@ -142,7 +144,7 @@ class Device:
     """
 
     def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None,
-                 version=None, vulkan14=None, instance_extensions=()):
+                 version=None, vulkan14=None, instance_extensions=(), extra_queues=()):
         self.api = api
         self.owned = []
         offered = [e.extensionName.decode() for e in api.vkEnumerateInstanceExtensionProperties(None)]
@@ -175,7 +177,8 @@ class Device:
             self.messenger_info = info
             self.messenger = api.vkCreateDebugUtilsMessengerEXT(self.instance, info)
         try:
-            self._create_device(extensions, features, vulkan12 or {}, vulkan13 or {}, version, vulkan14 or {})
+            self._create_device(extensions, features, vulkan12 or {}, vulkan13 or {}, version, vulkan14 or {},
+                                extra_queues)
         except BaseException:
             self._destroy_instance()
             raise
@@ -189,7 +192,7 @@ class Device:
             self.messages.append(message)
         return 0
 
-    def _create_device(self, extensions, features, wanted12, wanted13, version, wanted14):
+    def _create_device(self, extensions, features, wanted12, wanted13, version, wanted14, extra_queues=()):
         api = self.api
         candidates = api.vkEnumeratePhysicalDevices(self.instance)
         for physical in candidates:
@@ -206,6 +209,14 @@ class Device:
         wanted = api.VK_QUEUE_GRAPHICS_BIT | api.VK_QUEUE_COMPUTE_BIT
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(physical)
         self.family = next(i for i, f in enumerate(families) if f.queueFlags & wanted == wanted)
+        #: The queue family of each mask of ``extra_queues``, in the order they were given.
+        self.extra_families = []
+        for mask in extra_queues:
+            found = next((i for i, f in enumerate(families) if f.queueFlags & mask == mask), None)
+            if found is None:
+                pytest.skip('the device has no queue family with the flags 0x%x' % mask)
+            self.extra_families.append(found)
+        wanted_families = list(dict.fromkeys([self.family, *self.extra_families]))
         vulkan13 = api.VkPhysicalDeviceVulkan13Features(
             **{'dynamicRendering': True, 'synchronization2': True, **wanted13})
         vulkan12 = api.VkPhysicalDeviceVulkan12Features(
@@ -217,16 +228,21 @@ class Device:
             last.pNext = features
         self.handle = api.vkCreateDevice(physical, api.VkDeviceCreateInfo(
             pNext=vulkan12,
-            pQueueCreateInfos=[api.VkDeviceQueueCreateInfo(queueFamilyIndex=self.family, pQueuePriorities=[1.0])],
+            pQueueCreateInfos=[api.VkDeviceQueueCreateInfo(queueFamilyIndex=each, pQueuePriorities=[1.0])
+                               for each in wanted_families],
             ppEnabledExtensionNames=list(extensions),
         ))
-        self.queue = api.vkGetDeviceQueue(self.handle, self.family, 0)
-        self.pool = self.own(
-            api.vkDestroyCommandPool,
-            api.vkCreateCommandPool(self.handle, api.VkCommandPoolCreateInfo(
-                queueFamilyIndex=self.family, flags=api.VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
-            )),
-        )
+        #: Each queue family used, by index: its queue and a command pool of it.
+        self.queues = {}
+        for each in wanted_families:
+            pool = self.own(
+                api.vkDestroyCommandPool,
+                api.vkCreateCommandPool(self.handle, api.VkCommandPoolCreateInfo(
+                    queueFamilyIndex=each, flags=api.VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
+                )),
+            )
+            self.queues[each] = (api.vkGetDeviceQueue(self.handle, each, 0), pool)
+        self.queue, self.pool = self.queues[self.family]
 
     def own(self, destroy, handle):
         """Destroy ``handle`` with ``destroy(device, handle)`` at close."""
@@ -334,11 +350,13 @@ class Device:
             command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1, [region]
         )
 
-    def run(self, record):
-        """Record with ``record(command_buffer)``, submit, and wait for the queue to finish."""
+    def run(self, record, family=None):
+        """Record with ``record(command_buffer)``, submit to the queue of ``family`` (the
+        graphics and compute family unless given), and wait for the queue to finish."""
         api = self.api
+        queue, pool = self.queues[self.family if family is None else family]
         [command_buffer] = api.vkAllocateCommandBuffers(self.handle, api.VkCommandBufferAllocateInfo(
-            commandPool=self.pool, level=api.VK_COMMAND_BUFFER_LEVEL_PRIMARY, commandBufferCount=1,
+            commandPool=pool, level=api.VK_COMMAND_BUFFER_LEVEL_PRIMARY, commandBufferCount=1,
         ))
         api.vkBeginCommandBuffer(command_buffer, api.VkCommandBufferBeginInfo(
             flags=api.VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
@@ -346,10 +364,10 @@ class Device:
         record(command_buffer)
         api.vkEndCommandBuffer(command_buffer)
         fence = api.vkCreateFence(self.handle, api.VkFenceCreateInfo())
-        api.vkQueueSubmit(self.queue, 1, [api.VkSubmitInfo(pCommandBuffers=[command_buffer])], fence)
+        api.vkQueueSubmit(queue, 1, [api.VkSubmitInfo(pCommandBuffers=[command_buffer])], fence)
         assert api.vkWaitForFences(self.handle, 1, [fence], True, 10 ** 10) == api.VK_SUCCESS
         api.vkDestroyFence(self.handle, fence)
-        api.vkFreeCommandBuffers(self.handle, self.pool, 1, [command_buffer])
+        api.vkFreeCommandBuffers(self.handle, pool, 1, [command_buffer])
 
     def module(self, name):
         api = self.api
