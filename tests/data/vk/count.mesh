@@ -1,0 +1,14 @@
+#version 460
+#extension GL_EXT_mesh_shader : require
+
+// One workgroup writes its own index and the groups launched to words[index], and emits nothing.
+layout(local_size_x = 1) in;
+layout(triangles, max_vertices = 3, max_primitives = 1) out;
+
+layout(set = 0, binding = 0) buffer Words { uint words[]; };
+
+void main() {
+    uint index = gl_WorkGroupID.x + gl_NumWorkGroups.x * (gl_WorkGroupID.y + gl_NumWorkGroups.y * gl_WorkGroupID.z);
+    words[index] = index * 3u + 1u;
+    SetMeshOutputsEXT(0, 0);
+}

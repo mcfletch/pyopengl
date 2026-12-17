@@ -18,14 +18,17 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = ('fill.comp', 'xfb.vert', 'flat.vert', 'flat.frag', 'pair.frag', 'trace.rgen', 'trace.rmiss', 'trace.rchit')
+SOURCES = (
+    'fill.comp', 'xfb.vert', 'flat.vert', 'flat.frag', 'pair.frag', 'trace.rgen', 'trace.rmiss', 'trace.rchit',
+    'count.mesh',
+)
 
 
 def main():
     for name in SOURCES:
         subprocess.run(
-            ['glslangValidator', '-V', '--target-env', 'vulkan1.2', '-o',
-             os.path.join(HERE, name + '.spv'), os.path.join(HERE, name)],
+            ['glslangValidator', '-V', '--target-env', 'vulkan1.2', *(['--target-env', 'spirv1.4'] if name.endswith('.mesh') else []),
+             '-o', os.path.join(HERE, name + '.spv'), os.path.join(HERE, name)],
             check=True,
         )
     return 0
