@@ -118,18 +118,23 @@ class Device:
     :meth:`close` destroys them in the reverse order of their making, then the
     device and the instance, and raises where the validation layer reported an
     error.
+    ``extensions`` are device extensions and ``instance_extensions`` instance extensions, both
+    required: the test is skipped where they are not offered.
     ``vulkan12``, ``vulkan13`` and ``vulkan14`` name more features of those
     versions to enable, and ``features`` is chained after them.  ``version`` is
     the API version asked for, 1.3 unless given; ``vulkan14`` needs 1.4.
     """
 
     def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None,
-                 version=None, vulkan14=None):
+                 version=None, vulkan14=None, instance_extensions=()):
         self.api = api
         self.owned = []
-        instance_extensions = []
-        offered = [e.extensionName for e in api.vkEnumerateInstanceExtensionProperties(None)]
-        if b'VK_EXT_debug_utils' in offered:
+        offered = [e.extensionName.decode() for e in api.vkEnumerateInstanceExtensionProperties(None)]
+        missing = [name for name in instance_extensions if name not in offered]
+        if missing:
+            pytest.skip('the instance does not offer %s' % ', '.join(missing))
+        instance_extensions = list(instance_extensions)
+        if 'VK_EXT_debug_utils' in offered and 'VK_EXT_debug_utils' not in instance_extensions:
             instance_extensions.append('VK_EXT_debug_utils')
         self.version = version = version or api.VK_API_VERSION_1_3
         layers = [debug.VALIDATION_LAYER] if validation_layer_serves(api, version) else []
@@ -145,7 +150,7 @@ class Device:
         ))
         self.messages = []
         self.messenger = None
-        if instance_extensions:
+        if 'VK_EXT_debug_utils' in instance_extensions:
             info = api.VkDebugUtilsMessengerCreateInfoEXT(
                 messageSeverity=api.VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
                 messageType=api.VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT,
