@@ -17,7 +17,7 @@ from OpenGL._vk import tables
 from OpenGL.vk import debug
 
 __all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'feature_device', 'filled', 'generated_commands_device',
-           'require_device', 'shader', 'silent']
+           'require_device', 'shader', 'silent', 'timeline_semaphore']
 
 #: Where ``vk_coverage.py`` reads the commands a run called; unset, nothing is recorded.
 CALL_LOG = os.environ.get('VK_CALL_LOG')
@@ -170,6 +170,13 @@ def filled(offset, scale, count=64):
     """The bytes ``fill.comp`` leaves in a buffer of ``count`` dwords: at index ``i`` the
     value ``i * scale + offset``, which is what the shader writes from its push constants."""
     return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
+
+
+def timeline_semaphore(api, device, initial):
+    """A timeline semaphore with an initial counter value of ``initial``."""
+    return api.vkCreateSemaphore(device.handle, api.VkSemaphoreCreateInfo(
+        pNext=api.VkSemaphoreTypeCreateInfo(
+            semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=initial)))
 
 
 def silent(made, unknown=()):

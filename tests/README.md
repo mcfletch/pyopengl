@@ -505,7 +505,8 @@ tracing building blocks (acceleration structures over a triangle, the pipeline
 that traces it, its binding table, `trace_pixels()`), `vkvideo.py` the
 video ones (a decoder, its session and parameters, `decode_frame()`) and
 `vkdraw.py` the drawing and compute ones (`single_attachment_render_pass()`,
-`framebuffer_for()`, `flat_pipeline()`, `compute_setup()`, `triangle()`), so
+`framebuffer_for()`, `flat_pipeline()`, `compute_setup()`, `triangle()`,
+`depth_stencil_image()`, `colour_pixels()`, `drawn_pixels()`), so
 the files that test several commands build one scene. `conftest.py` supplies
 the `api` fixture, which runs a test under each implementation, and a plain
 `device` fixture; a file that needs other features defines its own `device`.

@@ -5,18 +5,12 @@ out of an image, a buffer or a counter, so a struct PyOpenGL filled with the wro
 field fails on a value rather than on a handle.
 """
 
-import array
 import struct
 
 import pytest
-from vkdraw import flat_pipeline, framebuffer_for
+from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, triangle
 
-from vkharness import Device, require_device
-
-
-def corners():
-    """The lower left half of a viewport."""
-    return array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
+from vkharness import Device, require_device, silent, timeline_semaphore
 
 
 def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
@@ -26,12 +20,6 @@ def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
     api.vkCmdPushConstants(
         command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16, struct.pack('4f', *colour))
     api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
-
-
-def colour_pixels(device, memory, size, colour):
-    """The framebuffer positions holding exactly these four bytes."""
-    pixels = device.read(memory, size * size * 4)
-    return {index for index in range(size * size) if pixels[index * 4:index * 4 + 4] == colour}
 
 
 class TestCreateRenderPass2:
@@ -77,7 +65,7 @@ class TestCreateRenderPass2:
         first, first_layout = flat_pipeline(device, size, render_pass, subpass=0)
         second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
         framebuffer = framebuffer_for(device, render_pass, views, size)
-        vertices, _ = device.buffer(len(corners()) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners())
+        vertices = triangle(device)
         clear = api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 1.0)))
 
         def record(command_buffer):
@@ -151,7 +139,7 @@ class TestCmdNextSubpass2:
         pipeline, layout = flat_pipeline(device, size, render_pass, subpass=0)
         second, second_layout = flat_pipeline(device, size, render_pass, subpass=1)
         framebuffer = framebuffer_for(device, render_pass, [view for _image, view in images], size)
-        vertices, _ = device.buffer(len(corners()) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners())
+        vertices = triangle(device)
         [secondary] = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
             commandPool=device.pool, level=api.VK_COMMAND_BUFFER_LEVEL_SECONDARY, commandBufferCount=1))
         api.vkBeginCommandBuffer(secondary, api.VkCommandBufferBeginInfo(
