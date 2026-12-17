@@ -188,6 +188,15 @@ Commands release the GIL while the driver runs, except the ``vkCmd...``
 recording commands.  Vulkan's own rules on external synchronisation apply across
 threads.
 
+Windows
+-------
+
+``OpenGL.vk`` creates surfaces from the platform's own handles
+(``vkCreateXlibSurfaceKHR``, ``vkCreateWaylandSurfaceKHR``,
+``vkCreateWin32SurfaceKHR``); a toolkit supplies the window.
+``OpenGL.Tk.VulkanFrame`` is a Tk frame that makes the surface on its own
+native window; see :doc:`tk-widget`.
+
 Type checking
 -------------
 

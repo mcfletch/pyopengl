@@ -343,3 +343,15 @@ TEST_WINDOWING=tk xvfb-run -a python -m pytest tests
 `examples/tk_shader.py` is the widget doing what the old one could not: a GLSL
 3.30 program, a vertex array object and a uniform matrix, in a window beside
 ordinary Tk widgets. `documentation/tk-widget.html` is the page.
+
+## Vulkan
+
+`OpenGL.Tk.vulkan.VulkanFrame` is the Vulkan counterpart of `GLFrame`: a frame
+that owns a `VkSurfaceKHR` on its own native window, made on X11
+(`VK_KHR_xlib_surface`, over an X connection of its own) and Windows
+(`VK_KHR_win32_surface`). `NativeFrame` in `widget.py` holds what the two
+share: `waitForMap` and the animation. Aqua is not served: MoltenVK presents
+to a `CAMetalLayer` and no such layer is made.
+
+Tested on X11 under Xvfb with lavapipe and RADV
+(`tests/bindings/tk/test_tk_vulkan.py`). The Windows path has not been run.
