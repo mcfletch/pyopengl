@@ -534,7 +534,9 @@ def _core_constants(root, reader):
         text = _text(element)
         name = element.findtext('name') or element.get('name')
         if name == 'VK_HEADER_VERSION':
-            registry.header_version = int(re.search(r'VK_HEADER_VERSION\s+(\d+)', text).group(1))
+            header = re.search(r'VK_HEADER_VERSION\s+(\d+)', text)
+            if header:
+                registry.header_version = int(header.group(1))
         version = re.match(r'VK_API_VERSION_(\d+)_(\d+)$', name or '')
         if version:
             registry.constants[name] = int(version.group(1)) << 22 | int(version.group(2)) << 12

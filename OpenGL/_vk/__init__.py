@@ -9,6 +9,8 @@ first command asked for, so the flags set after ``import OpenGL`` take effect.
 import ctypes
 import threading
 
+from _ctypes import CFuncPtr
+
 from OpenGL import _configflags
 
 __all__ = ['implementation', 'unavailable_reason', 'command', 'adopt', 'forget', 'registered', 'load']
@@ -44,7 +46,7 @@ def load(name):
     vkdispatch.configure(
         support,
         VkHandle,
-        (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, ctypes._CFuncPtr, byref),
+        (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, CFuncPtr, byref),
         (ctypes.Structure, ctypes.Union),
         ctypes.c_int.__mro__[-2],  # _ctypes._CData, the base of every ctypes object
         byref,

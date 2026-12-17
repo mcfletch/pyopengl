@@ -6,6 +6,9 @@ them for the same cases, so an argument means the same under either.
 """
 
 import ctypes
+from typing import Any, NoReturn
+
+from _ctypes import CFuncPtr
 
 from OpenGL import error
 from OpenGL._vk import loader, structs
@@ -24,7 +27,7 @@ new_array = structs.new_array
 raise_result = _errors.raise_result
 loader_address = loader.get_instance_proc_address
 
-_CArgObject = type(ctypes.byref(ctypes.c_int()))
+_CArgObject: Any = type(ctypes.byref(ctypes.c_int()))
 
 
 def elements(array):
@@ -34,14 +37,14 @@ def elements(array):
 
 def is_address(value):
     """Whether ``value`` is a ctypes object that stands for an address rather than its own memory."""
-    return isinstance(value, (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, ctypes._CFuncPtr, _CArgObject))
+    return isinstance(value, (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, CFuncPtr, _CArgObject))
 
 
 def address(value):
     """The address a ctypes pointer, ``c_void_p`` or ``byref`` stands for."""
     if isinstance(value, _CArgObject):
         return ctypes.addressof(value._obj)
-    if isinstance(value, (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, ctypes._CFuncPtr)):
+    if isinstance(value, (ctypes.c_void_p, ctypes.c_char_p, ctypes._Pointer, CFuncPtr)):
         return ctypes.cast(value, ctypes.c_void_p).value or 0
     raise TypeError('%s is not a ctypes pointer' % type(value).__name__)
 
@@ -61,7 +64,7 @@ def pointers(base, values):
     if not isinstance(values, (list, tuple)):
         raise TypeError('a pointer array needs a list or tuple, not %s' % type(values).__name__)
     element = None if base == 'void' else structs.ctype_for(base)
-    array = (ctypes.c_void_p * len(values))()
+    array: Any = (ctypes.c_void_p * len(values))()
     keep = []
     for index, value in enumerate(values):
         if value is None:
@@ -96,7 +99,7 @@ def missing(command, extension):
     )
 
 
-def unregistered(command, handle):
+def unregistered(command, handle) -> NoReturn:
     """Raise for a dispatchable handle nothing has told the library about."""
     raise ValueError(
         '%s: the handle 0x%x was not made through OpenGL.vk; register a handle from '

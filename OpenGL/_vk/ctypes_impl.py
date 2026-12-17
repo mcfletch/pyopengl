@@ -24,7 +24,10 @@ from OpenGL.raw.vk._types import VkHandle
 
 __all__ = ['Command', 'command', 'adopt', 'forget', 'registered']
 
-_FUNCTYPE = ctypes.WINFUNCTYPE if sys.platform == 'win32' else ctypes.CFUNCTYPE
+if sys.platform == 'win32':
+    _FUNCTYPE = ctypes.WINFUNCTYPE
+else:
+    _FUNCTYPE = ctypes.CFUNCTYPE
 _GET_PROC = _FUNCTYPE(ctypes.c_void_p, ctypes.c_void_p, ctypes.c_char_p)
 
 _VK_INCOMPLETE = 5
@@ -64,7 +67,7 @@ class _Table:
 
 
 _global = _Table(0, None, 0)
-_handles = {}
+_handles: dict[int, _Table] = {}
 _lock = threading.Lock()
 
 
@@ -206,9 +209,9 @@ class _Call:
             return support.address(value)
         if isinstance(value, bytes):
             self._check(name, len(value), needed)
-            holder = ctypes.c_char_p(value)
-            self.keep.append((value, holder))
-            return ctypes.cast(holder, ctypes.c_void_p).value
+            pointer = ctypes.c_char_p(value)
+            self.keep.append((value, pointer))
+            return ctypes.cast(pointer, ctypes.c_void_p).value
         if isinstance(value, (ctypes.Structure, ctypes.Union, ctypes.Array, ctypes._SimpleCData)):
             self._check(name, ctypes.sizeof(value), needed)
             self.keep.append(value)
@@ -701,7 +704,7 @@ class Command:
         return tuple(read)
 
 
-_commands = {}
+_commands: dict[str, Command] = {}
 
 
 def command(name):

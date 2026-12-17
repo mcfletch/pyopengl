@@ -109,7 +109,7 @@ def _string(text):
 
 def render(plans, tables, header):
     """The source of ``pyvk_commands.c`` for the ``plans`` and the shipped ``tables``."""
-    type_names = []
+    type_names: list[str] = []
     indices = {}
 
     def type_index(name):

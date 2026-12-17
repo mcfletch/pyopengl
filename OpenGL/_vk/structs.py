@@ -18,16 +18,19 @@ of ctypes:
 import ctypes
 import sys
 import threading
+from typing import Any
+
+from _ctypes import CFuncPtr
 
 from OpenGL import _configflags
 from OpenGL._vk import tables as _tables
 
 __all__ = ['type_named', 'struct_class', 'handle_class', 'funcpointer_type', 'ctype_for', 'new', 'new_array']
 
-_structs = {}
-_handles = {}
-_funcpointers = {}
-_incomplete = {}
+_structs: dict[str, Any] = {}
+_handles: dict[str, Any] = {}
+_funcpointers: dict[str, Any] = {}
+_incomplete: dict[str, Any] = {}
 _lock = threading.RLock()
 
 _PRIMITIVES = {
@@ -49,7 +52,10 @@ _PRIMITIVES = {
     'ptr': ctypes.c_void_p,
 }
 
-_FUNCTYPE = ctypes.WINFUNCTYPE if sys.platform == 'win32' else ctypes.CFUNCTYPE
+if sys.platform == 'win32':
+    _FUNCTYPE = ctypes.WINFUNCTYPE
+else:
+    _FUNCTYPE = ctypes.CFUNCTYPE
 
 
 def resolve(name):
@@ -150,11 +156,12 @@ def ctype_for(base):
 class _StructureBase:
     """The behaviour every Vulkan structure and union shares."""
 
-    _vk_name_ = ''
-    _vk_stype_ = None
-    _vk_members_ = ()
+    _vk_name_: str = ''
+    _vk_stype_: int | None = None
+    _vk_members_: tuple[str, ...] = ()
+    _vk_member_set_: frozenset[str] = frozenset()
     #: member -> (count member, divisor or None for an array count, array members sharing it)
-    _vk_counts_ = ()
+    _vk_counts_: tuple[tuple[str, int | None, tuple[str, ...]], ...] = ()
 
     def __init__(self, *args, **named):
         super().__init__()
@@ -307,7 +314,7 @@ def void_pointer(value):
         return value
     if isinstance(value, (ctypes.Structure, ctypes.Union)):
         return ctypes.cast(ctypes.pointer(value), ctypes.c_void_p)
-    if isinstance(value, (ctypes.Array, ctypes._Pointer, ctypes._CFuncPtr)):
+    if isinstance(value, (ctypes.Array, ctypes._Pointer, CFuncPtr)):
         return ctypes.cast(value, ctypes.c_void_p)
     if isinstance(value, str):
         return ctypes.cast(ctypes.c_char_p(value.encode('utf-8')), ctypes.c_void_p)
@@ -516,12 +523,12 @@ def _complete(name):
 
 def _counts(members, names):
     """The count members the constructor can fill, from the registry's lengths."""
-    found = {}
+    found: dict[tuple[str, int | None], list[str]] = {}
     for member_name, base, stars, _const, dims, _bits, lengths, _values in members:
         if dims or not stars or not lengths:
             continue
         length = lengths[0]
-        kind = None
+        kind: int | None = None
         if length == 'codeSize / 4':
             length, kind = 'codeSize', 1
         elif base == 'void':
