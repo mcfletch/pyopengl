@@ -6,7 +6,6 @@ import os
 import pytest
 from vkharness import Device, silent
 
-
 TIMEOUT = 10 ** 10
 
 
@@ -81,7 +80,7 @@ class TestSemaphoreFdKHR:
 
 
 class TestMemoryFdKHR:
-    def buffer_memory(self, made, api, handle_type, chain):
+    def buffer_memory(self, made: Device, api, handle_type, chain):
         """A host-visible buffer of 64 bytes bound to memory allocated with ``chain``."""
         buffer = api.vkCreateBuffer(made.handle, api.VkBufferCreateInfo(
             pNext=api.VkExternalMemoryBufferCreateInfo(handleTypes=handle_type), size=64,

@@ -22,7 +22,7 @@ def copy2(api):
 
 
 class TestWaitSemaphoresKHR:
-    def test_a_wait_returns_when_every_listed_semaphore_reaches_its_value(self, timeline, api):
+    def test_a_wait_returns_when_every_listed_semaphore_reaches_its_value(self, timeline: Device, api):
         """A host wait of zero nanoseconds times out while any listed semaphore is short
         of its value, succeeds once all are there, does not consume the signal, and with
         the ANY flag needs only one of them."""
@@ -57,7 +57,7 @@ class TestWaitSemaphoresKHR:
         assert not timeline.messages, 'the validation layer reported:\n%s' % '\n'.join(timeline.messages)
 
 class TestCmdCopyBuffer2KHR:
-    def test_each_region_copies_its_own_bytes_between_the_offsets_it_names(self, copy2, api):
+    def test_each_region_copies_its_own_bytes_between_the_offsets_it_names(self, copy2: Device, api):
         """Two regions of one command: the first moves bytes 16..48 of the source to the
         start of the destination, the second moves bytes 48..64 to the end. The bytes no
         region names stay as the host left them."""
@@ -83,7 +83,7 @@ class TestCmdCopyBuffer2KHR:
 
 class TestCmdCopyBufferToImage2KHR:
     def test_the_region_lands_at_the_image_offset_and_the_buffer_offset_skips_what_it_names(
-            self, copy2, api):
+            self, copy2: Device, api):
         """An image cleared opaque red takes a 4x4 block of bytes from the middle of a buffer,
         placed at image offset (2, 2); every other pixel of the image still reads red."""
         size = 8
@@ -137,7 +137,7 @@ class TestCmdCopyBufferToImage2KHR:
 
 
 class TestCmdCopyImage2KHR:
-    def test_two_regions_move_their_own_pixels_to_their_own_offsets(self, copy2, api):
+    def test_two_regions_move_their_own_pixels_to_their_own_offsets(self, copy2: Device, api):
         """A source image cleared green and a destination cleared red; one command copies the
         top-left 4x4 of the source to the bottom-right 4x4 of the destination, and the
         bottom-right 4x4 to the top-left. Every pixel that no region names still reads red."""
@@ -214,7 +214,7 @@ class TestCmdCopyImage2KHR:
 
 
 class TestCmdCopyImageToBuffer2KHR:
-    def test_each_region_moves_its_pixels_to_the_buffer_offset_it_names(self, copy2, api):
+    def test_each_region_moves_its_pixels_to_the_buffer_offset_it_names(self, copy2: Device, api):
         """An image cleared green gives two 2x2 regions to a 64-byte buffer: the first lands at
         offset 32, the second at offset 0. The bytes no region names stay zero."""
         size = 8
@@ -273,7 +273,7 @@ def blit_supported(device, api):
 
 class TestCmdBlitImage2KHR:
     def test_the_filter_field_decides_whether_the_regions_between_the_offsets_are_resampled(
-            self, copy2, api):
+            self, copy2: Device, api):
         """A checkerboard source is blitted twice into images cleared red: once with
         VK_FILTER_NEAREST, which duplicates whole texels, and once with VK_FILTER_LINEAR,
         which blends them. The nearest blit writes only the two source colours; the linear

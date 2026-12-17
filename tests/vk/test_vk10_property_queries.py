@@ -3,22 +3,22 @@
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Api, Device
 
 from OpenGL.vk import debug
 
 
 class TestPhysicalDeviceFeatures:
-    def test_the_features_of_the_device_are_the_ones_it_has(self, device, api):
+    def test_the_features_of_the_device_are_the_ones_it_has(self, device: Device, api: Api):
         """The features the device answers are the features a device made on it may use:
         the 1.0 query and the 1.1 structure name the same fields and agree on them."""
         features = api.vkGetPhysicalDeviceFeatures(device.physical)
         assert isinstance(features, api.VkPhysicalDeviceFeatures)
-        assert all(getattr(features, name) in (0, 1) for name, _ in features._fields_)
+        assert all(getattr(features, name) in (0, 1) for name, *_ in features._fields_)
         structured = api.VkPhysicalDeviceFeatures2()
         assert api.vkGetPhysicalDeviceFeatures2(device.physical, structured) is structured
-        assert [getattr(structured.features, name) for name, _ in features._fields_] == [
-            getattr(features, name) for name, _ in features._fields_
+        assert [getattr(structured.features, name) for name, *_ in features._fields_] == [
+            getattr(features, name) for name, *_ in features._fields_
         ]
         # A feature the query names as supported is a feature a device made on this physical
         # device takes: asking for anisotropy at device creation and using it is quiet.
@@ -47,7 +47,7 @@ class TestPhysicalDeviceFeatures:
 
 
 class TestFormatProperties:
-    def test_the_format_properties_answer_what_the_device_supports(self, device, api):
+    def test_the_format_properties_answer_what_the_device_supports(self, device: Device, api: Api):
         """A depth format answers a different set of bits from a colour format, and the
         bits named are the ones an image of that format may use."""
         colour = api.vkGetPhysicalDeviceFormatProperties(device.physical, api.VK_FORMAT_R8G8B8A8_UNORM)
@@ -70,7 +70,7 @@ class TestFormatProperties:
 
 
 class TestImageFormatProperties:
-    def test_the_image_format_properties_name_a_real_extent(self, device, api):
+    def test_the_image_format_properties_name_a_real_extent(self, device: Device, api: Api):
         """A supported combination answers VK_SUCCESS with an extent an image may have;
         VK_FORMAT_UNDEFINED answers an error and no extent at all."""
         properties = api.vkGetPhysicalDeviceImageFormatProperties(
@@ -96,7 +96,7 @@ class TestImageFormatProperties:
 
 
 class TestSparseImageFormatProperties:
-    def test_the_sparse_properties_name_the_granularity_of_the_format(self, device, api):
+    def test_the_sparse_properties_name_the_granularity_of_the_format(self, device: Device, api: Api):
         """A sparse image format answers a block granularity whose extent divides the
         sparse binding the device offers."""
         features = api.vkGetPhysicalDeviceFeatures(device.physical)
@@ -133,7 +133,7 @@ class TestSparseImageFormatProperties:
 
 
 class TestInstanceLayerProperties:
-    def test_the_layers_of_the_instance_are_named_and_versioned(self, device, api):
+    def test_the_layers_of_the_instance_are_named_and_versioned(self, device: Device, api: Api):
         """The layer the instance enabled is among those enumerated, by the name it was
         enabled by, and the count the caller manages is the count the list holds."""
         layers = api.vkEnumerateInstanceLayerProperties(None)
@@ -161,7 +161,7 @@ class TestInstanceLayerProperties:
 
 
 class TestDeviceLayerProperties:
-    def test_the_layers_of_the_device_are_the_layers_of_the_instance(self, device, api):
+    def test_the_layers_of_the_device_are_the_layers_of_the_instance(self, device: Device, api: Api):
         """A device layer is one the instance also names, and the count the caller manages
         is the count the list holds."""
         instance = [each.layerName for each in api.vkEnumerateInstanceLayerProperties(None)]
@@ -188,7 +188,7 @@ class TestDeviceLayerProperties:
 
 
 class TestInstanceProcAddr:
-    def test_the_instance_answers_the_address_of_a_command_by_name(self, device, api):
+    def test_the_instance_answers_the_address_of_a_command_by_name(self, device: Device, api: Api):
         """The pointer vkGetInstanceProcAddr names is the command itself: called through
         it, vkEnumeratePhysicalDevices answers the devices the instance holds."""
         pointer = api.vkGetInstanceProcAddr(device.instance, 'vkEnumeratePhysicalDevices')
@@ -204,7 +204,7 @@ class TestInstanceProcAddr:
 
 
 class TestDeviceProcAddr:
-    def test_the_device_answers_the_address_of_a_command_by_name(self, device, api):
+    def test_the_device_answers_the_address_of_a_command_by_name(self, device: Device, api: Api):
         """The pointer vkGetDeviceProcAddr names runs the command: called through it,
         vkQueueWaitIdle answers VK_SUCCESS for the device's queue."""
         pointer = api.vkGetDeviceProcAddr(device.handle, 'vkQueueWaitIdle')
@@ -219,7 +219,7 @@ class TestDeviceProcAddr:
 
 class TestImageSparseMemoryRequirements:
     def test_a_sparse_image_answers_its_requirements_and_a_plain_image_answers_none(
-            self, device, api):
+            self, device: Device, api: Api):
         features = api.VkPhysicalDeviceFeatures2(
             features=api.VkPhysicalDeviceFeatures(sparseResidencyImage2D=1, sparseBinding=1))
         sparse_device = Device(api, features=features)
@@ -266,7 +266,7 @@ class TestImageSparseMemoryRequirements:
 
 
 class TestImageSubresourceLayout:
-    def test_a_linear_image_lays_out_its_rows_and_layers(self, device, api):
+    def test_a_linear_image_lays_out_its_rows_and_layers(self, device: Device, api: Api):
         """A linear image's row pitch is the row's bytes and its array pitch a page of
         rows; the offsets the call names are where the layers sit in memory."""
         image = linear_image(device, api, 16, 16, 2)
@@ -298,7 +298,7 @@ class TestImageSubresourceLayout:
         assert mip.offset != first.offset
 
 
-def linear_image(device, api, width, height, layers):
+def linear_image(device: Device, api: Api, width, height, layers):
     """A linear-tiled image of ``layers`` array layers, bound to host-visible memory."""
     image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
         imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,

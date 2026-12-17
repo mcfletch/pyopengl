@@ -12,38 +12,40 @@ the copy commands are given.
 
 import array
 
+from vkharness import Api, Device
+
 __all__ = ['colour_layers', 'colour_pixels', 'compute_setup', 'copy_usage', 'depth_stencil_image',
            'drawn_pixels', 'flat_pipeline', 'framebuffer_for', 'pipeline_layout',
            'single_attachment_render_pass', 'triangle']
 
 
-def colour_layers(api):
+def colour_layers(api: Api):
     """The subresource of the one colour layer of a 2D image: level 0, layer 0."""
     return api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT,
                                         mipLevel=0, baseArrayLayer=0, layerCount=1)
 
 
-def copy_usage(api):
+def copy_usage(api: Api):
     """The usage bits of an image the copy commands read and write: transfer source,
     transfer destination and sampled."""
     return (api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
             | api.VK_IMAGE_USAGE_SAMPLED_BIT)
 
 
-def colour_pixels(device, memory, size, colour):
+def colour_pixels(device: Device, memory, size, colour):
     """The positions of the first ``size * size`` pixels of ``memory``, four bytes each,
     that hold ``colour``."""
     pixels = device.read(memory, size * size * 4)
     return {index for index in range(size * size) if pixels[index * 4:index * 4 + 4] == colour}
 
 
-def drawn_pixels(device, memory, size):
+def drawn_pixels(device: Device, memory, size):
     """The positions of the first ``size * size`` pixels of ``memory`` that are opaque
     white, the colour the fragment shader of flat.frag writes."""
     return colour_pixels(device, memory, size, b'\xff\xff\xff\xff')
 
 
-def compute_setup(device, set_count=1, push=False):
+def compute_setup(device: Device, set_count=1, push=False):
     """The compute pipeline of fill.comp, the pipeline layout it is made with, and the
     set layout of that layout: fill.comp writes ``values[i] = i * scale + offset``, from
     its push constants, into the storage buffer of set 0, binding 0.  ``set_count`` copies
@@ -66,7 +68,7 @@ def compute_setup(device, set_count=1, push=False):
     return set_layout, layout, pipeline
 
 
-def pipeline_layout(device, stages=None, size=16):
+def pipeline_layout(device: Device, stages=None, size=16):
     """A pipeline layout with one push constant range of ``size`` bytes for the stages
     ``stages`` names, the fragment stage by default; ``size`` of zero leaves the layout
     with no push constant range."""
@@ -78,7 +80,7 @@ def pipeline_layout(device, stages=None, size=16):
             if size else None)))
 
 
-def triangle(device):
+def triangle(device: Device):
     """A vertex buffer holding the three vertices that cover the lower left half of a
     viewport: (-1, -1), (1, -1) and (-1, 1), two floats each."""
     api = device.api
@@ -86,7 +88,7 @@ def triangle(device):
     return device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
 
 
-def flat_pipeline(device, size, render_pass, subpass=0, samples=None, multisample_chain=None, dynamic=()):
+def flat_pipeline(device: Device, size, render_pass, subpass=0, samples=None, multisample_chain=None, dynamic=()):
     """The graphics pipeline of flat.vert and flat.frag over ``render_pass``, and the
     pipeline layout it is made with: a 16 byte push constant range for the fragment
     stage.  It draws the vertices of binding 0, two floats each, into a ``size`` square
@@ -126,7 +128,7 @@ def flat_pipeline(device, size, render_pass, subpass=0, samples=None, multisampl
     return pipeline, layout
 
 
-def single_attachment_render_pass(device, samples=None, subpasses=1, load_op=None, initial=None, owned=True):
+def single_attachment_render_pass(device: Device, samples=None, subpasses=1, load_op=None, initial=None, owned=True):
     """A render pass of ``subpasses`` identical subpasses over one R8G8B8A8 colour
     attachment: it loads with ``load_op`` (clearing by default) from the layout
     ``initial`` (undefined by default), and stores in the general layout.
@@ -156,7 +158,7 @@ def single_attachment_render_pass(device, samples=None, subpasses=1, load_op=Non
     return made
 
 
-def framebuffer_for(device, render_pass, views, size, owned=True):
+def framebuffer_for(device: Device, render_pass, views, size, owned=True):
     """A framebuffer of ``size`` square pixels, with one attachment per view in
     ``views`` over ``render_pass``."""
     api = device.api
@@ -168,7 +170,7 @@ def framebuffer_for(device, render_pass, views, size, owned=True):
     return framebuffer
 
 
-def depth_stencil_image(device, api, size, format=None, usage=None, aspect=None, view=True):
+def depth_stencil_image(device: Device, api: Api, size, format=None, usage=None, aspect=None, view=True):
     """A device-local depth-stencil image of ``usage`` bound to device-local memory and, where
     ``view`` is set, a view of its ``aspects``; the image alone otherwise."""
     api = device.api

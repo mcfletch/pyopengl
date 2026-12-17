@@ -5,9 +5,13 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, single_attachment_render_pass
-
-from vkharness import Device, silent
+from vkdraw import (
+    colour_pixels,
+    flat_pipeline,
+    framebuffer_for,
+    single_attachment_render_pass,
+)
+from vkharness import Api, Device, silent
 
 #: The side of the square image the draw tests fill, in pixels.
 SIZE = 8
@@ -26,7 +30,7 @@ RED = b'\xff\x00\x00\xff'
 
 
 @pytest.fixture
-def device(api):
+def device(api: Api):
     features = None
     if supports(api, 'multiDrawIndirect'):
         features = api.VkPhysicalDeviceFeatures2(features=api.VkPhysicalDeviceFeatures(multiDrawIndirect=1))
@@ -35,7 +39,7 @@ def device(api):
     made.close()
 
 
-def supports(api, name):
+def supports(api: Api, name):
     """Whether this machine's devices offer the named field of VkPhysicalDeviceFeatures."""
     instance = api.vkCreateInstance(api.VkInstanceCreateInfo())
     try:
@@ -50,7 +54,7 @@ class Scene:
     a pipeline drawing ``corners``, a framebuffer over the image, and a buffer the
     image is copied back into."""
 
-    def __init__(self, device, api, corners=CORNERS, indices=None, render_pass=None):
+    def __init__(self, device: Device, api: Api, corners=CORNERS, indices=None, render_pass=None):
         self.api = api
         self.device = device
         self.size = SIZE
@@ -109,7 +113,7 @@ class Scene:
 
 
 class TestDrawIndexed:
-    def test_first_index_and_vertex_offset_choose_the_vertices_a_draw_uses(self, device, api):
+    def test_first_index_and_vertex_offset_choose_the_vertices_a_draw_uses(self, device: Device, api: Api):
         """One index buffer of two triangles drawn three ways: by first index, and by
         a vertex offset over the first three indices, each putting its own half on screen."""
         scene = Scene(device, api, indices=INDICES)
@@ -136,7 +140,7 @@ class TestDrawIndexed:
 
 
 class TestDrawIndexedIndirect:
-    def test_the_indirect_buffer_holds_the_counts_and_offsets_of_each_draw(self, device, api):
+    def test_the_indirect_buffer_holds_the_counts_and_offsets_of_each_draw(self, device: Device, api: Api):
         """Two indirect commands, one over the other: drawing one command paints one half of
         the framebuffer, drawing both paints the whole, and the stride skips the padding between them."""
         if not supports(api, 'multiDrawIndirect'):
@@ -169,7 +173,7 @@ class TestDrawIndexedIndirect:
 
 
 class TestDrawIndirect:
-    def test_first_vertex_of_each_indirect_command_selects_its_triangle(self, device, api):
+    def test_first_vertex_of_each_indirect_command_selects_its_triangle(self, device: Device, api: Api):
         """A vertex buffer of four vertices drawn by two indirect commands: one from the first
         vertex, one from the second, each painting its own half of the framebuffer."""
         if not supports(api, 'multiDrawIndirect'):
@@ -197,7 +201,7 @@ class TestDrawIndirect:
 
 
 class TestEndQuery:
-    def test_end_query_stops_the_count_at_what_the_draw_wrote(self, device, api):
+    def test_end_query_stops_the_count_at_what_the_draw_wrote(self, device: Device, api: Api):
         """An occlusion query ended round a draw counts its samples; one begun and ended
         round nothing counts none, and the count stops where vkCmdEndQuery was recorded."""
         scene = Scene(device, api)
@@ -231,7 +235,7 @@ class TestEndQuery:
 
 
 class TestEndRenderPass:
-    def test_end_render_pass_stores_the_attachment_and_lets_recording_continue(self, device, api):
+    def test_end_render_pass_stores_the_attachment_and_lets_recording_continue(self, device: Device, api: Api):
         """The colour a pass stores is what the attachment holds after vkCmdEndRenderPass,
         and the command buffer keeps recording transfer commands over it in the same submission."""
         scene = Scene(device, api)
@@ -250,7 +254,7 @@ class TestEndRenderPass:
 
 
 class TestExecuteCommands:
-    def test_a_primary_command_buffer_runs_the_secondary_one(self, device, api):
+    def test_a_primary_command_buffer_runs_the_secondary_one(self, device: Device, api: Api):
         """A secondary command buffer holds the draw commands; the primary opens the render
         pass around it, executes it, and the framebuffer shows exactly what it drew."""
         scene = Scene(device, api)
@@ -282,7 +286,7 @@ class TestExecuteCommands:
 
 
 class TestNextSubpass:
-    def test_next_subpass_moves_on_and_the_second_subpass_draws_its_own_pixels(self, device, api):
+    def test_next_subpass_moves_on_and_the_second_subpass_draws_its_own_pixels(self, device: Device, api: Api):
         """A two-subpass render pass: the first subpass draws one triangle white, vkCmdNextSubpass
         moves the framebuffer to the second, and the triangle it draws comes out red. The two
         halves are disjoint and together cover the framebuffer."""
@@ -337,7 +341,7 @@ class TestNextSubpass:
 
 
 class TestResetEvent:
-    def test_the_command_buffer_resets_the_event_and_leaves_the_others_alone(self, device, api):
+    def test_the_command_buffer_resets_the_event_and_leaves_the_others_alone(self, device: Device, api: Api):
         """Two events set on the host; the submitted command buffer resets only the one it names,
         so afterwards one reads VK_EVENT_RESET and the other still VK_EVENT_SET."""
         first = api.vkCreateEvent(device.handle, api.VkEventCreateInfo())
@@ -360,7 +364,7 @@ class TestResetEvent:
 
 
 class TestResetQueryPool:
-    def test_resetting_makes_only_the_named_queries_unavailable_again(self, device, api):
+    def test_resetting_makes_only_the_named_queries_unavailable_again(self, device: Device, api: Api):
         """A pool of four timestamp queries, all written; a command buffer resets the middle
         two, and only those two read VK_NOT_READY afterwards while the outer two still read."""
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
@@ -396,7 +400,7 @@ class TestResetQueryPool:
 
 
 class TestResolveImage:
-    def test_resolve_averages_the_samples_of_only_the_region_it_is_given(self, device, api):
+    def test_resolve_averages_the_samples_of_only_the_region_it_is_given(self, device: Device, api: Api):
         """An MSAA image cleared white resolves into a quarter of an image pre-cleared red:
         the resolved quarter reads white, the other three quarters still read red."""
         size = SIZE

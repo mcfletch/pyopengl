@@ -89,7 +89,7 @@ def scene(api, extensions=(), instance_extensions=(), dynamic_states=(), rectang
     return made, image, render_pass, framebuffer, pipeline, layout, vertices
 
 
-def draw(api, made, image, render_pass, framebuffer, pipeline, layout, vertices, record):
+def draw(api, made: Device, image, render_pass, framebuffer, pipeline, layout, vertices, record):
     """Run ``record`` inside a full-screen white draw over a black clear, and read the
     framebuffer back as RGBA pixels."""
     readback, memory = made.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)

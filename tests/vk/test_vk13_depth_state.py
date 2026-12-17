@@ -5,8 +5,6 @@ import struct
 
 import pytest
 from vkdraw import framebuffer_for, pipeline_layout, triangle
-
-
 from vkharness import Device, require_device
 
 

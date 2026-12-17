@@ -7,7 +7,6 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-
 from vkharness import Device
 
 
@@ -54,7 +53,7 @@ def multisample_image(device, api, size, samples, usage):
 
 
 class TestCmdDrawMultiEXT:
-    def test_each_info_names_its_own_vertices(self, multi_draw, api):
+    def test_each_info_names_its_own_vertices(self, multi_draw: Device, api):
         """One call of two draws: the first info names vertices 0..2 (the lower-left half
         of the framebuffer) and the second names vertices 3..5 (the upper-right half).
         Had the command ignored drawCount or the firstVertex of an info, a half of the
@@ -108,7 +107,7 @@ class TestCmdDrawMultiEXT:
 
 
 class TestCmdDrawMultiIndexedEXT:
-    def test_the_vertex_offset_of_each_info_maps_the_indices_to_vertices(self, multi_draw, api):
+    def test_the_vertex_offset_of_each_info_maps_the_indices_to_vertices(self, multi_draw: Device, api):
         """One call of two draws over one index buffer of [0, 1, 2, 0, 1, 2]: the first
         info reads indices 0..2 with no offset (the lower-left half of the framebuffer)
         and the second reads indices 3..5 with an offset of 3, so its indices 0, 1, 2
@@ -165,7 +164,7 @@ class TestCmdDrawMultiIndexedEXT:
 
 
 class TestSetDeviceMemoryPriorityEXT:
-    def test_setting_a_priority_leaves_the_memory_readable(self, pageable, api):
+    def test_setting_a_priority_leaves_the_memory_readable(self, pageable: Device, api):
         """Two device memories, one set to the highest priority and one to the lowest,
         and back; the bytes written before the calls still read back after them, and
         the validation layer says nothing about the handles or the priority values."""
@@ -183,7 +182,7 @@ class TestSetDeviceMemoryPriorityEXT:
 
 
 class TestCmdSetSampleLocationsEXT:
-    def test_the_sample_locations_decide_which_pixels_are_covered(self, sample_locations, api):
+    def test_the_sample_locations_decide_which_pixels_are_covered(self, sample_locations: Device, api):
         """A 4x multisampled framebuffer with every sample of every pixel moved to the
         pixel centre: coverage becomes all-or-nothing per pixel, so the resolved image
         holds exactly the pixels whose centre lies inside the triangle and nothing else.
@@ -279,7 +278,7 @@ class TestCmdSetSampleLocationsEXT:
 
 
 class TestGetPhysicalDeviceMultisamplePropertiesEXT:
-    def test_the_reported_grid_holds_the_sample_count_it_is_asked_for(self, sample_locations, api):
+    def test_the_reported_grid_holds_the_sample_count_it_is_asked_for(self, sample_locations: Device, api):
         """The properties of 4 samples name a grid large enough for 4 samples, and the
         properties of 1 sample a grid of at least one; a command that returned the wrong
         thing, or nothing, would leave the grid empty."""

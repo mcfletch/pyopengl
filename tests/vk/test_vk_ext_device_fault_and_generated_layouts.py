@@ -13,7 +13,7 @@ def generated_device(api):
     return generated_commands_device(api)
 
 
-def compute_pipeline(made, api):
+def compute_pipeline(made: Device, api):
     """A compute pipeline whose set 0 binding 0 is a storage buffer, and the layout it uses.
 
     ``fill.comp`` writes ``values[index] = index * scale + offset`` for the push constants

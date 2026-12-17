@@ -6,7 +6,6 @@ import struct
 import pytest
 from vkharness import Device, silent
 
-
 SIZE = 8
 FORMAT = 'VK_FORMAT_R32G32_UINT'
 
@@ -20,7 +19,7 @@ def rate_device(api):
         pytest.skip('no device offers the pipeline fragment shading rate')
 
 
-def rate_pipeline(made, api):
+def rate_pipeline(made: Device, api):
     """A pipeline of ``rate.vert`` and ``rate.frag`` that draws one triangle over a SIZE square
     image of two unsigned words per pixel, with the shading rate dynamic."""
     layout = made.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
@@ -48,7 +47,7 @@ def rate_pipeline(made, api):
     return pipeline
 
 
-def shaded_positions(made, api, pipeline, size):
+def shaded_positions(made: Device, api, pipeline, size):
     """The (column, row) words the shader wrote to each pixel of an image drawn with the
     fragment shading rate ``size``, a VkExtent2D, as a list of rows."""
     image, view = made.image(

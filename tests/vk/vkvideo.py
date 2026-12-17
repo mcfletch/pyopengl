@@ -4,7 +4,7 @@ images a decode writes and keeps, and a decode of one intra frame read back as b
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Api, Device
 
 EXTENSIONS = ('VK_KHR_video_queue', 'VK_KHR_video_decode_queue', 'VK_KHR_video_decode_h264')
 SIZE = 64
@@ -13,7 +13,7 @@ SIZE = 64
 class Decoder:
     """A device with a video decode queue and the H.264 baseline profile."""
 
-    def __init__(self, api):
+    def __init__(self, api: Api):
         self.api = api
         self.made = made = Device(api, extensions=EXTENSIONS, extra_queues=(api.VK_QUEUE_VIDEO_DECODE_BIT_KHR,))
         self.family = made.extra_families[0]
@@ -71,7 +71,7 @@ def picture_format(decoder, usage):
     return found[0].format
 
 
-def output_usage(api):
+def output_usage(api: Api):
     """The usage of the picture a decode writes and a transfer copies from."""
     return api.VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT
 
@@ -98,7 +98,7 @@ def video_image(decoder, usage, shared=(), size=SIZE):
     return image, view
 
 
-def to_layout(api, command_buffer, image, old, new, access=(0, 0)):
+def to_layout(api: Api, command_buffer, image, old, new, access=(0, 0)):
     """A barrier moving every plane of ``image`` from layout ``old`` to ``new``."""
     api.vkCmdPipelineBarrier(
         command_buffer, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,

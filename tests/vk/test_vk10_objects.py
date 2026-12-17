@@ -2,10 +2,10 @@
 
 import ctypes
 
-from vkharness import silent
+from vkharness import Api, Device, silent
 
 
-def write_timestamps(device, pool):
+def write_timestamps(device: Device, pool):
     """Run a command buffer that resets the two queries of ``pool`` and writes a timestamp
     into each, the first at the top of the pipe and the second at the bottom."""
 
@@ -19,7 +19,7 @@ def write_timestamps(device, pool):
 
 
 class TestSemaphores:
-    def test_a_semaphore_is_made_as_a_typed_handle(self, device, api):
+    def test_a_semaphore_is_made_as_a_typed_handle(self, device: Device, api: Api):
         semaphore = api.vkCreateSemaphore(device.handle, api.VkSemaphoreCreateInfo())
         try:
             assert isinstance(semaphore, api.VkSemaphore)
@@ -27,7 +27,7 @@ class TestSemaphores:
         finally:
             api.vkDestroySemaphore(device.handle, semaphore)
 
-    def test_destroying_a_semaphore_that_ordered_the_queue(self, device, api):
+    def test_destroying_a_semaphore_that_ordered_the_queue(self, device: Device, api: Api):
         """Two submissions joined by one semaphore complete, and destroying it is quiet."""
         semaphore = api.vkCreateSemaphore(device.handle, api.VkSemaphoreCreateInfo())
         command_buffers = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
@@ -57,7 +57,7 @@ class TestSemaphores:
 
 
 class TestFences:
-    def test_resetting_signalled_fences_makes_them_unsignalled(self, device, api):
+    def test_resetting_signalled_fences_makes_them_unsignalled(self, device: Device, api: Api):
         """A fence made with VK_FENCE_CREATE_SIGNALED_BIT answers VK_SUCCESS until reset."""
         fences = [api.vkCreateFence(device.handle, api.VkFenceCreateInfo(
             flags=api.VK_FENCE_CREATE_SIGNALED_BIT,
@@ -74,7 +74,7 @@ class TestFences:
 
 
 class TestSamplers:
-    def test_a_sampler_is_made_as_a_typed_handle(self, device, api):
+    def test_a_sampler_is_made_as_a_typed_handle(self, device: Device, api: Api):
         sampler = api.vkCreateSampler(device.handle, sampler_info(api))
         try:
             assert isinstance(sampler, api.VkSampler)
@@ -82,7 +82,7 @@ class TestSamplers:
         finally:
             api.vkDestroySampler(device.handle, sampler)
 
-    def test_destroying_a_sampler_bound_in_a_descriptor_set(self, device, api):
+    def test_destroying_a_sampler_bound_in_a_descriptor_set(self, device: Device, api: Api):
         """A sampler written into a descriptor set is destroyed with the validation layer quiet."""
         sampler = api.vkCreateSampler(device.handle, sampler_info(api))
         layout = device.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
@@ -109,7 +109,7 @@ class TestSamplers:
         silent(device)
 
 
-def sampler_info(api):
+def sampler_info(api: Api):
     """A sampler that samples linearly, clamps at every edge and compares always."""
     return api.VkSamplerCreateInfo(
         magFilter=api.VK_FILTER_LINEAR, minFilter=api.VK_FILTER_LINEAR,
@@ -125,7 +125,7 @@ def sampler_info(api):
 
 
 class TestBufferViews:
-    def test_a_buffer_view_is_made_as_a_typed_handle(self, device, api):
+    def test_a_buffer_view_is_made_as_a_typed_handle(self, device: Device, api: Api):
         buffer, _ = device.buffer(16, api.VK_BUFFER_USAGE_UNIFORM_TEXEL_BUFFER_BIT)
         view = api.vkCreateBufferView(device.handle, api.VkBufferViewCreateInfo(
             buffer=buffer, format=api.VK_FORMAT_R32_SFLOAT, offset=0, range=16,
@@ -136,7 +136,7 @@ class TestBufferViews:
         finally:
             api.vkDestroyBufferView(device.handle, view)
 
-    def test_destroying_the_views_of_one_buffer(self, device, api):
+    def test_destroying_the_views_of_one_buffer(self, device: Device, api: Api):
         """Two views of the same bytes, each over its own range and format."""
         buffer, memory = device.buffer(
             16, api.VK_BUFFER_USAGE_UNIFORM_TEXEL_BUFFER_BIT | api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
@@ -158,7 +158,7 @@ class TestBufferViews:
 
 
 class TestQueryPools:
-    def test_a_query_pool_is_made_as_a_typed_handle(self, device, api):
+    def test_a_query_pool_is_made_as_a_typed_handle(self, device: Device, api: Api):
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=1))
         try:
@@ -167,7 +167,7 @@ class TestQueryPools:
         finally:
             api.vkDestroyQueryPool(device.handle, pool)
 
-    def test_destroying_a_pool_the_queue_wrote_timestamps_into(self, device, api):
+    def test_destroying_a_pool_the_queue_wrote_timestamps_into(self, device: Device, api: Api):
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=2))
         try:
@@ -176,7 +176,7 @@ class TestQueryPools:
             api.vkDestroyQueryPool(device.handle, pool)
         silent(device)
 
-    def test_the_results_of_a_pool_are_read_back(self, device, api):
+    def test_the_results_of_a_pool_are_read_back(self, device: Device, api: Api):
         """The two timestamps of one command buffer come back, and read the same twice."""
         pool = api.vkCreateQueryPool(device.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=2))
@@ -198,7 +198,7 @@ class TestQueryPools:
 
 
 class TestEvents:
-    def test_the_host_sets_and_resets_an_event(self, device, api):
+    def test_the_host_sets_and_resets_an_event(self, device: Device, api: Api):
         event = api.vkCreateEvent(device.handle, api.VkEventCreateInfo())
         try:
             assert api.vkGetEventStatus(device.handle, event) == api.VK_EVENT_RESET

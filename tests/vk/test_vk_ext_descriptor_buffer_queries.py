@@ -43,7 +43,7 @@ def capture_device(api):
         pytest.skip('the device does not offer descriptorBufferCaptureReplay')
 
 
-def descriptor_buffer_properties(made, api):
+def descriptor_buffer_properties(made: Device, api):
     """The VkPhysicalDeviceDescriptorBufferPropertiesEXT of the device, chained after the
     VkPhysicalDeviceProperties2 the query fills."""
     properties = api.VkPhysicalDeviceDescriptorBufferPropertiesEXT()
@@ -52,7 +52,7 @@ def descriptor_buffer_properties(made, api):
     return properties
 
 
-def capture_replay_image(made, api):
+def capture_replay_image(made: Device, api):
     """An image created for capture replay, with its memory bound."""
     api = made.api
     handle = api.vkCreateImage(made.handle, api.VkImageCreateInfo(
@@ -76,7 +76,7 @@ def capture_replay_image(made, api):
     return handle
 
 
-def capture_replay_view(made, api, image):
+def capture_replay_view(made: Device, api, image):
     """A view of ``image`` created for capture replay."""
     return made.own(api.vkDestroyImageView, made.api.vkCreateImageView(made.handle, made.api.VkImageViewCreateInfo(
         flags=made.api.VK_IMAGE_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT,
@@ -85,7 +85,7 @@ def capture_replay_view(made, api, image):
         subresourceRange=made.color_range())))
 
 
-def capture_replay_sampler(made, api):
+def capture_replay_sampler(made: Device, api):
     """A sampler created for capture replay."""
     api = made.api
     return made.own(api.vkDestroySampler, api.vkCreateSampler(made.handle, api.VkSamplerCreateInfo(

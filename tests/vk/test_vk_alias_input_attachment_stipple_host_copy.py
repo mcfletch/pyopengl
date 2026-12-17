@@ -5,10 +5,8 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device, filled
-
 from vkdraw import compute_setup
-
+from vkharness import Device, filled
 
 
 def push_template(device, api, set_layout, layout):
@@ -159,7 +157,7 @@ class TestCmdSetLineStippleKHR:
                           extensions=('VK_KHR_line_rasterization',), vulkan14={feature: True})
         except api.VkErrorFeatureNotPresent:
             pytest.skip('no device offers %s' % feature)
-        made.line_mode = getattr(api, mode)
+        made.options['line_mode'] = getattr(api, mode)
         yield made
         made.close()
 
@@ -173,7 +171,7 @@ class TestCmdSetLineStippleKHR:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         stipple = api.VkPipelineRasterizationLineStateCreateInfo(
-            lineRasterizationMode=device.line_mode, stippledLineEnable=1,
+            lineRasterizationMode=device.options['line_mode'], stippledLineEnable=1,
             lineStippleFactor=1, lineStipplePattern=0xFFFF)
         pipeline, layout = dynamic_pipeline(
             device, api, size, api.VK_PRIMITIVE_TOPOLOGY_LINE_LIST, rasterization=stipple,
@@ -330,7 +328,7 @@ def queue_read(api, device, image):
 
 
 class TestCopyImageToImageEXT:
-    def test_the_pixels_arrive_in_the_other_image(self, host_device, api):
+    def test_the_pixels_arrive_in_the_other_image(self, host_device: Device, api):
         """A pattern written to one image is copied by the host to a second image, which the
         host then reads back."""
         first = host_image(host_device, api)
@@ -347,7 +345,7 @@ class TestCopyImageToImageEXT:
 
 
 class TestCopyImageToMemoryEXT:
-    def test_the_host_reads_the_pixels_the_queue_wrote(self, host_device, api):
+    def test_the_host_reads_the_pixels_the_queue_wrote(self, host_device: Device, api):
         """An image the queue filled from a buffer is copied by the host into memory of the
         caller's, and the bytes match."""
         image = host_image(host_device, api)
@@ -363,7 +361,7 @@ class TestCopyImageToMemoryEXT:
 
 
 class TestCopyMemoryToImageEXT:
-    def test_the_queue_reads_the_pixels_the_host_wrote(self, host_device, api):
+    def test_the_queue_reads_the_pixels_the_host_wrote(self, host_device: Device, api):
         """The host copies a pattern into an image, and a copy by the queue out of that
         image returns the same bytes."""
         image = host_image(host_device, api)

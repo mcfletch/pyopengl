@@ -9,11 +9,10 @@ import struct
 
 import pytest
 from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, triangle
+from vkharness import Api, Device, require_device
 
-from vkharness import Device, require_device, silent, timeline_semaphore
 
-
-def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
+def draw_triangle(api: Api, command_buffer, pipeline, layout, vertices, colour):
     """One triangle in the pushed colour."""
     api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
     api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
@@ -23,7 +22,7 @@ def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
 
 
 class TestCreateRenderPass2:
-    def test_a_two_subpass_render_pass_stores_each_subpass_in_its_own_attachment(self, device, api):
+    def test_a_two_subpass_render_pass_stores_each_subpass_in_its_own_attachment(self, device: Device, api: Api):
         """A render pass made with vkCreateRenderPass2 has as many subpasses and attachments
         as it was told: the pipeline made for subpass 1 draws into the second attachment and
         the pipeline made for subpass 0 into the first, each leaving the clear value elsewhere."""
@@ -98,7 +97,7 @@ class TestCreateRenderPass2:
 
 
 class TestCmdNextSubpass2:
-    def test_the_subpass_begun_with_next_subpass_2_is_filled_by_what_follows(self, device, api):
+    def test_the_subpass_begun_with_next_subpass_2_is_filled_by_what_follows(self, device: Device, api: Api):
         """Advancing between the subpasses of a render pass with vkCmdNextSubpass2 stores the
         drawing of each subpass in that subpass's attachment: the first subpass, begun inline,
         holds the triangle drawn after it, and the second, begun with secondary command buffer
@@ -182,7 +181,7 @@ class TestCmdNextSubpass2:
 
 
 @pytest.fixture
-def replay(api):
+def replay(api: Api):
     """A device whose buffer addresses can be captured and replayed."""
     require_device()
     instance = api.vkCreateInstance(api.VkInstanceCreateInfo(
@@ -200,7 +199,7 @@ def replay(api):
     made.close()
 
 
-def replayable(device, api, size):
+def replayable(device: Device, api: Api, size):
     """A buffer and its memory, both made for their addresses to be captured."""
     buffer = api.vkCreateBuffer(device.handle, api.VkBufferCreateInfo(
         flags=api.VK_BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT, size=size,
@@ -218,14 +217,14 @@ def replayable(device, api, size):
 
 
 class TestOpaqueCaptureAddresses:
-    def test_each_buffer_answers_with_an_address_of_its_own(self, replay, api):
+    def test_each_buffer_answers_with_an_address_of_its_own(self, replay: Device, api: Api):
         buffers = [replayable(replay, api, size)[0] for size in (16, 32, 64)]
         infos = [api.VkBufferDeviceAddressInfo(buffer=buffer) for buffer in buffers]
         addresses = [api.vkGetBufferOpaqueCaptureAddress(replay.handle, info) for info in infos]
         assert all(addresses) and len(set(addresses)) == 3, addresses
         assert api.vkGetBufferOpaqueCaptureAddress(replay.handle, infos[1]) == addresses[1]
 
-    def test_each_memory_answers_with_an_address_of_its_own(self, replay, api):
+    def test_each_memory_answers_with_an_address_of_its_own(self, replay: Device, api: Api):
         memories = [replayable(replay, api, size)[1] for size in (16, 64)]
         infos = [api.VkDeviceMemoryOpaqueCaptureAddressInfo(memory=memory) for memory in memories]
         addresses = [api.vkGetDeviceMemoryOpaqueCaptureAddress(replay.handle, info) for info in infos]
@@ -234,7 +233,7 @@ class TestOpaqueCaptureAddresses:
 
 
 @pytest.fixture
-def timeline(api):
+def timeline(api: Api):
     """A device with the timeline semaphore feature of Vulkan 1.2 enabled."""
     made = Device(api, vulkan12={'timelineSemaphore': True})
     yield made
@@ -242,7 +241,7 @@ def timeline(api):
 
 
 class TestGetSemaphoreCounterValue:
-    def test_a_timeline_semaphore_counts_what_it_has_been_signalled(self, timeline, api):
+    def test_a_timeline_semaphore_counts_what_it_has_been_signalled(self, timeline: Device, api: Api):
         """A timeline semaphore made with an initial value counts from there: vkGetSemaphore
         CounterValue reads the initial value before anything is signalled, the value each
         submission signals after a submission has been waited for, and the two semaphores

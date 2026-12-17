@@ -3,7 +3,6 @@ shapes a device lists, and deferred operations that a ray tracing pipeline creat
 
 import pytest
 from vkharness import Device, Heap, silent
-
 from vkrt import ray_layout, ray_tracing_device
 
 from OpenGL import vk
@@ -19,7 +18,7 @@ def device(api):
     made.close()
 
 
-def create_with(made, api, operation, callbacks=None):
+def create_with(made: Device, api, operation, callbacks=None):
     """The pipelines vkCreateRayTracingPipelinesKHR makes of ``trace.rgen``, ``trace.rmiss`` and
     ``trace.rchit`` under the deferred ``operation`` (null for none), through ``callbacks``."""
     _, layout = ray_layout(made)

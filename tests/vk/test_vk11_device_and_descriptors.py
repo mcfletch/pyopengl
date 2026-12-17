@@ -4,18 +4,18 @@ import array
 import struct
 
 import pytest
-from vkharness import Device, filled, silent
+from vkharness import Api, Device, filled, silent
 
 
 @pytest.fixture
-def device(api):
+def device(api: Api):
     # The sampler Y'CBCR conversion feature is what vkCreateSamplerYcbcrConversion needs.
     made = Device(api, features=api.VkPhysicalDeviceVulkan11Features(samplerYcbcrConversion=1))
     yield made
     made.close()
 
 
-def compute(device, api, count):
+def compute(device: Device, api: Api, count):
     """A storage buffer of ``count`` dwords, the pipeline that writes into it, and the
     descriptor set that points the pipeline at that buffer."""
     values, memory = device.buffer(count * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
@@ -47,7 +47,7 @@ def compute(device, api, count):
     return set_layout, layout, pipeline, descriptors, values, memory
 
 
-def dispatch(device, api, layout, pipeline, descriptors, workgroups, scale, push_offset, base=None, mask=None):
+def dispatch(device: Device, api: Api, layout, pipeline, descriptors, workgroups, scale, push_offset, base=None, mask=None):
     """Run the compute pipeline over ``workgroups`` groups of 64, from group ``base`` when it is
     given and with only the device mask ``mask`` set when it is."""
     def record(command_buffer):
@@ -67,13 +67,13 @@ def dispatch(device, api, layout, pipeline, descriptors, workgroups, scale, push
     device.run(record)
 
 
-def shader_values(device, memory, count, offset=0):
+def shader_values(device: Device, memory, count, offset=0):
     """The ``count`` dwords ``fill.comp`` left in ``memory``, from ``offset`` bytes in."""
     return array.array('I', device.read(memory, count * 4, offset=offset))
 
 
 class TestGetDescriptorSetLayoutSupport:
-    def test_the_answer_is_written_through_the_structure_the_caller_holds(self, device, api):
+    def test_the_answer_is_written_through_the_structure_the_caller_holds(self, device: Device, api: Api):
         """A layout the device answers supported is one the device makes.  The answer reaches
         the caller whether it is returned or written into a structure it passes, and a
         structure holding 0 beforehand holds 1 afterwards."""
@@ -105,7 +105,7 @@ class TestGetDescriptorSetLayoutSupport:
 
 
 class TestEnumerateInstanceVersion:
-    def test_the_version_the_loader_offers_is_returned(self, device, api):
+    def test_the_version_the_loader_offers_is_returned(self, device: Device, api: Api):
         """The number the loader gives is the one the instance was made against, and the
         major and minor read out of it are the ones the version string names."""
         version = api.vkEnumerateInstanceVersion()
@@ -117,7 +117,7 @@ class TestEnumerateInstanceVersion:
 
 
 class TestDescriptorUpdateTemplate:
-    def test_the_set_updated_through_a_template_is_the_one_the_dispatch_writes(self, device, api):
+    def test_the_set_updated_through_a_template_is_the_one_the_dispatch_writes(self, device: Device, api: Api):
         """The template says where in the host data the descriptor for binding 0 comes from.
         The set updated with it points the shader at the buffer, and the values the shader
         writes are the ones it was told to write."""
@@ -145,7 +145,7 @@ class TestDescriptorUpdateTemplate:
         assert shader_values(device, other_memory, count) == array.array('I', filled(7, 3, count))
         assert set(shader_values(device, memory, count)) == {0}
 
-    def test_destroying_a_template_leaves_the_device_able_to_run(self, device, api):
+    def test_destroying_a_template_leaves_the_device_able_to_run(self, device: Device, api: Api):
         """Two templates are made over two layouts and one of them destroyed; the device goes
         on to run a dispatch through a set the host updated, and nothing is reported."""
         count = 64
@@ -181,7 +181,7 @@ class TestDescriptorUpdateTemplate:
 
 
 class TestBindBufferMemory2:
-    def test_one_call_binds_four_buffers_at_their_own_offsets(self, device, api):
+    def test_one_call_binds_four_buffers_at_their_own_offsets(self, device: Device, api: Api):
         """Four buffers share one host-visible memory, each at an offset a multiple of its
         alignment; what is written through one is readable only through that one."""
         count, size = 4, 256
@@ -218,7 +218,7 @@ class TestBindBufferMemory2:
 
 
 class TestBindImageMemory2:
-    def test_one_call_binds_two_images_at_their_own_offsets(self, device, api):
+    def test_one_call_binds_two_images_at_their_own_offsets(self, device: Device, api: Api):
         """Two images share one memory, each at its own offset: a pattern copied into one is
         the pattern read back from that one, and the other still holds its own."""
         width = height = 8
@@ -266,7 +266,7 @@ class TestBindImageMemory2:
 
 
 class TestDispatchBase:
-    def test_the_base_groups_are_the_groups_the_shader_writes(self, device, api):
+    def test_the_base_groups_are_the_groups_the_shader_writes(self, device: Device, api: Api):
         """The shader writes one value per invocation at gl_GlobalInvocationID.x, so the values
         that appear in the buffer are the ones the base groups name.  A dispatch from base group
         2 leaves the first two groups' worth of values where they were."""
@@ -299,7 +299,7 @@ class TestDispatchBase:
         assert shader_values(device, memory, count)[:per_group] == array.array('I', expected[:per_group])
 
 
-def ycbcr_format(api, device):
+def ycbcr_format(api: Api, device: Device):
     """The three-plane format the Y'CBCR conversions need, and a skip where the device cannot
     sample it with optimal tiling."""
     format = api.VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
@@ -309,7 +309,7 @@ def ycbcr_format(api, device):
     return format
 
 
-def ycbcr_info(api, format, red, blue):
+def ycbcr_info(api: Api, format, red, blue):
     """A conversion of ``format`` naming ``red`` and ``blue`` as its first two components."""
     return api.VkSamplerYcbcrConversionCreateInfo(
         format=format, ycbcrModel=api.VK_SAMPLER_YCBCR_MODEL_CONVERSION_RGB_IDENTITY,
@@ -322,7 +322,7 @@ def ycbcr_info(api, format, red, blue):
 
 
 class TestSamplerYcbcrConversion:
-    def test_a_conversion_is_made_and_a_sampler_built_on_it(self, device, api):
+    def test_a_conversion_is_made_and_a_sampler_built_on_it(self, device: Device, api: Api):
         """Two conversions of one format, differing in the components they name, are two
         objects, and a sampler made on each of them is a sampler of its own."""
         format = ycbcr_format(api, device)
@@ -348,7 +348,7 @@ class TestSamplerYcbcrConversion:
         assert samplers[0] != samplers[1]
         silent(device)
 
-    def test_destroying_a_conversion_leaves_the_device_able_to_run(self, device, api):
+    def test_destroying_a_conversion_leaves_the_device_able_to_run(self, device: Device, api: Api):
         """One of two conversions is destroyed and the device goes on to run a dispatch."""
         format = ycbcr_format(api, device)
         count = 64
@@ -365,7 +365,7 @@ class TestSamplerYcbcrConversion:
 
 
 class TestSetDeviceMask:
-    def test_a_dispatch_runs_under_the_mask_the_command_buffer_sets(self, device, api):
+    def test_a_dispatch_runs_under_the_mask_the_command_buffer_sets(self, device: Device, api: Api):
         """A command buffer that sets the mask to the one bit this device has active runs its
         dispatch, and the values it writes are the ones the shader writes."""
         count = 64

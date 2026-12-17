@@ -3,18 +3,18 @@
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Api, Device
 
 
 @pytest.fixture
-def atom(device):
+def atom(device: Device):
     """The non-coherent atom size of the device, in bytes: the size the mapped range
     commands move at, which the tests work in multiples of."""
     return device.properties.limits.nonCoherentAtomSize
 
 
 class TestMappedMemoryRanges:
-    def test_flushing_a_mapped_range_keeps_what_the_host_wrote(self, device, api, atom):
+    def test_flushing_a_mapped_range_keeps_what_the_host_wrote(self, device: Device, api: Api, atom):
         """vkFlushMappedMemoryRanges answers VK_SUCCESS for every range it is given, and the bytes stay put."""
         _, memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
         _, other_memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
@@ -38,7 +38,7 @@ class TestMappedMemoryRanges:
         assert device.read(memory, 2 * atom) == data
         assert device.read(other_memory, 2 * atom) == other_data
 
-    def test_invalidating_a_mapped_range_reads_what_the_queue_wrote(self, device, api, atom):
+    def test_invalidating_a_mapped_range_reads_what_the_queue_wrote(self, device: Device, api: Api, atom):
         """A queue copies a pattern into a host-visible memory; invalidating the range lets the host read it."""
         source, source_memory = device.buffer(2 * atom, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT)
         pattern = bytes(range(2 * atom))
@@ -63,7 +63,7 @@ class TestMappedMemoryRanges:
 
 
 class TestDeviceMemoryCommitment:
-    def test_the_commitment_of_a_lazily_allocated_memory(self, device, api):
+    def test_the_commitment_of_a_lazily_allocated_memory(self, device: Device, api: Api):
         """vkGetDeviceMemoryCommitment answers the bytes a lazy memory type has committed,
         through a pointer the caller supplies and through the value the command returns."""
         lazy = api.VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT
@@ -82,7 +82,7 @@ class TestDeviceMemoryCommitment:
 
 
 class TestQueueBindSparse:
-    def test_binding_a_sparse_buffer_puts_its_bytes_where_the_bind_said(self, device, api):
+    def test_binding_a_sparse_buffer_puts_its_bytes_where_the_bind_said(self, device: Device, api: Api):
         """A queue binds host memory into a sparse buffer; the buffer then reads back those bytes."""
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(device.physical)
         if not (api.vkGetPhysicalDeviceFeatures(device.physical).sparseBinding

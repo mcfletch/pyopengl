@@ -6,7 +6,6 @@ import struct
 from vkdraw import pipeline_layout, triangle
 
 
-
 def render_pass(device, api):
     """One graphics subpass over a colour attachment, cleared and left in the general layout."""
     return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(

@@ -5,12 +5,17 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import depth_stencil_image, flat_pipeline, framebuffer_for, single_attachment_render_pass
-
+from vkdraw import (
+    depth_stencil_image,
+    flat_pipeline,
+    framebuffer_for,
+    single_attachment_render_pass,
+)
+from vkharness import Api, Device
 
 
 class TestBeginQuery:
-    def test_an_occlusion_query_counts_the_samples_a_draw_writes(self, device, api):
+    def test_an_occlusion_query_counts_the_samples_a_draw_writes(self, device: Device, api: Api):
         """A query begun round a draw counts its samples; one begun round nothing counts none."""
         size = 8
         image, view = device.image(
@@ -63,7 +68,7 @@ class TestBeginQuery:
 
 
 class TestBeginRenderPass:
-    def test_a_render_pass_begun_to_load_keeps_what_the_attachment_holds(self, device, api):
+    def test_a_render_pass_begun_to_load_keeps_what_the_attachment_holds(self, device: Device, api: Api):
         """Two submissions over one attachment: the clearing pass leaves its colour, and the
         loading pass draws nothing over it and leaves that colour in place."""
         size = 8
@@ -102,7 +107,7 @@ class TestBeginRenderPass:
 
 
 class TestBindIndexBuffer:
-    def test_the_bound_index_buffer_chooses_which_vertices_a_draw_uses(self, device, api):
+    def test_the_bound_index_buffer_chooses_which_vertices_a_draw_uses(self, device: Device, api: Api):
         """One index buffer drawn from two offsets, and the same three indices read as
         VK_INDEX_TYPE_UINT16 from another buffer, each putting its own triangle on the framebuffer."""
         size = 8
@@ -158,7 +163,7 @@ class TestBindIndexBuffer:
 
 
 class TestBlitImage:
-    def test_a_blit_down_takes_the_pixels_the_filter_chooses(self, device, api):
+    def test_a_blit_down_takes_the_pixels_the_filter_chooses(self, device: Device, api: Api):
         """An 8x8 image of distinct pixels is blitted to 4x4 twice, once per filter:
         NEAREST keeps whole source pixels and LINEAR mixes them."""
         pattern = bytes([value for row in range(8) for column in range(8)
@@ -219,7 +224,7 @@ class TestBlitImage:
 
 
 class TestClearAttachments:
-    def test_clearing_an_attachment_clears_only_its_rect(self, device, api):
+    def test_clearing_an_attachment_clears_only_its_rect(self, device: Device, api: Api):
         """The attachment holds a pattern; a clear rect over its upper left quarter replaces
         those pixels and leaves the rest of the pattern in place."""
         size = 8
@@ -284,7 +289,7 @@ class TestClearAttachments:
 
 
 class TestClearColorImage:
-    def test_clearing_an_image_leaves_what_the_ranges_name(self, device, api):
+    def test_clearing_an_image_leaves_what_the_ranges_name(self, device: Device, api: Api):
         """A two-layer image is cleared layer by layer: the first clear takes both layers,
         the second only the layer its range names."""
         size = 4
@@ -321,7 +326,7 @@ class TestClearColorImage:
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 
-def all_layers(device, api, command_buffer, image, old, new, aspect=None, layers=1):
+def all_layers(device: Device, api: Api, command_buffer, image, old, new, aspect=None, layers=1):
     """Move every array layer of ``image`` from layout ``old`` to ``new``."""
     api.vkCmdPipelineBarrier(
         command_buffer, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
@@ -336,7 +341,7 @@ def all_layers(device, api, command_buffer, image, old, new, aspect=None, layers
         )])
 
 
-def two_layer_image(device, api, width, height):
+def two_layer_image(device: Device, api: Api, width, height):
     """A device-local image of two array layers, with no view made of it."""
     image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
         imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
@@ -352,7 +357,7 @@ def two_layer_image(device, api, width, height):
 
 
 class TestClearDepthStencilImage:
-    def test_clearing_a_depth_stencil_image_writes_both_aspects(self, device, api):
+    def test_clearing_a_depth_stencil_image_writes_both_aspects(self, device: Device, api: Api):
         """A depth-stencil image is cleared to a depth and a stencil the clear names, and the
         bytes read back are the ones the clear wrote."""
         size = 4
@@ -398,7 +403,7 @@ class TestClearDepthStencilImage:
 
 
 class TestCopyBufferToImage:
-    def test_a_buffer_copied_into_an_image_lands_where_the_regions_say(self, device, api):
+    def test_a_buffer_copied_into_an_image_lands_where_the_regions_say(self, device: Device, api: Api):
         """Two regions copy two halves of one buffer into two halves of one image, and the
         image reads back each half from the place its region named."""
         size = 8
@@ -438,7 +443,7 @@ class TestCopyBufferToImage:
 
 
 class TestCopyImage:
-    def test_an_image_copied_to_another_image_keeps_its_pixels(self, device, api):
+    def test_an_image_copied_to_another_image_keeps_its_pixels(self, device: Device, api: Api):
         """A copy region moves a rectangle of one image into another at the offset the region
         names, and leaves the pixels outside it alone."""
         size = 8

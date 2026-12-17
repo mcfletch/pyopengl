@@ -6,10 +6,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup, flat_pipeline, single_attachment_render_pass
-
-
 from vkharness import Device, filled
-
 
 
 @pytest.fixture
@@ -64,7 +61,7 @@ def storage_write(api, buffer, dst_set=0):
 
 
 class TestGetPhysicalDeviceToolPropertiesEXT:
-    def test_the_tools_are_listed_the_same_way_by_both_call_forms(self, tooling, api):
+    def test_the_tools_are_listed_the_same_way_by_both_call_forms(self, tooling: Device, api):
         """The instance command lists the tools of the physical device: the list it
         returns on its own has the length the count argument says, and the array the
         caller provides holds the same names, versions, purposes, descriptions and
@@ -103,7 +100,7 @@ class TestGetPhysicalDeviceToolPropertiesEXT:
 
 
 class TestGetDeviceImageSparseMemoryRequirementsKHR:
-    def test_the_requirements_match_the_sparse_image_they_describe(self, sparse, api):
+    def test_the_requirements_match_the_sparse_image_they_describe(self, sparse: Device, api):
         """The command answers the sparse requirements of the create info it is given:
         the same numbers the image itself reports, and the same through the count the
         caller manages."""
@@ -154,7 +151,7 @@ class TestGetDeviceImageSparseMemoryRequirementsKHR:
 
 
 class TestQueueSubmit2KHR:
-    def test_the_submissions_run_in_the_order_the_semaphore_sets(self, sync2, api):
+    def test_the_submissions_run_in_the_order_the_semaphore_sets(self, sync2: Device, api):
         """Two submissions joined by one semaphore complete: the fence signals, each
         buffer holds what its command buffer wrote, and the timestamps come back in
         the order the submissions ran."""
@@ -225,7 +222,7 @@ class TestQueueSubmit2KHR:
         assert not sync2.messages, 'the validation layer reported:\n%s' % '\n'.join(sync2.messages)
 
 class TestCmdBindIndexBuffer2KHR:
-    def test_the_index_type_and_offset_choose_the_triangle_the_draw_covers(self, maintenance5, api):
+    def test_the_index_type_and_offset_choose_the_triangle_the_draw_covers(self, maintenance5: Device, api):
         """One index buffer of four dwords [1, 2, 3, 0] is bound three ways: as UINT32 from
         its start, as UINT16 from its start, and as UINT32 from byte 4. The first two draws
         cover the two halves the anti-diagonal cuts the framebuffer into, and the third
@@ -293,7 +290,7 @@ class TestCmdBindIndexBuffer2KHR:
 
 
 class TestCmdBindDescriptorSets2KHR:
-    def test_the_order_of_the_bound_sets_decides_which_buffer_the_dispatch_writes(self, maintenance6, api):
+    def test_the_order_of_the_bound_sets_decides_which_buffer_the_dispatch_writes(self, maintenance6: Device, api):
         """Two descriptor sets, each naming a different buffer, are bound by one
         vkCmdBindDescriptorSets2KHR, first in one order and then in the other.  The
         buffer of set 0 is the one the compute shader writes; the other keeps what
@@ -339,7 +336,7 @@ class TestCmdBindDescriptorSets2KHR:
 
 
 class TestCmdPushConstants2KHR:
-    def test_the_values_of_the_structure_reach_the_shader(self, maintenance6, api):
+    def test_the_values_of_the_structure_reach_the_shader(self, maintenance6: Device, api):
         """Two dispatches of fill.comp, each pushing its own pair of dwords through a
         VkPushConstantsInfo: the buffer after each run holds i * scale + offset for
         the pair that run pushed."""

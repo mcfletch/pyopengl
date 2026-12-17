@@ -6,9 +6,13 @@ installed the instance enables it, and a test fails on any error it reports.
 Tests are skipped where there is no Vulkan loader or no device.
 """
 
+from __future__ import annotations
+
 import ctypes
 import os
 import struct
+from collections.abc import Callable, Sequence
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import pytest
 
@@ -25,7 +29,7 @@ CALL_LOG = os.environ.get('VK_CALL_LOG')
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'vk')
 
 
-def _implementations():
+def _implementations() -> tuple[str, ...]:
     found = ['ctypes']
     try:
         _vk.load('c')
@@ -39,39 +43,49 @@ def _implementations():
 
 IMPLEMENTATIONS = _implementations()
 
+_Handle = TypeVar('_Handle')
 
-class Api:
+
+if TYPE_CHECKING:
+    from OpenGL._vk.namespace import Namespace as _Namespace
+else:
+
+    class _Namespace:
+        """Where a type checker finds the names of ``OpenGL.vk``; at run time ``__getattr__`` does."""
+
+
+class Api(_Namespace):
     """``OpenGL.vk`` with the commands of one implementation."""
 
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.implementation_name = name
         self.module = _vk.load(name)
         self._commands = tables.data()['commands']
 
-    def __getattr__(self, name):
+    def __getattr__(self, name: str) -> Any:
         if name in self._commands:
             command = self.module.command(name)
-            return _recorded(name, command) if CALL_LOG else command
+            return _recorded(name, command, CALL_LOG) if CALL_LOG else command
         return getattr(vk, name)
 
 
 class _recorded:
     """``command``, writing its name to :data:`CALL_LOG` each time it returns."""
 
-    def __init__(self, name, command):
-        self._name, self._command = name, command
+    def __init__(self, name: str, command: Any, log: str) -> None:
+        self._name, self._command, self._log = name, command, log
 
-    def __call__(self, *args, **named):
+    def __call__(self, *args: Any, **named: Any) -> Any:
         result = self._command(*args, **named)
-        with open(CALL_LOG, 'a') as handle:
+        with open(self._log, 'a') as handle:
             handle.write(self._name + '\n')
         return result
 
-    def __getattr__(self, attribute):
+    def __getattr__(self, attribute: str) -> Any:
         return getattr(self._command, attribute)
 
 
-def require_device():
+def require_device() -> None:
     """Skip the test where no Vulkan device can be had."""
     if not vk.loader_available():
         pytest.skip('no Vulkan loader')
@@ -86,7 +100,7 @@ def require_device():
         vk.vkDestroyInstance(instance)
 
 
-def feature_device(api, **features):
+def feature_device(api: Api, **features: bool) -> Device:
     """A Vulkan 1.4 device with the named Vulkan 1.4 features, or a skip where no device has them."""
     try:
         return Device(api, version=api.VK_API_VERSION_1_4, vulkan14=features)
@@ -94,7 +108,9 @@ def feature_device(api, **features):
         pytest.skip('no device offers %s' % ', '.join(sorted(features)))
 
 
-def generated_commands_device(api, extensions=(), features=()):
+def generated_commands_device(
+    api: Api, extensions: Sequence[str] = (), features: Sequence[Any] = ()
+) -> Device:
     """A Vulkan 1.4 device with VK_EXT_device_generated_commands, its feature and maintenance5.
 
     ``extensions`` names more device extensions and ``features`` more feature structures,
@@ -119,15 +135,15 @@ class Heap:
     undefined pointer.
     """
 
-    def __init__(self, api):
-        self.blocks = {}
+    def __init__(self, api: Api) -> None:
+        self.blocks: dict[int, tuple[Any, int]] = {}
         self.allocated = 0
         self.callbacks = api.VkAllocationCallbacks(
             pfnAllocation=api.PFN_vkAllocationFunction(self.allocate),
             pfnReallocation=api.PFN_vkReallocationFunction(self.reallocate),
             pfnFree=api.PFN_vkFreeFunction(self.free))
 
-    def allocate(self, _user, size, alignment, _scope):
+    def allocate(self, _user: int, size: int, alignment: int, _scope: int) -> int:
         buffer = ctypes.create_string_buffer(size + alignment)
         start = ctypes.addressof(buffer)
         address = start + (-start % alignment)
@@ -135,18 +151,18 @@ class Heap:
         self.allocated += 1
         return address
 
-    def reallocate(self, user, original, size, alignment, scope):
+    def reallocate(self, user: int, original: int, size: int, alignment: int, scope: int) -> int | None:
         address = self.allocate(user, size, alignment, scope) if size else None
         if original and address:
             ctypes.memmove(address, original, min(size, self.blocks[original][1]))
         self.free(user, original)
         return address
 
-    def free(self, _user, address):
+    def free(self, _user: int, address: int) -> None:
         self.blocks.pop(address, None)
 
 
-def validation_layer_serves(api, version):
+def validation_layer_serves(api: Api, version: int) -> bool:
     """Whether the validation layer can be enabled for a device of API ``version``.
 
     A layer older than the version passes the commands it does not know to the
@@ -160,26 +176,26 @@ def validation_layer_serves(api, version):
     return False
 
 
-def shader(name):
+def shader(name: str) -> bytes:
     """The SPIR-V of ``tests/data/vk/<name>.spv``."""
     with open(os.path.join(DATA, name + '.spv'), 'rb') as handle:
         return handle.read()
 
 
-def filled(offset, scale, count=64):
+def filled(offset: int, scale: int, count: int = 64) -> bytes:
     """The bytes ``fill.comp`` leaves in a buffer of ``count`` dwords: at index ``i`` the
     value ``i * scale + offset``, which is what the shader writes from its push constants."""
     return struct.pack('<%dI' % count, *[scale * index + offset for index in range(count)])
 
 
-def timeline_semaphore(api, device, initial):
+def timeline_semaphore(api: Api, device: Device, initial: int) -> int:
     """A timeline semaphore with an initial counter value of ``initial``."""
     return api.vkCreateSemaphore(device.handle, api.VkSemaphoreCreateInfo(
         pNext=api.VkSemaphoreTypeCreateInfo(
             semaphoreType=api.VK_SEMAPHORE_TYPE_TIMELINE, initialValue=initial)))
 
 
-def silent(made, unknown=()):
+def silent(made: Device, unknown: Sequence[str] = ()) -> None:
     """Assert that the validation layer said nothing about ``made``, apart from the
     messages whose text ``unknown`` names: a layer older than an extension reports its
     structures and flags as unknown, and checks the rest.  The messages it did report
@@ -207,10 +223,15 @@ class Device:
     the driver as the fake values it made, and the driver faults on them.
     """
 
-    def __init__(self, api, extensions=(), features=None, vulkan12=None, vulkan13=None,
-                 version=None, vulkan14=None, instance_extensions=(), extra_queues=(), validation=True):
+    def __init__(self, api: Api, extensions: Sequence[str] = (), features: Any = None,
+                 vulkan12: dict[str, bool] | None = None, vulkan13: dict[str, bool] | None = None,
+                 version: int | None = None, vulkan14: dict[str, bool] | None = None,
+                 instance_extensions: Sequence[str] = (), extra_queues: Sequence[int] = (),
+                 validation: bool = True) -> None:
         self.api = api
-        self.owned = []
+        self.owned: list[tuple[Callable[..., Any], Any]] = []
+        #: What a fixture records for the tests that use it, by name.
+        self.options: dict[str, Any] = {}
         offered = [e.extensionName.decode() for e in api.vkEnumerateInstanceExtensionProperties(None)]
         missing = [name for name in instance_extensions if name not in offered]
         if missing:
@@ -230,8 +251,8 @@ class Device:
             ppEnabledLayerNames=layers,
             ppEnabledExtensionNames=instance_extensions,
         ))
-        self.messages = []
-        self.messenger = None
+        self.messages: list[str] = []
+        self.messenger: int | None = None
         if 'VK_EXT_debug_utils' in instance_extensions:
             info = api.VkDebugUtilsMessengerCreateInfoEXT(
                 messageSeverity=api.VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
@@ -247,7 +268,7 @@ class Device:
             self._destroy_instance()
             raise
 
-    def _message(self, severity, types, data, _user):
+    def _message(self, severity: int, types: int, data: int, _user: int) -> int:
         record = vk.VkDebugUtilsMessengerCallbackDataEXT.from_address(data)
         message = record.pMessage.decode('utf-8', 'replace')
         # A validation layer older than a 1.4 device reports the structures of
@@ -256,7 +277,9 @@ class Device:
             self.messages.append(message)
         return 0
 
-    def _create_device(self, extensions, features, wanted12, wanted13, version, wanted14, extra_queues=()):
+    def _create_device(self, extensions: Sequence[str], features: Any, wanted12: dict[str, bool],
+                       wanted13: dict[str, bool], version: int, wanted14: dict[str, bool],
+                       extra_queues: Sequence[int] = ()) -> None:
         api = self.api
         candidates = api.vkEnumeratePhysicalDevices(self.instance)
         for physical in candidates:
@@ -274,7 +297,7 @@ class Device:
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(physical)
         self.family = next(i for i, f in enumerate(families) if f.queueFlags & wanted == wanted)
         #: The queue family of each mask of ``extra_queues``, in the order they were given.
-        self.extra_families = []
+        self.extra_families: list[int] = []
         for mask in extra_queues:
             found = next((i for i, f in enumerate(families) if f.queueFlags & mask == mask), None)
             if found is None:
@@ -285,7 +308,7 @@ class Device:
             **{'dynamicRendering': True, 'synchronization2': True, **wanted13})
         vulkan12 = api.VkPhysicalDeviceVulkan12Features(
             pNext=vulkan13, **{'bufferDeviceAddress': True, **wanted12})
-        last = vulkan13
+        last: Any = vulkan13
         if version >= api.VK_API_VERSION_1_4:
             vulkan13.pNext = last = api.VkPhysicalDeviceVulkan14Features(**wanted14)
         if features is not None:
@@ -297,7 +320,7 @@ class Device:
             ppEnabledExtensionNames=list(extensions),
         ))
         #: Each queue family used, by index: its queue and a command pool of it.
-        self.queues = {}
+        self.queues: dict[int, tuple[int, int]] = {}
         for each in wanted_families:
             pool = self.own(
                 api.vkDestroyCommandPool,
@@ -308,18 +331,19 @@ class Device:
             self.queues[each] = (api.vkGetDeviceQueue(self.handle, each, 0), pool)
         self.queue, self.pool = self.queues[self.family]
 
-    def own(self, destroy, handle):
+    def own(self, destroy: Callable[..., Any], handle: _Handle) -> _Handle:
         """Destroy ``handle`` with ``destroy(device, handle)`` at close."""
         self.owned.append((destroy, handle))
         return handle
 
-    def memory_type(self, bits, flags):
+    def memory_type(self, bits: int, flags: int) -> int:
         for index in range(self.memory.memoryTypeCount):
             if bits & (1 << index) and self.memory.memoryTypes[index].propertyFlags & flags == flags:
                 return index
         raise AssertionError('no memory type with flags 0x%x among 0x%x' % (flags, bits))
 
-    def allocate(self, requirements, flags, device_address=False, memory_flags=0, chain=None):
+    def allocate(self, requirements: Any, flags: int, device_address: bool = False,
+                 memory_flags: int = 0, chain: Any = None) -> int:
         """Memory of the type ``flags`` names; ``device_address`` makes it addressable,
         ``memory_flags`` adds more VkMemoryAllocateFlags and ``chain`` is a structure, such as an
         export or import description, chained to the allocate info."""
@@ -336,7 +360,8 @@ class Device:
             info.pNext = chain
         return self.own(api.vkFreeMemory, api.vkAllocateMemory(self.handle, info))
 
-    def buffer(self, size, usage, data=None, device_address=False, usage2=0):
+    def buffer(self, size: int, usage: int, data: Any = None, device_address: bool = False,
+               usage2: int = 0) -> tuple[int, int]:
         """A host-visible, coherent buffer and its memory; ``data`` is written into it.  ``usage2``
         names usage bits of ``VkBufferUsageFlags2`` that ``usage`` cannot hold (it needs maintenance5)."""
         api = self.api
@@ -357,22 +382,22 @@ class Device:
             self.write(memory, data)
         return handle, memory
 
-    def write(self, memory, data, offset=0):
+    def write(self, memory: int, data: Any, offset: int = 0) -> None:
         data = bytes(memoryview(data).cast('B'))
         address = self.api.vkMapMemory(self.handle, memory, offset, len(data), 0)
         self.api.memory_view(address, len(data))[:] = data
         self.api.vkUnmapMemory(self.handle, memory)
 
-    def read(self, memory, size, offset=0):
+    def read(self, memory: int, size: int, offset: int = 0) -> bytes:
         address = self.api.vkMapMemory(self.handle, memory, offset, size, 0)
         data = bytes(self.api.memory_view(address, size))
         self.api.vkUnmapMemory(self.handle, memory)
         return data
 
-    def address(self, buffer):
+    def address(self, buffer: int) -> int:
         return self.api.vkGetBufferDeviceAddress(self.handle, self.api.VkBufferDeviceAddressInfo(buffer=buffer))
 
-    def image(self, width, height, usage, format=None):
+    def image(self, width: int, height: int, usage: int, format: int | None = None) -> tuple[int, int]:
         """A device-local 2D image and a view of it."""
         api = self.api
         format = format or api.VK_FORMAT_R8G8B8A8_UNORM
@@ -391,12 +416,12 @@ class Device:
         )))
         return handle, view
 
-    def color_range(self):
+    def color_range(self) -> Any:
         return self.api.VkImageSubresourceRange(
             aspectMask=self.api.VK_IMAGE_ASPECT_COLOR_BIT, levelCount=1, layerCount=1
         )
 
-    def transition(self, command_buffer, image, old, new):
+    def transition(self, command_buffer: int, image: int, old: int, new: int) -> None:
         """Move ``image`` from layout ``old`` to ``new``, with every earlier write visible."""
         api = self.api
         barrier = api.VkImageMemoryBarrier(
@@ -411,7 +436,7 @@ class Device:
             0, 0, None, 0, None, 1, [barrier],
         )
 
-    def copy_to_buffer(self, command_buffer, image, width, height, buffer):
+    def copy_to_buffer(self, command_buffer: int, image: int, width: int, height: int, buffer: int) -> None:
         api = self.api
         region = api.VkBufferImageCopy(
             imageSubresource=api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
@@ -421,7 +446,7 @@ class Device:
             command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1, [region]
         )
 
-    def run(self, record, family=None):
+    def run(self, record: Callable[[int], None], family: int | None = None) -> None:
         """Record with ``record(command_buffer)``, submit to the queue of ``family`` (the
         graphics and compute family unless given), and wait for the queue to finish."""
         api = self.api
@@ -440,21 +465,21 @@ class Device:
         api.vkDestroyFence(self.handle, fence)
         api.vkFreeCommandBuffers(self.handle, pool, 1, [command_buffer])
 
-    def module(self, name):
+    def module(self, name: str) -> int:
         api = self.api
         return self.own(api.vkDestroyShaderModule, api.vkCreateShaderModule(
             self.handle, api.VkShaderModuleCreateInfo(pCode=shader(name))
         ))
 
-    def stage(self, name, bit):
+    def stage(self, name: str, bit: int) -> Any:
         return self.api.VkPipelineShaderStageCreateInfo(stage=bit, module=self.module(name), pName='main')
 
-    def _destroy_instance(self):
+    def _destroy_instance(self) -> None:
         if self.messenger is not None:
             self.api.vkDestroyDebugUtilsMessengerEXT(self.instance, self.messenger)
         self.api.vkDestroyInstance(self.instance)
 
-    def close(self):
+    def close(self) -> None:
         api = self.api
         api.vkDeviceWaitIdle(self.handle)
         while self.owned:

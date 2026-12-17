@@ -24,7 +24,7 @@ def device(api, request):
         made = Device(api, extensions=extensions, features=api.chain(*features))
     except api.VkErrorFeatureNotPresent:
         pytest.skip('no device offers descriptor buffers%s' % (' and maintenance6' if len(features) > 1 else ''))
-    made.second_form = request.param == 'maintenance6'
+    made.options['second_form'] = request.param == 'maintenance6'
     yield made
     made.close()
 
@@ -33,7 +33,7 @@ def packed(texel):
     return struct.unpack('<I', bytes(texel))[0]
 
 
-def texture(made, api):
+def texture(made: Device, api):
     """A 2x2 image of ``TEXELS`` in the shader read layout, and its view."""
     image, view = made.image(2, 2, api.VK_IMAGE_USAGE_SAMPLED_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT)
     staging, _ = made.buffer(16, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=bytes(sum(TEXELS, ())))
@@ -122,7 +122,7 @@ class TestCmdBindDescriptorBufferEmbeddedSamplersEXT:
                 address=device.address(descriptors),
                 usage=api.VK_BUFFER_USAGE_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT
                 | api.VK_BUFFER_USAGE_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT)])
-            if device.second_form:
+            if device.options['second_form']:
                 api.vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(
                     command_buffer, api.VkBindDescriptorBufferEmbeddedSamplersInfoEXT(
                         stageFlags=stage, layout=layout, set=0))

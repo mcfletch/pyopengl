@@ -10,7 +10,6 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-
 from vkharness import Device, require_device
 
 
@@ -66,7 +65,7 @@ def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
 
 
 class TestBeginRenderPass2KHR:
-    def test_the_pass_begun_with_the_khr_command_stores_what_the_1_command_stores(self, renderpass2, api):
+    def test_the_pass_begun_with_the_khr_command_stores_what_the_1_command_stores(self, renderpass2: Device, api):
         """The same triangle drawn inside a render pass begun with vkCmdBeginRenderPass2KHR and
         one begun with vkCmdBeginRenderPass lands in the same pixels of two different
         framebuffers, and everywhere else the clear value given to the begin stands."""
@@ -128,7 +127,7 @@ class TestBeginRenderPass2KHR:
 
 
 class TestEndRenderPass2KHR:
-    def test_a_pass_filled_by_a_secondary_command_buffer_ends_and_stores(self, renderpass2, api):
+    def test_a_pass_filled_by_a_secondary_command_buffer_ends_and_stores(self, renderpass2: Device, api):
         """A render pass whose subpass is filled by a secondary command buffer, begun with
         vkCmdBeginRenderPass2KHR and ended with vkCmdEndRenderPass2KHR, stores what the
         secondary drew: the pixels are readable, a second pass begun in the same command
@@ -193,7 +192,7 @@ class TestEndRenderPass2KHR:
 
 
 class TestDrawIndirectCountKHR:
-    def test_the_count_buffer_says_how_many_indirect_commands_run(self, indirect_count, api):
+    def test_the_count_buffer_says_how_many_indirect_commands_run(self, indirect_count: Device, api):
         """Three indirect commands, each drawing its own triangle: the count buffer holds how
         many of them run, and a count above maxDrawCount runs no more than maxDrawCount.  The
         count is read from the offset the command was given, not from the start of the buffer."""
@@ -261,7 +260,7 @@ class TestDrawIndirectCountKHR:
 
 
 class TestDrawIndexedIndirectCountKHR:
-    def test_the_count_buffer_says_how_many_indexed_commands_run(self, indirect_count, api):
+    def test_the_count_buffer_says_how_many_indexed_commands_run(self, indirect_count: Device, api):
         """Three indexed indirect commands, each naming a different triangle by firstIndex or
         by vertexOffset: the count buffer holds how many of them run, and a count above
         maxDrawCount runs no more than maxDrawCount.  The count is read from the offset the
@@ -335,7 +334,7 @@ class TestDrawIndexedIndirectCountKHR:
 
 
 class TestTrimCommandPoolKHR:
-    def test_a_trimmed_pool_still_allocates_command_buffers_that_draw(self, maintenance1, api):
+    def test_a_trimmed_pool_still_allocates_command_buffers_that_draw(self, maintenance1: Device, api):
         """A pool of its own is trimmed while its command buffers have all completed, and then
         used again: it draws the same triangle before the trim, after it, and after being
         trimmed a second time with a flag set.  A pool that vkTrimCommandPoolKHR had been
@@ -440,7 +439,7 @@ def replayable(device, api, size):
 
 
 class TestGetBufferOpaqueCaptureAddressKHR:
-    def test_each_buffer_answers_with_an_address_of_its_own(self, capture_replay, api):
+    def test_each_buffer_answers_with_an_address_of_its_own(self, capture_replay: Device, api):
         device = capture_replay
         buffers = [replayable(device, api, size)[0] for size in (16, 32, 64)]
         infos = [api.VkBufferDeviceAddressInfo(buffer=buffer) for buffer in buffers]

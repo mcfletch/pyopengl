@@ -222,9 +222,9 @@ exclude_also = [
 # release.
 #
 # The package's own source is deliberately *not* in it, except the Vulkan
-# implementation (`OpenGL/_vk`, `OpenGL/vk/helpers.py` and `debug.py`) and the
-# generator that writes it (`src/vkdispatch`), which are small, hand-written and
-# checked in full below. The rest is generated
+# implementation (`OpenGL/_vk`, `OpenGL/vk/helpers.py` and `debug.py`), the
+# generator that writes it (`src/vkdispatch`) and its tests (`tests/vk`), which
+# are hand-written and checked in full below. The rest is generated
 # modules whose namespaces arrive from the declaration tables when `_define()`
 # runs, which a checker cannot read at all; what is left reports around 240
 # findings, overwhelmingly mypy failing to model the dynamic dispatch layer
@@ -240,18 +240,21 @@ exclude_also = [
 # before it has checked anything of ours. That the package installs and imports
 # on its floor is checked where a user meets it, by installing it there.
 python_version = "3.12"
-files = ["OpenGL/**/*.pyi", "OpenGL/_vk", "OpenGL/vk/helpers.py", "OpenGL/vk/debug.py", "src/vkdispatch"]
+files = ["OpenGL/**/*.pyi", "OpenGL/_vk/*.py", "OpenGL/vk/helpers.py", "OpenGL/vk/debug.py", "src/vkdispatch", "tests/vk"]
 # Only the stubs, and the Vulkan sources named above. A `.pyi` beside a module shadows it, so this checks the
 # declared surface without following into the implementation.
 follow_imports = "skip"
 ignore_missing_imports = true
 warn_unused_ignores = true
+# The unannotated bodies of the Vulkan sources and tests are read too. It does
+# no more than that: the stubs have no bodies and nothing else is named above.
+check_untyped_defs = true
 
 [[tool.mypy.overrides]]
-# The Vulkan sources are checked with their unannotated bodies, which the
-# default leaves unread.
-module = ["OpenGL._vk", "OpenGL._vk.*", "OpenGL.vk.helpers", "OpenGL.vk.debug", "vkdispatch", "vkdispatch.*"]
-check_untyped_defs = true
+# The test runner is read where the Vulkan tests call it: `pytest.skip` ends the
+# test, and a checker that does not follow pytest does not know that.
+module = ["pytest", "_pytest.*"]
+follow_imports = "normal"
 
 [tool.black]
 skip-string-normalization=true

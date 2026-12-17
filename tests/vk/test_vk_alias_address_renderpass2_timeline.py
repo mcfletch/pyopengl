@@ -12,7 +12,6 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for
-
 from vkharness import Device, require_device
 
 
@@ -101,7 +100,7 @@ def renderpass2(api):
 
 
 class TestCreateRenderPass2KHR:
-    def test_a_two_subpass_render_pass_stores_each_subpass_in_its_own_attachment(self, renderpass2, api):
+    def test_a_two_subpass_render_pass_stores_each_subpass_in_its_own_attachment(self, renderpass2: Device, api):
         """A render pass made with vkCreateRenderPass2KHR has as many subpasses and attachments
         as it was told: the pipeline made for subpass 1 draws into the second attachment and
         the pipeline made for subpass 0 into the first, each leaving the clear value elsewhere."""
@@ -136,7 +135,7 @@ class TestCreateRenderPass2KHR:
 
 
 class TestCmdNextSubpass2KHR:
-    def test_the_subpass_begun_with_next_subpass_2_is_filled_by_what_follows(self, renderpass2, api):
+    def test_the_subpass_begun_with_next_subpass_2_is_filled_by_what_follows(self, renderpass2: Device, api):
         """Advancing between the subpasses of a render pass with vkCmdNextSubpass2KHR stores the
         drawing of each subpass in that subpass's attachment: the first subpass, begun inline,
         holds the triangle drawn after it, and the second, begun with secondary command buffer
@@ -219,7 +218,7 @@ def replayable(device, api, size):
 
 
 class TestOpaqueCaptureAddressesKHR:
-    def test_each_memory_answers_with_an_address_of_its_own(self, replay, api):
+    def test_each_memory_answers_with_an_address_of_its_own(self, replay: Device, api):
         """vkGetDeviceMemoryOpaqueCaptureAddressKHR answers every memory with an address of
         its own, the same one each time it is asked for."""
         memories = [replayable(replay, api, size)[1] for size in (16, 64)]
@@ -240,7 +239,7 @@ def timeline(api):
 
 
 class TestGetSemaphoreCounterValueKHR:
-    def test_a_timeline_semaphore_counts_what_it_has_been_signalled(self, timeline, api):
+    def test_a_timeline_semaphore_counts_what_it_has_been_signalled(self, timeline: Device, api):
         """A timeline semaphore made with an initial value counts from there:
         vkGetSemaphoreCounterValueKHR reads the initial value before anything is signalled,
         the value each submission signals, and the two semaphores count independently."""
@@ -267,7 +266,7 @@ class TestGetSemaphoreCounterValueKHR:
 
 
 class TestSignalSemaphoreKHR:
-    def test_signalling_moves_the_counter_of_each_semaphore_on_its_own(self, timeline, api):
+    def test_signalling_moves_the_counter_of_each_semaphore_on_its_own(self, timeline: Device, api):
         """A timeline semaphore counts what it has been signalled to: vkSignalSemaphoreKHR
         moves the counter the host can read back, and signalling one leaves the other."""
         counter = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
@@ -303,7 +302,7 @@ def host_reset(api):
 
 
 class TestResetQueryPoolEXT:
-    def test_the_host_reset_makes_only_the_named_queries_unavailable_again(self, host_reset, api):
+    def test_the_host_reset_makes_only_the_named_queries_unavailable_again(self, host_reset: Device, api):
         device = host_reset
         """Four timestamp queries are written by one submission and all read; the host
         reset of the middle two with vkResetQueryPoolEXT makes exactly those two read

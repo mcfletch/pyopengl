@@ -38,7 +38,7 @@ def capture_device(api, extensions=(), extra=None):
         pytest.skip('the device does not offer descriptorBufferCaptureReplay')
 
 
-def descriptor_buffer_properties(made, api):
+def descriptor_buffer_properties(made: Device, api):
     """The VkPhysicalDeviceDescriptorBufferPropertiesEXT of the device, chained after the
     VkPhysicalDeviceProperties2 the query fills."""
     properties = api.VkPhysicalDeviceDescriptorBufferPropertiesEXT()
@@ -47,7 +47,7 @@ def descriptor_buffer_properties(made, api):
     return properties
 
 
-def storage_pipeline(made, api):
+def storage_pipeline(made: Device, api):
     """A compute pipeline whose set 0 binding 0 is a storage buffer, and the layout it uses.
 
     ``fill.comp`` writes ``values[index] = index * scale + offset`` for the first 256 words.
@@ -70,12 +70,12 @@ def storage_pipeline(made, api):
     return pipeline, layout
 
 
-def storage_descriptor_size(made, api):
+def storage_descriptor_size(made: Device, api):
     """The size in bytes of one storage buffer descriptor, as the device reports it."""
     return descriptor_buffer_properties(made, api).storageBufferDescriptorSize
 
 
-def storage_descriptor(made, api, address, size):
+def storage_descriptor(made: Device, api, address, size):
     """The bytes of the descriptor of the storage buffer at ``address``."""
     data = api.VkDescriptorDataEXT()
     data.pStorageBuffer = api.VkDescriptorAddressInfoEXT(address=address, range=size)
@@ -83,7 +83,7 @@ def storage_descriptor(made, api, address, size):
         type=api.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, data=data), storage_descriptor_size(made, api))
 
 
-def descriptor_buffer_of(made, api, address, size):
+def descriptor_buffer_of(made: Device, api, address, size):
     """A buffer whose bytes at offset 0 are the descriptor of the storage buffer at ``address``."""
     buffer, memory = made.buffer(
         storage_descriptor_size(made, api), resource_descriptor_usage(api),
@@ -91,7 +91,7 @@ def descriptor_buffer_of(made, api, address, size):
     return buffer
 
 
-def capture_replay_buffer(made, api, size, data=None):
+def capture_replay_buffer(made: Device, api, size, data=None):
     """A host-visible buffer made for capture replay, and its memory."""
     api = made.api
     handle = api.vkCreateBuffer(made.handle, api.VkBufferCreateInfo(
@@ -108,7 +108,7 @@ def capture_replay_buffer(made, api, size, data=None):
     return handle, memory
 
 
-def run_through(made, api, pipeline, layout, bindings, indices, offsets):
+def run_through(made: Device, api, pipeline, layout, bindings, indices, offsets):
     """Bind the descriptor buffers ``bindings`` and dispatch through the descriptors at
     ``offsets`` of the descriptor buffers ``indices`` names."""
     def record(command_buffer):
@@ -219,7 +219,7 @@ class TestCmdSetDescriptorBufferOffsetsEXT:
             made.close()
 
 
-def acceleration_structure(made, api, create_flags=0):
+def acceleration_structure(made: Device, api, create_flags=0):
     """A bottom level acceleration structure over one triangle, as large as the device asks for."""
     corners = array.array('f', [-1.0, -1.0, 0.0, 1.0, -1.0, 0.0, -1.0, 1.0, 0.0])
     vertices, _ = made.buffer(

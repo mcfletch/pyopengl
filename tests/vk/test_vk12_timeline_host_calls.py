@@ -3,7 +3,7 @@
 import ctypes
 
 import pytest
-from vkharness import Device
+from vkharness import Api, Device
 
 #: The harness chains a VkPhysicalDeviceVulkan12Features of its own, so a second one for
 #: timelineSemaphore is reported as a duplicate structure type.  That report is about the
@@ -12,7 +12,7 @@ DUPLICATE = 'VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES appears multi
 
 
 @pytest.fixture
-def timeline(api):
+def timeline(api: Api):
     """A device with the timeline semaphore feature of Vulkan 1.2 enabled."""
     made = Device(api, vulkan12={'timelineSemaphore': True})
     yield made
@@ -20,7 +20,7 @@ def timeline(api):
 
 
 @pytest.fixture
-def host_reset(api):
+def host_reset(api: Api):
     """A device with the hostQueryReset feature of Vulkan 1.2 enabled."""
     made = Device(api, vulkan12={'hostQueryReset': True})
     yield made
@@ -28,7 +28,7 @@ def host_reset(api):
 
 
 class TestResetQueryPool:
-    def test_the_host_reset_makes_only_the_named_queries_unavailable_again(self, host_reset, api):
+    def test_the_host_reset_makes_only_the_named_queries_unavailable_again(self, host_reset: Device, api: Api):
         """Four timestamp queries are written by one submission and all read; the host
         reset of the middle two makes exactly those two read VK_NOT_READY, and the
         outer two still read.  A reset of the whole pool makes all of them unreadable."""
@@ -70,7 +70,7 @@ class TestResetQueryPool:
 
 
 class TestSignalSemaphore:
-    def test_signalling_moves_the_counter_of_each_semaphore_on_its_own(self, timeline, api):
+    def test_signalling_moves_the_counter_of_each_semaphore_on_its_own(self, timeline: Device, api: Api):
         """A timeline semaphore counts what it has been signalled to: vkSignalSemaphore
         moves the counter the host can read back, and signalling one leaves the other."""
         counter = api.vkCreateSemaphore(timeline.handle, api.VkSemaphoreCreateInfo(
@@ -97,7 +97,7 @@ class TestSignalSemaphore:
 
 
 class TestWaitSemaphores:
-    def test_a_wait_returns_when_every_listed_semaphore_reaches_its_value(self, timeline, api):
+    def test_a_wait_returns_when_every_listed_semaphore_reaches_its_value(self, timeline: Device, api: Api):
         """A host wait of zero nanoseconds times out while any listed semaphore is short
         of its value, succeeds once all are there, does not consume the signal, and with
         the ANY flag needs only one of them."""

@@ -3,14 +3,13 @@ vkGetPhysicalDeviceSurfaceCapabilitiesKHR, vkWaitForPresentKHR and vkWaitForPres
 
 from vkharness import Device, silent
 
-
 HEADLESS = 'VK_EXT_headless_surface'
 SURFACE = 'VK_KHR_surface'
 SWAPCHAIN = 'VK_KHR_swapchain'
 TIMEOUT = 10 ** 10
 
 
-def swapchain_on(api, made, surface, flags=0):
+def swapchain_on(api, made: Device, surface, flags=0):
     """A swapchain of ``surface`` at its smallest extent, and the capabilities it was made from."""
     capabilities = api.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(made.physical, surface)
     formats = api.vkGetPhysicalDeviceSurfaceFormatsKHR(made.physical, surface)
@@ -24,7 +23,7 @@ def swapchain_on(api, made, surface, flags=0):
     return swapchain, capabilities
 
 
-def present_once(api, made, swapchain, chained):
+def present_once(api, made: Device, swapchain, chained):
     """Acquire an image of ``swapchain``, put it in the present layout and present it with the
     structure ``chained`` after the present info."""
     images = api.vkGetSwapchainImagesKHR(made.handle, swapchain)

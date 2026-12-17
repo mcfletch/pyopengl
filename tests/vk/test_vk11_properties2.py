@@ -6,9 +6,10 @@ wrong fields, fails on a value rather than on a handle.
 """
 
 import pytest
+from vkharness import Api, Device
 
 
-def test_format_properties_2_reports_the_same_features_as_format_properties(device, api):
+def test_format_properties_2_reports_the_same_features_as_format_properties(device: Device, api: Api):
     """The 2 query fills the same three feature sets the 1.0 query reports."""
     format = api.VK_FORMAT_R8G8B8A8_UNORM
     expected = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
@@ -26,7 +27,7 @@ def test_format_properties_2_reports_the_same_features_as_format_properties(devi
     assert given.formatProperties.bufferFeatures == returned.formatProperties.bufferFeatures
 
 
-def test_image_format_properties_2_reports_the_limits_of_a_query(device, api):
+def test_image_format_properties_2_reports_the_limits_of_a_query(device: Device, api: Api):
     """A colour format queried as it is used reports real extents, mips and sizes."""
     def query(tiling):
         info = api.VkPhysicalDeviceImageFormatInfo2(
@@ -50,7 +51,7 @@ def test_image_format_properties_2_reports_the_limits_of_a_query(device, api):
     query(api.VK_IMAGE_TILING_LINEAR)
 
 
-def test_memory_properties_2_agrees_with_memory_properties(device, api):
+def test_memory_properties_2_agrees_with_memory_properties(device: Device, api: Api):
     """The 2 query reports the same type and heap counts and flags as the 1.0 query."""
     one = api.vkGetPhysicalDeviceMemoryProperties(device.physical)
     given = api.VkPhysicalDeviceMemoryProperties2()
@@ -68,7 +69,7 @@ def test_memory_properties_2_agrees_with_memory_properties(device, api):
     assert given.memoryProperties.memoryHeapCount == two.memoryProperties.memoryHeapCount
 
 
-def test_queue_family_properties_2_agrees_with_queue_family_properties(device, api):
+def test_queue_family_properties_2_agrees_with_queue_family_properties(device: Device, api: Api):
     """One entry per family, carrying the flags the device creation relied on."""
     one = api.vkGetPhysicalDeviceQueueFamilyProperties(device.physical)
     two = api.vkGetPhysicalDeviceQueueFamilyProperties2(device.physical)
@@ -85,7 +86,7 @@ def test_queue_family_properties_2_agrees_with_queue_family_properties(device, a
     assert family.queueCount >= 1
 
 
-def test_sparse_image_format_properties_2_reports_color_aspects(device, api):
+def test_sparse_image_format_properties_2_reports_color_aspects(device: Device, api: Api):
     """A colour format queried for sparse sampling reports the colour aspect and a granularity."""
     info = api.VkPhysicalDeviceSparseImageFormatInfo2(
         format=api.VK_FORMAT_R8G8B8A8_UNORM, type=api.VK_IMAGE_TYPE_2D,

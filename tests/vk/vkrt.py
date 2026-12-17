@@ -5,14 +5,14 @@ import array
 import ctypes
 import struct
 
-from vkharness import Device
+from vkharness import Api, Device
 
 #: The width and height of the image the ray tracing tests trace into.
 SIZE = 64
 EXTENSIONS = ('VK_KHR_acceleration_structure', 'VK_KHR_ray_tracing_pipeline', 'VK_KHR_deferred_host_operations')
 
 
-def ray_tracing_device(api, extensions=(), pipeline_features=None, validation=True, **structure_features):
+def ray_tracing_device(api: Api, extensions=(), pipeline_features=None, validation=True, **structure_features):
     """A device with acceleration structures and ray tracing pipelines enabled.  ``extensions`` and
     ``pipeline_features`` (a dictionary of feature members) add to what they enable, and
     ``structure_features`` are further members of the acceleration structure feature structure.
@@ -27,7 +27,7 @@ def aligned(value, alignment):
     return (value + alignment - 1) // alignment * alignment
 
 
-def empty_structure(device, kind, size):
+def empty_structure(device: Device, kind, size):
     """An acceleration structure of ``kind`` and ``size`` bytes holding nothing, and the buffer
     that stores it."""
     api = device.api
@@ -35,16 +35,16 @@ def empty_structure(device, kind, size):
         size, api.VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR, device_address=True)
     structure = device.own(api.vkDestroyAccelerationStructureKHR, api.vkCreateAccelerationStructureKHR(
         device.handle, api.VkAccelerationStructureCreateInfoKHR(buffer=storage, size=size, type=kind)))
-    device.__dict__.setdefault('structure_sizes', {})[structure] = size
+    device.options.setdefault('structure_sizes', {})[structure] = size
     return structure, storage
 
 
-def structure_size(device, structure):
+def structure_size(device: Device, structure):
     """The size in bytes of a structure made by :func:`empty_structure` or :func:`build`."""
-    return device.structure_sizes[structure]
+    return device.options['structure_sizes'][structure]
 
 
-def build(device, kind, geometry, count, flags=0):
+def build(device: Device, kind, geometry, count, flags=0):
     """An acceleration structure of ``kind`` over one geometry of ``count`` primitives; ``flags`` add
     to the build flags."""
     api = device.api
@@ -70,7 +70,7 @@ def build(device, kind, geometry, count, flags=0):
     return structure
 
 
-def scene(device, flags=0):
+def scene(device: Device, flags=0):
     """A top level structure holding one triangle in the lower left of the view, built with the
     build ``flags`` given."""
     api = device.api
@@ -100,7 +100,7 @@ def scene(device, flags=0):
         flags=api.VK_GEOMETRY_OPAQUE_BIT_KHR), 1, flags)
 
 
-def ray_pipeline(device, layout, flags=0, dynamic_states=(), replay=None, own=True):
+def ray_pipeline(device: Device, layout, flags=0, dynamic_states=(), replay=None, own=True):
     """The ray tracing pipeline of ``trace.rgen``, ``trace.rmiss`` and ``trace.rchit``, made with the
     pipeline create ``flags`` and the ``dynamic_states`` given.  ``replay`` is the capture replay handle
     of each group, concatenated, of the pipeline being replayed.  The device destroys the pipeline
@@ -135,7 +135,7 @@ def ray_pipeline(device, layout, flags=0, dynamic_states=(), replay=None, own=Tr
     return device.own(api.vkDestroyPipeline, pipeline) if own else pipeline
 
 
-def binding_table(device, pipeline):
+def binding_table(device: Device, pipeline):
     """The three regions of a shader binding table with one group each."""
     api = device.api
     properties = api.VkPhysicalDeviceRayTracingPipelinePropertiesKHR()
@@ -159,7 +159,7 @@ def binding_table(device, pipeline):
     ]
 
 
-def ray_layout(device):
+def ray_layout(device: Device):
     """The descriptor set layout and pipeline layout of the ray tracing pipeline: the top level
     structure at binding 0 and the storage image at binding 1."""
     api = device.api
@@ -178,7 +178,7 @@ def ray_layout(device):
     return set_layout, layout
 
 
-def trace_pixels(device, structure, pipeline_flags=0, dynamic_states=(), setup=None, indirect=False):
+def trace_pixels(device: Device, structure, pipeline_flags=0, dynamic_states=(), setup=None, indirect=False):
     """The RGBA8 pixels of the ray tracing pipeline run over ``structure``, a top level structure.
     The pipeline is made with ``pipeline_flags`` and ``dynamic_states``; ``setup(command_buffer,
     pipeline)`` records commands after the pipeline is bound; ``indirect`` has the dimensions

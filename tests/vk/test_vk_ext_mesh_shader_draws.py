@@ -7,7 +7,6 @@ import struct
 import pytest
 from vkharness import Device, silent
 
-
 WORDS = 8
 #: The bytes of one VkDrawMeshTasksIndirectCommandEXT: the group counts in x, y and z.
 COMMAND = 12

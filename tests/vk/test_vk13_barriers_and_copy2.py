@@ -1,10 +1,10 @@
 """The Vulkan 1.3 commands of the transfer, dependency and dynamic-state family."""
 
-
+from vkharness import Api, Device
 
 
 class TestCmdCopyImageToBuffer2:
-    def test_each_region_moves_its_pixels_to_the_buffer_offset_it_names(self, device, api):
+    def test_each_region_moves_its_pixels_to_the_buffer_offset_it_names(self, device: Device, api: Api):
         """An image cleared green gives two 2x2 regions to a 64-byte buffer: the first lands at
         offset 32, the second at offset 0. The bytes no region names stay zero."""
         size = 8
@@ -53,7 +53,7 @@ class TestCmdCopyImageToBuffer2:
 
 
 class TestCmdPipelineBarrier2:
-    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, device, api):
+    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, device: Device, api: Api):
         """One VkDependencyInfo carries a global barrier, a buffer barrier and an image barrier.
         The image barrier takes the image from UNDEFINED to TRANSFER_DST so that a clear lands in
         it, and a second one takes it to TRANSFER_SRC so that the copy out reads the clear colour
@@ -121,7 +121,7 @@ class TestCmdPipelineBarrier2:
 
 
 class TestCmdResetEvent2:
-    def test_the_command_resets_only_the_event_it_is_given(self, device, api):
+    def test_the_command_resets_only_the_event_it_is_given(self, device: Device, api: Api):
         """Two events the host has set; one command buffer resets the first with a stage mask of
         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT. After the submission the first reads VK_EVENT_RESET and
         the second still reads VK_EVENT_SET, so both the event and the mask reached the driver."""
@@ -143,7 +143,7 @@ class TestCmdResetEvent2:
 
 
 class TestCmdResolveImage2:
-    def test_the_region_lands_at_the_destination_offset_it_names(self, device, api):
+    def test_the_region_lands_at_the_destination_offset_it_names(self, device: Device, api: Api):
         """An MSAA image cleared white resolves 4x4 of its pixels into the bottom-right quadrant
         of an image pre-cleared red: the quadrant reads white and the other three quarters still
         read red, so the destination offset and the extent both reached the driver."""

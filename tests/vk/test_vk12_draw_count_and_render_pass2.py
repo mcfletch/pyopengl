@@ -9,10 +9,15 @@ import array
 import struct
 
 import pytest
-from vkdraw import (colour_pixels, drawn_pixels, flat_pipeline, framebuffer_for,
-                    single_attachment_render_pass, triangle)
-
-from vkharness import Device, silent
+from vkdraw import (
+    colour_pixels,
+    drawn_pixels,
+    flat_pipeline,
+    framebuffer_for,
+    single_attachment_render_pass,
+    triangle,
+)
+from vkharness import Api, Device, silent
 
 #: The bytes of one VkCmdDrawIndirect or VkDrawIndexedIndirectCount command, and so the
 #: stride the draw-indirect-count tests pad their command lists to.
@@ -28,14 +33,14 @@ CORNER_TRIANGLES = array.array('f', [
 
 
 @pytest.fixture
-def device(api):
+def device(api: Api):
     # The draw-indirect-count commands need the 1.2 feature of the same name.
     made = Device(api, vulkan12={'drawIndirectCount': True})
     yield made
     made.close()
 
 
-def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
+def draw_triangle(api: Api, command_buffer, pipeline, layout, vertices, colour):
     """One triangle in the pushed colour."""
     api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
     api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
@@ -49,7 +54,7 @@ def padded(stride, *commands):
     return b''.join(command + b'\0' * (stride - len(command)) for command in commands)
 
 
-def indirect_count_scene(device, api, size, corners, indirect_data, offset, indexed=False):
+def indirect_count_scene(device: Device, api: Api, size, corners, indirect_data, offset, indexed=False):
     """A ``size`` square colour target holding the triangles ``corners`` describes, an indirect
     buffer of ``indirect_data`` and a count buffer, and the ``draw(count, max_draw_count)`` that
     runs that many indirect commands against the target and gives the positions it painted.
@@ -114,7 +119,7 @@ def check_the_count_buffer_runs_what_it_says(none, one, two, three, clamped):
 
 
 class TestDrawIndirectCount:
-    def test_the_count_buffer_says_how_many_indirect_commands_run(self, device, api):
+    def test_the_count_buffer_says_how_many_indirect_commands_run(self, device: Device, api: Api):
         """Three indirect commands, each drawing its own triangle: the count buffer holds how
         many of them run, and a count above maxDrawCount runs no more than maxDrawCount.  The
         count is read from the offset the command was given, not from the start of the buffer."""
@@ -128,7 +133,7 @@ class TestDrawIndirectCount:
 
 
 class TestDrawIndexedIndirectCount:
-    def test_the_count_buffer_says_how_many_indexed_commands_run(self, device, api):
+    def test_the_count_buffer_says_how_many_indexed_commands_run(self, device: Device, api: Api):
         """Three indexed indirect commands, each naming a different triangle by firstIndex or
         by vertexOffset: the count buffer holds how many of them run, and a count above
         maxDrawCount runs no more than maxDrawCount.  The count is read from the offset the
@@ -143,7 +148,7 @@ class TestDrawIndexedIndirectCount:
 
 
 class TestTrimCommandPool:
-    def test_a_trimmed_pool_still_allocates_command_buffers_that_draw(self, device, api):
+    def test_a_trimmed_pool_still_allocates_command_buffers_that_draw(self, device: Device, api: Api):
         """A pool of its own is trimmed while its command buffers have all completed, and then
         used again: it draws the same triangle before the trim, after it, and after being
         trimmed a second time with a flag set.  A pool that vkTrimCommandPool had been given
@@ -202,7 +207,7 @@ class TestTrimCommandPool:
 
 
 class TestBeginRenderPass2:
-    def test_the_pass_begun_with_the_2_command_stores_what_the_1_command_stores(self, device, api):
+    def test_the_pass_begun_with_the_2_command_stores_what_the_1_command_stores(self, device: Device, api: Api):
         """The same triangle drawn inside a render pass begun with vkCmdBeginRenderPass2 and one
         begun with vkCmdBeginRenderPass lands in the same pixels of two different framebuffers,
         and everywhere else the clear value given to the begin stands."""
@@ -262,7 +267,7 @@ class TestBeginRenderPass2:
 
 
 class TestEndRenderPass2:
-    def test_a_pass_filled_by_a_secondary_command_buffer_ends_and_stores(self, device, api):
+    def test_a_pass_filled_by_a_secondary_command_buffer_ends_and_stores(self, device: Device, api: Api):
         """A render pass whose subpass is filled by a secondary command buffer, begun with
         vkCmdBeginRenderPass2 and ended with vkCmdEndRenderPass2, stores what the secondary
         drew: the pixels are readable, a second pass begun in the same command buffer draws

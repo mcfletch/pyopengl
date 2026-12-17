@@ -7,6 +7,7 @@ asked for.
 import ctypes
 
 from vkharness import (
+    Device,
     Heap,
     generated_commands_device,
     shader,
@@ -26,7 +27,7 @@ def dispatch_token(api, offset):
         type=api.VK_INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_EXT, offset=offset)
 
 
-def compute_pipeline(made, api):
+def compute_pipeline(made: Device, api):
     """A compute pipeline whose set 0 binding 0 is a storage buffer, and the layout it uses.
 
     ``fill.comp`` writes ``values[index] = index * scale + offset`` for the push constants
@@ -49,7 +50,7 @@ def compute_pipeline(made, api):
     return pipeline, pipeline_layout, set_layout
 
 
-def dispatch_layout(api, made, pipeline_layout=0):
+def dispatch_layout(api, made: Device, pipeline_layout=0):
     """An indirect commands layout of one dispatch token per sequence element."""
     return made.own(api.vkDestroyIndirectCommandsLayoutEXT, api.vkCreateIndirectCommandsLayoutEXT(
         made.handle, api.VkIndirectCommandsLayoutCreateInfoEXT(
@@ -57,7 +58,7 @@ def dispatch_layout(api, made, pipeline_layout=0):
             pipelineLayout=pipeline_layout, tokenCount=1, pTokens=[dispatch_token(api, 0)])))
 
 
-def pipeline_execution_set(api, made, initial, callbacks=None, count=1, own=True):
+def pipeline_execution_set(api, made: Device, initial, callbacks=None, count=1, own=True):
     """An indirect execution set of the pipeline type, started with ``initial`` and able to hold ``count`` pipelines."""
     handle = api.vkCreateIndirectExecutionSetEXT(made.handle, api.VkIndirectExecutionSetCreateInfoEXT(
         type=api.VK_INDIRECT_EXECUTION_SET_INFO_TYPE_PIPELINES_EXT,
@@ -66,7 +67,7 @@ def pipeline_execution_set(api, made, initial, callbacks=None, count=1, own=True
     return made.own(api.vkDestroyIndirectExecutionSetEXT, handle) if own else handle
 
 
-def fill_interface(api, made):
+def fill_interface(api, made: Device):
     """The descriptor set layout and push constant range that ``fill.comp`` declares."""
     layout = made.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
         made.handle, api.VkDescriptorSetLayoutCreateInfo(bindingCount=1, pBindings=[
@@ -75,7 +76,7 @@ def fill_interface(api, made):
     return layout, api.VkPushConstantRange(stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, offset=0, size=8)
 
 
-def fill_shaders(api, made, count=2):
+def fill_shaders(api, made: Device, count=2):
     """``count`` compute shader objects of ``fill.comp``, each with the interface it declares."""
     layout, push_range = fill_interface(api, made)
     code = shader('fill.comp')
@@ -91,7 +92,7 @@ def fill_shaders(api, made, count=2):
     return shaders
 
 
-def shader_execution_set(api, made, shaders, callbacks=None):
+def shader_execution_set(api, made: Device, shaders, callbacks=None):
     """An indirect execution set of the shader object type, holding ``shaders`` made by ``fill_shaders``."""
     layout, push_range = fill_interface(api, made)
     return made.own(api.vkDestroyIndirectExecutionSetEXT, api.vkCreateIndirectExecutionSetEXT(
@@ -104,7 +105,7 @@ def shader_execution_set(api, made, shaders, callbacks=None):
                 pushConstantRangeCount=1, pPushConstantRanges=[push_range]))), callbacks))
 
 
-def requirements_of(api, made, execution_set, commands_layout, sequence=4, draws=1):
+def requirements_of(api, made: Device, execution_set, commands_layout, sequence=4, draws=1):
     """What the device says the generated commands of this pair need."""
     found = api.vkGetGeneratedCommandsMemoryRequirementsEXT(made.handle, api.VkGeneratedCommandsMemoryRequirementsInfoEXT(
         indirectExecutionSet=execution_set, indirectCommandsLayout=commands_layout,
@@ -115,7 +116,7 @@ def requirements_of(api, made, execution_set, commands_layout, sequence=4, draws
     return found
 
 
-def host_memory_holds_what_is_written(api, made, found):
+def host_memory_holds_what_is_written(api, made: Device, found):
     """Memory of the size and of one of the types the query named maps and keeps its bytes."""
     memory = made.allocate(
         api.VkMemoryRequirements(size=found.size, alignment=found.alignment,

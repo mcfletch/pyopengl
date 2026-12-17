@@ -4,19 +4,18 @@ import array
 import struct
 
 import pytest
-from vkharness import Device, require_device
-
 from vkdraw import depth_stencil_image, framebuffer_for, pipeline_layout, triangle
+from vkharness import Api, Device, require_device
 
 
 @pytest.fixture
-def device(api):
+def device(api: Api):
     made = Device(api, features=offered(api, 'depthBounds', 'wideLines'))
     yield made
     made.close()
 
 
-def offered(api, *names):
+def offered(api: Api, *names):
     """The 1.0 features named, as far as the devices here offer them."""
     instance = api.vkCreateInstance(api.VkInstanceCreateInfo())
     try:
@@ -27,7 +26,7 @@ def offered(api, *names):
         api.vkDestroyInstance(instance)
 
 
-def render_pass(device, api, color=None, depth_stencil=None):
+def render_pass(device: Device, api: Api, color=None, depth_stencil=None):
     """One graphics subpass over the given attachment descriptions."""
     descriptions = []
     if color is not None:
@@ -52,7 +51,7 @@ def render_pass(device, api, color=None, depth_stencil=None):
     return made
 
 
-def color_attachment(api, load=None):
+def color_attachment(api: Api, load=None):
     return api.VkAttachmentDescription(
         format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
         loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR if load is None else load,
@@ -63,7 +62,7 @@ def color_attachment(api, load=None):
     )
 
 
-def depth_stencil_attachment(api, format=None, final=None):
+def depth_stencil_attachment(api: Api, format=None, final=None):
     return api.VkAttachmentDescription(
         format=api.VK_FORMAT_D32_SFLOAT_S8_UINT if format is None else format,
         samples=api.VK_SAMPLE_COUNT_1_BIT,
@@ -75,7 +74,7 @@ def depth_stencil_attachment(api, format=None, final=None):
     )
 
 
-def pipeline(device, api, size, pass_, layout, dynamic=(), blend=None, depth_stencil=None,
+def pipeline(device: Device, api: Api, size, pass_, layout, dynamic=(), blend=None, depth_stencil=None,
              topology=None, depth_bias=False):
     """A graphics pipeline drawing the vertices it is given, over one attachment."""
     [made] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
@@ -105,17 +104,17 @@ def pipeline(device, api, size, pass_, layout, dynamic=(), blend=None, depth_ste
     return device.own(api.vkDestroyPipeline, made)
 
 
-def read_pixels(device, memory, size):
+def read_pixels(device: Device, memory, size):
     return [device.read(memory, size * size * 4)[i:i + 4] for i in range(0, size * size * 4, 4)]
 
 
-def color_write(api, mask=0xF):
+def color_write(api: Api, mask=0xF):
     """A colour blend state that writes every channel and blends nothing."""
     return api.VkPipelineColorBlendStateCreateInfo(pAttachments=[
         api.VkPipelineColorBlendAttachmentState(colorWriteMask=mask)])
 
 
-def copy_aspect(command_buffer, image, aspect, size, buffer, api):
+def copy_aspect(command_buffer, image, aspect, size, buffer, api: Api):
     """One layer of ``image``'s ``aspect`` into ``buffer``."""
     api.vkCmdCopyImageToBuffer(
         command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1,
@@ -124,7 +123,7 @@ def copy_aspect(command_buffer, image, aspect, size, buffer, api):
             imageExtent=api.VkExtent3D(size, size, 1))])
 
 
-def color_readback(device, image, size, buffer):
+def color_readback(device: Device, image, size, buffer):
     """A callback that moves ``image`` to the transfer source layout and copies it to ``buffer``."""
     api = device.api
 
@@ -136,7 +135,7 @@ def color_readback(device, image, size, buffer):
     return readback
 
 
-def draw(device, pass_, framebuffer, layout, pipeline, vertices, size,
+def draw(device: Device, pass_, framebuffer, layout, pipeline, vertices, size,
          clears=(), constants=(1.0, 0.0, 0.0, 1.0), state=None, draws=3, readback=None):
     """Record and run one submission over ``pass_``: the render pass clears with ``clears``,
     the fragment shader is given ``constants``, ``state(command_buffer)`` sets the dynamic
@@ -166,7 +165,7 @@ def draw(device, pass_, framebuffer, layout, pipeline, vertices, size,
 
 
 class TestBlendConstants:
-    def test_the_blend_constants_reach_the_blender(self, device, api):
+    def test_the_blend_constants_reach_the_blender(self, device: Device, api: Api):
         """src * blendConstants, with the four floats given in order."""
         size = 16
         image, view = device.image(
@@ -198,7 +197,7 @@ class TestBlendConstants:
 
 
 class TestDepthBias:
-    def test_the_depth_bias_moves_the_depth_a_fragment_writes(self, device, api):
+    def test_the_depth_bias_moves_the_depth_a_fragment_writes(self, device: Device, api: Api):
         """The constant bias, in depth buffer units, moves the depth written, and clamps to the range."""
         size = 16
         image, view = depth_stencil_image(
@@ -245,7 +244,7 @@ class TestDepthBias:
 
 
 class TestDepthBounds:
-    def test_the_depth_bounds_discard_where_the_attachment_lies_outside_them(self, api):
+    def test_the_depth_bounds_discard_where_the_attachment_lies_outside_them(self, api: Api):
         """Depth bounds compare the depth already in the attachment: 0.5 here, from the clear."""
         require_device()
         features = offered(api, 'depthBounds')
@@ -257,7 +256,7 @@ class TestDepthBounds:
         finally:
             made.close()
 
-    def bounds(self, device, api):
+    def bounds(self, device: Device, api: Api):
         size = 16
         image, view = device.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
@@ -299,7 +298,7 @@ class TestDepthBounds:
 
 
 class TestSetEvent:
-    def test_the_device_signals_the_events_it_names(self, device, api):
+    def test_the_device_signals_the_events_it_names(self, device: Device, api: Api):
         """Two events recorded in one command buffer are signalled once the queue finishes."""
         events = [api.vkCreateEvent(device.handle, api.VkEventCreateInfo()) for _ in range(2)]
         try:
@@ -323,7 +322,7 @@ class TestSetEvent:
 
 
 class TestSetLineWidth:
-    def test_the_line_width_widens_the_line_that_is_rasterised(self, device, api):
+    def test_the_line_width_widens_the_line_that_is_rasterised(self, device: Device, api: Api):
         """The same two vertices cover more pixels the wider the line is drawn."""
         size = 16
         maximum = device.properties.limits.lineWidthRange[1]
@@ -356,7 +355,7 @@ class TestSetLineWidth:
 
 
 class TestStencilWriteMask:
-    def test_the_write_mask_chooses_which_stencil_bits_a_fragment_writes(self, device, api):
+    def test_the_write_mask_chooses_which_stencil_bits_a_fragment_writes(self, device: Device, api: Api):
         """The mask names the bits taken from the reference; the others keep what they held."""
         size = 16
         image, view = depth_stencil_image(
@@ -401,7 +400,7 @@ class TestStencilWriteMask:
 
 
 class TestStencilReference:
-    def test_the_reference_is_what_the_stencil_test_compares_against(self, device, api):
+    def test_the_reference_is_what_the_stencil_test_compares_against(self, device: Device, api: Api):
         """A fragment survives an EQUAL test against a stencil holding its reference, and dies outside it."""
         size = 16
         image, view = device.image(

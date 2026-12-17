@@ -79,7 +79,7 @@ def queue_read(api, device, image):
 
 
 class TestCopyMemoryToImage:
-    def test_the_queue_reads_the_pixels_the_host_wrote(self, host_device, api):
+    def test_the_queue_reads_the_pixels_the_host_wrote(self, host_device: Device, api):
         """The host copies a pattern into an image, and a copy by the queue out of that
         image returns the same bytes."""
         image = host_image(host_device, api)
@@ -89,7 +89,7 @@ class TestCopyMemoryToImage:
 
 
 class TestCopyImageToMemory:
-    def test_the_host_reads_the_pixels_the_queue_wrote(self, host_device, api):
+    def test_the_host_reads_the_pixels_the_queue_wrote(self, host_device: Device, api):
         """An image the queue filled from a buffer is copied by the host into memory of the
         caller's, and the bytes match."""
         image = host_image(host_device, api)
@@ -105,7 +105,7 @@ class TestCopyImageToMemory:
 
 
 class TestCopyImageToImage:
-    def test_the_pixels_arrive_in_the_other_image(self, host_device, api):
+    def test_the_pixels_arrive_in_the_other_image(self, host_device: Device, api):
         """A pattern written to one image is copied by the host to a second image, which the
         host then reads back."""
         first = host_image(host_device, api)

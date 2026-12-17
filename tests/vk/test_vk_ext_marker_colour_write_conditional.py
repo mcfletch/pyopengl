@@ -4,9 +4,8 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device
-
 from vkdraw import compute_setup
+from vkharness import Device
 
 
 def dispatched(device, api, record):

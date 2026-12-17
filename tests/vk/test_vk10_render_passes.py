@@ -3,12 +3,18 @@
 import array
 import struct
 
-from vkharness import silent
-from vkdraw import compute_setup, flat_pipeline, framebuffer_for, single_attachment_render_pass, triangle
+from vkdraw import (
+    compute_setup,
+    flat_pipeline,
+    framebuffer_for,
+    single_attachment_render_pass,
+    triangle,
+)
+from vkharness import Api, Device, silent
 
 
 class TestRenderPasses:
-    def test_a_render_pass_made_of_one_attachment(self, device, api):
+    def test_a_render_pass_made_of_one_attachment(self, device: Device, api: Api):
         """A triangle drawn through a render pass reaches the framebuffer's image."""
         size = 32
         image, view = device.image(
@@ -49,7 +55,7 @@ class TestRenderPasses:
         assert pixel(2, 2) == (0, 255, 0, 255)
         assert pixel(size - 3, size - 3) == (0, 0, 0, 255)
 
-    def test_the_render_area_granularity_is_a_pair_of_extents(self, device, api):
+    def test_the_render_area_granularity_is_a_pair_of_extents(self, device: Device, api: Api):
         """The granularity comes back as extents, the same however it is asked for."""
         render_pass = single_attachment_render_pass(device, owned=False)
         try:
@@ -62,7 +68,7 @@ class TestRenderPasses:
         finally:
             api.vkDestroyRenderPass(device.handle, render_pass)
 
-    def test_destroying_a_render_pass_leaves_its_neighbours_working(self, device, api):
+    def test_destroying_a_render_pass_leaves_its_neighbours_working(self, device: Device, api: Api):
         """One render pass is destroyed while another, made beside it, still renders."""
         first = single_attachment_render_pass(device, owned=False)
         second = single_attachment_render_pass(device, owned=False)
@@ -86,11 +92,11 @@ class TestRenderPasses:
         device.run(record)
         assert device.read(memory, 8 * 8 * 4) == b'\x00\x00\xff\xff' * 64
         api.vkDestroyRenderPass(device.handle, first)
-        assert api.vkDestroyRenderPass(device.handle, second) is None
+        assert api.vkDestroyRenderPass(device.handle, second) is None  # type: ignore[func-returns-value]  # the return value is what is checked
         api.vkDestroyFramebuffer(device.handle, framebuffer)
         silent(device)
 
-    def test_a_framebuffer_carries_its_attachments(self, device, api):
+    def test_a_framebuffer_carries_its_attachments(self, device: Device, api: Api):
         """A framebuffer of two attachments clears each image with its own colour."""
         render_pass = api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
             attachmentCount=2,
@@ -146,7 +152,7 @@ class TestRenderPasses:
         assert device.read(first_memory, 4 * 4 * 4) == b'\xff\x00\x00\xff' * 16
         assert device.read(second_memory, 4 * 4 * 4) == b'\x00\x00\xff\xff' * 16
 
-    def test_destroying_a_framebuffer_leaves_its_render_pass_working(self, device, api):
+    def test_destroying_a_framebuffer_leaves_its_render_pass_working(self, device: Device, api: Api):
         """A framebuffer is destroyed between two clears, and the second clear's pixels arrive."""
         render_pass = single_attachment_render_pass(device, owned=False)
         image, view = device.image(
@@ -168,17 +174,17 @@ class TestRenderPasses:
         first = framebuffer_for(device, render_pass, [view], 4, owned=False)
         device.run(lambda command_buffer: record(command_buffer, first))
         assert device.read(memory, 4 * 4 * 4) == b'\x00\xff\x00\xff' * 16
-        assert api.vkDestroyFramebuffer(device.handle, first) is None
+        assert api.vkDestroyFramebuffer(device.handle, first) is None  # type: ignore[func-returns-value]  # the return value is what is checked
         second = framebuffer_for(device, render_pass, [view], 4, owned=False)
         device.run(lambda command_buffer: record(command_buffer, second))
         assert device.read(memory, 4 * 4 * 4) == b'\x00\xff\x00\xff' * 16
         api.vkDestroyFramebuffer(device.handle, second)
-        assert api.vkDestroyRenderPass(device.handle, render_pass) is None
+        assert api.vkDestroyRenderPass(device.handle, render_pass) is None  # type: ignore[func-returns-value]  # the return value is what is checked
         silent(device)
 
 
 class TestResets:
-    def test_resetting_a_command_buffer_lets_it_record_again(self, device, api):
+    def test_resetting_a_command_buffer_lets_it_record_again(self, device: Device, api: Api):
         """A submitted command buffer is reset and records new contents that reach the buffer."""
         buf, memory = device.buffer(64, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         [command_buffer] = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
@@ -207,7 +213,7 @@ class TestResets:
             api.vkFreeCommandBuffers(device.handle, device.pool, 1, [command_buffer])
         silent(device)
 
-    def test_resetting_a_descriptor_pool_returns_its_sets(self, device, api):
+    def test_resetting_a_descriptor_pool_returns_its_sets(self, device: Device, api: Api):
         """A reset pool gives out sets again, and a dispatch through them writes new values."""
         buf, memory = device.buffer(256 * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
         set_layout, layout, pipeline = compute_setup(device)
@@ -244,7 +250,7 @@ class TestResets:
             [index * 3 + 7 for index in range(256)]
         silent(device)
 
-    def test_freeing_descriptor_sets_returns_them_to_the_pool(self, device, api):
+    def test_freeing_descriptor_sets_returns_them_to_the_pool(self, device: Device, api: Api):
         """Freed sets are handed back: the pool, sized for two, gives two out again."""
         set_layout, _, _ = compute_setup(device)
         pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
@@ -261,7 +267,7 @@ class TestResets:
         assert third != 0 and fourth != 0
         assert api.vkFreeDescriptorSets(device.handle, pool, 2, [third, fourth]) == api.VK_SUCCESS
 
-    def test_merging_pipeline_caches(self, device, api):
+    def test_merging_pipeline_caches(self, device: Device, api: Api):
         """A pipeline made in cache A leaves data behind that merges into cache B."""
         set_layout, layout, _ = compute_setup(device)
         cache_a = device.own(api.vkDestroyPipelineCache, api.vkCreatePipelineCache(

@@ -99,7 +99,7 @@ class TestCreateHeadlessSurfaceEXT:
             made.close()
 
 
-def transfer_modifier(api, made, format):
+def transfer_modifier(api, made: Device, format):
     """A single plane format modifier of ``format`` that images can be copied from and to."""
     wanted = api.VK_FORMAT_FEATURE_TRANSFER_SRC_BIT | api.VK_FORMAT_FEATURE_TRANSFER_DST_BIT
     counted = api.VkDrmFormatModifierPropertiesListEXT()

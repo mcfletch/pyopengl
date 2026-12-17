@@ -511,6 +511,13 @@ the files that test several commands build one scene. `conftest.py` supplies
 the `api` fixture, which runs a test under each implementation, and a plain
 `device` fixture; a file that needs other features defines its own `device`.
 
+The Vulkan tests are type-checked with the rest of the project's mypy gate.
+`Api` takes the names of `OpenGL.vk` from the generated stub
+`OpenGL/_vk/namespace.pyi`, so a test function declares `api: Api` and
+`device: Device` and every command, structure and constant it uses is checked
+against the stubs. A value a fixture records for its tests goes in
+`device.options`.
+
 Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
 `close()` fails the test on any error it reported. An error from the layer is a
 fault in the test or in the binding, so no test filters the messages. One

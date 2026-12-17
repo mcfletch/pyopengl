@@ -4,8 +4,7 @@ device reads from a buffer, with and without a preprocess step."""
 
 import struct
 
-from vkharness import filled, generated_commands_device
-
+from vkharness import Device, filled, generated_commands_device
 
 WORDS = 64
 #: Per sequence: two push constant words (offset, scale) and the three words of a dispatch command.
@@ -17,7 +16,7 @@ class Generated:
     """The pipeline ``fill.comp`` makes, the layout of a push constant token followed by a dispatch
     token, a buffer of two sequences of those and the buffer the pipeline fills."""
 
-    def __init__(self, api, made, explicit):
+    def __init__(self, api, made: Device, explicit):
         self.api, self.made, self.explicit = api, made, explicit
         stage = api.VK_SHADER_STAGE_COMPUTE_BIT
         set_layout = made.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(

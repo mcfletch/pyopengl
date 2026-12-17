@@ -5,7 +5,6 @@ executables."""
 
 import pytest
 from vkharness import Device, silent
-
 from vkrt import ray_layout, ray_pipeline, ray_tracing_device, scene, trace_pixels
 
 
@@ -38,7 +37,7 @@ class TestRayTracingPipelineStackSize:
         pipeline made with that state dynamic, and the trace draws what it draws without it."""
         structure = scene(device)
         expected = trace_pixels(device, structure)
-        sizes = {}
+        sizes: dict[str, int] = {}
 
         def setup(command_buffer, pipeline):
             general = api.VK_SHADER_GROUP_SHADER_GENERAL_KHR

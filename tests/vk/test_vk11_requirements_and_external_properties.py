@@ -2,11 +2,11 @@
 
 import ctypes
 
-from vkharness import Device
+from vkharness import Api, Device
 
 
 class TestImageMemoryRequirements2:
-    def test_the_image_it_names_gives_the_requirements_that_can_host_it(self, device, api):
+    def test_the_image_it_names_gives_the_requirements_that_can_host_it(self, device: Device, api: Api):
         """The requirements vkGetImageMemoryRequirements2 answers for one image are the
         requirements of that image: they agree with the 1.0 command, they name only memory
         types the device has, and memory taken with them holds an image whose bytes come
@@ -76,7 +76,7 @@ class TestImageMemoryRequirements2:
 
 
 class TestImageSparseMemoryRequirements2:
-    def test_a_sparse_image_answers_the_requirements_the_physical_device_offers(self, device, api):
+    def test_a_sparse_image_answers_the_requirements_the_physical_device_offers(self, device: Device, api: Api):
         """The sparse requirements vkGetImageSparseMemoryRequirements2 answers for an image
         are the ones of that image: the count it reports is the count of the list it returns,
         the array it writes holds the same numbers, and each answer names the granularity
@@ -160,7 +160,7 @@ def check_handle_type_answers(ask, make_answer, handle_types, known_features, kn
 
 
 class TestExternalBufferProperties:
-    def test_the_device_answers_each_buffer_handle_type_it_is_asked_about(self, device, api):
+    def test_the_device_answers_each_buffer_handle_type_it_is_asked_about(self, device: Device, api: Api):
         """Each buffer handle type vkGetPhysicalDeviceExternalBufferProperties is asked about
         answers with the properties of that handle type: nothing outside the bits the
         specification names for external memory, the same numbers in the structure the call
@@ -199,7 +199,7 @@ class TestExternalBufferProperties:
 
 
 class TestExternalFenceProperties:
-    def test_the_device_answers_each_fence_handle_type_it_is_asked_about(self, device, api):
+    def test_the_device_answers_each_fence_handle_type_it_is_asked_about(self, device: Device, api: Api):
         """Each fence handle type vkGetPhysicalDeviceExternalFenceProperties is asked about
         answers with the properties of that handle type: only the bits the specification
         names for external fences, the same three numbers in the structure the call returns
@@ -230,7 +230,7 @@ class TestExternalFenceProperties:
 
 
 class TestExternalSemaphoreProperties:
-    def test_the_device_answers_each_semaphore_handle_type_it_is_asked_about(self, device, api):
+    def test_the_device_answers_each_semaphore_handle_type_it_is_asked_about(self, device: Device, api: Api):
         """Each semaphore handle type vkGetPhysicalDeviceExternalSemaphoreProperties is asked
         about answers with the properties of that handle type: only the bits the
         specification names for external semaphores, the same three numbers in the structure

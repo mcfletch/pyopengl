@@ -32,7 +32,7 @@ def private(api):
 
 
 class TestCmdWriteTimestamp2KHR:
-    def test_the_timestamps_of_stage_2_stages_are_written_and_read_back(self, sync2, api):
+    def test_the_timestamps_of_stage_2_stages_are_written_and_read_back(self, sync2: Device, api):
         """Two stage-2 stages write timestamps into a pool; an unwritten query is not available."""
         pool = api.vkCreateQueryPool(sync2.handle, api.VkQueryPoolCreateInfo(
             queryType=api.VK_QUERY_TYPE_TIMESTAMP, queryCount=3))
@@ -65,7 +65,7 @@ class TestCmdWriteTimestamp2KHR:
 
 
 class TestGetDeviceBufferMemoryRequirementsKHR:
-    def test_the_requirements_match_the_buffer_and_allocate_working_memory(self, maintenance4, api):
+    def test_the_requirements_match_the_buffer_and_allocate_working_memory(self, maintenance4: Device, api):
         """The command reports what vkGetBufferMemoryRequirements reports, and its memory works."""
         usage = api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT | api.VK_BUFFER_USAGE_TRANSFER_DST_BIT
         create_info = api.VkBufferCreateInfo(size=256, usage=usage)
@@ -90,7 +90,7 @@ class TestGetDeviceBufferMemoryRequirementsKHR:
 
 
 class TestGetDeviceImageMemoryRequirementsKHR:
-    def test_the_requirements_match_the_image_and_allocate_working_memory(self, maintenance4, api):
+    def test_the_requirements_match_the_image_and_allocate_working_memory(self, maintenance4: Device, api):
         """The command reports what vkGetImageMemoryRequirements reports, and its memory works."""
         usage = api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
         create_info = api.VkImageCreateInfo(
@@ -147,7 +147,7 @@ class TestGetDeviceImageMemoryRequirementsKHR:
 
 
 class TestDestroyPrivateDataSlotEXT:
-    def test_destroying_the_slots_returns_every_block_to_the_callbacks(self, private, api):
+    def test_destroying_the_slots_returns_every_block_to_the_callbacks(self, private: Device, api):
         """Two slots made through the host callbacks are distinct typed handles, and destroying
         them with the EXT alias returns every block the driver took through pfnFree."""
         heap = Heap(api)
@@ -169,7 +169,7 @@ class TestDestroyPrivateDataSlotEXT:
 
 
 class TestSetPrivateDataEXT:
-    def test_setting_private_data_puts_the_value_on_the_object_it_names(self, private, api):
+    def test_setting_private_data_puts_the_value_on_the_object_it_names(self, private: Device, api):
         """vkSetPrivateDataEXT answers VK_SUCCESS and the value it sets is the value the
         object holds, whatever the object type, and the last set wins."""
         slot = api.vkCreatePrivateDataSlot(private.handle, api.VkPrivateDataSlotCreateInfo())
@@ -205,7 +205,7 @@ class TestSetPrivateDataEXT:
 
 
 class TestGetPrivateDataEXT:
-    def test_getting_private_data_reads_what_was_set_by_either_call_form(self, private, api):
+    def test_getting_private_data_reads_what_was_set_by_either_call_form(self, private: Device, api):
         """The value a slot holds on one object is not the value it holds on another,
         and the value comes back whole: 64 bits, through the returned number and
         through the buffer the caller provides."""

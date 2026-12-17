@@ -5,10 +5,7 @@ import struct
 
 import pytest
 from vkdraw import compute_setup, flat_pipeline, single_attachment_render_pass
-
-
 from vkharness import Device, filled
-
 
 
 @pytest.fixture

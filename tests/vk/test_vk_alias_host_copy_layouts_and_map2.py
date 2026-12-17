@@ -62,7 +62,7 @@ def numbers(layout):
 
 
 class TestTransitionImageLayoutEXT:
-    def test_a_host_transition_moves_the_layout_and_the_pixels_follow(self, host_device, api):
+    def test_a_host_transition_moves_the_layout_and_the_pixels_follow(self, host_device: Device, api):
         """vkTransitionImageLayoutEXT moves the image's layout from the host; a clear
         written while the image is in the new layout reaches a buffer copied out of it."""
         image = api.vkCreateImage(host_device.handle, api.VkImageCreateInfo(
@@ -105,7 +105,7 @@ class TestTransitionImageLayoutEXT:
 
 
 class TestGetImageSubresourceLayout2KHR:
-    def test_the_layout_is_the_one_the_first_command_answers(self, maintenance_device, api):
+    def test_the_layout_is_the_one_the_first_command_answers(self, maintenance_device: Device, api):
         """For a linear image the layout from vkGetImageSubresourceLayout2KHR equals the
         layout from vkGetImageSubresourceLayout, and a caller's own structure is the
         one returned."""
@@ -126,7 +126,7 @@ class TestGetImageSubresourceLayout2KHR:
 
 
 class TestGetDeviceImageSubresourceLayoutKHR:
-    def test_the_layout_matches_the_image_made_from_the_same_create_info(self, maintenance_device, api):
+    def test_the_layout_matches_the_image_made_from_the_same_create_info(self, maintenance_device: Device, api):
         """vkGetDeviceImageSubresourceLayoutKHR answers before any image exists, and its
         answer equals the layout of an image made from the same create info."""
         info = linear_image_info(api)
@@ -142,7 +142,7 @@ class TestGetDeviceImageSubresourceLayoutKHR:
 
 
 class TestGetRenderingAreaGranularityKHR:
-    def test_the_device_answers_the_granularity_of_a_rendering_area(self, maintenance_device, api):
+    def test_the_device_answers_the_granularity_of_a_rendering_area(self, maintenance_device: Device, api):
         """vkGetRenderingAreaGranularityKHR answers with a VkExtent2D whose dimensions
         are positive, and the answer it returns is the answer written into the
         caller's structure."""
@@ -166,7 +166,7 @@ class TestGetRenderingAreaGranularityKHR:
 
 
 class TestMapMemory2KHR:
-    def test_a_map_at_an_offset_places_the_bytes_where_the_info_says(self, map_device, api):
+    def test_a_map_at_an_offset_places_the_bytes_where_the_info_says(self, map_device: Device, api):
         """vkMapMemory2KHR hands back a pointer to the range the VkMemoryMapInfo names;
         the bytes written through it land at that offset of the memory, and the
         bytes outside the range are untouched."""
@@ -184,7 +184,7 @@ class TestMapMemory2KHR:
 
 
 class TestUnmapMemory2KHR:
-    def test_an_unmap_ends_the_mapping_and_the_bytes_stay(self, map_device, api):
+    def test_an_unmap_ends_the_mapping_and_the_bytes_stay(self, map_device: Device, api):
         """vkUnmapMemory2KHR ends the mapping of the memory; the bytes written through it
         are readable afterwards, and the memory can be mapped again."""
         first = bytes(bytearray([0x10 + i % 7 for i in range(32)]))

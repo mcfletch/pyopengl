@@ -6,10 +6,11 @@ import struct
 
 import pytest
 from vkdraw import compute_setup, triangle
+from vkharness import Api, Device
 
 
 class TestCopyQueryPoolResults:
-    def test_the_results_are_copied_at_the_offset_and_stride_asked_for(self, device, api):
+    def test_the_results_are_copied_at_the_offset_and_stride_asked_for(self, device: Device, api: Api):
         """Four timestamps are copied into the buffer 16 bytes apart, from byte 8, and the
         bytes between them keep what was written there.  A second copy takes two of the same
         queries as 32-bit values."""
@@ -58,7 +59,7 @@ class TestCopyQueryPoolResults:
 class TestDispatchIndirect:
     COUNT = 512
 
-    def test_the_dispatch_counts_come_from_the_buffer_at_the_offset_named(self, device, api):
+    def test_the_dispatch_counts_come_from_the_buffer_at_the_offset_named(self, device: Device, api: Api):
         """The compute shader writes one value per workgroup item, so the number of values
         that appear in the storage buffer is the number the indirect buffer asks for.  Two
         commands sit in that buffer, 24 bytes apart, and each offset dispatches its own."""
@@ -107,7 +108,7 @@ class TestDispatchIndirect:
         assert set(written[256:]) == {0}
 
 
-def stencil_image(device, api, size):
+def stencil_image(device: Device, api: Api, size):
     """An S8_UINT image, a view of its stencil aspect, and device-local memory for it."""
     image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
         imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_S8_UINT,
@@ -126,7 +127,7 @@ def stencil_image(device, api, size):
     return image, view
 
 
-def stencil_pass(device, api, size):
+def stencil_pass(device: Device, api: Api, size):
     """One subpass over a single S8_UINT attachment, left readable as a transfer source."""
     return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
         attachmentCount=1,
@@ -145,7 +146,7 @@ def stencil_pass(device, api, size):
     )))
 
 
-def stencil_pipeline(device, api, size, pass_):
+def stencil_pipeline(device: Device, api: Api, size, pass_):
     """Draws the vertices it is given, with the stencil compare mask and reference dynamic."""
     layout = device.own(api.vkDestroyPipelineLayout, api.vkCreatePipelineLayout(
         device.handle, api.VkPipelineLayoutCreateInfo(
@@ -204,7 +205,7 @@ class TestSetStencilCompareMask:
     @pytest.mark.parametrize('compare_mask, face, expected', CASES,
                              ids=['mask-%02x-%s' % (mask, face) for mask, face, _ in CASES])
     def test_the_compare_mask_masks_what_the_stencil_test_compares(
-            self, device, api, compare_mask, face, expected):
+            self, device: Device, api: Api, compare_mask, face, expected):
         """The mask chooses which fragments write the reference, and the face mask which
         faces obey it."""
         size = self.SIZE

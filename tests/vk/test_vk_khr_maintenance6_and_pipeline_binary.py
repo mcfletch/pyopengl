@@ -7,15 +7,13 @@ import struct
 import pytest
 from vkharness import Device, filled, silent
 
-
-
 WORDS = 64
 STRIDE = 64
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
 
 
-def fill_pipeline(made, api, descriptor_buffer=False, flags=0, chain=None):
+def fill_pipeline(made: Device, api, descriptor_buffer=False, flags=0, chain=None):
     """A compute pipeline of ``fill.comp`` whose set 0 binding 0 is a storage buffer, and its
     layout.  ``descriptor_buffer`` makes the set live in a descriptor buffer."""
     set_flags = api.VK_DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT if descriptor_buffer else 0
@@ -103,7 +101,7 @@ def binary_device(api):
         pytest.skip('no device offers pipeline binaries')
 
 
-def dispatch_fill(made, api, pipeline, set_layout, layout):
+def dispatch_fill(made: Device, api, pipeline, set_layout, layout):
     """The words ``fill.comp`` leaves in a buffer when ``pipeline`` runs over it."""
     buffer, memory = made.buffer(WORDS * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, data=bytes(WORDS * 4))
     pool = made.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
@@ -127,7 +125,7 @@ def dispatch_fill(made, api, pipeline, set_layout, layout):
     return made.read(memory, WORDS * 4)
 
 
-def create_binaries(made, api, create_info):
+def create_binaries(made: Device, api, create_info):
     """The binary handles vkCreatePipelineBinariesKHR makes for ``create_info``: it is asked how
     many there are, and then for that many."""
     count = api.vkCreatePipelineBinariesKHR(made.handle, create_info).pipelineBinaryCount

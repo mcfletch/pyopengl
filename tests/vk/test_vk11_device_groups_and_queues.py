@@ -2,9 +2,11 @@
 
 import ctypes
 
+from vkharness import Api, Device
+
 
 class TestGetDeviceGroupPeerMemoryFeatures:
-    def test_every_heap_answers_with_the_features_the_device_supports(self, device, api):
+    def test_every_heap_answers_with_the_features_the_device_supports(self, device: Device, api: Api):
         """Each memory heap of the device answers with a set of peer memory features drawn from
         the flags the specification names, and the answer reaches the caller both as a return
         value and through the value it passes."""
@@ -23,7 +25,7 @@ class TestGetDeviceGroupPeerMemoryFeatures:
 
 
 class TestGetDeviceQueue2:
-    def test_the_queue_the_call_names_runs_a_command_buffer(self, device, api):
+    def test_the_queue_the_call_names_runs_a_command_buffer(self, device: Device, api: Api):
         """The queue vkGetDeviceQueue2 names by family index and queue index is a queue the
         device submits through: the bytes copied with it are the bytes read back from the
         destination, and the handle it returns is the one it writes into a queue it is given."""
@@ -36,7 +38,7 @@ class TestGetDeviceQueue2:
         written = ctypes.c_void_p()
         api.vkGetDeviceQueue2(device.handle, api.VkDeviceQueueInfo2(
             queueFamilyIndex=device.family, queueIndex=queue_index), ctypes.byref(written))
-        assert api.VkQueue(written.value) == made
+        assert api.VkQueue(written.value or 0) == made
 
         source, source_memory = device.buffer(
             64, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=bytes(range(64)))

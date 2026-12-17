@@ -4,9 +4,7 @@ buffer, each read back from what the draw left behind."""
 import struct
 
 import pytest
-
 from vkdraw import depth_stencil_image, pipeline_layout, triangle
-
 
 
 def render_pass(device, api):

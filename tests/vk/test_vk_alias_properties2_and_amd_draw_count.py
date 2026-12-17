@@ -11,7 +11,6 @@ import struct
 
 import pytest
 from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
-
 from vkharness import Device
 
 
@@ -123,7 +122,7 @@ def corner_vertices():
 
 
 class TestDrawIndirectCountAMD:
-    def test_the_count_buffer_says_how_many_indirect_commands_run(self, amd_device, api):
+    def test_the_count_buffer_says_how_many_indirect_commands_run(self, amd_device: Device, api):
         """Three indirect commands, each drawing its own triangle: the count buffer holds how
         many of them run, and a count above maxDrawCount runs no more than maxDrawCount.  The
         count is read from the offset the command was given, not from the start of the buffer."""
@@ -187,7 +186,7 @@ class TestDrawIndirectCountAMD:
 
 
 class TestDrawIndexedIndirectCountAMD:
-    def test_the_count_buffer_says_how_many_indexed_commands_run(self, amd_device, api):
+    def test_the_count_buffer_says_how_many_indexed_commands_run(self, amd_device: Device, api):
         """Three indexed indirect commands, each naming a different triangle by firstIndex or
         by vertexOffset: the count buffer holds how many of them run, and a count above
         maxDrawCount runs no more than maxDrawCount.  The count is read from the offset the

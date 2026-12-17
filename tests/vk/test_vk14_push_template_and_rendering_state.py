@@ -4,10 +4,8 @@ import ctypes
 import struct
 
 import pytest
-from vkharness import Device, feature_device, filled
-
 from vkdraw import compute_setup
-
+from vkharness import Device, feature_device, filled
 
 
 @pytest.fixture
@@ -174,7 +172,7 @@ class TestCmdSetLineStipple:
     def device(self, request, api):
         feature, mode = request.param
         made = feature_device(api, **{feature: True})
-        made.line_mode = getattr(api, mode)
+        made.options['line_mode'] = getattr(api, mode)
         yield made
         made.close()
 
@@ -187,7 +185,7 @@ class TestCmdSetLineStipple:
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         stipple = api.VkPipelineRasterizationLineStateCreateInfo(
-            lineRasterizationMode=device.line_mode, stippledLineEnable=1)
+            lineRasterizationMode=device.options['line_mode'], stippledLineEnable=1)
         pipeline, layout = dynamic_pipeline(
             device, api, size, api.VK_PRIMITIVE_TOPOLOGY_LINE_LIST, rasterization=stipple,
             dynamic=[api.VK_DYNAMIC_STATE_LINE_STIPPLE])
@@ -281,8 +279,8 @@ class TestCmdSetRenderingAttachmentLocations:
             device.run(record)
             return [device.read(memory, size * size * 4) for _, memory in readbacks]
 
-        assert drawn(*default, set_locations=False) == [red, blue]
-        assert drawn(*remapped, set_locations=True) == [blue, red]
+        assert drawn(default[0], default[1], set_locations=False) == [red, blue]
+        assert drawn(remapped[0], remapped[1], set_locations=True) == [blue, red]
         assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
 
 

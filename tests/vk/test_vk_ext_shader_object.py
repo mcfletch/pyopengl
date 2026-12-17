@@ -7,7 +7,6 @@ import struct
 import pytest
 from vkharness import Device, filled, shader
 
-
 #: The push constants ``fill.comp`` reads: values[index] = index * scale + offset.
 OFFSET, SCALE = 7, 3
 WORDS = 64
@@ -19,7 +18,7 @@ def shader_object_device(api):
                   features=api.VkPhysicalDeviceShaderObjectFeaturesEXT(shaderObject=True))
 
 
-def fill_interface(api, made):
+def fill_interface(api, made: Device):
     """The descriptor set layout, pipeline layout and push constant range ``fill.comp`` declares."""
     set_layout = made.own(api.vkDestroyDescriptorSetLayout, api.vkCreateDescriptorSetLayout(
         made.handle, api.VkDescriptorSetLayoutCreateInfo(pBindings=[
@@ -32,7 +31,7 @@ def fill_interface(api, made):
     return set_layout, layout, push_range
 
 
-def create_fill_shaders(api, made, set_layout, push_range, count=1):
+def create_fill_shaders(api, made: Device, set_layout, push_range, count=1):
     """``count`` unlinked compute shader objects of ``fill.comp``; they are destroyed with ``made``."""
     code = shader('fill.comp')
     infos = [api.VkShaderCreateInfoEXT(
@@ -48,7 +47,7 @@ def create_fill_shaders(api, made, set_layout, push_range, count=1):
     return shaders
 
 
-def descriptor_set(api, made, set_layout, buffer):
+def descriptor_set(api, made: Device, set_layout, buffer):
     """A descriptor set of ``set_layout`` whose binding 0 is the whole of ``buffer``."""
     pool = made.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
         made.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[

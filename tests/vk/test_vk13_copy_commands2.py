@@ -4,8 +4,11 @@ import array
 import struct
 
 import pytest
-from vkdraw import colour_layers, colour_pixels, copy_usage, drawn_pixels, flat_pipeline
-from vkdraw import framebuffer_for, single_attachment_render_pass
+from vkdraw import (
+    flat_pipeline,
+    framebuffer_for,
+    single_attachment_render_pass,
+)
 
 
 class TestCmdCopyBuffer2:

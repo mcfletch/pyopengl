@@ -26,7 +26,7 @@ def properties_device(api):
 
 
 class TestEnumeratePhysicalDeviceGroupsKHR:
-    def test_the_groups_are_the_groups_the_core_call_answers(self, group_device, api):
+    def test_the_groups_are_the_groups_the_core_call_answers(self, group_device: Device, api):
         """vkEnumeratePhysicalDeviceGroupsKHR returns the same typed groups as the core
         vkEnumeratePhysicalDeviceGroups: the count, the member handles and the
         subsetAllocation flag all agree, and a member is a physical device that
@@ -46,7 +46,7 @@ class TestEnumeratePhysicalDeviceGroupsKHR:
         assert not group_device.messages, \
             'the validation layer reported:\n%s' % '\n'.join(group_device.messages)
 
-    def test_a_caller_managed_enumeration_fills_the_callers_array(self, group_device, api):
+    def test_a_caller_managed_enumeration_fills_the_callers_array(self, group_device: Device, api):
         """Passing the count and the array makes the single C call; the array is filled
         with the same groups the list form answers, and the caller's count comes
         back unchanged when it is the number of groups that exist."""
@@ -64,7 +64,7 @@ class TestEnumeratePhysicalDeviceGroupsKHR:
 
 
 class TestGetPhysicalDeviceProperties2KHR:
-    def test_the_chained_structure_is_filled_and_returned(self, properties_device, api):
+    def test_the_chained_structure_is_filled_and_returned(self, properties_device: Device, api):
         """vkGetPhysicalDeviceProperties2KHR fills the caller's VkPhysicalDeviceProperties2
         and returns it: the chained VkPhysicalDeviceIDProperties carries a UUID,
         and the properties inside match the plain vkGetPhysicalDeviceProperties
@@ -83,7 +83,7 @@ class TestGetPhysicalDeviceProperties2KHR:
         assert not properties_device.messages, \
             'the validation layer reported:\n%s' % '\n'.join(properties_device.messages)
 
-    def test_the_count_only_call_writes_the_callers_count(self, properties_device, api):
+    def test_the_count_only_call_writes_the_callers_count(self, properties_device: Device, api):
         """The output structure given by the caller is the one filled, and the
         sType and the chained fields survive the call."""
         identity = api.VkPhysicalDeviceIDProperties()

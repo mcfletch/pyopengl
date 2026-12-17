@@ -4,10 +4,8 @@ each read back from what it does."""
 import struct
 
 import pytest
-from vkharness import Device, Heap
-
 from vkdraw import pipeline_layout, triangle
-
+from vkharness import Device, Heap
 
 
 @pytest.fixture
@@ -35,7 +33,7 @@ def private(api):
 
 
 class TestCmdResolveImage2KHR:
-    def test_the_region_lands_at_the_destination_offset_it_names(self, copy2, api):
+    def test_the_region_lands_at_the_destination_offset_it_names(self, copy2: Device, api):
         """An MSAA image cleared white resolves 4x4 of its pixels into the bottom-right quadrant
         of an image pre-cleared red: the quadrant reads white and the other three quarters still
         read red, so the destination offset and the extent both reached the driver."""
@@ -96,7 +94,7 @@ class TestCmdResolveImage2KHR:
 
 
 class TestCmdPipelineBarrier2KHR:
-    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, sync2, api):
+    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, sync2: Device, api):
         """One VkDependencyInfo carries a global barrier, a buffer barrier and an image barrier.
         The image barrier takes the image from UNDEFINED to TRANSFER_DST so that a clear lands in
         it, and a second one takes it to TRANSFER_SRC so that the copy out reads the clear colour
@@ -164,7 +162,7 @@ class TestCmdPipelineBarrier2KHR:
 
 
 class TestCmdResetEvent2KHR:
-    def test_the_command_resets_only_the_event_it_is_given(self, sync2, api):
+    def test_the_command_resets_only_the_event_it_is_given(self, sync2: Device, api):
         """Two events the host has set; one command buffer resets the first with a stage mask of
         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT. After the submission the first reads VK_EVENT_RESET and
         the second still reads VK_EVENT_SET, so both the event and the mask reached the driver."""
@@ -235,7 +233,7 @@ def drawn_pipeline(device, api, size, pass_, layout):
 
 
 class TestCmdSetEvent2KHR:
-    def test_the_command_sets_the_event_and_the_barriers_it_names(self, sync2, api):
+    def test_the_command_sets_the_event_and_the_barriers_it_names(self, sync2: Device, api):
         """The event reads reset before the command buffer runs and set after it, and reset again
         after a second command buffer resets it. The dependency info holds a barrier on the buffer
         the draw is copied to."""
@@ -300,7 +298,7 @@ class TestCmdSetEvent2KHR:
 
 
 class TestCmdWaitEvents2KHR:
-    def test_the_command_waits_over_the_events_and_the_barriers_it_names(self, sync2, api):
+    def test_the_command_waits_over_the_events_and_the_barriers_it_names(self, sync2: Device, api):
         """Two events the host has set: the command buffer waits on both over one dependency
         info naming a buffer and an image barrier, then copies the buffer the host wrote, and
         the copy holds it byte for byte while the events stay set."""
@@ -351,7 +349,7 @@ class TestCmdWaitEvents2KHR:
 
 
 class TestCreatePrivateDataSlotEXT:
-    def test_two_slots_are_made_as_distinct_handles_taken_from_the_callbacks(self, private, api):
+    def test_two_slots_are_made_as_distinct_handles_taken_from_the_callbacks(self, private: Device, api):
         """Each slot the EXT command makes is a distinct non-zero handle, and its memory comes
         from pfnAllocation: every block the driver takes is returned through pfnFree when the
         slot is destroyed with the same callbacks."""
