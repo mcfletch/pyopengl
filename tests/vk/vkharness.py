@@ -269,12 +269,16 @@ class Device:
             info.pNext = api.VkMemoryAllocateFlagsInfo(flags=memory_flags)
         return self.own(api.vkFreeMemory, api.vkAllocateMemory(self.handle, info))
 
-    def buffer(self, size, usage, data=None, device_address=False):
-        """A host-visible, coherent buffer and its memory; ``data`` is written into it."""
+    def buffer(self, size, usage, data=None, device_address=False, usage2=0):
+        """A host-visible, coherent buffer and its memory; ``data`` is written into it.  ``usage2``
+        names usage bits of ``VkBufferUsageFlags2`` that ``usage`` cannot hold (it needs maintenance5)."""
         api = self.api
         if device_address:
             usage |= api.VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT
         info = api.VkBufferCreateInfo(size=size, usage=usage)
+        if usage2:
+            # The flags2 structure replaces the usage of the create info, so it repeats it.
+            info.pNext = api.VkBufferUsageFlags2CreateInfo(usage=usage | usage2)
         handle = api.vkCreateBuffer(self.handle, info)
         requirements = api.vkGetBufferMemoryRequirements(self.handle, handle)
         flags = api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | api.VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
