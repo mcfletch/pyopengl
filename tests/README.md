@@ -481,20 +481,35 @@ def device(api):
 ```
 
 `Device(api, extensions=(), features=None, vulkan12=None, vulkan13=None,
-version=None, vulkan14=None)` makes an instance and a device with one graphics
-and compute queue. `version` is the API version asked for, 1.3 unless given.
-The dictionaries name further features to enable. It also has:
+version=None, vulkan14=None, instance_extensions=(), extra_queues=())` makes an
+instance and a device with one graphics and compute queue. `version` is the API
+version asked for, 1.3 unless given. The dictionaries name further features to
+enable, `instance_extensions` names instance extensions, and `extra_queues`
+names queue flags (such as video decode) that get a queue of their own. It also
+has:
 
-- `buffer(size, usage, data=None)` and `image(width, height, usage)`, each
-  returning the object and, for a buffer, its memory, for an image, its view;
-- `write()` and `read()` on that memory;
-- `run(record)`, which records with `record(command_buffer)`, submits and waits;
+- `buffer(size, usage, data=None, device_address=False)` and `image(width,
+  height, usage)`, each returning the object and, for a buffer, its memory, for
+  an image, its view; `allocate()` takes memory for requirements;
+- `write()`, `read()` and `address()` on that memory and on buffers;
+- `run(record, family=None)`, which records with `record(command_buffer)`,
+  submits to the queue of `family` and waits;
 - `transition()` and `copy_to_buffer()` for image layouts and read-back;
 - `own(destroy, handle)`, for `close()` to destroy the object.
 
+`feature_device()` and `generated_commands_device()` make the devices that
+Vulkan 1.4 features and device generated commands need. `vkrt.py` holds the ray
+tracing building blocks (acceleration structures over a triangle, the pipeline
+that traces it, its binding table, `trace_pixels()`), and `vkvideo.py` the
+video ones (a decoder, its session and parameters, `decode_frame()`), so the
+files that test several commands build one scene.
+
 Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
 `close()` fails the test on any error it reported. An error from the layer is a
-fault in the test or in the binding, so no test filters the messages.
+fault in the test or in the binding, so no test filters the messages. The one
+exception is a test of an extension newer than the installed layer, where the
+layer reports the extension's structures and flags as unknown; that test names
+the text it passes over and the layer still checks the rest.
 
 Call the command under test with valid arguments and assert what it did: the
 bytes it copied, the pixels it drew, the value it returned. A handle that is not
@@ -502,7 +517,28 @@ valid, or a null pointer where the specification requires an array, is undefined
 behaviour in the driver and usually ends the process.
 
 Shader sources are in `data/vk/`, with the compiled `.spv` files beside them.
-`data/vk/compile.py` rebuilds those and needs `glslangValidator`.
+`data/vk/compile.py` rebuilds those and needs `glslangValidator`. `solid.h264`
+there is a one-frame H.264 stream (the command that made it is in
+`compile.py`) that the video decode test decodes and the encode test compares
+against.
+
+`test_vkext_NN.py` files test the commands of the extensions, a few extensions
+to a file, and `test_vk10_*`, `test_vk1112*`, `test_vk13_*` and `test_vk14_*`
+test the core versions. Where a command cannot be run in the container the test
+says why in its docstring and checks that the command resolves on a device that
+enabled its extension.
+
+Known faults of the drivers this suite runs on, each shown with a plain ctypes
+call that does not involve PyOpenGL:
+
+- `vkReleaseSwapchainImagesEXT` on a headless swapchain dumps core in Mesa on
+  both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
+  on RADV (llvmpipe offers no present wait), so the tests check that they
+  resolve and do not call them;
+- RADV reports a one byte capture replay size for acceleration structures and
+  similar objects and writes nothing, so those tests check distinct replay data
+  only where the size is more than one byte;
+- video decode and encode run on RADV only, since llvmpipe offers no video.
 
 `VK_DRIVER_FILES` selects the driver. Run both a hardware driver and lavapipe
 where the machine has them, since each accepts things the other does not:

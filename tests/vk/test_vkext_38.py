@@ -85,8 +85,8 @@ class TestWaitForPresentKHR:
         """A present chained with VkPresentIdKHR names its id on a swapchain of a device with
         present wait enabled, and vkWaitForPresentKHR resolves on that device.  The wait is not
         called: the Mesa headless swapchain, the only one this suite can make, has no wait, and
-        the call jumps through a null pointer in the loader's dispatch of both the radeon
-        and llvmpipe drivers, with or without the validation layer, and from plain ctypes."""
+        the call jumps through a null pointer on the radeon driver, with or without the
+        validation layer and from plain ctypes."""
         made = Device(
             api, instance_extensions=(HEADLESS, SURFACE),
             extensions=(SWAPCHAIN, 'VK_KHR_present_id', 'VK_KHR_present_wait'),
