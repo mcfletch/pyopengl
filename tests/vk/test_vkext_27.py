@@ -145,6 +145,45 @@ class TestShaderObjects:
             made.close()
 
 
+    def test_a_shader_binary_made_by_the_driver_makes_the_same_shader_again(self, api):
+        """vkGetShaderBinaryDataEXT returns a shader object's binary; vkCreateShadersEXT makes a
+        shader of that binary with the code type binary, and it fills the buffer as the
+        shader made from SPIR-V does."""
+        made = shader_object_device(api)
+        try:
+            set_layout, layout, push_range = fill_interface(api, made)
+            [original] = create_fill_shaders(api, made, set_layout, push_range)
+            binary = api.vkGetShaderBinaryDataEXT(made.handle, original)
+            assert isinstance(binary, bytes)
+            assert binary
+            code = ctypes.create_string_buffer(binary, len(binary))
+            result, shaders = api.vkCreateShadersEXT(made.handle, 1, [api.VkShaderCreateInfoEXT(
+                stage=api.VK_SHADER_STAGE_COMPUTE_BIT, codeType=api.VK_SHADER_CODE_TYPE_BINARY_EXT,
+                codeSize=len(binary), pCode=ctypes.addressof(code), pName=b'main',
+                setLayoutCount=1, pSetLayouts=[set_layout], pushConstantRangeCount=1,
+                pPushConstantRanges=[push_range])])
+            assert result == api.VK_SUCCESS
+            [again] = shaders
+            made.own(api.vkDestroyShaderEXT, again)
+            buffer, memory = made.buffer(WORDS * 4, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                         data=bytes(WORDS * 4))
+            target = descriptor_set(api, made, set_layout, buffer)
+
+            def record(command_buffer):
+                api.vkCmdBindShadersEXT(command_buffer, 1, [api.VK_SHADER_STAGE_COMPUTE_BIT], [again])
+                api.vkCmdBindDescriptorSets(command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE,
+                                            layout, 0, 1, [target], 0, None)
+                api.vkCmdPushConstants(command_buffer, layout, api.VK_SHADER_STAGE_COMPUTE_BIT,
+                                       0, 8, struct.pack('<II', OFFSET, SCALE))
+                api.vkCmdDispatch(command_buffer, 1, 1, 1)
+
+            made.run(record)
+            assert made.read(memory, WORDS * 4) == filled(OFFSET, SCALE)
+            assert not made.messages, 'the validation layer reported:\n%s' % '\n'.join(made.messages)
+        finally:
+            made.close()
+
+
 class TestShaderModuleIdentifierEXT:
     @pytest.fixture
     def device(self, api):
