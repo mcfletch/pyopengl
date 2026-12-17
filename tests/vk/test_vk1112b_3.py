@@ -9,14 +9,22 @@ import array
 import struct
 
 import pytest
-from vkdraw import flat_pipeline, framebuffer_for, single_attachment_render_pass
+from vkdraw import (colour_pixels, drawn_pixels, flat_pipeline, framebuffer_for,
+                    single_attachment_render_pass, triangle)
 
-from vkharness import Device
+from vkharness import Device, silent
 
-#: The harness chains a VkPhysicalDeviceVulkan12Features of its own, so a second one for
-#: drawIndirectCount is reported as a duplicate structure type.  That report is about the
-#: device creation, not about any command of this file, and is dropped before close().
-DUPLICATE = 'VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES appears multiple times'
+#: The bytes of one VkCmdDrawIndirect or VkDrawIndexedIndirectCount command, and so the
+#: stride the draw-indirect-count tests pad their command lists to.
+COMMAND_STRIDE = 24
+
+#: The three triangles the draw-indirect-count tests draw: a bottom left corner, a bottom
+#: right corner and a top middle one.
+CORNER_TRIANGLES = array.array('f', [
+    -1.0, -1.0, -0.4, -1.0, -1.0, -0.4,   # the first triangle: a bottom left corner
+    0.4, -1.0, 1.0, -1.0, 1.0, -0.4,      # the second: a bottom right corner
+    -0.3, 0.2, 0.3, 0.2, 0.0, 0.9,        # the third: a top middle triangle
+])
 
 
 @pytest.fixture
@@ -25,22 +33,6 @@ def device(api):
     made = Device(api, vulkan12={'drawIndirectCount': True})
     yield made
     made.close()
-
-
-def drawn_pixels(device, memory, size):
-    """The framebuffer positions whose colour is the opaque white the fragment shader writes."""
-    return colour_pixels(device, memory, size, b'\xff\xff\xff\xff')
-
-
-def colour_pixels(device, memory, size, colour):
-    """The framebuffer positions holding exactly these four bytes."""
-    pixels = device.read(memory, size * size * 4)
-    return {index for index in range(size * size) if pixels[index * 4:index * 4 + 4] == colour}
-
-
-def triangle_vertices():
-    """The lower left half of a viewport."""
-    return array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
 
 
 def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
@@ -52,70 +44,87 @@ def draw_triangle(api, command_buffer, pipeline, layout, vertices, colour):
     api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
 
 
+def padded(stride, *commands):
+    """The indirect commands ``commands``, each of them padded out to ``stride`` bytes."""
+    return b''.join(command + b'\0' * (stride - len(command)) for command in commands)
+
+
+def indirect_count_scene(device, api, size, corners, indirect_data, offset, indexed=False):
+    """A ``size`` square colour target holding the triangles ``corners`` describes, an indirect
+    buffer of ``indirect_data`` and a count buffer, and the ``draw(count, max_draw_count)`` that
+    runs that many indirect commands against the target and gives the positions it painted.
+
+    The draw command reads its command list at ``offset`` into the indirect buffer; ``indexed``
+    draws through an index buffer of ``range(len(corners))`` rather than from the vertices.
+    """
+    image, view = device.image(
+        size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+    readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+    render_pass = single_attachment_render_pass(device)
+    pipeline, layout = flat_pipeline(device, size, render_pass)
+    framebuffer = framebuffer_for(device, render_pass, [view], size)
+    vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+    if indexed:
+        indices = array.array('I', range(len(corners)))
+        index_buffer, _ = device.buffer(len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)
+    indirect, _ = device.buffer(len(indirect_data), api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
+                                data=indirect_data)
+    count_buffer, count_memory = device.buffer(8, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT)
+    count_offset, draw_count = 4, (api.vkCmdDrawIndexedIndirectCount if indexed else api.vkCmdDrawIndirectCount)
+
+    def draw(count, max_draw_count):
+        # The count lives at its own offset in the buffer, not at its start.
+        device.write(count_memory, struct.pack('<I', count), offset=count_offset)
+
+        def record(command_buffer):
+            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+                renderPass=render_pass, framebuffer=framebuffer,
+                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
+                clearValueCount=1,
+                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
+                    float32=(0.0, 0.0, 0.0, 0.0)))],
+            ), api.VK_SUBPASS_CONTENTS_INLINE)
+            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
+            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
+            if indexed:
+                api.vkCmdBindIndexBuffer(command_buffer, index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
+            api.vkCmdPushConstants(command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                                    struct.pack('4f', 1.0, 1.0, 1.0, 1.0))
+            draw_count(command_buffer, indirect, offset, count_buffer, count_offset, max_draw_count,
+                       COMMAND_STRIDE)
+            api.vkCmdEndRenderPass(command_buffer)
+            device.transition(
+                command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            device.copy_to_buffer(command_buffer, image, size, size, readback)
+
+        device.run(record)
+        return drawn_pixels(device, memory, size)
+
+    return draw
+
+
+def check_the_count_buffer_runs_what_it_says(none, one, two, three, clamped):
+    """A count of none paints nothing, each further command paints a triangle of its own so the
+    drawn pixels only grow, and a count above maxDrawCount paints no more than maxDrawCount."""
+    assert none == set()
+    assert one and two and three
+    assert one < two < three
+    assert three - two
+    assert clamped == two
+
+
 class TestDrawIndirectCount:
     def test_the_count_buffer_says_how_many_indirect_commands_run(self, device, api):
         """Three indirect commands, each drawing its own triangle: the count buffer holds how
         many of them run, and a count above maxDrawCount runs no more than maxDrawCount.  The
         count is read from the offset the command was given, not from the start of the buffer."""
         size = 16
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size)
-        corners = array.array('f', [
-            -1.0, -1.0, -0.4, -1.0, -1.0, -0.4,   # the first triangle: a bottom left corner
-            0.4, -1.0, 1.0, -1.0, 1.0, -0.4,      # the second: a bottom right corner
-            -0.3, 0.2, 0.3, 0.2, 0.0, 0.9,        # the third: a top middle triangle
-        ])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        stride = 24
-        commands = b''.join(struct.pack('<IIII', 3, 1, first, 0) + b'\0' * (stride - 16)
-                            for first in (0, 3, 6))
-        prefix = b'\xff' * 8
-        indirect, _ = device.buffer(len(prefix) + len(commands), api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
-                                    data=prefix + commands)
-        count_buffer, count_memory = device.buffer(8, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT)
-
-        def draw(count, max_draw_count):
-            device.write(count_memory, struct.pack('<I', count), offset=4)
-
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDrawIndirectCount(
-                    command_buffer, indirect, len(prefix), count_buffer, 4, max_draw_count, stride)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
-            return drawn_pixels(device, memory, size)
-
-        none = draw(0, 3)
-        one = draw(1, 3)
-        two = draw(2, 3)
-        three = draw(3, 3)
-        clamped = draw(3, 2)
-        assert none == set()
-        assert one and two and three
-        # Each further command paints a triangle of its own, so the drawn pixels only grow.
-        assert one < two < three
-        assert three - two
-        # A count above maxDrawCount runs no more than maxDrawCount commands.
-        assert clamped == two
+        commands = padded(COMMAND_STRIDE, *(struct.pack('<IIII', 3, 1, first, 0) for first in (0, 3, 6)))
+        # The first eight bytes are not a command: the count is read from the offset the
+        # command was given, not from the start of the buffer.
+        draw = indirect_count_scene(device, api, size, CORNER_TRIANGLES, b'\xff' * 8 + commands, 8)
+        none, one, two, three = [draw(count, 3) for count in range(4)]
+        check_the_count_buffer_runs_what_it_says(none, one, two, three, draw(3, 2))
 
 
 class TestDrawIndexedIndirectCount:
@@ -125,69 +134,12 @@ class TestDrawIndexedIndirectCount:
         maxDrawCount runs no more than maxDrawCount.  The count is read from the offset the
         command was given, not from the start of the buffer."""
         size = 16
-        image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        render_pass = single_attachment_render_pass(device)
-        pipeline, layout = flat_pipeline(device, size, render_pass)
-        framebuffer = framebuffer_for(device, render_pass, [view], size)
-        corners = array.array('f', [
-            -1.0, -1.0, -0.4, -1.0, -1.0, -0.4,   # the first triangle: a bottom left corner
-            0.4, -1.0, 1.0, -1.0, 1.0, -0.4,      # the second: a bottom right corner
-            -0.3, 0.2, 0.3, 0.2, 0.0, 0.9,        # the third: a top middle triangle
-        ])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        indices = array.array('I', range(9))
-        index_buffer, _ = device.buffer(len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)
-        stride = 24
         # The second command names its triangle by firstIndex, the third by vertexOffset.
-        commands = [struct.pack('<IIiiI', 3, 1, 0, 0, 0),
-                    struct.pack('<IIiiI', 3, 1, 3, 0, 0),
-                    struct.pack('<IIiiI', 3, 1, 0, 6, 0)]
-        indirect, _ = device.buffer(
-            len(commands) * stride, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
-            data=b''.join(command + b'\0' * (stride - len(command)) for command in commands))
-        count_buffer, count_memory = device.buffer(8, api.VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT)
-
-        def draw(count, max_draw_count):
-            device.write(count_memory, struct.pack('<I', count), offset=4)
-
-            def record(command_buffer):
-                api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                    renderPass=render_pass, framebuffer=framebuffer,
-                    renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size)),
-                    clearValueCount=1,
-                    pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                        float32=(0.0, 0.0, 0.0, 0.0)))],
-                ), api.VK_SUBPASS_CONTENTS_INLINE)
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-                api.vkCmdBindIndexBuffer(command_buffer, index_buffer, 0, api.VK_INDEX_TYPE_UINT32)
-                api.vkCmdPushConstants(
-                    command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-                api.vkCmdDrawIndexedIndirectCount(
-                    command_buffer, indirect, 0, count_buffer, 4, max_draw_count, stride)
-                api.vkCmdEndRenderPass(command_buffer)
-                device.transition(
-                    command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-                device.copy_to_buffer(command_buffer, image, size, size, readback)
-
-            device.run(record)
-            return drawn_pixels(device, memory, size)
-
-        none = draw(0, 3)
-        one = draw(1, 3)
-        two = draw(2, 3)
-        three = draw(3, 3)
-        clamped = draw(3, 2)
-        assert none == set()
-        assert one and two and three
-        # Each further command draws a triangle of its own, so the drawn pixels only grow.
-        assert one < two < three
-        assert three - two
-        # A count above maxDrawCount runs no more than maxDrawCount commands.
-        assert clamped == two
+        commands = padded(COMMAND_STRIDE, *(struct.pack('<IIiiI', 3, 1, first, offset, 0)
+                                            for first, offset in ((0, 0), (3, 0), (0, 6))))
+        draw = indirect_count_scene(device, api, size, CORNER_TRIANGLES, commands, 0, indexed=True)
+        none, one, two, three = [draw(count, 3) for count in range(4)]
+        check_the_count_buffer_runs_what_it_says(none, one, two, three, draw(3, 2))
 
 
 class TestTrimCommandPool:
@@ -203,8 +155,7 @@ class TestTrimCommandPool:
         render_pass = single_attachment_render_pass(device)
         pipeline, layout = flat_pipeline(device, size, render_pass)
         framebuffer = framebuffer_for(device, render_pass, [view], size)
-        corners = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0])
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        vertices = triangle(device)
         pool = device.own(api.vkDestroyCommandPool, api.vkCreateCommandPool(device.handle, api.VkCommandPoolCreateInfo(
             queueFamilyIndex=device.family,
             flags=api.VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT | api.VK_COMMAND_POOL_CREATE_TRANSIENT_BIT,
@@ -222,12 +173,7 @@ class TestTrimCommandPool:
                 pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
                     float32=(0.0, 0.0, 0.0, 0.0)))],
             ), api.VK_SUBPASS_CONTENTS_INLINE)
-            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline)
-            api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [vertices], [0])
-            api.vkCmdPushConstants(
-                command_buffer, layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-            api.vkCmdDraw(command_buffer, 3, 1, 0, 0)
+            draw_triangle(api, command_buffer, pipeline, layout, vertices, (1.0, 1.0, 1.0, 1.0))
             api.vkCmdEndRenderPass(command_buffer)
             device.transition(
                 command_buffer, image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
@@ -252,7 +198,7 @@ class TestTrimCommandPool:
         # Each of these drew the same triangle out of the same, twice trimmed, pool.
         assert before == after == trimmed
         assert before
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestBeginRenderPass2:
@@ -271,8 +217,7 @@ class TestBeginRenderPass2:
         pipeline, layout = flat_pipeline(device, size, render_pass)
         framebuffer = framebuffer_for(device, render_pass, [view], size)
         other_framebuffer = framebuffer_for(device, render_pass, [otherview], size)
-        corners = triangle_vertices()
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        vertices = triangle(device)
         # A clear value that no fragment shader writes, so that what is cleared is recognisable.
         clear = api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 1.0)))
         begin_info = api.VkRenderPassBeginInfo(
@@ -313,7 +258,7 @@ class TestBeginRenderPass2:
             assert drawn < set(range(size * size))
             cleared = colour_pixels(device, buffer, size, b'\x00\x00\x00\xff')
             assert cleared == set(range(size * size)) - drawn
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
 
 class TestEndRenderPass2:
@@ -334,8 +279,7 @@ class TestEndRenderPass2:
         pipeline, layout = flat_pipeline(device, size, render_pass)
         framebuffer = framebuffer_for(device, render_pass, [view], size)
         other_framebuffer = framebuffer_for(device, render_pass, [otherview], size)
-        corners = triangle_vertices()
-        vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
+        vertices = triangle(device)
         [secondary] = api.vkAllocateCommandBuffers(device.handle, api.VkCommandBufferAllocateInfo(
             commandPool=device.pool, level=api.VK_COMMAND_BUFFER_LEVEL_SECONDARY, commandBufferCount=1))
         api.vkBeginCommandBuffer(secondary, api.VkCommandBufferBeginInfo(
@@ -377,4 +321,4 @@ class TestEndRenderPass2:
         assert drawn and other_drawn
         assert drawn == other_drawn
         assert drawn < set(range(size * size))
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)

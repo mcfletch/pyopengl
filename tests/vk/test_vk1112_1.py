@@ -4,7 +4,7 @@ import array
 import struct
 
 import pytest
-from vkharness import Device
+from vkharness import Device, filled, silent
 
 
 @pytest.fixture
@@ -47,9 +47,12 @@ def compute(device, api, count):
     return set_layout, layout, pipeline, descriptors, values, memory
 
 
-def dispatch(device, api, layout, pipeline, descriptors, workgroups, scale, push_offset, base=None):
-    """Run the compute pipeline over ``workgroups`` groups of 64, from group ``base``."""
+def dispatch(device, api, layout, pipeline, descriptors, workgroups, scale, push_offset, base=None, mask=None):
+    """Run the compute pipeline over ``workgroups`` groups of 64, from group ``base`` when it is
+    given and with only the device mask ``mask`` set when it is."""
     def record(command_buffer):
+        if mask is not None:
+            api.vkCmdSetDeviceMask(command_buffer, mask)
         api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, pipeline)
         api.vkCmdBindDescriptorSets(
             command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1, [descriptors], 0, None)
@@ -62,6 +65,11 @@ def dispatch(device, api, layout, pipeline, descriptors, workgroups, scale, push
             api.vkCmdDispatchBase(command_buffer, base[0], base[1], base[2], workgroups, 1, 1)
 
     device.run(record)
+
+
+def shader_values(device, memory, count, offset=0):
+    """The ``count`` dwords ``fill.comp`` left in ``memory``, from ``offset`` bytes in."""
+    return array.array('I', device.read(memory, count * 4, offset=offset))
 
 
 class TestGetDescriptorSetLayoutSupport:
@@ -134,9 +142,8 @@ class TestDescriptorUpdateTemplate:
             buffer=other, offset=0, range=api.VK_WHOLE_SIZE)).cast('B'))
         api.vkUpdateDescriptorSetWithTemplate(device.handle, descriptors, template, data)
         dispatch(device, api, layout, pipeline, descriptors, count // 64, 3, 7)
-        assert array.array('I', device.read(other_memory, count * 4)) == array.array(
-            'I', [index * 3 + 7 for index in range(count)])
-        assert set(array.array('I', device.read(memory, count * 4))) == {0}
+        assert shader_values(device, other_memory, count) == array.array('I', filled(7, 3, count))
+        assert set(shader_values(device, memory, count)) == {0}
 
     def test_destroying_a_template_leaves_the_device_able_to_run(self, device, api):
         """Two templates are made over two layouts and one of them destroyed; the device goes
@@ -169,9 +176,8 @@ class TestDescriptorUpdateTemplate:
                                                     range=api.VK_WHOLE_SIZE)])], 0, None)
         api.vkDestroyDescriptorUpdateTemplate(device.handle, destroyed)
         dispatch(device, api, layout, pipeline, descriptors, count // 64, 3, 7)
-        assert array.array('I', device.read(memory, count * 4)) == array.array(
-            'I', [index * 3 + 7 for index in range(count)])
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        assert shader_values(device, memory, count) == array.array('I', filled(7, 3, count))
+        silent(device)
 
 
 class TestBindBufferMemory2:
@@ -191,11 +197,11 @@ class TestBindBufferMemory2:
                  for index, buffer in enumerate(buffers)]
         assert api.vkBindBufferMemory2(device.handle, count, infos) == api.VK_SUCCESS
         words = size // 4
-        for index, _buffer in enumerate(buffers):
+        for index in range(count):
             device.write(memory, array.array('I', [index + 1] * words), offset=index * stride)
         for index in range(count):
-            assert array.array('I', device.read(memory, size, offset=index * stride)) == array.array(
-                'I', [index + 1] * words)
+            assert device.read(memory, size, offset=index * stride) == bytes(
+                array.array('I', [index + 1] * words))
         # The bindings are the ones the device uses: a dispatch writes through the buffer the
         # descriptor set names and leaves the other three where the host put them.
         set_layout, layout, pipeline, descriptors, values, values_memory = compute(device, api, words)
@@ -205,11 +211,10 @@ class TestBindBufferMemory2:
             pBufferInfo=[api.VkDescriptorBufferInfo(buffer=buffers[1], offset=0,
                                                     range=api.VK_WHOLE_SIZE)])], 0, None)
         dispatch(device, api, layout, pipeline, descriptors, 1, 3, 7)
-        assert array.array('I', device.read(memory, size, offset=stride))[:words] == array.array(
-            'I', [index * 3 + 7 for index in range(words)])
+        assert shader_values(device, memory, words, offset=stride) == array.array('I', filled(7, 3, words))
         for index in (0, 2, 3):
-            assert array.array('I', device.read(memory, size, offset=index * stride)) == array.array(
-                'I', [index + 1] * words)
+            assert device.read(memory, size, offset=index * stride) == bytes(
+                array.array('I', [index + 1] * words))
 
 
 class TestBindImageMemory2:
@@ -269,30 +274,39 @@ class TestDispatchBase:
         per_group = 64
         set_layout, layout, pipeline, descriptors, values, memory = compute(device, api, count)
 
-        def written():
-            return array.array('I', device.read(memory, count * 4))
-
         expected = [index * 3 + 7 for index in range(count)]
         dispatch(device, api, layout, pipeline, descriptors, 1, 3, 7)
-        assert written()[:per_group] == array.array('I', expected[:per_group])
-        assert set(written()[per_group:]) == {0}
+        assert shader_values(device, memory, count)[:per_group] == array.array('I', expected[:per_group])
+        assert set(shader_values(device, memory, count)[per_group:]) == {0}
         # Base group 2 of X starts the invocations at 128: group 1 is never written, and the
         # values of group 0 are the ones the dispatch above left.
         dispatch(device, api, layout, pipeline, descriptors, 1, 3, 7, base=(2, 0, 0))
-        assert written()[:per_group] == array.array('I', expected[:per_group])
-        assert set(written()[per_group:2 * per_group]) == {0}
-        assert written()[2 * per_group:3 * per_group] == array.array('I', expected[2 * per_group:3 * per_group])
-        assert set(written()[3 * per_group:]) == {0}
+        assert shader_values(device, memory, count)[:per_group] == array.array('I', expected[:per_group])
+        assert set(shader_values(device, memory, count)[per_group:2 * per_group]) == {0}
+        assert shader_values(device, memory, count)[2 * per_group:3 * per_group] == array.array(
+            'I', expected[2 * per_group:3 * per_group])
+        assert set(shader_values(device, memory, count)[3 * per_group:]) == {0}
         # Two groups from base group 1 cover 64 to 191, and the values before them stand.
         dispatch(device, api, layout, pipeline, descriptors, 2, 5, 11, base=(1, 0, 0))
         again = [index * 5 + 11 for index in range(count)]
-        assert written()[:per_group] == array.array('I', expected[:per_group])
-        assert written()[per_group:3 * per_group] == array.array('I', again[per_group:3 * per_group])
-        assert set(written()[3 * per_group:]) == {0}
+        assert shader_values(device, memory, count)[:per_group] == array.array('I', expected[:per_group])
+        assert shader_values(device, memory, count)[per_group:3 * per_group] == array.array(
+            'I', again[per_group:3 * per_group])
+        assert set(shader_values(device, memory, count)[3 * per_group:]) == {0}
         # The base groups in Y and Z name groups the shader does not write, and leaving X at 0
         # writes the first group again.
         dispatch(device, api, layout, pipeline, descriptors, 1, 3, 7, base=(0, 1, 1))
-        assert written()[:per_group] == array.array('I', expected[:per_group])
+        assert shader_values(device, memory, count)[:per_group] == array.array('I', expected[:per_group])
+
+
+def ycbcr_format(api, device):
+    """The three-plane format the Y'CBCR conversions need, and a skip where the device cannot
+    sample it with optimal tiling."""
+    format = api.VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
+    properties = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
+    if not properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT:
+        pytest.skip('the device cannot sample VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM')
+    return format
 
 
 def ycbcr_info(api, format, red, blue):
@@ -311,10 +325,7 @@ class TestSamplerYcbcrConversion:
     def test_a_conversion_is_made_and_a_sampler_built_on_it(self, device, api):
         """Two conversions of one format, differing in the components they name, are two
         objects, and a sampler made on each of them is a sampler of its own."""
-        format = api.VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
-        properties = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
-        if not properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT:
-            pytest.skip('the device cannot sample VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM')
+        format = ycbcr_format(api, device)
         conversions = [device.own(api.vkDestroySamplerYcbcrConversion, api.vkCreateSamplerYcbcrConversion(
             device.handle, ycbcr_info(api, format, red, blue))) for red, blue in [
             (api.VK_COMPONENT_SWIZZLE_R, api.VK_COMPONENT_SWIZZLE_B),
@@ -335,14 +346,11 @@ class TestSamplerYcbcrConversion:
             for conversion in conversions]
         assert all(isinstance(each, api.VkSampler) and each != 0 for each in samplers)
         assert samplers[0] != samplers[1]
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        silent(device)
 
     def test_destroying_a_conversion_leaves_the_device_able_to_run(self, device, api):
         """One of two conversions is destroyed and the device goes on to run a dispatch."""
-        format = api.VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM
-        properties = api.vkGetPhysicalDeviceFormatProperties(device.physical, format)
-        if not properties.optimalTilingFeatures & api.VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT:
-            pytest.skip('the device cannot sample VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM')
+        format = ycbcr_format(api, device)
         count = 64
         set_layout, layout, pipeline, descriptors, values, memory = compute(device, api, count)
         info = ycbcr_info(api, format, api.VK_COMPONENT_SWIZZLE_R, api.VK_COMPONENT_SWIZZLE_B)
@@ -352,9 +360,8 @@ class TestSamplerYcbcrConversion:
         assert kept != 0 and destroyed != 0
         api.vkDestroySamplerYcbcrConversion(device.handle, destroyed)
         dispatch(device, api, layout, pipeline, descriptors, count // 64, 3, 7)
-        assert array.array('I', device.read(memory, count * 4)) == array.array(
-            'I', [index * 3 + 7 for index in range(count)])
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        assert shader_values(device, memory, count) == array.array('I', filled(7, 3, count))
+        silent(device)
 
 
 class TestSetDeviceMask:
@@ -363,17 +370,6 @@ class TestSetDeviceMask:
         dispatch, and the values it writes are the ones the shader writes."""
         count = 64
         set_layout, layout, pipeline, descriptors, values, memory = compute(device, api, count)
-
-        def record(command_buffer):
-            api.vkCmdSetDeviceMask(command_buffer, 1)
-            api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, pipeline)
-            api.vkCmdBindDescriptorSets(
-                command_buffer, api.VK_PIPELINE_BIND_POINT_COMPUTE, layout, 0, 1, [descriptors], 0, None)
-            api.vkCmdPushConstants(
-                command_buffer, layout, api.VK_SHADER_STAGE_COMPUTE_BIT, 0, 8, struct.pack('II', 7, 3))
-            api.vkCmdDispatch(command_buffer, count // 64, 1, 1)
-
-        device.run(record)
-        assert array.array('I', device.read(memory, count * 4)) == array.array(
-            'I', [index * 3 + 7 for index in range(count)])
-        assert not device.messages, 'the validation layer reported:\n%s' % '\n'.join(device.messages)
+        dispatch(device, api, layout, pipeline, descriptors, count // 64, 3, 7, mask=1)
+        assert shader_values(device, memory, count) == array.array('I', filled(7, 3, count))
+        silent(device)

@@ -28,15 +28,14 @@ class TestGetDeviceQueue2:
         device submits through: the bytes copied with it are the bytes read back from the
         destination, and the handle it returns is the one it writes into a queue it is given."""
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(device.physical)
-        index = 0
-        if families[device.family].queueCount > 1:
-            index = 1
+        # The second queue of the family where the device has one, the first otherwise.
+        queue_index = 1 if families[device.family].queueCount > 1 else 0
         made = api.vkGetDeviceQueue2(device.handle, api.VkDeviceQueueInfo2(
-            queueFamilyIndex=device.family, queueIndex=index))
+            queueFamilyIndex=device.family, queueIndex=queue_index))
         assert made != 0
         written = ctypes.c_void_p()
         api.vkGetDeviceQueue2(device.handle, api.VkDeviceQueueInfo2(
-            queueFamilyIndex=device.family, queueIndex=index), ctypes.byref(written))
+            queueFamilyIndex=device.family, queueIndex=queue_index), ctypes.byref(written))
         assert api.VkQueue(written.value) == made
 
         source, source_memory = device.buffer(

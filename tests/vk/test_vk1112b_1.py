@@ -12,11 +12,15 @@ class TestImageMemoryRequirements2:
         types the device has, and memory taken with them holds an image whose bytes come
         back out again."""
         usage = api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT
-        image = device.own(api.vkDestroyImage, api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-            imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
-            extent=api.VkExtent3D(64, 64, 1), mipLevels=1, arrayLayers=1,
-            samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL, usage=usage,
-        )))
+
+        def make_image():
+            return device.own(api.vkDestroyImage, api.vkCreateImage(device.handle, api.VkImageCreateInfo(
+                imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
+                extent=api.VkExtent3D(64, 64, 1), mipLevels=1, arrayLayers=1,
+                samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL, usage=usage,
+            )))
+
+        image = make_image()
         returned = api.vkGetImageMemoryRequirements2(
             device.handle, api.VkImageMemoryRequirementsInfo2(image=image))
         assert isinstance(returned, api.VkMemoryRequirements2)
@@ -44,14 +48,8 @@ class TestImageMemoryRequirements2:
         assert requirements.memoryTypeBits != 0
 
         # Memory taken with those requirements binds an image that reads back its bytes.
-        other = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
-            imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
-            extent=api.VkExtent3D(64, 64, 1), mipLevels=1, arrayLayers=1,
-            samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL,
-            usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT,
-        ))
+        other = make_image()
         memory = device.allocate(requirements, api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
-        device.own(api.vkDestroyImage, other)
         api.vkBindImageMemory(device.handle, other, memory, 0)
 
         pattern = bytes(range(256)) * 64
@@ -143,9 +141,27 @@ class TestImageSparseMemoryRequirements2:
             sparse.close()
 
 
+def check_handle_type_answers(ask, make_answer, handle_types, known_features, known_types):
+    """Every handle type in ``handle_types`` answers with the same three numbers however often
+    it is asked: ``ask(handle_type, into)`` gives the export-from-imported handle types, the
+    compatible handle types and the feature bits of the answer for ``handle_type``, written into
+    ``into`` when it is given.  Each answer names only the bits ``known_types`` and
+    ``known_features`` allow, a structure the caller made holds what the call returns, and an
+    answer naming a capability names the handle type it was asked about."""
+    for handle_type in handle_types:
+        numbers = ask(handle_type)
+        assert ask(handle_type, make_answer()) == numbers
+        assert ask(handle_type) == numbers
+        assert numbers[0] & ~known_types == 0
+        assert numbers[1] & ~known_types == 0
+        assert numbers[2] & ~known_features == 0
+        if numbers[2] or numbers[1]:
+            assert numbers[1] & handle_type
+
+
 class TestExternalBufferProperties:
-    def test_the_device_answers_each_handle_type_it_is_asked_about(self, device, api):
-        """Each handle type vkGetPhysicalDeviceExternalBufferProperties is asked about
+    def test_the_device_answers_each_buffer_handle_type_it_is_asked_about(self, device, api):
+        """Each buffer handle type vkGetPhysicalDeviceExternalBufferProperties is asked about
         answers with the properties of that handle type: nothing outside the bits the
         specification names for external memory, the same numbers in the structure the call
         returns and the one it writes for the caller, and the same numbers however often it
@@ -169,34 +185,18 @@ class TestExternalBufferProperties:
                        | api.VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT
                        | api.VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT
                        | api.VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA)
-        answers = []
-        for handle_type in handle_types:
+
+        def ask(handle_type, into=None):
             info = api.VkPhysicalDeviceExternalBufferInfo(
                 flags=0, usage=api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, handleType=handle_type)
-            returned = api.vkGetPhysicalDeviceExternalBufferProperties(device.physical, info)
-            written = api.VkExternalBufferProperties()
-            api.vkGetPhysicalDeviceExternalBufferProperties(device.physical, info, written)
-            properties = returned.externalMemoryProperties
-            assert (properties.externalMemoryFeatures, properties.exportFromImportedHandleTypes,
-                    properties.compatibleHandleTypes) == (
-                written.externalMemoryProperties.externalMemoryFeatures,
-                written.externalMemoryProperties.exportFromImportedHandleTypes,
-                written.externalMemoryProperties.compatibleHandleTypes)
-            assert properties.externalMemoryFeatures & ~known_features == 0
-            assert properties.exportFromImportedHandleTypes & ~known_types == 0
-            assert properties.compatibleHandleTypes & ~known_types == 0
-            # Asking twice gives the same answer, and an answer that names a handle type the
-            # device can export or import names the one it was asked about as well.
-            again = api.vkGetPhysicalDeviceExternalBufferProperties(device.physical, info)
-            assert (again.externalMemoryProperties.externalMemoryFeatures,
-                    again.externalMemoryProperties.compatibleHandleTypes) == (
-                properties.externalMemoryFeatures, properties.compatibleHandleTypes)
-            if properties.externalMemoryFeatures or properties.compatibleHandleTypes:
-                assert properties.compatibleHandleTypes & handle_type
-            answers.append((properties.externalMemoryFeatures,
-                            properties.exportFromImportedHandleTypes,
-                            properties.compatibleHandleTypes))
-        assert len(answers) == len(handle_types)
+            properties = api.vkGetPhysicalDeviceExternalBufferProperties(
+                device.physical, info, into).externalMemoryProperties
+            return (properties.exportFromImportedHandleTypes, properties.compatibleHandleTypes,
+                    properties.externalMemoryFeatures)
+
+        check_handle_type_answers(ask, api.VkExternalBufferProperties, handle_types,
+                                  known_features, known_types)
+
 
 class TestExternalFenceProperties:
     def test_the_device_answers_each_fence_handle_type_it_is_asked_about(self, device, api):
@@ -218,29 +218,15 @@ class TestExternalFenceProperties:
                        | api.VK_EXTERNAL_FENCE_HANDLE_TYPE_OPAQUE_WIN32_BIT
                        | api.VK_EXTERNAL_FENCE_HANDLE_TYPE_OPAQUE_WIN32_KMT_BIT
                        | api.VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT)
-        answers = []
-        for handle_type in handle_types:
+
+        def ask(handle_type, into=None):
             info = api.VkPhysicalDeviceExternalFenceInfo(handleType=handle_type)
-            returned = api.vkGetPhysicalDeviceExternalFenceProperties(device.physical, info)
-            written = api.VkExternalFenceProperties()
-            api.vkGetPhysicalDeviceExternalFenceProperties(device.physical, info, written)
-            assert (returned.exportFromImportedHandleTypes, returned.compatibleHandleTypes,
-                    returned.externalFenceFeatures) == (
-                written.exportFromImportedHandleTypes, written.compatibleHandleTypes,
-                written.externalFenceFeatures)
-            assert returned.exportFromImportedHandleTypes & ~known_types == 0
-            assert returned.compatibleHandleTypes & ~known_types == 0
-            assert returned.externalFenceFeatures & ~known_features == 0
-            again = api.vkGetPhysicalDeviceExternalFenceProperties(device.physical, info)
-            assert (again.exportFromImportedHandleTypes, again.compatibleHandleTypes,
-                    again.externalFenceFeatures) == (
-                returned.exportFromImportedHandleTypes, returned.compatibleHandleTypes,
-                returned.externalFenceFeatures)
-            if returned.externalFenceFeatures or returned.compatibleHandleTypes:
-                assert returned.compatibleHandleTypes & handle_type
-            answers.append((returned.exportFromImportedHandleTypes,
-                            returned.compatibleHandleTypes, returned.externalFenceFeatures))
-        assert len(answers) == len(handle_types)
+            properties = api.vkGetPhysicalDeviceExternalFenceProperties(device.physical, info, into)
+            return (properties.exportFromImportedHandleTypes, properties.compatibleHandleTypes,
+                    properties.externalFenceFeatures)
+
+        check_handle_type_answers(ask, api.VkExternalFenceProperties, handle_types,
+                                  known_features, known_types)
 
 
 class TestExternalSemaphoreProperties:
@@ -267,26 +253,12 @@ class TestExternalSemaphoreProperties:
                        | api.VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_D3D11_FENCE_BIT
                        | api.VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_D3D12_FENCE_BIT
                        | api.VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA)
-        answers = []
-        for handle_type in handle_types:
+
+        def ask(handle_type, into=None):
             info = api.VkPhysicalDeviceExternalSemaphoreInfo(handleType=handle_type)
-            returned = api.vkGetPhysicalDeviceExternalSemaphoreProperties(device.physical, info)
-            written = api.VkExternalSemaphoreProperties()
-            api.vkGetPhysicalDeviceExternalSemaphoreProperties(device.physical, info, written)
-            assert (returned.exportFromImportedHandleTypes, returned.compatibleHandleTypes,
-                    returned.externalSemaphoreFeatures) == (
-                written.exportFromImportedHandleTypes, written.compatibleHandleTypes,
-                written.externalSemaphoreFeatures)
-            assert returned.exportFromImportedHandleTypes & ~known_types == 0
-            assert returned.compatibleHandleTypes & ~known_types == 0
-            assert returned.externalSemaphoreFeatures & ~known_features == 0
-            again = api.vkGetPhysicalDeviceExternalSemaphoreProperties(device.physical, info)
-            assert (again.exportFromImportedHandleTypes, again.compatibleHandleTypes,
-                    again.externalSemaphoreFeatures) == (
-                returned.exportFromImportedHandleTypes, returned.compatibleHandleTypes,
-                returned.externalSemaphoreFeatures)
-            if returned.externalSemaphoreFeatures or returned.compatibleHandleTypes:
-                assert returned.compatibleHandleTypes & handle_type
-            answers.append((returned.exportFromImportedHandleTypes,
-                            returned.compatibleHandleTypes, returned.externalSemaphoreFeatures))
-        assert len(answers) == len(handle_types)
+            properties = api.vkGetPhysicalDeviceExternalSemaphoreProperties(device.physical, info, into)
+            return (properties.exportFromImportedHandleTypes, properties.compatibleHandleTypes,
+                    properties.externalSemaphoreFeatures)
+
+        check_handle_type_answers(ask, api.VkExternalSemaphoreProperties, handle_types,
+                                  known_features, known_types)

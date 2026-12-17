@@ -74,11 +74,11 @@ def test_queue_family_properties_2_agrees_with_queue_family_properties(device, a
     two = api.vkGetPhysicalDeviceQueueFamilyProperties2(device.physical)
     assert len(two) == len(one)
     assert len(two) >= 1
-    for a, b in zip(one, two):
-        assert b.queueFamilyProperties.queueFlags == a.queueFlags
-        assert b.queueFamilyProperties.queueCount == a.queueCount
-        assert b.queueFamilyProperties.timestampValidBits == a.timestampValidBits
-        assert b.queueFamilyProperties.minImageTransferGranularity.width == a.minImageTransferGranularity.width
+    for one_family, two_family in zip(one, two):
+        assert two_family.queueFamilyProperties.queueFlags == one_family.queueFlags
+        assert two_family.queueFamilyProperties.queueCount == one_family.queueCount
+        assert two_family.queueFamilyProperties.timestampValidBits == one_family.timestampValidBits
+        assert two_family.queueFamilyProperties.minImageTransferGranularity.width == one_family.minImageTransferGranularity.width
     family = two[device.family].queueFamilyProperties
     assert family.queueFlags & api.VK_QUEUE_GRAPHICS_BIT
     assert family.queueFlags & api.VK_QUEUE_COMPUTE_BIT
@@ -96,7 +96,7 @@ def test_sparse_image_format_properties_2_reports_color_aspects(device, api):
     props = api.vkGetPhysicalDeviceSparseImageFormatProperties2(device.physical, info)
     if not props:
         pytest.skip('the device offers no sparse image format for this combination')
-    assert all(p.properties.aspectMask & api.VK_IMAGE_ASPECT_COLOR_BIT for p in props)
-    assert all(p.properties.imageGranularity.width > 0 for p in props)
-    assert all(p.properties.imageGranularity.height > 0 for p in props)
-    assert all(p.properties.imageGranularity.depth > 0 for p in props)
+    assert all(each.properties.aspectMask & api.VK_IMAGE_ASPECT_COLOR_BIT for each in props)
+    assert all(each.properties.imageGranularity.width > 0 for each in props)
+    assert all(each.properties.imageGranularity.height > 0 for each in props)
+    assert all(each.properties.imageGranularity.depth > 0 for each in props)
