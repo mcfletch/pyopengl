@@ -7,16 +7,28 @@ drawn image.  Where a function makes an object the device can destroy, ``owned``
 says whether :meth:`vkharness.Device.own` registers it, so that ``close()``
 destroys it, or ``False`` leaves the test to destroy it itself.  ``colour_layers``
 and ``copy_usage`` take the ``api`` and name the subresource and the usage bits
-the copy commands are given.
+the copy commands are given.  :class:`Scene` collects the objects that draw into
+one square image: the render pass, the pipeline, the framebuffer, the vertices and
+the buffer the image is copied back into.
 """
 
 import array
+import struct
+from typing import Any
 
 from vkharness import Api, Device
 
-__all__ = ['colour_layers', 'colour_pixels', 'compute_setup', 'copy_usage', 'depth_stencil_image',
-           'drawn_pixels', 'flat_pipeline', 'framebuffer_for', 'pipeline_layout',
-           'single_attachment_render_pass', 'triangle']
+__all__ = ['CORNERS', 'INDICES', 'Scene', 'colour_layers', 'colour_pixels', 'compute_setup',
+           'copy_usage', 'depth_stencil_image', 'drawn_pixels', 'flat_pipeline', 'framebuffer_for',
+           'pipeline_layout', 'single_attachment_render_pass', 'triangle']
+
+#: The vertices the drawing tests bind, two floats each: (-1, -1), (1, -1), (-1, 1) and (1, 1),
+#: the four corners of a square image.
+CORNERS = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
+
+#: The indices of the two triangles of a square image: the lower left one is 0, 1 and 2,
+#: the upper right one 1, 3 and 2.
+INDICES = array.array('I', [0, 1, 2, 1, 3, 2])
 
 
 def colour_layers(api: Api):
@@ -193,3 +205,79 @@ def depth_stencil_image(device: Device, api: Api, size, format=None, usage=None,
             subresourceRange=api.VkImageSubresourceRange(
                 aspectMask=aspect, levelCount=1, layerCount=1))))
     return image, made
+
+
+class Scene:
+    """A square image to draw into, and the objects that draw into it: a render pass,
+    a graphics pipeline drawing ``corners``, a framebuffer over the image, a buffer the
+    image is copied back into, and, where ``indices`` gives them, an index buffer.
+
+    ``size`` is the side of the image in pixels, ``usage`` the usage bits of the image
+    (a colour attachment the copy commands read back from by default), and
+    ``render_pass`` a pass the test made itself, one subpass over one colour attachment.
+    """
+
+    def __init__(self, device: Device, api: Api, size: int = 8, corners: Any = CORNERS,
+                 indices: Any = None, render_pass: Any = None, usage: int | None = None) -> None:
+        self.api = api
+        self.device = device
+        self.size = size
+        image, view = device.image(
+            size, size, usage if usage is not None else (api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
+                                                         | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT))
+        self.image, self.view = image, view
+        self.readback, self.memory = device.buffer(
+            size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        self.render_pass = (single_attachment_render_pass(device) if render_pass is None
+                            else device.own(api.vkDestroyRenderPass, render_pass))
+        self.pipeline, self.layout = flat_pipeline(device, size, self.render_pass)
+        self.framebuffer = framebuffer_for(device, self.render_pass, [view], size)
+        self.vertices = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
+        self.index_buffer = None
+        if indices is not None:
+            self.index_buffer = device.buffer(
+                len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)[0]
+
+    def pixels(self, colour: bytes) -> set[int]:
+        """The positions of the readback buffer that hold ``colour``, four bytes each."""
+        return colour_pixels(self.device, self.memory, self.size, colour)
+
+    def record(self, contents=None, before=None, after=None, subpass_contents=None, bind=True,
+               clear=(0.0, 0.0, 0.0, 0.0), render_pass=None, framebuffer=None) -> None:
+        """Submit a command buffer that opens a render pass over the image, binds the
+        pipeline and the vertices, runs ``contents(command_buffer)`` inside the pass,
+        and copies the image into the readback buffer.  ``before`` and ``after``, each
+        a function of the command buffer, are recorded around the render pass.  A pass
+        that runs secondary command buffers binds nothing itself: ``bind`` is false and
+        ``contents`` binds the states it draws with.  ``clear`` is the colour the pass
+        clears the attachment to, and the pass takes no clear values when it is None."""
+        api = self.api
+        render_pass = self.render_pass if render_pass is None else render_pass
+        framebuffer = self.framebuffer if framebuffer is None else framebuffer
+
+        def run(command_buffer):
+            if before is not None:
+                before(command_buffer)
+            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
+                renderPass=render_pass, framebuffer=framebuffer,
+                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(self.size, self.size)),
+                clearValueCount=1 if clear is not None else 0,
+                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
+                    float32=clear))] if clear is not None else None,
+            ), api.VK_SUBPASS_CONTENTS_INLINE if subpass_contents is None else subpass_contents)
+            if bind:
+                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, self.pipeline)
+                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [self.vertices], [0])
+                api.vkCmdPushConstants(
+                    command_buffer, self.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
+                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
+            if contents is not None:
+                contents(command_buffer)
+            api.vkCmdEndRenderPass(command_buffer)
+            if after is not None:
+                after(command_buffer)
+            self.device.transition(
+                command_buffer, self.image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+            self.device.copy_to_buffer(command_buffer, self.image, self.size, self.size, self.readback)
+
+        self.device.run(run)

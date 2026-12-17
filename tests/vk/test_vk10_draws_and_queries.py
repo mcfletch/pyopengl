@@ -1,28 +1,14 @@
 """The recording commands of Vulkan 1.0: draws, indirection, queries, events and resolve."""
 
-import array
 import ctypes
 import struct
 
 import pytest
-from vkdraw import (
-    colour_pixels,
-    flat_pipeline,
-    framebuffer_for,
-    single_attachment_render_pass,
-)
+from vkdraw import INDICES, Scene, colour_pixels, flat_pipeline
 from vkharness import Api, Device, silent
 
 #: The side of the square image the draw tests fill, in pixels.
 SIZE = 8
-
-#: The vertices the draw tests bind, two floats each: (-1, -1), (1, -1), (-1, 1) and (1, 1),
-#: the four corners of the image.
-CORNERS = array.array('f', [-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0])
-
-#: The indices of the two triangles of the image: the lower left one is 0, 1 and 2,
-#: the upper right one 1, 3 and 2.
-INDICES = array.array('I', [0, 1, 2, 1, 3, 2])
 
 #: The opaque white and the opaque red the fragment shader writes, four bytes each.
 WHITE = b'\xff\xff\xff\xff'
@@ -47,69 +33,6 @@ def supports(api: Api, name):
                    for device in api.vkEnumeratePhysicalDevices(instance))
     finally:
         api.vkDestroyInstance(instance)
-
-
-class Scene:
-    """A square image to draw into, and the objects that draw into it: a render pass,
-    a pipeline drawing ``corners``, a framebuffer over the image, and a buffer the
-    image is copied back into."""
-
-    def __init__(self, device: Device, api: Api, corners=CORNERS, indices=None, render_pass=None):
-        self.api = api
-        self.device = device
-        self.size = SIZE
-        image, view = device.image(
-            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        self.image = image
-        self.readback, self.memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        self.render_pass = (single_attachment_render_pass(device) if render_pass is None
-                            else device.own(api.vkDestroyRenderPass, render_pass))
-        self.pipeline, self.layout = flat_pipeline(device, SIZE, self.render_pass)
-        self.framebuffer = framebuffer_for(device, self.render_pass, [view], SIZE)
-        self.vertices = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)[0]
-        self.index_buffer = None
-        if indices is not None:
-            self.index_buffer = device.buffer(
-                len(indices) * 4, api.VK_BUFFER_USAGE_INDEX_BUFFER_BIT, data=indices)[0]
-
-    def pixels(self, colour):
-        """The positions of the readback buffer that hold ``colour``."""
-        return colour_pixels(self.device, self.memory, self.size, colour)
-
-    def record(self, contents, before=None, after=None, subpass_contents=None, bind=True):
-        """Submit a command buffer that opens a render pass over the image, binds the
-        pipeline and the vertices, runs ``contents(command_buffer)`` inside the pass,
-        and copies the image into the readback buffer.  ``before`` and ``after``, each
-        a function of the command buffer, are recorded around the render pass.  A pass
-        that runs secondary command buffers binds nothing itself: ``bind`` is false and
-        ``contents`` binds the states it draws with."""
-        api = self.api
-
-        def run(command_buffer):
-            if before is not None:
-                before(command_buffer)
-            api.vkCmdBeginRenderPass(command_buffer, api.VkRenderPassBeginInfo(
-                renderPass=self.render_pass, framebuffer=self.framebuffer,
-                renderArea=api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(SIZE, SIZE)),
-                clearValueCount=1,
-                pClearValues=[api.VkClearValue(color=api.VkClearColorValue(
-                    float32=(0.0, 0.0, 0.0, 0.0)))],
-            ), subpass_contents or api.VK_SUBPASS_CONTENTS_INLINE)
-            if bind:
-                api.vkCmdBindPipeline(command_buffer, api.VK_PIPELINE_BIND_POINT_GRAPHICS, self.pipeline)
-                api.vkCmdBindVertexBuffers(command_buffer, 0, 1, [self.vertices], [0])
-                api.vkCmdPushConstants(
-                    command_buffer, self.layout, api.VK_SHADER_STAGE_FRAGMENT_BIT, 0, 16,
-                    struct.pack('ffff', 1.0, 1.0, 1.0, 1.0))
-            contents(command_buffer)
-            api.vkCmdEndRenderPass(command_buffer)
-            if after is not None:
-                after(command_buffer)
-            self.device.transition(
-                command_buffer, self.image, api.VK_IMAGE_LAYOUT_GENERAL, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
-            self.device.copy_to_buffer(command_buffer, self.image, SIZE, SIZE, self.readback)
-
-        self.device.run(run)
 
 
 class TestDrawIndexed:

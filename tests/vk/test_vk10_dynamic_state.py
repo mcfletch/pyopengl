@@ -7,6 +7,14 @@ import pytest
 from vkdraw import depth_stencil_image, framebuffer_for, pipeline_layout, triangle
 from vkharness import Api, Device, require_device, silent
 
+#: The side of the square attachment the tests draw into, in pixels.
+SIZE = 16
+
+#: The opaque red flat.frag writes from the constants (1, 0, 0, 1) and the transparent
+#: black a colour attachment is cleared to, four bytes each.
+RED = b'\xff\x00\x00\xff'
+BLACK = b'\x00\x00\x00\x00'
+
 
 @pytest.fixture
 def device(api: Api):
@@ -52,6 +60,7 @@ def render_pass(device: Device, api: Api, color=None, depth_stencil=None):
 
 
 def color_attachment(api: Api, load=None):
+    """An R8G8B8A8 colour attachment description that loads with ``load`` and stores."""
     return api.VkAttachmentDescription(
         format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
         loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR if load is None else load,
@@ -63,6 +72,8 @@ def color_attachment(api: Api, load=None):
 
 
 def depth_stencil_attachment(api: Api, format=None, final=None):
+    """A depth-stencil attachment description that clears and stores both aspects, over
+    ``format`` and ending in the layout ``final``."""
     return api.VkAttachmentDescription(
         format=api.VK_FORMAT_D32_SFLOAT_S8_UINT if format is None else format,
         samples=api.VK_SAMPLE_COUNT_1_BIT,
@@ -105,6 +116,7 @@ def pipeline(device: Device, api: Api, size, pass_, layout, dynamic=(), blend=No
 
 
 def read_pixels(device: Device, memory, size):
+    """The ``size`` square pixels of ``memory``, four bytes each, in the order they lie."""
     return [device.read(memory, size * size * 4)[i:i + 4] for i in range(0, size * size * 4, 4)]
 
 
@@ -167,10 +179,9 @@ def draw(device: Device, pass_, framebuffer, layout, pipeline, vertices, size,
 class TestBlendConstants:
     def test_the_blend_constants_reach_the_blender(self, device: Device, api: Api):
         """src * blendConstants, with the four floats given in order."""
-        size = 16
         image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+        readback, memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api))
         layout = pipeline_layout(device)
         blending = api.VkPipelineColorBlendStateCreateInfo(pAttachments=[
@@ -181,30 +192,29 @@ class TestBlendConstants:
                 srcAlphaBlendFactor=api.VK_BLEND_FACTOR_ONE,
                 dstAlphaBlendFactor=api.VK_BLEND_FACTOR_ZERO,
                 alphaBlendOp=api.VK_BLEND_OP_ADD, colorWriteMask=0xF)])
-        drawn = pipeline(device, api, size, pass_, layout,
+        drawn = pipeline(device, api, SIZE, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_BLEND_CONSTANTS], blend=blending)
         vertices = triangle(device)
-        framebuffer = framebuffer_for(device, pass_, [view], size)
-        draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+        framebuffer = framebuffer_for(device, pass_, [view], SIZE)
+        draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
              clears=[api.VkClearValue(color=api.VkClearColorValue(float32=(1.0, 1.0, 1.0, 1.0)))],
              constants=(1.0, 1.0, 1.0, 1.0),
              state=lambda command_buffer: api.vkCmdSetBlendConstants(command_buffer, (0.25, 0.5, 0.75, 1.0)),
-             readback=color_readback(device, image, size, readback))
+             readback=color_readback(device, image, SIZE, readback))
         # src (1, 1, 1, 1) times the constants, over the cleared (1, 1, 1, 1).
         expected = bytes(round(c * 255) for c in (0.25, 0.5, 0.75, 1.0))
-        covered = read_pixels(device, memory, size)
+        covered = read_pixels(device, memory, SIZE)
         assert set(covered) == {expected, b'\xff\xff\xff\xff'}
 
 
 class TestDepthBias:
     def test_the_depth_bias_moves_the_depth_a_fragment_writes(self, device: Device, api: Api):
         """The constant bias, in depth buffer units, moves the depth written, and clamps to the range."""
-        size = 16
         image, view = depth_stencil_image(
-            device, api, size, api.VK_FORMAT_D16_UNORM,
+            device, api, SIZE, api.VK_FORMAT_D16_UNORM,
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT,
             api.VK_IMAGE_ASPECT_DEPTH_BIT)
-        readback, memory = device.buffer(size * size * 2, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        readback, memory = device.buffer(SIZE * SIZE * 2, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth_stencil=depth_stencil_attachment(
             api, api.VK_FORMAT_D16_UNORM, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL))
         depth_state = api.VkPipelineDepthStencilStateCreateInfo(
@@ -216,22 +226,22 @@ class TestDepthBias:
                 failOp=api.VK_STENCIL_OP_KEEP, compareOp=api.VK_COMPARE_OP_ALWAYS,
                 passOp=api.VK_STENCIL_OP_KEEP, depthFailOp=api.VK_STENCIL_OP_KEEP))
         layout = pipeline_layout(device)
-        drawn = pipeline(device, api, size, pass_, layout,
+        drawn = pipeline(device, api, SIZE, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BIAS], depth_stencil=depth_state,
                          depth_bias=True)
         vertices = triangle(device)
-        framebuffer = framebuffer_for(device, pass_, [view], size)
+        framebuffer = framebuffer_for(device, pass_, [view], SIZE)
         clears = [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))]
 
         def copy_depth(command_buffer):
-            copy_aspect(command_buffer, image, api.VK_IMAGE_ASPECT_DEPTH_BIT, size, readback, api)
+            copy_aspect(command_buffer, image, api.VK_IMAGE_ASPECT_DEPTH_BIT, SIZE, readback, api)
 
         def written(constant):
-            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+            draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
                  clears=clears,
                  state=lambda command_buffer: api.vkCmdSetDepthBias(command_buffer, constant, 0.0, 0.0),
                  readback=copy_depth)
-            return set(array.array('H', device.read(memory, size * size * 2)))
+            return set(array.array('H', device.read(memory, SIZE * SIZE * 2)))
 
         # The triangle lies at depth 0 and the clear leaves 0.5 around it. A bias
         # unit of a 16-bit depth buffer is about 1/65536.
@@ -257,13 +267,12 @@ class TestDepthBounds:
             made.close()
 
     def bounds(self, device: Device, api: Api):
-        size = 16
         image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         _, depth = depth_stencil_image(
-            device, api, size, api.VK_FORMAT_D32_SFLOAT, api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT,
+            device, api, SIZE, api.VK_FORMAT_D32_SFLOAT, api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT,
             api.VK_IMAGE_ASPECT_DEPTH_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        readback, memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api),
                             depth_stencil=depth_stencil_attachment(api, api.VK_FORMAT_D32_SFLOAT))
         layout = pipeline_layout(device)
@@ -276,25 +285,23 @@ class TestDepthBounds:
             back=api.VkStencilOpState(
                 failOp=api.VK_STENCIL_OP_KEEP, compareOp=api.VK_COMPARE_OP_ALWAYS,
                 passOp=api.VK_STENCIL_OP_KEEP, depthFailOp=api.VK_STENCIL_OP_KEEP))
-        drawn = pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BOUNDS],
+        drawn = pipeline(device, api, SIZE, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_DEPTH_BOUNDS],
                          depth_stencil=depth_state, blend=color_write(api))
         vertices = triangle(device)
-        framebuffer = framebuffer_for(device, pass_, [view, depth], size)
+        framebuffer = framebuffer_for(device, pass_, [view, depth], SIZE)
         clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
                   api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0.5, stencil=0))]
 
         def covered(minimum, maximum):
-            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+            draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
                  clears=clears,
                  state=lambda command_buffer: api.vkCmdSetDepthBounds(command_buffer, minimum, maximum),
-                 readback=color_readback(device, image, size, readback))
-            return read_pixels(device, memory, size)
+                 readback=color_readback(device, image, SIZE, readback))
+            return read_pixels(device, memory, SIZE)
 
-        drawn_colour = b'\xff\x00\x00\xff'
-        cleared_colour = b'\x00\x00\x00\x00'
-        assert set(covered(0.0, 1.0)) == {drawn_colour, cleared_colour}
-        assert set(covered(0.0, 0.25)) == {cleared_colour}
-        assert set(covered(0.75, 1.0)) == {cleared_colour}
+        assert set(covered(0.0, 1.0)) == {RED, BLACK}
+        assert set(covered(0.0, 0.25)) == {BLACK}
+        assert set(covered(0.75, 1.0)) == {BLACK}
 
 
 class TestSetEvent:
@@ -324,45 +331,42 @@ class TestSetEvent:
 class TestSetLineWidth:
     def test_the_line_width_widens_the_line_that_is_rasterised(self, device: Device, api: Api):
         """The same two vertices cover more pixels the wider the line is drawn."""
-        size = 16
         maximum = device.properties.limits.lineWidthRange[1]
         if maximum < 4.0:
             pytest.skip('the device draws lines no wider than %s' % maximum)
         image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+        readback, memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api))
         layout = pipeline_layout(device)
-        drawn = pipeline(device, api, size, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_LINE_WIDTH],
+        drawn = pipeline(device, api, SIZE, pass_, layout, dynamic=[api.VK_DYNAMIC_STATE_LINE_WIDTH],
                          blend=color_write(api), topology=api.VK_PRIMITIVE_TOPOLOGY_LINE_LIST)
         corners = array.array('f', [-1.0, 0.0, 1.0, 0.0])
         vertices, _ = device.buffer(len(corners) * 4, api.VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, data=corners)
-        framebuffer = framebuffer_for(device, pass_, [view], size)
+        framebuffer = framebuffer_for(device, pass_, [view], SIZE)
         clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0)))]
 
         def covered(width):
-            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+            draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
                  clears=clears, draws=2,
                  state=lambda command_buffer: api.vkCmdSetLineWidth(command_buffer, width),
-                 readback=color_readback(device, image, size, readback))
-            return read_pixels(device, memory, size)
+                 readback=color_readback(device, image, SIZE, readback))
+            return read_pixels(device, memory, SIZE)
 
-        drawn_colour = b'\xff\x00\x00\xff'
-        thin = covered(1.0).count(drawn_colour)
-        wide = covered(min(8.0, maximum)).count(drawn_colour)
-        assert thin == size
-        assert wide == 8 * size
+        thin = covered(1.0).count(RED)
+        wide = covered(min(8.0, maximum)).count(RED)
+        assert thin == SIZE
+        assert wide == 8 * SIZE
 
 
 class TestStencilWriteMask:
     def test_the_write_mask_chooses_which_stencil_bits_a_fragment_writes(self, device: Device, api: Api):
         """The mask names the bits taken from the reference; the others keep what they held."""
-        size = 16
         image, view = depth_stencil_image(
-            device, api, size, api.VK_FORMAT_S8_UINT,
+            device, api, SIZE, api.VK_FORMAT_S8_UINT,
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT,
             api.VK_IMAGE_ASPECT_STENCIL_BIT)
-        readback, memory = device.buffer(size * size, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        readback, memory = device.buffer(SIZE * SIZE, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, depth_stencil=depth_stencil_attachment(
             api, api.VK_FORMAT_S8_UINT, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL))
         layout = pipeline_layout(device)
@@ -375,11 +379,11 @@ class TestStencilWriteMask:
             back=api.VkStencilOpState(
                 failOp=api.VK_STENCIL_OP_KEEP, compareOp=api.VK_COMPARE_OP_ALWAYS,
                 passOp=api.VK_STENCIL_OP_REPLACE, depthFailOp=api.VK_STENCIL_OP_KEEP))
-        drawn = pipeline(device, api, size, pass_, layout,
+        drawn = pipeline(device, api, SIZE, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_WRITE_MASK, api.VK_DYNAMIC_STATE_STENCIL_REFERENCE],
                          depth_stencil=stencil_state)
         vertices = triangle(device)
-        framebuffer = framebuffer_for(device, pass_, [view], size)
+        framebuffer = framebuffer_for(device, pass_, [view], SIZE)
         clears = [api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0))]
 
         def written(write_mask, reference):
@@ -387,11 +391,11 @@ class TestStencilWriteMask:
                 api.vkCmdSetStencilWriteMask(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, write_mask)
                 api.vkCmdSetStencilReference(command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, reference)
 
-            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+            draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
                  clears=clears, state=state,
                  readback=lambda command_buffer: copy_aspect(
-                     command_buffer, image, api.VK_IMAGE_ASPECT_STENCIL_BIT, size, readback, api))
-            return device.read(memory, size * size)
+                     command_buffer, image, api.VK_IMAGE_ASPECT_STENCIL_BIT, SIZE, readback, api))
+            return device.read(memory, SIZE * SIZE)
 
         cleared = {0}
         assert set(written(0x0F, 0xFF)) == cleared | {0x0F}
@@ -402,13 +406,12 @@ class TestStencilWriteMask:
 class TestStencilReference:
     def test_the_reference_is_what_the_stencil_test_compares_against(self, device: Device, api: Api):
         """A fragment survives an EQUAL test against a stencil holding its reference, and dies outside it."""
-        size = 16
         image, view = device.image(
-            size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+            SIZE, SIZE, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         _, stencil = depth_stencil_image(
-            device, api, size, api.VK_FORMAT_S8_UINT,
+            device, api, SIZE, api.VK_FORMAT_S8_UINT,
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT, api.VK_IMAGE_ASPECT_STENCIL_BIT)
-        readback, memory = device.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+        readback, memory = device.buffer(SIZE * SIZE * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
         pass_ = render_pass(device, api, color=color_attachment(api),
                             depth_stencil=depth_stencil_attachment(api, api.VK_FORMAT_S8_UINT))
         layout = pipeline_layout(device)
@@ -421,23 +424,21 @@ class TestStencilReference:
             back=api.VkStencilOpState(
                 compareMask=0xFF, failOp=api.VK_STENCIL_OP_KEEP, compareOp=api.VK_COMPARE_OP_EQUAL,
                 passOp=api.VK_STENCIL_OP_KEEP, depthFailOp=api.VK_STENCIL_OP_KEEP))
-        drawn = pipeline(device, api, size, pass_, layout,
+        drawn = pipeline(device, api, SIZE, pass_, layout,
                          dynamic=[api.VK_DYNAMIC_STATE_STENCIL_REFERENCE], depth_stencil=stencil_state,
                          blend=color_write(api))
         vertices = triangle(device)
-        framebuffer = framebuffer_for(device, pass_, [view, stencil], size)
+        framebuffer = framebuffer_for(device, pass_, [view, stencil], SIZE)
         clears = [api.VkClearValue(color=api.VkClearColorValue(float32=(0.0, 0.0, 0.0, 0.0))),
                   api.VkClearValue(depthStencil=api.VkClearDepthStencilValue(depth=0, stencil=0))]
 
         def covered(reference):
-            draw(device, pass_, framebuffer, layout, drawn, vertices, size,
+            draw(device, pass_, framebuffer, layout, drawn, vertices, SIZE,
                  clears=clears,
                  state=lambda command_buffer: api.vkCmdSetStencilReference(
                      command_buffer, api.VK_STENCIL_FACE_FRONT_AND_BACK, reference),
-                 readback=color_readback(device, image, size, readback))
-            return read_pixels(device, memory, size)
+                 readback=color_readback(device, image, SIZE, readback))
+            return read_pixels(device, memory, SIZE)
 
-        drawn_colour = b'\xff\x00\x00\xff'
-        cleared_colour = b'\x00\x00\x00\x00'
-        assert set(covered(0x00)) == {drawn_colour, cleared_colour}
-        assert set(covered(0xFF)) == {cleared_colour}
+        assert set(covered(0x00)) == {RED, BLACK}
+        assert set(covered(0xFF)) == {BLACK}
