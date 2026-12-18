@@ -4,12 +4,12 @@ each read back from what it does."""
 import struct
 
 import pytest
-from vkdraw import pipeline_layout, triangle
-from vkharness import Device, Heap, silent
+from vkdraw import colour_pixels, flat_pipeline, framebuffer_for, single_attachment_render_pass, triangle
+from vkharness import Api, Device, Heap, silent
 
 
 @pytest.fixture
-def copy2(api):
+def copy2(api: Api):
     """A device with the copy-commands2 extension enabled."""
     made = Device(api, extensions=('VK_KHR_copy_commands2',))
     yield made
@@ -17,7 +17,7 @@ def copy2(api):
 
 
 @pytest.fixture
-def sync2(api):
+def sync2(api: Api):
     """A device with the synchronization2 extension enabled."""
     made = Device(api, extensions=('VK_KHR_synchronization2',))
     yield made
@@ -25,7 +25,7 @@ def sync2(api):
 
 
 @pytest.fixture
-def private(api):
+def private(api: Api):
     """A device with the private-data extension and its feature enabled."""
     made = Device(api, extensions=('VK_EXT_private_data',), vulkan13={'privateData': True})
     yield made
@@ -33,7 +33,7 @@ def private(api):
 
 
 class TestCmdResolveImage2KHR:
-    def test_the_region_lands_at_the_destination_offset_it_names(self, copy2: Device, api):
+    def test_the_region_lands_at_the_destination_offset_it_names(self, copy2: Device, api: Api):
         """An MSAA image cleared white resolves 4x4 of its pixels into the bottom-right quadrant
         of an image pre-cleared red: the quadrant reads white and the other three quarters still
         read red, so the destination offset and the extent both reached the driver."""
@@ -82,11 +82,8 @@ class TestCmdResolveImage2KHR:
             copy2.copy_to_buffer(command_buffer, resolved, size, size, readback)
 
         copy2.run(record)
-        pixels = copy2.read(memory, size * size * 4)
-        white_pixels = {index for index in range(size * size)
-                        if pixels[index * 4:index * 4 + 4] == white}
-        red_pixels = {index for index in range(size * size)
-                      if pixels[index * 4:index * 4 + 4] == red}
+        white_pixels = colour_pixels(copy2, memory, size, white)
+        red_pixels = colour_pixels(copy2, memory, size, red)
         assert white_pixels | red_pixels == set(range(size * size))
         assert white_pixels == {row * size + column for row in range(size) for column in range(size)
                                 if row >= quadrant and column >= quadrant}
@@ -94,7 +91,7 @@ class TestCmdResolveImage2KHR:
 
 
 class TestCmdPipelineBarrier2KHR:
-    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, sync2: Device, api):
+    def test_the_dependency_info_barriers_move_the_layout_and_order_the_copy(self, sync2: Device, api: Api):
         """One VkDependencyInfo carries a global barrier, a buffer barrier and an image barrier.
         The image barrier takes the image from UNDEFINED to TRANSFER_DST so that a clear lands in
         it, and a second one takes it to TRANSFER_SRC so that the copy out reads the clear colour
@@ -162,7 +159,7 @@ class TestCmdPipelineBarrier2KHR:
 
 
 class TestCmdResetEvent2KHR:
-    def test_the_command_resets_only_the_event_it_is_given(self, sync2: Device, api):
+    def test_the_command_resets_only_the_event_it_is_given(self, sync2: Device, api: Api):
         """Two events the host has set; one command buffer resets the first with a stage mask of
         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT. After the submission the first reads VK_EVENT_RESET and
         the second still reads VK_EVENT_SET, so both the event and the mask reached the driver."""
@@ -183,57 +180,8 @@ class TestCmdResetEvent2KHR:
         silent(sync2)
 
 
-def render_pass(device, api):
-    """One graphics subpass over a colour attachment, cleared and left in the general layout."""
-    return device.own(api.vkDestroyRenderPass, api.vkCreateRenderPass(device.handle, api.VkRenderPassCreateInfo(
-        pAttachments=[api.VkAttachmentDescription(
-            format=api.VK_FORMAT_R8G8B8A8_UNORM, samples=api.VK_SAMPLE_COUNT_1_BIT,
-            loadOp=api.VK_ATTACHMENT_LOAD_OP_CLEAR, storeOp=api.VK_ATTACHMENT_STORE_OP_STORE,
-            stencilLoadOp=api.VK_ATTACHMENT_LOAD_OP_DONT_CARE,
-            stencilStoreOp=api.VK_ATTACHMENT_STORE_OP_DONT_CARE,
-            initialLayout=api.VK_IMAGE_LAYOUT_UNDEFINED, finalLayout=api.VK_IMAGE_LAYOUT_GENERAL,
-        )],
-        pSubpasses=[api.VkSubpassDescription(
-            pipelineBindPoint=api.VK_PIPELINE_BIND_POINT_GRAPHICS,
-            colorAttachmentCount=1,
-            pColorAttachments=[api.VkAttachmentReference(
-                attachment=0, layout=api.VK_IMAGE_LAYOUT_GENERAL)],
-        )],
-    )))
-
-
-def drawn_pipeline(device, api, size, pass_, layout):
-    """A graphics pipeline drawing the vertices it is given, over one attachment."""
-    [made] = api.vkCreateGraphicsPipelines(device.handle, 0, 1, [api.VkGraphicsPipelineCreateInfo(
-        layout=layout,
-        pStages=[
-            device.stage('flat.vert', api.VK_SHADER_STAGE_VERTEX_BIT),
-            device.stage('flat.frag', api.VK_SHADER_STAGE_FRAGMENT_BIT),
-        ],
-        pVertexInputState=api.VkPipelineVertexInputStateCreateInfo(
-            pVertexBindingDescriptions=[api.VkVertexInputBindingDescription(
-                stride=8, inputRate=api.VK_VERTEX_INPUT_RATE_VERTEX)],
-            pVertexAttributeDescriptions=[api.VkVertexInputAttributeDescription(
-                format=api.VK_FORMAT_R32G32_SFLOAT)]),
-        pInputAssemblyState=api.VkPipelineInputAssemblyStateCreateInfo(
-            topology=api.VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST),
-        pViewportState=api.VkPipelineViewportStateCreateInfo(
-            pViewports=[api.VkViewport(0.0, 0.0, size, size, 0.0, 1.0)],
-            pScissors=[api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))]),
-        pRasterizationState=api.VkPipelineRasterizationStateCreateInfo(
-            lineWidth=1.0, polygonMode=api.VK_POLYGON_MODE_FILL,
-            cullMode=api.VK_CULL_MODE_NONE),
-        pMultisampleState=api.VkPipelineMultisampleStateCreateInfo(
-            rasterizationSamples=api.VK_SAMPLE_COUNT_1_BIT),
-        pColorBlendState=api.VkPipelineColorBlendStateCreateInfo(pAttachments=[
-            api.VkPipelineColorBlendAttachmentState(colorWriteMask=0xF)]),
-        renderPass=pass_,
-    )])
-    return device.own(api.vkDestroyPipeline, made)
-
-
 class TestCmdSetEvent2KHR:
-    def test_the_command_sets_the_event_and_the_barriers_it_names(self, sync2: Device, api):
+    def test_the_command_sets_the_event_and_the_barriers_it_names(self, sync2: Device, api: Api):
         """The event reads reset before the command buffer runs and set after it, and reset again
         after a second command buffer resets it. The dependency info holds a barrier on the buffer
         the draw is copied to."""
@@ -243,13 +191,10 @@ class TestCmdSetEvent2KHR:
         image, view = sync2.image(
             size, size, api.VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
         readback, memory = sync2.buffer(size * size * 4, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
-        pass_ = render_pass(sync2, api)
-        layout = pipeline_layout(sync2)
-        drawn = drawn_pipeline(sync2, api, size, pass_, layout)
+        pass_ = single_attachment_render_pass(sync2)
+        drawn, layout = flat_pipeline(sync2, size, pass_)
         vertices = triangle(sync2)
-        framebuffer = sync2.own(api.vkDestroyFramebuffer, api.vkCreateFramebuffer(sync2.handle,
-            api.VkFramebufferCreateInfo(renderPass=pass_, attachmentCount=1, pAttachments=[view],
-                                         width=size, height=size, layers=1)))
+        framebuffer = framebuffer_for(sync2, pass_, [view], size)
         area = api.VkRect2D(offset=api.VkOffset2D(0, 0), extent=api.VkExtent2D(size, size))
         dependency = api.VkDependencyInfo(
             bufferMemoryBarrierCount=1,
@@ -282,10 +227,7 @@ class TestCmdSetEvent2KHR:
         assert api.vkGetEventStatus(sync2.handle, event) == api.VK_EVENT_RESET
         sync2.run(record)
         assert api.vkGetEventStatus(sync2.handle, event) == api.VK_EVENT_SET
-        drawn_colour = b'\xff\x00\x00\xff'
-        data = sync2.read(memory, size * size * 4)
-        drawn_pixels = [index for index in range(size * size)
-                        if bytes(data[index * 4:index * 4 + 4]) == drawn_colour]
+        drawn_pixels = colour_pixels(sync2, memory, size, b'\xff\x00\x00\xff')
         assert len(drawn_pixels) == size * (size - 1) // 2
         assert all((index // size) + (index % size) < size for index in drawn_pixels)
 
@@ -298,7 +240,7 @@ class TestCmdSetEvent2KHR:
 
 
 class TestCmdWaitEvents2KHR:
-    def test_the_command_waits_over_the_events_and_the_barriers_it_names(self, sync2: Device, api):
+    def test_the_command_waits_over_the_events_and_the_barriers_it_names(self, sync2: Device, api: Api):
         """Two events the host has set: the command buffer waits on both over one dependency
         info naming a buffer and an image barrier, then copies the buffer the host wrote, and
         the copy holds it byte for byte while the events stay set."""
@@ -349,7 +291,7 @@ class TestCmdWaitEvents2KHR:
 
 
 class TestCreatePrivateDataSlotEXT:
-    def test_two_slots_are_made_as_distinct_handles_taken_from_the_callbacks(self, private: Device, api):
+    def test_two_slots_are_made_as_distinct_handles_taken_from_the_callbacks(self, private: Device, api: Api):
         """Each slot the EXT command makes is a distinct non-zero handle, and its memory comes
         from pfnAllocation: every block the driver takes is returned through pfnFree when the
         slot is destroyed with the same callbacks."""
