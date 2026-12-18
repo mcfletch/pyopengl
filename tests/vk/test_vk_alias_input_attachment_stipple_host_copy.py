@@ -5,8 +5,13 @@ import ctypes
 import struct
 
 import pytest
-from vkdraw import compute_setup
+from vkdraw import colour_layers, compute_setup
 from vkharness import Device, filled, silent
+
+#: The side of the square images the host-copy tests move, in pixels.
+SIZE = 16
+#: The bytes of those images: SIZE * SIZE pixels, four bytes each.
+PIXELS = SIZE * SIZE * 4
 
 
 def push_template(device, api, set_layout, layout):
@@ -254,9 +259,6 @@ class TestCmdPushDescriptorSetWithTemplate2KHR:
         assert device.read(buffers[1][1], 64 * 4) == filled(11, 5)
         silent(device)
 
-SIZE = 16
-PIXELS = SIZE * SIZE * 4
-
 
 @pytest.fixture
 def host_device(api):
@@ -270,11 +272,8 @@ def host_device(api):
 
 
 def pattern():
+    """The bytes the host-copy tests move: at index ``i`` the value ``i * 7 % 251``."""
     return bytes(bytearray((index * 7) % 251 for index in range(PIXELS)))
-
-
-def layers(api):
-    return api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1)
 
 
 def host_image(device, api):
@@ -294,27 +293,29 @@ def host_image(device, api):
     return image
 
 
-def host_write(api, device, image, data):
+def host_write(device, api, image, data):
+    """The host copies ``data`` into the whole of ``image``."""
     block = ctypes.create_string_buffer(data, len(data))
     result = api.vkCopyMemoryToImageEXT(device.handle, api.VkCopyMemoryToImageInfo(
         dstImage=image, dstImageLayout=api.VK_IMAGE_LAYOUT_GENERAL, regionCount=1, pRegions=[
-            api.VkMemoryToImageCopy(pHostPointer=ctypes.addressof(block), imageSubresource=layers(api),
+            api.VkMemoryToImageCopy(pHostPointer=ctypes.addressof(block), imageSubresource=colour_layers(api),
                                     imageExtent=api.VkExtent3D(SIZE, SIZE, 1))]))
     assert result == api.VK_SUCCESS
     return result
 
 
-def host_read(api, device, image):
+def host_read(device, api, image):
+    """The host copies the whole of ``image`` out into memory of its own."""
     block = ctypes.create_string_buffer(PIXELS)
     result = api.vkCopyImageToMemoryEXT(device.handle, api.VkCopyImageToMemoryInfo(
         srcImage=image, srcImageLayout=api.VK_IMAGE_LAYOUT_GENERAL, regionCount=1, pRegions=[
-            api.VkImageToMemoryCopy(pHostPointer=ctypes.addressof(block), imageSubresource=layers(api),
+            api.VkImageToMemoryCopy(pHostPointer=ctypes.addressof(block), imageSubresource=colour_layers(api),
                                     imageExtent=api.VkExtent3D(SIZE, SIZE, 1))]))
     assert result == api.VK_SUCCESS
     return block.raw
 
 
-def queue_read(api, device, image):
+def queue_read(device, api, image):
     """The pixels of a general-layout ``image``, copied out by the queue."""
     buffer, memory = device.buffer(PIXELS, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
 
@@ -333,14 +334,14 @@ class TestCopyImageToImageEXT:
         host then reads back."""
         first = host_image(host_device, api)
         second = host_image(host_device, api)
-        host_write(api, host_device, first, pattern())
+        host_write(host_device, api, first, pattern())
         result = api.vkCopyImageToImageEXT(host_device.handle, api.VkCopyImageToImageInfo(
             srcImage=first, srcImageLayout=api.VK_IMAGE_LAYOUT_GENERAL,
             dstImage=second, dstImageLayout=api.VK_IMAGE_LAYOUT_GENERAL, regionCount=1, pRegions=[
-                api.VkImageCopy2(srcSubresource=layers(api), dstSubresource=layers(api),
+                api.VkImageCopy2(srcSubresource=colour_layers(api), dstSubresource=colour_layers(api),
                                  extent=api.VkExtent3D(SIZE, SIZE, 1))]))
         assert result == api.VK_SUCCESS
-        assert host_read(api, host_device, second) == pattern()
+        assert host_read(host_device, api, second) == pattern()
         silent(host_device)
 
 
@@ -353,10 +354,10 @@ class TestCopyImageToMemoryEXT:
 
         def record(command_buffer):
             api.vkCmdCopyBufferToImage(command_buffer, source, image, api.VK_IMAGE_LAYOUT_GENERAL, 1, [
-                api.VkBufferImageCopy(imageSubresource=layers(api), imageExtent=api.VkExtent3D(SIZE, SIZE, 1))])
+                api.VkBufferImageCopy(imageSubresource=colour_layers(api), imageExtent=api.VkExtent3D(SIZE, SIZE, 1))])
 
         host_device.run(record)
-        assert host_read(api, host_device, image) == pattern()
+        assert host_read(host_device, api, image) == pattern()
         silent(host_device)
 
 
@@ -365,6 +366,6 @@ class TestCopyMemoryToImageEXT:
         """The host copies a pattern into an image, and a copy by the queue out of that
         image returns the same bytes."""
         image = host_image(host_device, api)
-        host_write(api, host_device, image, pattern())
-        assert queue_read(api, host_device, image) == pattern()
+        host_write(host_device, api, image, pattern())
+        assert queue_read(host_device, api, image) == pattern()
         silent(host_device)
