@@ -1603,6 +1603,17 @@ built at all; and the registry's `EGL_CAST(EGLnsecsANDROID,-1)` values, which
 the older generator emitted commented out, are emitted as values.
 `tests/test_egl_bindings.py` covers all 158 commands.
 
+2026-12-19: the generator looked for missing *commands* only, so the 54
+extensions that add tokens alone (`EGL_EXT_device_drm_render_node`,
+`EGL_MESA_platform_surfaceless`, `EGL_EXT_device_type`, the
+`gl_colorspace_*` family ...) and `EGL_NV_stream_consumer_gltexture_yuv`, whose
+one command another extension declares first, had no module. `eglgen.missing_extensions`
+finds every extension without one, and they are generated: 1,298 modules →
+1,353. `cdispatch.modules.read_modules` read the raw files *instead of* the
+tables whenever any file existed, so a regeneration with a generator's new
+files present dropped every module held only in the tables; it now merges the
+two module by module, API by API in table order.
+
 **5. Move the C build into `pyopengl_accelerate`.** It is the optional
 compiled companion, released from this repository alongside `pyopengl`, and
 "is accelerate installed?" is already the question that selects the existing

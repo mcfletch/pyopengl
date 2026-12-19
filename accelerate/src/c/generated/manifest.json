@@ -53,7 +53,7 @@
     "GLvoidpArray"
   ],
   "declaration_bytes": {
-    "EGL": 47873,
+    "EGL": 57213,
     "GL": 611332,
     "GLES1": 62273,
     "GLES2": 191831,
@@ -64,7 +64,7 @@
     "_annotations": 151913
   },
   "emitted": 4859,
-  "generated_modules": 1298,
+  "generated_modules": 1353,
   "generator_version": "1.0",
   "glget_tables": [
     "GL",
@@ -78,10 +78,10 @@
     "GLU": 219,
     "GLUT": 354
   },
-  "module_stubs": 1298,
+  "module_stubs": 1353,
   "registry_commit": "1cdd228e34966dd6b95bd203e9f84faba0f371a1",
   "registry_commits": {
-    "egl": "db3425b8246136faccb5e2782b5694960bd6edf1",
+    "egl": "5961a7fe64cf8a126890ced6f13d69e0a1e1b83e",
     "opengl": "1cdd228e34966dd6b95bd203e9f84faba0f371a1"
   },
   "slots": 4859,

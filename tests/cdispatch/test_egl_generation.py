@@ -127,6 +127,36 @@ class TestTheTreeCoversTheRegistry:
             os.makedirs(os.path.join(empty, 'raw', 'EGL'))
             assert len(eglgen.missing_commands(registry, empty)) == 158
 
+    def test_every_extension_the_registry_declares_has_a_module(self, registry):
+        """Commands are not the only thing an extension declares: most add
+        tokens alone, and a caller imports those from the extension's module."""
+        missing = eglgen.missing_extensions(registry, PACKAGE)
+        assert missing == [], (
+            '%d EGL extensions have no module; regenerate with '
+            'python src/generate_egl.py' % (len(missing),)
+        )
+
+    def test_an_extension_of_tokens_alone_would_be_reported(self, registry):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as empty:
+            os.makedirs(os.path.join(empty, 'raw', 'EGL'))
+            missing = eglgen.missing_extensions(registry, empty)
+        assert 'EGL_EXT_device_drm_render_node' in missing
+        assert len(missing) == len(registry.extensions)
+
+    def test_an_extension_whose_commands_another_declares_is_reported(
+        self, registry
+    ):
+        """``eglStreamConsumerGLTextureExternalAttribsNV`` is declared by two
+        extensions; each still has a module of its own."""
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as empty:
+            os.makedirs(os.path.join(empty, 'raw', 'EGL'))
+            missing = eglgen.missing_extensions(registry, empty)
+        assert 'EGL_NV_stream_consumer_gltexture_yuv' in missing
+
 
 class TestEmission:
     def test_a_raw_module_declares_its_commands(self, registry):
@@ -148,6 +178,15 @@ class TestEmission:
         )
         assert 'def eglInitBindWaylandDisplayWL():' in text
 
+    def test_a_friendly_module_is_marked_for_type_checkers(self, registry):
+        """Its names arrive from the tables, so a checker reads the stub."""
+        import mark_generated_untyped
+
+        text = eglgen.emit_friendly(registry, 'EGL_EXT_device_drm_render_node')
+        assert text.startswith(
+            mark_generated_untyped.MARKER + mark_generated_untyped.REASON
+        )
+
     def test_the_module_path_follows_the_extension_name(self, registry):
         assert eglgen.module_path('EGL_WL_bind_wayland_display') == (
             'WL', 'bind_wayland_display'
@@ -162,3 +201,28 @@ class TestEmission:
         for extension in groups:
             assert eglgen.emit_raw(registry, extension)
             assert eglgen.emit_friendly(registry, extension)
+
+    def test_a_raw_module_of_tokens_alone_declares_them(self, registry):
+        text = eglgen.emit_raw(registry, 'EGL_EXT_device_drm_render_node')
+        assert (
+            "EGL_DRM_RENDER_NODE_FILE_EXT=_C('EGL_DRM_RENDER_NODE_FILE_EXT',0x3377)"
+            in text
+        )
+        assert '@_f' not in text
+
+    def test_a_raw_module_declares_a_command_another_extension_owns(
+        self, registry
+    ):
+        text = eglgen.emit_raw(registry, 'EGL_NV_stream_consumer_gltexture_yuv')
+        assert 'def eglStreamConsumerGLTextureExternalAttribsNV(' in text
+
+    def test_an_extension_of_tokens_alone_is_written(self, registry, tmp_path):
+        """Into a tree with no EGL modules, every extension is written, the
+        ones that declare no command included."""
+        os.makedirs(tmp_path / 'raw' / 'EGL')
+        written = eglgen.write_missing(registry, str(tmp_path))
+        raw = tmp_path / 'raw' / 'EGL' / 'EXT' / 'device_drm_render_node.py'
+        friendly = tmp_path / 'EGL' / 'EXT' / 'device_drm_render_node.py'
+        assert str(raw) in written and str(friendly) in written
+        assert 'EGL_DRM_RENDER_NODE_FILE_EXT' in raw.read_text()
+        assert 'def eglInitDeviceDrmRenderNodeEXT():' in friendly.read_text()

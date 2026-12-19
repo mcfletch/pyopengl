@@ -224,32 +224,40 @@ def read_declaration_tables(package_root, apis):
 def read_modules(package_root, apis):
     """Every generated module a table can describe.
 
-    Read from the files where they are still shipped, and from the marshalled
-    tables where they are not.  The files are the source while they exist so
-    that generating from them can be compared with generating from the tables;
-    once they are gone the tables are the record, and reading them is what
-    makes regeneration in that tree reproduce the data rather than empty it.
+    The marshalled tables are the record, and a file under ``OpenGL/raw``
+    stands in for the table's entry of the same name.  A file is either a
+    module still shipped as one or a module a generator has just written
+    (``src/generate_egl.py`` writes one per extension the tree lacks), so the
+    two are merged module by module: regenerating with some files present
+    keeps every module the tables hold and adds or replaces only those.
     """
     modules = []
-    raw_root = os.path.join(package_root, 'raw')
     for api in apis:
-        api_root = os.path.join(raw_root, api)
-        if not os.path.isdir(api_root):
-            continue
-        for directory, __folders, files in os.walk(api_root):
-            if '__pycache__' in directory:
-                continue
-            for filename in sorted(files):
-                if not filename.endswith('.py') or filename.startswith('_'):
-                    # The private modules -- _types, _errors, _glgets -- carry
-                    # classes and conditionals, and keep their files.
-                    continue
-                module = read_module(package_root, os.path.join(directory, filename))
-                if module is not None and not module.hand_written:
-                    modules.append(module)
-    if not modules:
-        return read_declaration_tables(package_root, apis)
+        found = {module.name: module
+                 for module in read_declaration_tables(package_root, [api])}
+        found.update(_read_files(package_root, api))
+        # API by API, each in name order: the order the tables are read in,
+        # which the C's slot numbers follow.
+        modules.extend(found[name] for name in sorted(found))
     return modules
+
+
+def _read_files(package_root, api):
+    """``{name: module}`` for the generated modules under ``OpenGL/raw/<api>``."""
+    found = {}
+    api_root = os.path.join(package_root, 'raw', api)
+    for directory, __folders, files in os.walk(api_root):
+        if '__pycache__' in directory:
+            continue
+        for filename in sorted(files):
+            if not filename.endswith('.py') or filename.startswith('_'):
+                # The private modules -- _types, _errors, _glgets -- carry
+                # classes and conditionals, and keep their files.
+                continue
+            module = read_module(package_root, os.path.join(directory, filename))
+            if module is not None and not module.hand_written:
+                found[module.name] = module
+    return found
 
 
 def _c_value(value):

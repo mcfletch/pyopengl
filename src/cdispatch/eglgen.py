@@ -24,8 +24,9 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
 __all__ = [
-    'read', 'ctypes_for', 'missing_commands', 'by_extension', 'undefined_types',
-    'emit_raw', 'emit_friendly', 'module_path', 'write_missing',
+    'read', 'ctypes_for', 'missing_commands', 'missing_extensions',
+    'by_extension', 'undefined_types', 'emit_raw', 'emit_friendly',
+    'module_path', 'write_missing',
 ]
 
 
@@ -48,6 +49,10 @@ class Registry:
     owner: dict = field(default_factory=dict)
     #: ``{extension: {constant: value}}``
     constants: dict = field(default_factory=dict)
+    #: ``{extension: (command, ...)}`` for every extension EGL supports, in
+    #: registry order, with every command it lists -- including those another
+    #: extension declared first.
+    extensions: dict = field(default_factory=dict)
 
 
 def _text_of(node):
@@ -125,8 +130,11 @@ def read(path):
         root.findall('feature')
     ):
         label = group.get('name')
-        for command in group.findall('.//command'):
-            registry.owner.setdefault(command.get('name'), label)
+        commands = tuple(command.get('name') for command in group.findall('.//command'))
+        for command in commands:
+            registry.owner.setdefault(command, label)
+        if group.tag == 'extension' and 'egl' in group.get('supported', '').split('|'):
+            registry.extensions[label] = commands
         holder = registry.constants.setdefault(label, {})
         for enum in group.findall('.//enum'):
             name = enum.get('name')
@@ -261,6 +269,45 @@ def missing_commands(registry, package_root):
     return sorted(set(registry.commands) - _shipped(package_root))
 
 
+def _shipped_modules(package_root):
+    """``(vendor, name)`` of every EGL extension module the tree declares.
+
+    From the declaration table, and from any raw module still shipped beside it.
+    """
+    from . import extract
+
+    prefix = 'OpenGL.raw.EGL.'
+    modules = {
+        tuple(module[len(prefix):].split('.', 1))
+        for module, _declared in extract.read_declarations(package_root, 'EGL')
+        if module.startswith(prefix)
+    }
+    root = os.path.join(package_root, 'raw', 'EGL')
+    for directory, _folders, files in os.walk(root):
+        if '__pycache__' in directory or directory == root:
+            continue
+        vendor = os.path.basename(directory)
+        modules.update(
+            (vendor, filename[:-3]) for filename in files
+            if filename.endswith('.py') and filename != '__init__.py'
+        )
+    return modules
+
+
+def missing_extensions(registry, package_root):
+    """Registry extensions with no module, in a stable order.
+
+    An extension is missing whether it declares commands or only tokens: a
+    caller imports its tokens from its module, so an extension of tokens alone
+    needs one as much as any other.
+    """
+    shipped = _shipped_modules(package_root)
+    return sorted(
+        extension for extension in registry.extensions
+        if module_path(extension) not in shipped
+    )
+
+
 def by_extension(registry, names):
     """``{extension: [command, ...]}`` for the commands given."""
     groups = {}
@@ -299,9 +346,7 @@ def emit_raw(registry, extension, names=None):
     for name, value in sorted(registry.constants.get(extension, {}).items()):
         lines.append("%s=_C('%s',%s)" % (name, name, value))
     if names is None:
-        names = sorted(
-            name for name, owner in registry.owner.items() if owner == extension
-        )
+        names = sorted(registry.extensions.get(extension, ()))
     for name in names:
         command = registry.commands[name]
         types = [ctypes_for(command.result)] + [
@@ -315,7 +360,14 @@ def emit_raw(registry, extension, names=None):
     return '\n'.join(lines) + '\n'
 
 
-_FRIENDLY = '''\'\'\'OpenGL extension %(vendor)s.%(short)s
+#: The first lines of the friendly module are the marker
+#: ``src/mark_generated_untyped.py`` puts on every module whose names arrive
+#: from the tables, so a checker reads the ``.pyi`` stub in its place.
+_FRIENDLY = '''# mypy: ignore-errors
+# The names in this module arrive from the declaration tables at import
+# time, so a checker reading this file sees calls to things it cannot
+# find.  The typed surface is the .pyi stub beside the package.
+\'\'\'OpenGL extension %(vendor)s.%(short)s
 
 This module customises the behaviour of the
 OpenGL.raw.EGL.%(vendor)s.%(short)s to provide a more
@@ -358,15 +410,18 @@ def emit_friendly(registry, extension):
 
 
 def write_missing(registry, package_root, dry_run=False):
-    """Write a module for every extension whose commands are absent.
+    """Write a module for every extension that has none, or lacks commands.
 
-    Returns the paths written.  An extension that already has a raw module --
+    Returns the paths written.  An extension with no module gets one with all
+    its tokens and commands.  An extension that already has a raw module --
     because the tree carries its constants but not its entry points -- has the
     declarations appended rather than the file replaced, so nothing
     hand-written is lost.
     """
     written = []
     groups = by_extension(registry, missing_commands(registry, package_root))
+    for extension in missing_extensions(registry, package_root):
+        groups[extension] = sorted(registry.extensions[extension])
     for extension, names in sorted(groups.items()):
         vendor, short = module_path(extension)
         raw = os.path.join(package_root, 'raw', 'EGL', vendor, short + '.py')

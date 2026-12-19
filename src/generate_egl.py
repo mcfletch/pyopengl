@@ -1,16 +1,22 @@
 #! /usr/bin/env python
 """Generate the EGL bindings the registry declares and the tree lacks.
 
-Khronos publishes EGL separately from OpenGL, and nothing here read it until
-now, so the tree carried 117 of the 158 commands.  This writes the rest::
+Khronos publishes EGL separately from OpenGL.  This writes a module for each
+extension the registry declares and the tree has none for -- whether it adds
+commands or only tokens -- and the declarations of any command an existing
+module lacks::
 
     python src/fetch_registries.py      # get egl.xml
     python src/generate_egl.py          # write what is missing
     python src/regenerate_c.py          # and rebuild the tables from it
 
+The raw modules it writes under ``OpenGL/raw/EGL`` are read by
+``regenerate_c.py`` beside the declaration tables and folded into them; they
+are not shipped, and can be deleted once the tables are rebuilt.
+
 It writes only what is absent, so running it again after a registry update
-adds the new entry points and touches nothing else.  ``--dry-run`` says what
-it would write.
+adds the new extensions and entry points and touches nothing else.
+``--dry-run`` says what it would write.
 """
 
 import argparse
@@ -49,13 +55,16 @@ def main(argv=None):
         return 1
 
     missing = eglgen.missing_commands(registry, options.package)
-    if not missing:
-        print('nothing missing: all %d commands have bindings'
-              % (len(registry.commands),))
+    absent = eglgen.missing_extensions(registry, options.package)
+    if not missing and not absent:
+        print('nothing missing: all %d commands have bindings and all %d '
+              'extensions have modules'
+              % (len(registry.commands), len(registry.extensions)))
         return 0
 
     groups = eglgen.by_extension(registry, missing)
-    print('%d commands across %d extensions' % (len(missing), len(groups)))
+    print('%d commands across %d extensions, and %d extensions with no module'
+          % (len(missing), len(groups), len(absent)))
     written = eglgen.write_missing(registry, options.package, dry_run=options.dry_run)
     for path in written:
         print('  %s %s' % ('would write' if options.dry_run else 'wrote',
