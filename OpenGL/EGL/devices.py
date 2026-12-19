@@ -2,11 +2,11 @@
 
 ``EGL_EXT_device_enumeration`` lets a program render on a specific device
 without a display server.  EGL uses it for offscreen and headless rendering.
-Identifying each device takes three extensions and two string queries, which
-this module wraps.
+Identifying each device takes several extensions and a string query for each
+fact, which this module wraps.
 
 The module lists the devices, the extensions each one advertises, its driver
-name and whether it renders in software.  The caller chooses which device to
+name, whether it renders in software, and the DRM device files that name it.  The caller chooses which device to
 use.  For example, a renderer may prefer a GPU, and a test may prefer a
 software renderer for reproducible output.
 
@@ -23,6 +23,8 @@ import logging
 
 from OpenGL.EGL import EGL_EXTENSIONS, EGLint, eglGetError
 from OpenGL.EGL.EXT.device_base import EGLDeviceEXT, eglQueryDeviceStringEXT
+from OpenGL.EGL.EXT.device_drm import EGL_DRM_DEVICE_FILE_EXT
+from OpenGL.EGL.EXT.device_drm_render_node import EGL_DRM_RENDER_NODE_FILE_EXT
 from OpenGL.EGL.EXT.device_enumeration import eglQueryDevicesEXT
 from OpenGL.EGL.EXT.device_persistent_id import EGL_DRIVER_NAME_EXT
 
@@ -50,16 +52,27 @@ class DeviceInfo:
 
     ``handle`` is the ``EGLDeviceEXT``.  The other attributes come from string
     queries in optional extensions, which may return nothing.  ``extensions``
-    can therefore be empty and ``driver`` can be ``''``.
+    can therefore be empty and the strings can be ``''``.
+
+    ``device_file`` is the DRM node of the device (``/dev/dri/card1``), from
+    ``EGL_EXT_device_drm``.  ``render_node`` is its render node
+    (``/dev/dri/renderD128``), from ``EGL_EXT_device_drm_render_node``: the
+    node a process opens to allocate and render without display rights, and
+    the one a Wayland compositor names to its clients.  A device may advertise
+    the extension and have no render node -- Mesa's software device does -- and
+    then names none.
     """
 
-    __slots__ = ('driver', 'extensions', 'handle', 'index')
+    __slots__ = ('device_file', 'driver', 'extensions', 'handle', 'index', 'render_node')
 
-    def __init__(self, index, handle, extensions=(), driver=''):
+    def __init__(self, index, handle, extensions=(), driver='',
+                 device_file='', render_node=''):
         self.index = index
         self.handle = handle
         self.extensions = tuple(extensions)
         self.driver = driver or ''
+        self.device_file = device_file or ''
+        self.render_node = render_node or ''
 
     @property
     def software(self) -> bool:
@@ -169,12 +182,32 @@ def devices(query=_query_handles) -> tuple:
     handles = query()
     if not handles:
         return ()
-    return tuple(
-        DeviceInfo(
-            index=index,
-            handle=handle,
-            extensions=tuple(_device_string(handle, EGL_EXTENSIONS).split()),
-            driver=_device_string(handle, EGL_DRIVER_NAME_EXT),
-        )
-        for index, handle in enumerate(handles)
+    return tuple(_describe(index, handle) for index, handle in enumerate(handles))
+
+
+#: The device string each optional extension answers, by the attribute it fills.
+_FILE_QUERIES = (
+    ('device_file', 'EGL_EXT_device_drm', EGL_DRM_DEVICE_FILE_EXT),
+    ('render_node', 'EGL_EXT_device_drm_render_node', EGL_DRM_RENDER_NODE_FILE_EXT),
+)
+
+
+def _describe(index, handle):
+    """The :class:`DeviceInfo` of one device.
+
+    A file is asked for only where the device advertises the extension that
+    defines its query.
+    """
+    extensions = tuple(_device_string(handle, EGL_EXTENSIONS).split())
+    files = {
+        attribute: _device_string(handle, token)
+        for attribute, extension, token in _FILE_QUERIES
+        if extension in extensions
+    }
+    return DeviceInfo(
+        index=index,
+        handle=handle,
+        extensions=extensions,
+        driver=_device_string(handle, EGL_DRIVER_NAME_EXT),
+        **files,
     )

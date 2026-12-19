@@ -78,9 +78,9 @@ EGL, on Linux and Android
 
 ``EGL_EXT_device_enumeration`` lets a program render on a device it names,
 with no display server.  :py:mod:`OpenGL.EGL.devices` reports those devices:
-which exist, which extensions each advertises, its driver name, and whether it
-rasterises on the CPU.  Selecting a device handle takes three separate
-extensions and two string queries, and the module wraps those steps.
+which exist, which extensions each advertises, its driver name, whether it
+rasterises on the CPU, and the DRM device files that name it.  Each fact is an
+optional extension's string query, and the module wraps those steps.
 
 ::
 
@@ -115,6 +115,17 @@ What it reports
 ``DeviceInfo.driver``
    The driver's name, from ``EGL_DRIVER_NAME_EXT``.  ``''`` when the device
    does not support the query.
+``DeviceInfo.device_file``
+   The device's DRM node, such as ``/dev/dri/card1``, from
+   ``EGL_DRM_DEVICE_FILE_EXT`` (``EGL_EXT_device_drm``).  ``''`` when the device
+   does not advertise the extension.
+``DeviceInfo.render_node``
+   The device's DRM render node, such as ``/dev/dri/renderD128``, from
+   ``EGL_DRM_RENDER_NODE_FILE_EXT`` (``EGL_EXT_device_drm_render_node``): the
+   node a process opens to allocate buffers and render without display rights,
+   and the device a Wayland compositor names to its clients.  ``''`` when the
+   device does not advertise the extension, or advertises it and has no render
+   node, as Mesa's software device does.
 ``DeviceInfo.software``
    Whether this device rasterises on the CPU.  See below.
 

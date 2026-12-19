@@ -111,6 +111,58 @@ class TestEnumeration:
         """A system with no device enumeration has no devices to report, not an error."""
         assert devices_module.devices(query=lambda: None) == ()
 
+    def test_a_drm_device_names_its_device_file(self, found):
+        drm = [device for device in found if 'EGL_EXT_device_drm' in device.extensions]
+        if not drm:
+            pytest.skip('no EGL device here advertises EGL_EXT_device_drm')
+        for device in drm:
+            assert os.path.exists(device.device_file), device
+
+    def test_a_drm_device_names_its_render_node(self, found):
+        """The node a process opens to render without display rights."""
+        nodes = [device for device in found
+                 if 'EGL_EXT_device_drm_render_node' in device.extensions
+                 and not device.software]
+        if not nodes:
+            pytest.skip('no GPU here advertises EGL_EXT_device_drm_render_node')
+        for device in nodes:
+            assert os.path.basename(device.render_node).startswith('renderD'), device
+            assert os.path.exists(device.render_node), device
+
+    def test_a_device_with_no_render_node_names_none(self, found):
+        """Mesa's software device advertises the extension and has no node;
+        the query answers nothing for it."""
+        for device in found:
+            if device.render_node:
+                assert os.path.exists(device.render_node), device
+
+
+class TestDeviceFiles:
+    def test_a_device_made_without_them_names_none(self):
+        assert info().device_file == '' and info().render_node == ''
+
+    def test_they_are_kept_as_given(self):
+        device = info(device_file='/dev/dri/card1', render_node='/dev/dri/renderD128')
+        assert (device.device_file, device.render_node) == (
+            '/dev/dri/card1', '/dev/dri/renderD128')
+
+    def test_a_device_without_the_extensions_is_not_asked(self, monkeypatch):
+        """Each query is an optional extension's, and asking a device that does
+        not advertise it records an EGL error."""
+        asked = []
+
+        def query(handle, token):
+            asked.append(int(token))
+            return b''
+
+        monkeypatch.setattr(devices_module, 'eglQueryDeviceStringEXT', query)
+        found = devices_module.devices(query=lambda: [ctypes.c_void_p(1)])
+        assert found[0].device_file == '' and found[0].render_node == ''
+        assert set(asked) == {
+            int(devices_module.EGL_EXTENSIONS),
+            int(devices_module.EGL_DRIVER_NAME_EXT),
+        }
+
 
 class TestADeviceIsIdentifiedByItsHandle:
     """``index`` is a property of one enumeration and ``handle`` is the device.

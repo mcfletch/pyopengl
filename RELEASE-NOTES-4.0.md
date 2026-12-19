@@ -127,6 +127,9 @@ Changes since the 3.x series.
   declares as pointer-sized integers. The GLX entry points that return X11
   identifiers, such as `glXGetCurrentDrawable` and `glXCreatePixmap`, return
   them as integers under the compiled layer, as under ctypes.
+- `OpenGL.EGL.devices.DeviceInfo` has `device_file` and `render_node`
+  attributes: the paths of the device's DRM node and DRM render node, or `''`
+  where it has none.
 - EGL defines every constant that a feature or extension in the EGL registry
   requires, including those of extensions that add no entry points, such as
   `EGL_MESA_platform_surfaceless` and `EGL_EXT_present_opaque`. The null
