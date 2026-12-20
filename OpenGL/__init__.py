@@ -413,6 +413,11 @@ FormatHandler(
         "ctypes.c_ulong",
         "ctypes.c_long",
         "ctypes.c_longlong",
+        "ctypes.c_ulonglong",
+        "ctypes.c_byte",
+        "ctypes.c_ubyte",
+        "ctypes.c_short",
+        "ctypes.c_ushort",
     ],
     isOutput=True,
 )
