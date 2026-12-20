@@ -212,6 +212,42 @@ class TestGraphics:
         assert pixel(size - 3, size - 3) == (0, 0, 255, 255)
 
 
+class TestWhatACallDoesNotRepeat:
+    def test_a_command_makes_its_function_object_once_for_a_device(self, device, api):
+        if api.implementation_name != 'ctypes':
+            pytest.skip('the C implementation keeps its own')
+        from OpenGL._vk import ctypes_impl
+        command = api.module.command('vkCmdSetLineWidth')
+        ctypes_impl._handles[int(device.handle)].callables.pop(command, None)  # noqa: SLF001 the table, to start the command's function object afresh
+        made = []
+        real = command._function_type  # noqa: SLF001 the prototype, to count what is made from it
+        command._function_type = lambda: (lambda address: made.append(address) or real()(address))  # noqa: SLF001 counted in place of the prototype
+        try:
+            device.run(lambda commands: [api.vkCmdSetLineWidth(commands, 1.0) for _ in range(5)])
+        finally:
+            del command._function_type
+        assert len(made) == 1
+
+    def test_numbers_are_taken_as_the_type_the_command_declares(self, device, api):
+        calls = []
+
+        def record(commands):
+            api.vkCmdSetLineWidth(commands, 1)
+            api.vkCmdSetLineWidth(commands, 1.0)
+            api.vkCmdSetStencilReference(commands, api.VK_STENCIL_FACE_FRONT_BIT, True)
+            api.vkCmdSetStencilReference(commands, api.VK_STENCIL_FACE_FRONT_BIT, 255)
+            calls.append(True)
+
+        device.run(record)
+        assert calls
+
+    def test_a_flag_or_a_float_where_an_integer_is_declared_is_judged_as_before(self, device, api):
+        with pytest.raises((TypeError, OverflowError)):
+            device.run(lambda commands: api.vkCmdSetStencilReference(commands, 1, 2.5))
+        with pytest.raises(OverflowError):
+            device.run(lambda commands: api.vkCmdSetStencilReference(commands, 1, 1 << 33))
+
+
 class TestRefusals:
     def test_a_failed_command_raises_its_class(self, device, api):
         with pytest.raises(vk.VkError) as caught:

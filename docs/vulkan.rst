@@ -154,6 +154,11 @@ The commands are implemented in C in ``PyOpenGL_accelerate``
 (``OpenGL_accelerate.vkdispatch``), and in ctypes where that is not installed,
 on PyPy, and with ``PYOPENGL_DISPATCH=ctypes``.  ``vk.implementation()`` says
 which is in use.  Both give the same results and raise the same errors.
+``OpenGL._vk.unavailable_reason()`` gives the reason the C implementation is not
+in use, such as a ``PyOpenGL_accelerate`` built for another PyOpenGL version.  A
+program that records hundreds of commands a frame is several times faster in C:
+a ctypes call costs 1.3 to 3.2 µs on the machine below, against 0.35 to 0.6 µs
+for the same commands in C.
 
 Time per call while recording a command buffer, on lavapipe, an AMD Ryzen AI
 Max+ 395, CPython 3.12.3:

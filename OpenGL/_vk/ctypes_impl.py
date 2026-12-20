@@ -40,9 +40,20 @@ _RANGES = {
 }
 
 
+@functools.lru_cache(maxsize=None)
 def _width(base):
     """The token a number of type ``base`` is checked as."""
     return base.split(':')[2] if base.startswith('E:') else base
+
+
+@functools.lru_cache(maxsize=None)
+def _numeric(base):
+    """How a number of type ``base`` is converted: ``(width, low, high)``, the range being that of its width, and None for ``low`` and ``high`` where it is a float."""
+    width = _width(base)
+    if width in ('f32', 'f64'):
+        return width, None, None
+    low, high = _RANGES['u64' if width == 'ptr' else width]
+    return width, low, high
 
 
 # -- the tables commands are looked up in -----------------------------------------------
@@ -56,6 +67,8 @@ class _Table:
         self.instance = instance
         self._get_proc = get_proc
         self.addresses = {}
+        #: Each command's function object for this table, made at its first call.
+        self.callables = {}
 
     def get(self, name):
         found = self.addresses.get(name)
@@ -123,8 +136,16 @@ def registered(handle):
 # -- argument conversion ----------------------------------------------------------------
 
 
+@functools.lru_cache(maxsize=None)
+def _wanted(base):
+    """The handle class a parameter of type ``base`` (``H:...`` or ``D:...``) takes."""
+    return structs.handle_class(base[2:])
+
+
 class _Call:
     """One call: converts the arguments of ``command`` and holds what they point at."""
+
+    __slots__ = ('command', 'args', 'keep')
 
     def __init__(self, command, args):
         self.command = command
@@ -135,15 +156,14 @@ class _Call:
         raise kind('%s: %s' % (self.command.__name__, message % values))
 
     def number(self, name, base, value):
-        width = _width(base)
-        if width in ('f32', 'f64'):
+        width, low, high = _numeric(base)
+        if low is None:
             return float(value)
         if width == 'ptr':
             if value is None:
                 return 0
             if isinstance(value, ctypes.c_void_p):
                 return value.value or 0
-        low, high = _RANGES['u64' if width == 'ptr' else width]
         number = operator.index(value)
         if not low <= number < high:
             self.fail(OverflowError, '%s is %d, outside the range of its type', name, number)
@@ -154,7 +174,7 @@ class _Call:
             if value is None:
                 return 0
             if isinstance(value, VkHandle):
-                wanted = structs.handle_class(base[2:])
+                wanted = _wanted(base)
                 if not isinstance(value, wanted):
                     self.fail(TypeError, '%s needs a %s, not a %s', name, wanted.__name__, type(value).__name__)
                 return int(value)
@@ -459,12 +479,39 @@ def _array_output(call, parameter, count, given):
 # -- commands ---------------------------------------------------------------------------------
 
 
+#: What the call does with a parameter, from its operation: the dispatch handle, a trailing output, memory
+#: the caller manages for a count, or an input converted by :meth:`_Call.input`.
+_DISPATCH, _OUTPUT, _MANAGED, _INPUT = range(4)
+_OUTPUTS = frozenset(('out', 'out_pointer', 'out_struct', 'out_array', 'out_bytes'))
+_MANAGED_OPS = frozenset(('count', 'items', 'blob'))
+
+
 class _Parameter:
-    __slots__ = ('name', 'op', 'base', 'stars', 'optional', 'length')
+    __slots__ = ('name', 'op', 'base', 'stars', 'optional', 'length', 'kind', 'plain')
 
     def __init__(self, name, op, base, stars, optional, length):
         self.name, self.op, self.base = name, op, base
         self.stars, self.optional, self.length = stars, optional, length
+        if op == 'dispatch':
+            self.kind = _DISPATCH
+        elif op in _OUTPUTS:
+            self.kind = _OUTPUT
+        elif op in _MANAGED_OPS:
+            self.kind = _MANAGED
+        else:
+            self.kind = _INPUT
+        #: For a number or handle most calls give as it is: ``(type, low, high)``, the type of such a value
+        #: besides ``int`` and the range it may be in, so that the call can take it without conversion.
+        self.plain = None
+        if self.kind == _INPUT and not stars:
+            if op == 'value':
+                width, low, high = _numeric(base)
+                if low is None:
+                    self.plain = (float, float('-inf'), float('inf'))
+                elif width != 'ptr':
+                    self.plain = (int, low, high)
+            elif op == 'handle':
+                self.plain = (_wanted(base), 0, 1 << 64)
 
 
 class Command:
@@ -491,6 +538,8 @@ class Command:
         self._count = count
         self.argNames = tuple(parameter.name for parameter in self._parameters)
         self._prototype = None
+        self._checked = result == 'E:VkResult:i32'
+        self._void = result == 'void'
 
     def __repr__(self):
         return '<Vulkan command %s (ctypes)>' % self.__name__
@@ -521,6 +570,13 @@ class Command:
         if not self._parameters or self._parameters[0].op != 'dispatch':
             return _global, 0
         parameter = self._parameters[0]
+        if isinstance(handle, VkHandle) and handle and isinstance(handle, _wanted(parameter.base)):
+            # The handle of the type the command is dispatched on, which is what a caller gives.
+            value = int(handle)
+            table = _handles.get(value)
+            if table is None:
+                support.unregistered(self.__name__, value)
+            return table, value
         if handle is None or (type(handle) is int and not handle):
             if parameter.optional:
                 return _global, 0
@@ -559,10 +615,12 @@ class Command:
         table, dispatch = self._table(args[0] if args else None)
         if self._forgets and not dispatch:
             return None
-        function = table.get(self.__name__)
-        if not function:
-            support.missing(self.__name__, self.extension)
-        function = self._function_type()(function)
+        function = table.callables.get(self)
+        if function is None:
+            address = table.get(self.__name__)
+            if not address:
+                support.missing(self.__name__, self.extension)
+            function = table.callables[self] = self._function_type()(address)
         call = _Call(self, args)
         if self._count >= 0 and (given <= self._count or args[self._count] is None):
             return self._enumerate(call, function, table, dispatch)
@@ -570,16 +628,25 @@ class Command:
         outputs = []
         managed = self._count >= 0
         for index, parameter in enumerate(parameters):
+            kind = parameter.kind
+            if kind == _INPUT and index < given and not (managed and index > self._count):
+                value = args[index]
+                plain = parameter.plain
+                if plain is not None:
+                    found = type(value)
+                    if (found is plain[0] or found is int) and plain[1] <= value < plain[2]:
+                        values[index] = value if found is int or found is float else int(value)
+                        continue
+                values[index] = call.input(parameter, value)
+                continue
             value = args[index] if index < given else None
-            if parameter.op == 'dispatch':
+            if kind == _DISPATCH:
                 values[index] = dispatch
-            elif parameter.op in ('out', 'out_pointer', 'out_struct', 'out_array', 'out_bytes') and not (
-                managed and index > self._count
-            ):
+            elif kind == _OUTPUT and not (managed and index > self._count):
                 output = _output(call, parameter, value)
                 outputs.append(output)
                 values[index] = output.address
-            elif parameter.op in ('count', 'items', 'blob') or (managed and index > self._count):
+            elif kind == _MANAGED or (managed and index > self._count):
                 values[index] = call.writable(parameter.name, value, 0)
                 if index == self._count:
                     # Written even when only counting; the array may be NULL.
@@ -589,8 +656,12 @@ class Command:
             else:
                 values[index] = call.input(parameter, value)
         result = function(*values)
-        self._check(result)
-        self._after(table, dispatch, outputs)
+        if self._checked and result < 0:
+            support.raise_result(result, self.__name__)
+        if self._registers or self._forgets:
+            self._after(table, dispatch, outputs)
+        if self._void and not outputs:
+            return None
         return self._returned(result, [output.read() for output in outputs])
 
     def _merge(self, args, named):
