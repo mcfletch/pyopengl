@@ -247,15 +247,20 @@ def opaque(address, type_name):
 
     A pointer class, such as GL's ``GLsync`` or EGL's ``EGLDisplay``, gives an
     instance of that class.  Callers comparing two such values rely on this.
-    A pointer-sized scalar, which is how WGL declares ``HDC`` and similar
-    handles, gives a plain integer, because ctypes converts such a result to
-    one.  Both implementations return the same types, so a program sees the
-    same values on either.
+    A null instance is false and equals another null handle of its class, such
+    as ``EGL_NO_CONTEXT``.
+
+    A handle declared as a ctypes scalar gives what ctypes converts such a
+    result to: an integer, or None for a null pointer-sized one.  WGL declares
+    ``HDC`` and similar handles that way, and GLX its X11 identifiers, such as
+    ``GLXDrawable``.
     """
     cls = _declared_class(type_name)
-    if issubclass(cls, ctypes._SimpleCData) and getattr(cls, '_type_', None) == 'P':
-        return address
-    return ctypes.cast(ctypes.c_void_p(address), cls)
+    if not issubclass(cls, ctypes._SimpleCData):
+        return ctypes.cast(ctypes.c_void_p(address), cls)
+    value = cls(address)
+    # ctypes converts a result of a fundamental type and keeps a subclass of one.
+    return value.value if cls.__base__ is ctypes._SimpleCData else value
 
 
 def raise_gl_error(code, name, arguments=None, api=None):

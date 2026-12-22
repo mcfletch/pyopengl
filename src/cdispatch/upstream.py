@@ -12,7 +12,14 @@ from dataclasses import dataclass, field
 
 from . import emit_c, extract
 
-__all__ = ['Report', 'compare', 'load_baseline', 'new_drift', 'write_baseline']
+__all__ = [
+    'Report',
+    'compare',
+    'load_baseline',
+    'new_drift',
+    'shipped_enums',
+    'write_baseline',
+]
 
 #: Differences between the shipped tree and the registry that are already
 #: known and explained.  Recorded so that new drift is a failure while the
@@ -102,7 +109,7 @@ def _registry_commands(registry_root):
     return commands, enums
 
 
-def _shipped_enums(package_root):
+def shipped_enums(package_root):
     """Every constant name the shipped bindings define.
 
     From the declaration tables, and from any module still shipped beside them
@@ -174,7 +181,7 @@ def compare(package_root, registry_root):
         reason = emit_c.exclusion_reason(command) or 'unexplained'
         report.not_emitted.setdefault(reason, []).append('%s.%s' % key)
 
-    shipped_enum_names = _shipped_enums(package_root)
+    shipped_enum_names = shipped_enums(package_root)
     report.missing_enums = sorted(
         name for name in registry_enums if name not in shipped_enum_names
     )

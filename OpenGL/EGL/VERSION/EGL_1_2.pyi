@@ -32,6 +32,7 @@ EGL_RENDER_BUFFER: int
 EGL_RGB_BUFFER: int
 EGL_SINGLE_BUFFER: int
 EGL_SWAP_BEHAVIOR: int
+EGL_UNKNOWN: int
 EGL_VERTICAL_RESOLUTION: int
 
 def eglBindAPI(api: int) -> int: ...

@@ -266,11 +266,12 @@ ones.
 
 ## Keeping up with upstream
 
-`.github/workflows/registry-update.yml` pulls the registry weekly,
-regenerates, and opens a pull request when anything changed.
+`.github/workflows/registry-update.yml` pulls the registries weekly, runs
+`generate_egl.py` and `regenerate_c.py`, and opens a pull request when anything
+changed.
 
-The shipped tree already lags the registry — 7 commands, 3 argument-name
-differences, 158 enums — none of it caused by this work. Those are recorded in
+The shipped tree differs from the registries by 8 commands, 3 argument names
+and 266 enums. Those are recorded in
 `registry_baseline.json` with a reason, so the tooling reports only what is new
 since. After a deliberate regeneration, `python src/check_registry.py
 --write-baseline` records what remains.

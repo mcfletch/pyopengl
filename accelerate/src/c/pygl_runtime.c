@@ -1639,11 +1639,11 @@ PyObject *pygl_address_or_none(void *value)
     return PyLong_FromVoidPtr(value);
 }
 
+/* A returned handle.  support.opaque builds what the ctypes restype gives: for
+ * a null pointer, a null instance of a pointer class, or None for a
+ * pointer-sized scalar. */
 PyObject *pygl_opaque(void *value, const char *type_name)
 {
-    if (value == NULL) {
-        Py_RETURN_NONE;
-    }
     return PyObject_CallMethod(pygl_support, "opaque", "Ks",
                                (unsigned long long)(uintptr_t)value, type_name);
 }

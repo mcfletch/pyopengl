@@ -120,6 +120,18 @@ Changes since the 3.x series.
   `c_byte`, `c_ubyte`, `c_short`, `c_ushort` and `c_ulonglong` had no handler,
   and `c_uint64` is `c_ulonglong` on Windows, where
   `glGetQueryObjectui64v` therefore did not accept a `ctypes.c_uint64()`.
+- An EGL, GLX, WGL or GL entry point that returns a null handle returns the
+  same object under the compiled layer as under ctypes: a null handle that is
+  false and equals its sentinel, as in
+  `eglGetCurrentContext() == EGL_NO_CONTEXT`, or `None` for the handles WGL
+  declares as pointer-sized integers. The GLX entry points that return X11
+  identifiers, such as `glXGetCurrentDrawable` and `glXCreatePixmap`, return
+  them as integers under the compiled layer, as under ctypes.
+- EGL defines every constant that a feature or extension in the EGL registry
+  requires, including those of extensions that add no entry points, such as
+  `EGL_MESA_platform_surfaceless` and `EGL_EXT_present_opaque`. The null
+  handles (`EGL_NO_IMAGE`, `EGL_NO_SYNC`, `EGL_NO_CONFIG_KHR` and the others)
+  are typed objects that compare equal to a null handle from the driver.
 - `OpenGL.GLES3` exported ES 3.0 and 3.1 only. ES 3.2's 44 entry points and 213
   enums were bound in `OpenGL.GLES2.ES.VERSION_3_2`, so
   `from OpenGL.GLES3 import glDrawElementsBaseVertex` (or `glEnablei`,

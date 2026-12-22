@@ -1,12 +1,15 @@
 name: Khronos registry update
 
-# Pull the registry, regenerate the C dispatch layer, and say what changed.
+# Pull the registries, generate what they added, and say what changed.
 #
-# The registry gains entry points and enums continuously, and a gap in the
+# The registries gain entry points and enums continuously, and a gap in the
 # bindings is otherwise only noticed when somebody tries to call the thing that
-# is missing.  This runs weekly, opens a pull request when the regeneration
-# produces a diff, and puts the report in the body so the change can be read
-# without checking anything out.
+# is missing.  This runs weekly against `develop`, opens a pull request when
+# the regeneration produces a diff, and puts the report in the body so the
+# change can be read without checking anything out.  The run then fails if
+# anything is left that no generator writes.
+#
+# A schedule runs the copy of this file on the default branch.
 
 on:
   schedule:
@@ -24,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: develop
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,15 +63,15 @@ jobs:
             echo REPORT_EOF
           } >> "$GITHUB_OUTPUT"
 
-      - name: Regenerate the C dispatch layer
-        # Already fetched above.
-        run: python src/regenerate_c.py --no-fetch
+      - name: Declare what the EGL registry added
+        # Stops where a person is needed: a type, or a null handle, that
+        # OpenGL/raw/EGL/_types.py has to define.
+        run: python src/generate_egl.py
 
-      - name: Fail on drift nobody has looked at
-        # Exits non-zero only for what registry_baseline.json does not already
-        # record, so the run is quiet until the registry actually adds
-        # something.
-        run: python src/check_registry.py --new-only
+      - name: Regenerate the C dispatch layer
+        # --update-registries records the commits this run generated from, so
+        # the pull request says which registries its definitions came from.
+        run: python src/regenerate_c.py --update-registries
 
       - name: Open a pull request when the regeneration changed anything
         uses: peter-evans/create-pull-request@v6
@@ -91,7 +96,12 @@ jobs:
             is the one thing here that needs a person; everything else is
             table data.
           add-paths: |
-            src/c/generated
-            src/cdispatch/registry_baseline.json
-            OpenGL/_dispatch/_tables.py
-            OpenGL/*/__init__.pyi
+            OpenGL
+            accelerate/src/c/generated
+            src/cdispatch/registry_lock.json
+
+      - name: Fail on drift nobody has looked at
+        # After the pull request, so that what was generated is offered even
+        # where something else needs a person.  Exits non-zero only for what
+        # registry_baseline.json does not already record.
+        run: python src/check_registry.py --new-only

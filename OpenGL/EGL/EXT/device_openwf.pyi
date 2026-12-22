@@ -4,6 +4,7 @@ from typing import Any
 
 from OpenGL.raw.EGL._types import *
 
+EGL_OPENWF_DEVICE_EXT: int
 EGL_OPENWF_DEVICE_ID_EXT: int
 
 def glInitDeviceOpenwfEXT() -> bool: ...

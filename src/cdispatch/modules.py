@@ -222,15 +222,17 @@ def read_declaration_tables(package_root, apis):
 
 
 def read_modules(package_root, apis):
-    """Every generated module a table can describe.
+    """Every generated module a table can describe, in name order.
 
-    Read from the files where they are still shipped, and from the marshalled
-    tables where they are not.  The files are the source while they exist so
-    that generating from them can be compared with generating from the tables;
-    once they are gone the tables are the record, and reading them is what
-    makes regeneration in that tree reproduce the data rather than empty it.
+    The marshalled tables are the record, and a module that has a source file
+    is read from the file over its table entry: a generator that writes source
+    files therefore changes those modules and leaves the rest as the tables
+    have them.
     """
-    modules = []
+    found = {
+        module.name: module
+        for module in read_declaration_tables(package_root, apis)
+    }
     raw_root = os.path.join(package_root, 'raw')
     for api in apis:
         api_root = os.path.join(raw_root, api)
@@ -246,10 +248,8 @@ def read_modules(package_root, apis):
                     continue
                 module = read_module(package_root, os.path.join(directory, filename))
                 if module is not None and not module.hand_written:
-                    modules.append(module)
-    if not modules:
-        return read_declaration_tables(package_root, apis)
-    return modules
+                    found[module.name] = module
+    return [found[name] for name in sorted(found)]
 
 
 def _c_value(value):

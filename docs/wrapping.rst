@@ -141,7 +141,7 @@ Demotion needs a ctypes binding behind every C entry point. The binding is built
 Adding or changing an entry point
 ---------------------------------
 
-#. A new entry point from the registry - nothing to do by hand. Pull the registry, run ``python src/regenerate_c.py``, and the entry point appears. The weekly workflow in ``.github/workflows/registry-update.yml`` does this and opens a pull request when anything changed.
+#. A new EGL entry point or constant - ``python src/fetch_registries.py``, ``python src/generate_egl.py``, then ``python src/regenerate_c.py --update-registries``. The weekly workflow in ``.github/workflows/registry-update.yml`` does this and opens a pull request. :doc:`development` covers GL, GLX and WGL.
 #. A new argument convention (a sizing rule no existing annotation describes) - add a size spec to ``src/cdispatch/model.py``, extend ``src/cdispatch/extract.py`` to recognise it, and add a macro to ``accelerate/src/c/pygl.h`` for the generated C to use. ``tests/cdispatch/`` has a test file per family; write the test first.
 #. An entry point that needs hand-written C (one whose behaviour an annotation cannot describe) - add it to ``src/cdispatch/handwritten.py`` and write the body in ``accelerate/src/c/pygl_handwritten.c``. ``glShaderSource`` is an example. Its friendly form takes two arguments where the C entry point takes four, and the friendly module describes that by dropping the other two. ``handwritten.py`` names the friendly form's arguments, so the C can recognise that customisation as one it already performs. The entry point then stays in C instead of demoting to ctypes.
 #. A new array element type - one row in the element table and one ``ArrayDatatype`` subclass. It needs no new C and no change to any stub.
