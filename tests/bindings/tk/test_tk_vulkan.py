@@ -172,7 +172,7 @@ class TestInstance:
         try:
             frame = VulkanFrame(root, instance=bare, width=50, height=50)
             frame.pack()
-            with pytest.raises(Exception) as caught:
+            with pytest.raises(vulkan.VkError) as caught:
                 frame.waitForMap()
             assert frame.surfaceError is caught.value
             assert frame.surface is None

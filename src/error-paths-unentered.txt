@@ -62,8 +62,6 @@ GLES2/images.py::<module>::Exception::0  # not reached by any case
 GLES2/images.py::_coerce_image::GLError::0  # not reached by any case
 GLES2/images.py::_coerce_image::KeyError,Error::0  # not reached by any case
 GLES2/images.py::glReadPixels::GLError::0  # not reached by any case
-GLES2/vboimplementation.py::Implementation.__init__::AttributeError::0  # not reached by any case
-GLES3/vboimplementation.py::Implementation.__init__::AttributeError::0  # not reached by any case
 GLU/glunurbs.py::gluNurbsCurve::ValueError::0  # not reached by any case
 GLU/glunurbs.py::gluNurbsSurface::ValueError::0  # not reached by any case
 GLU/glustruct.py::GLUStruct.addCallback::ArgumentError::0  # not reached by any case
@@ -83,7 +81,7 @@ GLUT/special.py::GLUTTimerCallback.__call__.deregister::<finally>::0  # not reac
 Tk/glx.py::GLXContext.setSwapInterval::Exception::0  # not reached by any case
 Tk/togl.py::loadTogl::TclError::0  # not reached by any case
 Tk/togl.py::toglLibraryPath::NameError::0  # not reached by any case
-Tk/widget.py::GLFrame.stopAnimation::TclError::0  # not reached by any case
+Tk/widget.py::NativeFrame.stopAnimation::TclError::0  # not reached by any case
 Tk/win32.py::WGLContext.__init__::Exception::0  # not reached by any case
 Tk/win32.py::WGLContext._create::<finally>::0  # not reached by any case
 Tk/win32.py::WGLContext._withProbeContext.probe::<finally>::0  # not reached by any case
