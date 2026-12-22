@@ -33,7 +33,7 @@ on:
     # a great many of them are Windows- or macOS-only, so the test cannot be
     # run where it is written and pushing the branch is how it is run at all.
     # See plans/ISSUE-TRIAGE.md.
-    branches: [develop, 'issue/**']
+    branches: [develop, 'maintenance/**', 'issue/**']
   workflow_dispatch:
     inputs:
       tests:

@@ -116,6 +116,10 @@ Changes since the 3.x series.
 
 ## Binding fixes
 
+- A scalar output argument takes a `ctypes` value of any integer width.
+  `c_byte`, `c_ubyte`, `c_short`, `c_ushort` and `c_ulonglong` had no handler,
+  and `c_uint64` is `c_ulonglong` on Windows, where
+  `glGetQueryObjectui64v` therefore did not accept a `ctypes.c_uint64()`.
 - `OpenGL.GLES3` exported ES 3.0 and 3.1 only. ES 3.2's 44 entry points and 213
   enums were bound in `OpenGL.GLES2.ES.VERSION_3_2`, so
   `from OpenGL.GLES3 import glDrawElementsBaseVertex` (or `glEnablei`,
