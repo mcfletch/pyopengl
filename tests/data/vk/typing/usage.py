@@ -5,7 +5,7 @@ errors.  It is never run: ``assert_type`` states what the checker infers.
 """
 
 import ctypes
-from typing import assert_type
+from typing_extensions import assert_type
 
 from OpenGL import vk
 from OpenGL.raw.vk._types import VkBuffer, VkInstance, VkMemoryRequirements, VkPhysicalDevice, VkQueue

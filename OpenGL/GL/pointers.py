@@ -114,8 +114,8 @@ def wrapPointerFunction( name, baseFunction, glType, arrayType,startArgs, defaul
     # changes which arguments the entry point takes, as removing size, type
     # and stride does here.  Ignoring the return value would give the typed
     # variant the base function's signature.
+    arrayModuleType = arraydatatype.GL_CONSTANT_TO_ARRAY_TYPE[ glType ]
     if arrayType:
-        arrayModuleType = arraydatatype.GL_CONSTANT_TO_ARRAY_TYPE[ glType ]
         function = function.setPyConverter( pointer_name, arrayhelpers.asArrayType(arrayModuleType) )
     else:
         function = function.setPyConverter( pointer_name, arrayhelpers.AsArrayOfType(pointer_name,'type') )

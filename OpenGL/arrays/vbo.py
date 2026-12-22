@@ -91,6 +91,26 @@ class Implementation(object):
     GL_TRANSFORM_FEEDBACK_BUFFER'''.split()
     available = False
 
+    def bind_names(self, *sources):
+        """Set each of EXPORTED_NAMES from the first of ``sources`` that has it
+
+        A name is looked up as written and then with the ``OES`` suffix.  A
+        function that no source has raises :exc:`AttributeError`; a constant
+        that none has is one the API lacks, and is left unset.
+        """
+        for name in self.EXPORTED_NAMES:
+            for source in sources:
+                value = getattr(source, name, getattr(source, name + 'OES', None))
+                if value is not None:
+                    setattr(self, name, value)
+                    break
+            else:
+                if name.startswith('gl'):
+                    raise AttributeError(
+                        'No buffer object function %s in %s'
+                        % (name, ', '.join(source.__name__ for source in sources))
+                    )
+
     def _arbname(self, name):
         return (
             (name.startswith('gl') and name.endswith('ARB'))

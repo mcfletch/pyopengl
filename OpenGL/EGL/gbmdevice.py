@@ -79,8 +79,8 @@ def open_device(path):
     Returns a GBMDevice, an opaque pointer.
     """
     if isinstance(path,int):
+        devices = enumerate_devices()
         try:
-            devices = enumerate_devices()
             path = devices[path]
         except IndexError:
             raise RuntimeError('Only %s devices available, cannot use 0-index %s'%(len(devices),path)) from None
