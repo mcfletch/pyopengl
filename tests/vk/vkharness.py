@@ -205,6 +205,17 @@ def silent(made: Device, unknown: Sequence[str] = ()) -> None:
     made.messages.clear()
 
 
+def serves_headless_surface(api: Api, physical: Any) -> bool:
+    """Whether the driver of ``physical`` makes headless surfaces.
+
+    The loader lists VK_EXT_headless_surface where any installed driver has it.  NVIDIA's does not,
+    and segfaults in every query of such a surface.
+    """
+    driver = api.VkPhysicalDeviceDriverProperties()
+    api.vkGetPhysicalDeviceProperties2(physical, api.VkPhysicalDeviceProperties2(pNext=driver))
+    return int(driver.driverID) != api.VK_DRIVER_ID_NVIDIA_PROPRIETARY
+
+
 class Device:
     """An instance, a device with one graphics and compute queue, and the objects made on it.
 
@@ -237,6 +248,7 @@ class Device:
         if missing:
             pytest.skip('the instance does not offer %s' % ', '.join(missing))
         instance_extensions = list(instance_extensions)
+        self.headless = 'VK_EXT_headless_surface' in instance_extensions
         if 'VK_EXT_debug_utils' in offered and 'VK_EXT_debug_utils' not in instance_extensions:
             instance_extensions.append('VK_EXT_debug_utils')
         self.version = version = version or api.VK_API_VERSION_1_3
@@ -282,6 +294,8 @@ class Device:
                        extra_queues: Sequence[int] = ()) -> None:
         api = self.api
         candidates = api.vkEnumeratePhysicalDevices(self.instance)
+        if self.headless:
+            candidates = [each for each in candidates if serves_headless_surface(api, each)]
         for physical in candidates:
             offered = {e.extensionName.decode() for e in api.vkEnumerateDeviceExtensionProperties(physical, None)}
             properties = api.vkGetPhysicalDeviceProperties(physical)

@@ -549,8 +549,13 @@ says why in its docstring and checks that the command resolves on a device that
 enabled its extension.
 
 Known faults of the drivers this suite runs on, each shown with a plain ctypes
-call that does not involve PyOpenGL:
+call that does not involve PyOpenGL unless it says otherwise:
 
+- NVIDIA's driver has no `VK_EXT_headless_surface`, which the loader lists where
+  another driver has it, and every query of such a surface segfaults on an NVIDIA
+  device (shown with `OpenGL.vk`: with only `nvidia_icd.json` the extension is not
+  listed).  `vkharness.Device` leaves NVIDIA devices out where a test asks for a
+  headless surface;
 - `vkReleaseSwapchainImagesEXT` on a headless swapchain dumps core in Mesa on
   both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
   on RADV (llvmpipe offers no present wait), so the tests check that they
