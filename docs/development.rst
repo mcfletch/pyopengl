@@ -422,6 +422,16 @@ A few of the larger ones, such as :py:mod:`OpenGL.GL.ARB.shader_objects` and
 the generated code.  Those wrappers live under ``OpenGL.GL.*``, with the
 generated API underneath them in ``OpenGL.raw.*``.
 
+Branches
+--------
+
+``develop`` carries the newest release line and ``master`` what it has
+released.  An older line has its own pair, such as ``maintenance/4.0.x`` for the
+work and ``release/4.0.x`` for what has been released from it.  Make changes to
+a line on ``develop`` or on its ``maintenance/`` branch, where the tests run.
+A push to ``master`` or to a ``release/`` branch publishes to PyPI any version
+that is not there yet, so those branches only receive a release.
+
 Running the tests and the gates
 -------------------------------
 
