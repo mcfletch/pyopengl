@@ -1,0 +1,16 @@
+#version 450
+
+// Writes the colours of the four texels of a 2x2 texture, read through a sampler that
+// the pipeline layout embeds, as packed RGBA8 words.
+layout(local_size_x = 1) in;
+
+layout(set = 0, binding = 0) uniform sampler samp;
+layout(set = 1, binding = 0) uniform texture2D tex;
+layout(set = 1, binding = 1) buffer Out { uint words[]; };
+
+void main() {
+    for (uint index = 0; index < 4; index++) {
+        vec2 at = vec2(0.25 + 0.5 * float(index & 1u), 0.25 + 0.5 * float(index >> 1u));
+        words[index] = packUnorm4x8(textureLod(sampler2D(tex, samp), at, 0.0));
+    }
+}

@@ -1,0 +1,12 @@
+"""The names VK_KHR_shader_float16_int8 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_SHADER_FLOAT16_INT8_EXTENSION_NAME as VK_KHR_SHADER_FLOAT16_INT8_EXTENSION_NAME,
+    VK_KHR_SHADER_FLOAT16_INT8_SPEC_VERSION as VK_KHR_SHADER_FLOAT16_INT8_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES_KHR,
+    VkPhysicalDeviceFloat16Int8FeaturesKHR as VkPhysicalDeviceFloat16Int8FeaturesKHR,
+    VkPhysicalDeviceShaderFloat16Int8FeaturesKHR as VkPhysicalDeviceShaderFloat16Int8FeaturesKHR,
+)
+
+def vkInitShaderFloat16Int8KHR(physicalDevice: int | None = None) -> bool: ...

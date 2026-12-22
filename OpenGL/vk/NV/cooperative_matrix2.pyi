@@ -1,0 +1,15 @@
+"""The names VK_NV_cooperative_matrix2 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME as VK_NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME,
+    VK_NV_COOPERATIVE_MATRIX_2_SPEC_VERSION as VK_NV_COOPERATIVE_MATRIX_2_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV as VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV,
+    VkCooperativeMatrixFlexibleDimensionsPropertiesNV as VkCooperativeMatrixFlexibleDimensionsPropertiesNV,
+    VkPhysicalDeviceCooperativeMatrix2FeaturesNV as VkPhysicalDeviceCooperativeMatrix2FeaturesNV,
+    VkPhysicalDeviceCooperativeMatrix2PropertiesNV as VkPhysicalDeviceCooperativeMatrix2PropertiesNV,
+    vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV as vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV,
+)
+
+def vkInitCooperativeMatrix2NV(physicalDevice: int | None = None) -> bool: ...

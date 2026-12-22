@@ -5,6 +5,7 @@ its core version or extension requires.  The ``OpenGL.raw.vk`` modules of the
 same names have no files: :class:`RawModuleFinder` builds them on import.
 """
 
+import importlib.abc
 import importlib.machinery
 import sys
 
@@ -84,7 +85,7 @@ def has_extension(name, kind, physical_device=None):
     return any(properties.extensionName == encoded for properties in found)
 
 
-class RawModuleFinder:
+class RawModuleFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
     """Builds the ``OpenGL.raw.vk`` modules of the registry's versions and extensions."""
 
     def find_spec(self, name, path=None, target=None):

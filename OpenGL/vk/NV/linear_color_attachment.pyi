@@ -1,0 +1,11 @@
+"""The names VK_NV_linear_color_attachment declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV as VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV,
+    VK_NV_LINEAR_COLOR_ATTACHMENT_EXTENSION_NAME as VK_NV_LINEAR_COLOR_ATTACHMENT_EXTENSION_NAME,
+    VK_NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION as VK_NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV,
+    VkPhysicalDeviceLinearColorAttachmentFeaturesNV as VkPhysicalDeviceLinearColorAttachmentFeaturesNV,
+)
+
+def vkInitLinearColorAttachmentNV(physicalDevice: int | None = None) -> bool: ...

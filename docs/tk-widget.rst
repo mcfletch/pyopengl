@@ -106,6 +106,39 @@ Several widgets in one program each get their own context, and ``makeCurrent()``
 
 Before a widget destroys its context, it closes any ``glBegin`` block left open on that context. Destroying a context inside a ``glBegin`` block is undefined behaviour, and a driver may crash. Your own ``redraw`` should still close its blocks: ``glBegin(...)`` then ``try: ... finally: glEnd()``.
 
+Vulkan
+------
+
+``OpenGL.Tk.VulkanFrame`` is the same kind of frame for Vulkan. It owns a ``VkSurfaceKHR`` on its own native window and leaves the device, the swapchain and the frames to the program. It makes the surface through ``VK_KHR_xlib_surface`` on X11 and ``VK_KHR_win32_surface`` on Windows; macOS (Aqua) has no Vulkan surface here.
+
+::
+
+   import tkinter
+   from OpenGL.Tk import VulkanFrame
+
+   class Scene(VulkanFrame):
+       def initvk(self):                  # once, with self.surface made
+           self.swapchain = make_swapchain(self.instance, self.surface, self.size)
+
+       def reshape(self, width, height):  # the widget's new size
+           self.swapchain = make_swapchain(self.instance, self.surface, (width, height))
+
+       def redraw(self):                  # per frame
+           present_a_frame(self.swapchain)
+
+       def releasevk(self):               # before the surface is destroyed
+           destroy_swapchain(self.swapchain)
+
+   root = tkinter.Tk()
+   Scene(root, width=640, height=480).pack(fill='both', expand=True)
+   root.mainloop()
+
+The surface is made when the window is mapped, as the GL context is, and ``waitForMap()`` and ``startAnimation()`` work the same way. A failure to make it is stored in ``surfaceError`` and raised by ``waitForMap()`` and ``render()``.
+
+An instance needs the extensions that ``surface_extensions(widget)`` names. A widget made without an ``instance`` makes one with those extensions and destroys it with the widget. A program that has its own instance enables the extensions there and passes it with ``instance=``; the widget leaves it alone. ``reshape`` is called with the size in pixels whenever it changes, first when the window is mapped. ``releasevk`` runs once when the widget is destroyed, so a swapchain can be destroyed before its surface.
+
+``GLFrame`` and ``VulkanFrame`` share ``NativeFrame``, which holds ``waitForMap()``, ``startAnimation()`` and ``stopAnimation()``.
+
 Togl, and the widgets that used it
 ----------------------------------
 

@@ -1,0 +1,19 @@
+"""The names VK_NV_coverage_reduction_mode declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_COVERAGE_REDUCTION_MODE_MERGE_NV as VK_COVERAGE_REDUCTION_MODE_MERGE_NV,
+    VK_COVERAGE_REDUCTION_MODE_TRUNCATE_NV as VK_COVERAGE_REDUCTION_MODE_TRUNCATE_NV,
+    VK_NV_COVERAGE_REDUCTION_MODE_EXTENSION_NAME as VK_NV_COVERAGE_REDUCTION_MODE_EXTENSION_NAME,
+    VK_NV_COVERAGE_REDUCTION_MODE_SPEC_VERSION as VK_NV_COVERAGE_REDUCTION_MODE_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV as VK_STRUCTURE_TYPE_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV,
+    VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV as VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV,
+    VkCoverageReductionModeNV as VkCoverageReductionModeNV,
+    VkFramebufferMixedSamplesCombinationNV as VkFramebufferMixedSamplesCombinationNV,
+    VkPhysicalDeviceCoverageReductionModeFeaturesNV as VkPhysicalDeviceCoverageReductionModeFeaturesNV,
+    VkPipelineCoverageReductionStateCreateFlagsNV as VkPipelineCoverageReductionStateCreateFlagsNV,
+    VkPipelineCoverageReductionStateCreateInfoNV as VkPipelineCoverageReductionStateCreateInfoNV,
+    vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV as vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV,
+)
+
+def vkInitCoverageReductionModeNV(physicalDevice: int | None = None) -> bool: ...

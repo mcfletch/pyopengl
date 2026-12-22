@@ -72,6 +72,13 @@ tests/
 │   ├── glu_coverage.py
 │   └── test_*.py
 │
+├── vk/                     OpenGL.vk suite, see "The Vulkan tests"
+│   ├── conftest.py           the api and device fixtures
+│   ├── vkharness.py          Api, Device, require_device(), shader()
+│   ├── vkdraw.py             render pass, framebuffer, pipeline helpers
+│   ├── vk_coverage.py        entry-point coverage report
+│   └── test_*.py
+│
 ├── cdispatch/              the build-time code generator, which reads the
 │                             Khronos registry out of `src/` and emits the
 │                             C, the stubs and the tables `OpenGL/raw` is
@@ -449,6 +456,133 @@ error or checks the context version first.
 
 ```
 python gl/enum_age_audit.py
+```
+
+## The Vulkan tests
+
+`vk/` tests `OpenGL.vk`. The tests are plain pytest classes. They open no
+window: each draws or computes into an image or buffer of its own and reads it
+back. A test is skipped where the loader, the device, the version or the
+extension it needs is missing.
+
+A device test takes its commands from the `api` fixture, which runs it once
+under each implementation present (the C extension and ctypes):
+
+```python
+@pytest.fixture(params=IMPLEMENTATIONS)
+def api(request):
+    require_device()
+    return Api(request.param)
+
+
+@pytest.fixture
+def device(api):
+    made = Device(api)
+    yield made
+    made.close()
+```
+
+`Device(api, extensions=(), features=None, vulkan12=None, vulkan13=None,
+version=None, vulkan14=None, instance_extensions=(), extra_queues=())` makes an
+instance and a device with one graphics and compute queue. `version` is the API
+version asked for, 1.3 unless given. The dictionaries name further features to
+enable, `instance_extensions` names instance extensions, and `extra_queues`
+names queue flags (such as video decode) that get a queue of their own. It also
+has:
+
+- `buffer(size, usage, data=None, device_address=False)` and `image(width,
+  height, usage)`, each returning the object and, for a buffer, its memory, for
+  an image, its view; `allocate()` takes memory for requirements;
+- `write()`, `read()` and `address()` on that memory and on buffers;
+- `run(record, family=None)`, which records with `record(command_buffer)`,
+  submits to the queue of `family` and waits;
+- `transition()` and `copy_to_buffer()` for image layouts and read-back;
+- `own(destroy, handle)`, for `close()` to destroy the object.
+
+`feature_device()` and `generated_commands_device()` make the devices that
+Vulkan 1.4 features and device generated commands need. `vkrt.py` holds the ray
+tracing building blocks (acceleration structures over a triangle, the pipeline
+that traces it, its binding table, `trace_pixels()`), `vkvideo.py` the
+video ones (a decoder, its session and parameters, `decode_frame()`) and
+`vkdraw.py` the drawing and compute ones (`single_attachment_render_pass()`,
+`framebuffer_for()`, `flat_pipeline()`, `compute_setup()`, `triangle()`,
+`depth_stencil_image()`, `colour_pixels()`, `drawn_pixels()`), so
+the files that test several commands build one scene. `conftest.py` supplies
+the `api` fixture, which runs a test under each implementation, and a plain
+`device` fixture; a file that needs other features defines its own `device`.
+
+The Vulkan tests are type-checked with the rest of the project's mypy gate.
+`Api` takes the names of `OpenGL.vk` from the generated stub
+`OpenGL/_vk/namespace.pyi`, so a test function declares `api: Api` and
+`device: Device` and every command, structure and constant it uses is checked
+against the stubs. A value a fixture records for its tests goes in
+`device.options`.
+
+Where `VK_LAYER_KHRONOS_validation` is installed, `Device` enables it and
+`close()` fails the test on any error it reported. An error from the layer is a
+fault in the test or in the binding, so no test filters the messages. One
+exception is a test of an extension newer than the installed layer, where the
+layer reports the extension's structures and flags as unknown; that test names
+the text it passes over and the layer still checks the rest.
+
+Call the command under test with valid arguments and assert what it did: the
+bytes it copied, the pixels it drew, the value it returned. A handle that is not
+valid, or a null pointer where the specification requires an array, is undefined
+behaviour in the driver and usually ends the process.
+
+Shader sources are in `data/vk/`, with the compiled `.spv` files beside them.
+`data/vk/compile.py` rebuilds those and needs `glslangValidator`. `solid.h264`
+there is a one-frame H.264 stream (the command that made it is in
+`compile.py`) that the video decode test decodes and the encode test compares
+against.
+
+Each file is named for what it tests: `test_vk10_*`, `test_vk11_*`, `test_vk12_*`,
+`test_vk13_*` and `test_vk14_*` for the commands of those core versions,
+`test_vk_alias_*` for the KHR and EXT names of commands that reached core
+(called through the extension that names them), `test_vk_khr_*` and
+`test_vk_ext_*` for the commands of extensions that are not in core, and
+`test_vk_device.py`, `test_vk_headers.py`, `test_vk_modules.py`,
+`test_vk_raytracing.py` and `test_vk_stubs.py` (the `.pyi` stubs against the
+tables, and mypy over the programs in `data/vk/typing/`) for the rest.
+Where a command cannot be run in the container the test
+says why in its docstring and checks that the command resolves on a device that
+enabled its extension.
+
+Known faults of the drivers this suite runs on, each shown with a plain ctypes
+call that does not involve PyOpenGL:
+
+- `vkReleaseSwapchainImagesEXT` on a headless swapchain dumps core in Mesa on
+  both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
+  on RADV (llvmpipe offers no present wait), so the tests check that they
+  resolve and do not call them;
+- a validation layer older than an extension hands the driver the handles it
+  wrapped for the commands it does not know, and the driver dumps core on them, so
+  the pipeline binary test makes its device with `validation=False`;
+- llvmpipe dumps core in a dispatch that samples through an embedded immutable
+  sampler of a descriptor buffer layout (a sampler in a descriptor buffer works),
+  so that test skips there;
+- RADV reports a one byte capture replay size for acceleration structures and
+  similar objects and writes nothing, so those tests check distinct replay data
+  only where the size is more than one byte;
+- video decode and encode run on RADV only, since llvmpipe offers no video.
+
+`VK_DRIVER_FILES` selects the driver. Run both a hardware driver and lavapipe
+where the machine has them, since each accepts things the other does not:
+
+```
+python -m pytest tests/vk
+VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json python -m pytest tests/vk
+```
+
+`vk/vk_coverage.py` counts the commands this machine offers, by core version and
+extension, and how many of them a run called. `VK_CALL_LOG` names the file the
+run records its calls in. Only calls made through `api` that returned without
+raising are recorded.
+
+```
+VK_CALL_LOG=/tmp/vk-calls.log python -m pytest tests/vk
+python tests/vk/vk_coverage.py /tmp/vk-calls.log             # summary
+python tests/vk/vk_coverage.py /tmp/vk-calls.log --uncalled  # what is left
 ```
 
 ## The static gates

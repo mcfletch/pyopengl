@@ -41,7 +41,10 @@ def library():
     """The loader as a :class:`ctypes.CDLL`; :class:`LoaderUnavailable` where there is none."""
     global _library
     if _library is None:
-        loader = ctypes.WinDLL if sys.platform == 'win32' else ctypes.CDLL
+        if sys.platform == 'win32':
+            loader = ctypes.WinDLL
+        else:
+            loader = ctypes.CDLL
         failures = []
         for name in candidates():
             try:

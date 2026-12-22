@@ -135,7 +135,7 @@ def test_generation_is_current(tmp_path):
     from vkdispatch import generate
 
     copy = tmp_path / 'tree'
-    for relative in ('OpenGL/vk', 'OpenGL/raw/vk', 'accelerate/src/c/vk'):
+    for relative in ('OpenGL/vk', 'OpenGL/_vk', 'OpenGL/raw/vk', 'accelerate/src/c/vk'):
         shutil.copytree(os.path.join(ROOT, relative), copy / relative,
                         ignore=shutil.ignore_patterns('__pycache__'))
     written, _summary = generate.generate(os.path.join(CHECKOUT, 'registry'), str(copy))

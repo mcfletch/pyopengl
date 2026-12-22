@@ -1,0 +1,15 @@
+"""The names VK_KHR_vertex_attribute_divisor declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME as VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME,
+    VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION as VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_KHR,
+    VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_KHR as VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_KHR,
+    VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR as VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR,
+    VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR as VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR,
+    VkPipelineVertexInputDivisorStateCreateInfoKHR as VkPipelineVertexInputDivisorStateCreateInfoKHR,
+    VkVertexInputBindingDivisorDescriptionKHR as VkVertexInputBindingDivisorDescriptionKHR,
+)
+
+def vkInitVertexAttributeDivisorKHR(physicalDevice: int | None = None) -> bool: ...

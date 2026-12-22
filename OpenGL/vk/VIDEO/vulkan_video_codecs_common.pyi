@@ -1,0 +1,3 @@
+"""The names vulkan_video_codecs_common declares -- generated; regenerate with src/regenerate_vk.py."""
+
+def vkInitVulkanVideoCodecsCommonVIDEO(physicalDevice: int | None = None) -> bool: ...

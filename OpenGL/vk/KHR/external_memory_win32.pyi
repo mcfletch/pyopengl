@@ -1,0 +1,18 @@
+"""The names VK_KHR_external_memory_win32 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME as VK_KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME,
+    VK_KHR_EXTERNAL_MEMORY_WIN32_SPEC_VERSION as VK_KHR_EXTERNAL_MEMORY_WIN32_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR,
+    VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR,
+    VK_STRUCTURE_TYPE_MEMORY_GET_WIN32_HANDLE_INFO_KHR as VK_STRUCTURE_TYPE_MEMORY_GET_WIN32_HANDLE_INFO_KHR,
+    VK_STRUCTURE_TYPE_MEMORY_WIN32_HANDLE_PROPERTIES_KHR as VK_STRUCTURE_TYPE_MEMORY_WIN32_HANDLE_PROPERTIES_KHR,
+    VkExportMemoryWin32HandleInfoKHR as VkExportMemoryWin32HandleInfoKHR,
+    VkImportMemoryWin32HandleInfoKHR as VkImportMemoryWin32HandleInfoKHR,
+    VkMemoryGetWin32HandleInfoKHR as VkMemoryGetWin32HandleInfoKHR,
+    VkMemoryWin32HandlePropertiesKHR as VkMemoryWin32HandlePropertiesKHR,
+    vkGetMemoryWin32HandleKHR as vkGetMemoryWin32HandleKHR,
+    vkGetMemoryWin32HandlePropertiesKHR as vkGetMemoryWin32HandlePropertiesKHR,
+)
+
+def vkInitExternalMemoryWin32KHR(physicalDevice: int | None = None) -> bool: ...

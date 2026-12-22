@@ -1,0 +1,27 @@
+"""The names VK_NVX_binary_import declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DEBUG_REPORT_OBJECT_TYPE_CU_FUNCTION_NVX_EXT as VK_DEBUG_REPORT_OBJECT_TYPE_CU_FUNCTION_NVX_EXT,
+    VK_DEBUG_REPORT_OBJECT_TYPE_CU_MODULE_NVX_EXT as VK_DEBUG_REPORT_OBJECT_TYPE_CU_MODULE_NVX_EXT,
+    VK_NVX_BINARY_IMPORT_EXTENSION_NAME as VK_NVX_BINARY_IMPORT_EXTENSION_NAME,
+    VK_NVX_BINARY_IMPORT_SPEC_VERSION as VK_NVX_BINARY_IMPORT_SPEC_VERSION,
+    VK_OBJECT_TYPE_CU_FUNCTION_NVX as VK_OBJECT_TYPE_CU_FUNCTION_NVX,
+    VK_OBJECT_TYPE_CU_MODULE_NVX as VK_OBJECT_TYPE_CU_MODULE_NVX,
+    VK_STRUCTURE_TYPE_CU_FUNCTION_CREATE_INFO_NVX as VK_STRUCTURE_TYPE_CU_FUNCTION_CREATE_INFO_NVX,
+    VK_STRUCTURE_TYPE_CU_LAUNCH_INFO_NVX as VK_STRUCTURE_TYPE_CU_LAUNCH_INFO_NVX,
+    VK_STRUCTURE_TYPE_CU_MODULE_CREATE_INFO_NVX as VK_STRUCTURE_TYPE_CU_MODULE_CREATE_INFO_NVX,
+    VK_STRUCTURE_TYPE_CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX as VK_STRUCTURE_TYPE_CU_MODULE_TEXTURING_MODE_CREATE_INFO_NVX,
+    VkCuFunctionCreateInfoNVX as VkCuFunctionCreateInfoNVX,
+    VkCuFunctionNVX as VkCuFunctionNVX,
+    VkCuLaunchInfoNVX as VkCuLaunchInfoNVX,
+    VkCuModuleCreateInfoNVX as VkCuModuleCreateInfoNVX,
+    VkCuModuleNVX as VkCuModuleNVX,
+    VkCuModuleTexturingModeCreateInfoNVX as VkCuModuleTexturingModeCreateInfoNVX,
+    vkCmdCuLaunchKernelNVX as vkCmdCuLaunchKernelNVX,
+    vkCreateCuFunctionNVX as vkCreateCuFunctionNVX,
+    vkCreateCuModuleNVX as vkCreateCuModuleNVX,
+    vkDestroyCuFunctionNVX as vkDestroyCuFunctionNVX,
+    vkDestroyCuModuleNVX as vkDestroyCuModuleNVX,
+)
+
+def vkInitBinaryImportNVX(physicalDevice: int | None = None) -> bool: ...

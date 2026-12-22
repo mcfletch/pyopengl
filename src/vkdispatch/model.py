@@ -192,7 +192,7 @@ def _outputs(params, first):
         ):
             count = index
             break
-    result = []
+    result: list[tuple[str, tuple]] = []
     for index in range(first, len(params)):
         member = params[index]
         length = _length(member, params)

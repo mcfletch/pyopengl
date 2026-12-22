@@ -1,0 +1,12 @@
+"""The names VK_QCOM_multiview_per_view_render_areas declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_QCOM_MULTIVIEW_PER_VIEW_RENDER_AREAS_EXTENSION_NAME as VK_QCOM_MULTIVIEW_PER_VIEW_RENDER_AREAS_EXTENSION_NAME,
+    VK_QCOM_MULTIVIEW_PER_VIEW_RENDER_AREAS_SPEC_VERSION as VK_QCOM_MULTIVIEW_PER_VIEW_RENDER_AREAS_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM as VK_STRUCTURE_TYPE_MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM,
+    VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM as VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM,
+    VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM as VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM,
+)
+
+def vkInitMultiviewPerViewRenderAreasQCOM(physicalDevice: int | None = None) -> bool: ...

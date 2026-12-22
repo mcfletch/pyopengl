@@ -1,0 +1,19 @@
+"""The names VK_EXT_shader_module_identifier declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_EXT_SHADER_MODULE_IDENTIFIER_EXTENSION_NAME as VK_EXT_SHADER_MODULE_IDENTIFIER_EXTENSION_NAME,
+    VK_EXT_SHADER_MODULE_IDENTIFIER_SPEC_VERSION as VK_EXT_SHADER_MODULE_IDENTIFIER_SPEC_VERSION,
+    VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT as VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT,
+    VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT as VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT,
+    VK_STRUCTURE_TYPE_SHADER_MODULE_IDENTIFIER_EXT as VK_STRUCTURE_TYPE_SHADER_MODULE_IDENTIFIER_EXT,
+    VkPhysicalDeviceShaderModuleIdentifierFeaturesEXT as VkPhysicalDeviceShaderModuleIdentifierFeaturesEXT,
+    VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT as VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT,
+    VkPipelineShaderStageModuleIdentifierCreateInfoEXT as VkPipelineShaderStageModuleIdentifierCreateInfoEXT,
+    VkShaderModuleIdentifierEXT as VkShaderModuleIdentifierEXT,
+    vkGetShaderModuleCreateInfoIdentifierEXT as vkGetShaderModuleCreateInfoIdentifierEXT,
+    vkGetShaderModuleIdentifierEXT as vkGetShaderModuleIdentifierEXT,
+)
+
+def vkInitShaderModuleIdentifierEXT(physicalDevice: int | None = None) -> bool: ...

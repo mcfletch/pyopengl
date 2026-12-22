@@ -45,14 +45,14 @@ def test_the_layout_follows_opengl_gl():
     assert swapchain.vkCreateSwapchainKHR.__name__ == 'vkCreateSwapchainKHR'
     assert swapchain.VK_KHR_SWAPCHAIN_EXTENSION_NAME == 'VK_KHR_swapchain'
     assert swapchain.VK_IMAGE_LAYOUT_PRESENT_SRC_KHR == 1000001002
-    assert ray_tracing_pipeline.vkInitRayTracingPipelineKHR
+    assert callable(ray_tracing_pipeline.vkInitRayTracingPipelineKHR)
     assert VK_1_0.VK_FORMAT_R8G8B8A8_UNORM == 37
     assert VK_1_0.VkBufferCreateInfo is vk.VkBufferCreateInfo
     assert VK_1_3.vkCmdBeginRendering.__name__ == 'vkCmdBeginRendering'
 
 
 def test_star_import_brings_the_core_versions():
-    namespace = {}
+    namespace: dict[str, object] = {}
     exec('from OpenGL.vk import *', namespace)
     for name in ('vkCreateInstance', 'vkCmdBeginRendering', 'VkInstanceCreateInfo', 'VK_SUCCESS', 'VkError'):
         assert name in namespace, name
@@ -138,7 +138,7 @@ class TestStructures:
 
     def test_an_unknown_member_is_refused(self):
         with pytest.raises(TypeError, match="no member 'sise'"):
-            vk.VkBufferCreateInfo(sise=4)
+            vk.VkBufferCreateInfo(**{'sise': 4})
 
     def test_strings_and_lists_of_strings(self):
         info = vk.VkInstanceCreateInfo(ppEnabledExtensionNames=['VK_KHR_surface', b'VK_EXT_debug_utils'])

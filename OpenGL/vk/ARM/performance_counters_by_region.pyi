@@ -1,0 +1,20 @@
+"""The names VK_ARM_performance_counters_by_region declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_ARM_PERFORMANCE_COUNTERS_BY_REGION_EXTENSION_NAME as VK_ARM_PERFORMANCE_COUNTERS_BY_REGION_EXTENSION_NAME,
+    VK_ARM_PERFORMANCE_COUNTERS_BY_REGION_SPEC_VERSION as VK_ARM_PERFORMANCE_COUNTERS_BY_REGION_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PERFORMANCE_COUNTER_ARM as VK_STRUCTURE_TYPE_PERFORMANCE_COUNTER_ARM,
+    VK_STRUCTURE_TYPE_PERFORMANCE_COUNTER_DESCRIPTION_ARM as VK_STRUCTURE_TYPE_PERFORMANCE_COUNTER_DESCRIPTION_ARM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM,
+    VK_STRUCTURE_TYPE_RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM as VK_STRUCTURE_TYPE_RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM,
+    VkPerformanceCounterARM as VkPerformanceCounterARM,
+    VkPerformanceCounterDescriptionARM as VkPerformanceCounterDescriptionARM,
+    VkPerformanceCounterDescriptionFlagsARM as VkPerformanceCounterDescriptionFlagsARM,
+    VkPhysicalDevicePerformanceCountersByRegionFeaturesARM as VkPhysicalDevicePerformanceCountersByRegionFeaturesARM,
+    VkPhysicalDevicePerformanceCountersByRegionPropertiesARM as VkPhysicalDevicePerformanceCountersByRegionPropertiesARM,
+    VkRenderPassPerformanceCountersByRegionBeginInfoARM as VkRenderPassPerformanceCountersByRegionBeginInfoARM,
+    vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM as vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM,
+)
+
+def vkInitPerformanceCountersByRegionARM(physicalDevice: int | None = None) -> bool: ...

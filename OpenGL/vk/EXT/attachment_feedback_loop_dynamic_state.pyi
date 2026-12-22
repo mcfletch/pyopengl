@@ -1,0 +1,12 @@
+"""The names VK_EXT_attachment_feedback_loop_dynamic_state declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT as VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT,
+    VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_EXTENSION_NAME as VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_EXTENSION_NAME,
+    VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_SPEC_VERSION as VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT,
+    VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT as VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT,
+    vkCmdSetAttachmentFeedbackLoopEnableEXT as vkCmdSetAttachmentFeedbackLoopEnableEXT,
+)
+
+def vkInitAttachmentFeedbackLoopDynamicStateEXT(physicalDevice: int | None = None) -> bool: ...

@@ -1,0 +1,33 @@
+"""The names VK_AMDX_shader_enqueue declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_AMDX_SHADER_ENQUEUE_EXTENSION_NAME as VK_AMDX_SHADER_ENQUEUE_EXTENSION_NAME,
+    VK_AMDX_SHADER_ENQUEUE_SPEC_VERSION as VK_AMDX_SHADER_ENQUEUE_SPEC_VERSION,
+    VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX as VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX,
+    VK_BUFFER_USAGE_EXECUTION_GRAPH_SCRATCH_BIT_AMDX as VK_BUFFER_USAGE_EXECUTION_GRAPH_SCRATCH_BIT_AMDX,
+    VK_PIPELINE_BIND_POINT_EXECUTION_GRAPH_AMDX as VK_PIPELINE_BIND_POINT_EXECUTION_GRAPH_AMDX,
+    VK_PIPELINE_CREATE_2_EXECUTION_GRAPH_BIT_AMDX as VK_PIPELINE_CREATE_2_EXECUTION_GRAPH_BIT_AMDX,
+    VK_SHADER_INDEX_UNUSED_AMDX as VK_SHADER_INDEX_UNUSED_AMDX,
+    VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX as VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX,
+    VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX as VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX,
+    VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX as VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX,
+    VkDeviceOrHostAddressConstAMDX as VkDeviceOrHostAddressConstAMDX,
+    VkDispatchGraphCountInfoAMDX as VkDispatchGraphCountInfoAMDX,
+    VkDispatchGraphInfoAMDX as VkDispatchGraphInfoAMDX,
+    VkExecutionGraphPipelineCreateInfoAMDX as VkExecutionGraphPipelineCreateInfoAMDX,
+    VkExecutionGraphPipelineScratchSizeAMDX as VkExecutionGraphPipelineScratchSizeAMDX,
+    VkPhysicalDeviceShaderEnqueueFeaturesAMDX as VkPhysicalDeviceShaderEnqueueFeaturesAMDX,
+    VkPhysicalDeviceShaderEnqueuePropertiesAMDX as VkPhysicalDeviceShaderEnqueuePropertiesAMDX,
+    VkPipelineShaderStageNodeCreateInfoAMDX as VkPipelineShaderStageNodeCreateInfoAMDX,
+    vkCmdDispatchGraphAMDX as vkCmdDispatchGraphAMDX,
+    vkCmdDispatchGraphIndirectAMDX as vkCmdDispatchGraphIndirectAMDX,
+    vkCmdDispatchGraphIndirectCountAMDX as vkCmdDispatchGraphIndirectCountAMDX,
+    vkCmdInitializeGraphScratchMemoryAMDX as vkCmdInitializeGraphScratchMemoryAMDX,
+    vkCreateExecutionGraphPipelinesAMDX as vkCreateExecutionGraphPipelinesAMDX,
+    vkGetExecutionGraphPipelineNodeIndexAMDX as vkGetExecutionGraphPipelineNodeIndexAMDX,
+    vkGetExecutionGraphPipelineScratchSizeAMDX as vkGetExecutionGraphPipelineScratchSizeAMDX,
+)
+
+def vkInitShaderEnqueueAMDX(physicalDevice: int | None = None) -> bool: ...

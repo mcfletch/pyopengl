@@ -6,22 +6,9 @@ import struct
 import threading
 
 import pytest
-from vkharness import IMPLEMENTATIONS, Api, Device, require_device
+from vkharness import Device
 
 from OpenGL import error, vk
-
-
-@pytest.fixture(params=IMPLEMENTATIONS)
-def api(request):
-    require_device()
-    return Api(request.param)
-
-
-@pytest.fixture
-def device(api):
-    made = Device(api)
-    yield made
-    made.close()
 
 
 class TestEnumeration:
@@ -251,6 +238,33 @@ class TestRefusals:
                 api.vkCmdBindVertexBuffers(command_buffer, 0, 2, [buffer, buffer], [0])
 
         device.run(record)
+
+    def test_a_single_handle_is_not_an_array_of_handles(self, device, api):
+        fence = device.own(api.vkDestroyFence, api.vkCreateFence(device.handle, api.VkFenceCreateInfo()))
+        with pytest.raises(TypeError, match='pFences takes an array or memory, not a single VkFence'):
+            api.vkResetFences(device.handle, 1, fence)
+
+    def test_a_structure_field_refuses_a_single_handle(self, device, api):
+        fence = device.own(api.vkDestroyFence, api.vkCreateFence(device.handle, api.VkFenceCreateInfo()))
+        with pytest.raises(TypeError, match='takes an array or memory, not a single VkFence'):
+            api.VkSubmitInfo(pSignalSemaphores=fence)
+
+    def test_a_handle_is_not_memory_for_an_output(self, device, api):
+        info = api.VkDeviceQueueInfo2(queueFamilyIndex=device.family, queueIndex=0)
+        with pytest.raises(TypeError, match='pQueue takes an array or memory, not a single VkQueue'):
+            api.vkGetDeviceQueue2(device.handle, info, api.VkQueue())
+
+    @pytest.mark.parametrize('null', [ctypes.c_void_p(), 0], ids=['c_void_p', 'int'])
+    def test_a_null_pointer_is_no_place_for_an_output(self, device, api, null):
+        info = api.VkDeviceQueueInfo2(queueFamilyIndex=device.family, queueIndex=0)
+        with pytest.raises(ValueError, match='pQueue is a null pointer'):
+            api.vkGetDeviceQueue2(device.handle, info, null)
+
+    def test_an_output_is_written_to_the_address_given(self, device, api):
+        info = api.VkDeviceQueueInfo2(queueFamilyIndex=device.family, queueIndex=0)
+        for holder, place in ((ctypes.c_void_p(), ctypes.byref), (ctypes.c_void_p(), ctypes.addressof)):
+            api.vkGetDeviceQueue2(device.handle, info, place(holder))
+            assert api.VkQueue(holder.value) == device.queue
 
     def test_short_bytes_are_refused(self, device, api):
         buffer, _ = device.buffer(16, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)

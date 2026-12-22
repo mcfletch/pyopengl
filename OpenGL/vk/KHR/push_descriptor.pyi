@@ -1,0 +1,14 @@
+"""The names VK_KHR_push_descriptor declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR as VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR,
+    VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_PUSH_DESCRIPTORS_KHR as VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_PUSH_DESCRIPTORS_KHR,
+    VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME as VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME,
+    VK_KHR_PUSH_DESCRIPTOR_SPEC_VERSION as VK_KHR_PUSH_DESCRIPTOR_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR,
+    VkPhysicalDevicePushDescriptorPropertiesKHR as VkPhysicalDevicePushDescriptorPropertiesKHR,
+    vkCmdPushDescriptorSetKHR as vkCmdPushDescriptorSetKHR,
+    vkCmdPushDescriptorSetWithTemplateKHR as vkCmdPushDescriptorSetWithTemplateKHR,
+)
+
+def vkInitPushDescriptorKHR(physicalDevice: int | None = None) -> bool: ...

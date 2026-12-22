@@ -40,7 +40,7 @@ from OpenGL.Tk.errors import TkContextError
 
 log = logging.getLogger(__name__)
 
-__all__ = ['GLFrame']
+__all__ = ['GLFrame', 'NativeFrame']
 
 #: Seconds :meth:`GLFrame.waitForMap` waits for the window system to map the
 #: window before raising.  Five seconds allows for a loaded machine without
@@ -51,7 +51,95 @@ MAP_TIMEOUT = 5.0
 MAP_POLL = 0.005
 
 
-class GLFrame(tkinter.Frame):
+class NativeFrame(tkinter.Frame):
+    """A Tk frame that draws on its own native window once the window is mapped
+
+    The base of :class:`GLFrame` and of :class:`~OpenGL.Tk.vulkan.VulkanFrame`.
+    It waits for the window system to map the window, and runs an animation.  A
+    subclass says what it draws on by defining :meth:`_made` and :meth:`_error`,
+    and draws by defining :meth:`render`.
+    """
+
+    #: Milliseconds between renders while an animation is running, or 0 for
+    #: none.  See :meth:`startAnimation`.
+    animate = 0
+
+    def __init__(self, master: Any = None, cnf: Optional[dict] = None, **kw: Any) -> None:
+        tkinter.Frame.__init__(self, master, cnf or {}, **kw)
+        self._animationJob: Optional[str] = None
+
+    ### what a subclass supplies
+    def _made(self) -> Any:
+        """What the widget draws on (a context, a surface), or None before it exists"""
+        raise NotImplementedError
+
+    def _error(self) -> Optional[BaseException]:
+        """The exception raised while making what the widget draws on, or None"""
+        return None
+
+    def render(self) -> bool:
+        """Draw one frame; False if there is nothing to draw on"""
+        raise NotImplementedError
+
+    def waitForMap(self, timeout: float = MAP_TIMEOUT) -> Any:
+        """What the widget draws on, after processing Tk events until the window is mapped
+
+        A Tk window has no native handle until the window system maps it, so
+        nothing can be made on it before then.  Scripts, tests and programs
+        with their own loop call this to draw immediately after creating the
+        widget.
+
+        Raises :class:`~OpenGL.Tk.errors.TkContextError` if the window is not
+        mapped within ``timeout`` seconds.  Re-raises the stored error if
+        making the context or surface failed.
+        """
+        deadline = time.time() + timeout
+        while self._made() is None and time.time() < deadline:
+            self.update()
+            if self._error() is not None:
+                # Raised without a name for it: a local holding the exception
+                # would be a cycle through the traceback's own frame.
+                raise self._error()  # type: ignore[misc]  # not None, just tested
+            if self._made() is None:
+                time.sleep(MAP_POLL)
+        made = self._made()
+        if made is None:
+            raise TkContextError(
+                'The window system did not map this widget within %.1f '
+                'seconds, so there is no window to draw on'
+                % (timeout,))
+        return made
+
+    ### an animation, for a widget that is not driven from outside
+    def startAnimation(self, interval: Optional[int] = None) -> None:
+        """Render every ``interval`` milliseconds until :meth:`stopAnimation`
+
+        Use this for a widget whose scene changes over time.  A program with
+        its own loop calls :meth:`render` from that loop instead.
+        """
+        if interval is not None:
+            self.animate = int(interval)
+        self.stopAnimation()
+        if self.animate > 0:
+            self._animationJob = self.after(self.animate, self._animationStep)
+
+    def stopAnimation(self) -> None:
+        """Stop the animation started by :meth:`startAnimation`"""
+        job, self._animationJob = self._animationJob, None
+        if job is not None:
+            try:
+                self.after_cancel(job)
+            except tkinter.TclError:
+                pass                    # the interpreter is shutting down
+
+    def _animationStep(self) -> None:
+        self._animationJob = None
+        self.render()
+        if self.animate > 0 and self.winfo_exists():
+            self._animationJob = self.after(self.animate, self._animationStep)
+
+
+class GLFrame(NativeFrame):
     """A Tk frame that draws with OpenGL
 
     Subclass it and override :meth:`initgl` and :meth:`redraw`.  The other
@@ -75,10 +163,6 @@ class GLFrame(tkinter.Frame):
             destroyed.
     """
 
-    #: Milliseconds between renders while an animation is running, or 0 for
-    #: none.  See :meth:`startAnimation`.
-    animate = 0
-
     context = None
     contextError: Optional[BaseException] = None
 
@@ -100,9 +184,8 @@ class GLFrame(tkinter.Frame):
         # flickers on every expose.  An empty background tells Tk not to paint
         # the widget.
         kw.setdefault('background', '')
-        tkinter.Frame.__init__(self, master, cnf or {}, **kw)
+        NativeFrame.__init__(self, master, cnf, **kw)
         self._initialised: bool = False
-        self._animationJob: Optional[str] = None
         self.bind('<Map>', self._onMap)
         self.bind('<Expose>', self._onExpose)
         self.bind('<Configure>', self._onConfigure)
@@ -172,31 +255,11 @@ class GLFrame(tkinter.Frame):
             context.destroy()
         self._initialised = False
 
-    def waitForMap(self, timeout: float = MAP_TIMEOUT) -> Any:
-        """The context, after processing Tk events until the window is mapped
-
-        A Tk window has no native handle until the window system maps it, so
-        no context can be created before then.  Scripts, tests and programs
-        with their own loop call this to use GL immediately after creating the
-        widget.
-
-        Raises :class:`~OpenGL.Tk.errors.TkContextError` if the window is not
-        mapped within ``timeout`` seconds.  Re-raises the stored
-        :attr:`contextError` if creating the context failed.
-        """
-        deadline = time.time() + timeout
-        while self.context is None and time.time() < deadline:
-            self.update()
-            if self.contextError is not None:
-                raise self.contextError
-            if self.context is None:
-                time.sleep(MAP_POLL)
-        if self.context is None:
-            raise TkContextError(
-                'The window system did not map this widget within %.1f '
-                'seconds, so there is no window to make a context on'
-                % (timeout,))
+    def _made(self) -> Any:
         return self.context
+
+    def _error(self) -> Optional[BaseException]:
+        return self.contextError
 
     ### drawing
     def makeCurrent(self) -> bool:
@@ -238,34 +301,6 @@ class GLFrame(tkinter.Frame):
         if self.context is None:
             return False
         return bool(self.context.setSwapInterval(interval))
-
-    ### an animation, for a widget that is not driven from outside
-    def startAnimation(self, interval: Optional[int] = None) -> None:
-        """Render every ``interval`` milliseconds until :meth:`stopAnimation`
-
-        Use this for a widget whose scene changes over time.  A program with
-        its own loop calls :meth:`render` from that loop instead.
-        """
-        if interval is not None:
-            self.animate = int(interval)
-        self.stopAnimation()
-        if self.animate > 0:
-            self._animationJob = self.after(self.animate, self._animationStep)
-
-    def stopAnimation(self) -> None:
-        """Stop the animation started by :meth:`startAnimation`"""
-        job, self._animationJob = self._animationJob, None
-        if job is not None:
-            try:
-                self.after_cancel(job)
-            except tkinter.TclError:
-                pass                    # the interpreter is shutting down
-
-    def _animationStep(self) -> None:
-        self._animationJob = None
-        self.render()
-        if self.animate > 0 and self.winfo_exists():
-            self._animationJob = self.after(self.animate, self._animationStep)
 
     ### Tk bindings
     def _onMap(self, event: Any = None) -> None:

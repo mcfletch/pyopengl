@@ -63,7 +63,7 @@ def _all_constants(registry):
 
 
 def _result_names(registry):
-    names = {}
+    names: dict[int, str] = {}
     for name, value in registry.enums['VkResult'].items():
         names.setdefault(value, name)
     return names
@@ -80,7 +80,7 @@ def _scalars(registry, referenced):
 def _modules(registry, types):
     """Each block's raw module name and what it declares."""
     shipped = types | set(registry.type_aliases)
-    claimed = set()
+    claimed: set[str] = set()
     modules = {}
     blocks = registry.versions + registry.extensions
     for block in blocks:
@@ -113,7 +113,7 @@ def _modules(registry, types):
 
 
 def _providers(registry):
-    found = {}
+    found: dict[str, list[str]] = {}
     for block in registry.versions + registry.extensions:
         for name in block.commands:
             found.setdefault(name, []).append(block.name)

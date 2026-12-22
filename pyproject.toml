@@ -214,14 +214,17 @@ exclude_also = [
 ]
 
 [tool.mypy]
-# The gate is the shipped stub surface: the 1,307 `.pyi` files and the
+# The gate is the shipped stub surface: the `.pyi` files and the
 # `py.typed` beside them are what a user's own type checker reads, and a defect
 # there is one every user of the entry point meets. That is not hypothetical --
 # a `glDeleteTextures` stub that described the C entry point rather than the
 # wrapper `OpenGL.GL` exports made the documented call an error, and cost a
 # release.
 #
-# The package's own source is deliberately *not* in it. Most of it is generated
+# The package's own source is deliberately *not* in it, except the Vulkan
+# implementation (`OpenGL/_vk`, `OpenGL/vk/helpers.py` and `debug.py`), the
+# generator that writes it (`src/vkdispatch`) and its tests (`tests/vk`), which
+# are hand-written and checked in full below. The rest is generated
 # modules whose namespaces arrive from the declaration tables when `_define()`
 # runs, which a checker cannot read at all; what is left reports around 240
 # findings, overwhelmingly mypy failing to model the dynamic dispatch layer
@@ -237,12 +240,21 @@ exclude_also = [
 # before it has checked anything of ours. That the package installs and imports
 # on its floor is checked where a user meets it, by installing it there.
 python_version = "3.12"
-files = ["OpenGL/**/*.pyi"]
-# Only the stubs. A `.pyi` beside a module shadows it, so this checks the
+files = ["OpenGL/**/*.pyi", "OpenGL/_vk/*.py", "OpenGL/vk/helpers.py", "OpenGL/vk/debug.py", "src/vkdispatch", "tests/vk"]
+# Only the stubs, and the Vulkan sources named above. A `.pyi` beside a module shadows it, so this checks the
 # declared surface without following into the implementation.
 follow_imports = "skip"
 ignore_missing_imports = true
 warn_unused_ignores = true
+# The unannotated bodies of the Vulkan sources and tests are read too. It does
+# no more than that: the stubs have no bodies and nothing else is named above.
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+# The test runner is read where the Vulkan tests call it: `pytest.skip` ends the
+# test, and a checker that does not follow pytest does not know that.
+module = ["pytest", "_pytest.*"]
+follow_imports = "normal"
 
 [tool.black]
 skip-string-normalization=true

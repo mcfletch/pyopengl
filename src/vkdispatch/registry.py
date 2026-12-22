@@ -182,6 +182,15 @@ class Registry:
         return name
 
 
+#: Parameters the specification's text allows to be NULL that the registry does not mark
+#: ``optional``: ``pCounterBuffers`` of the transform feedback commands is "NULL or a pointer to
+#: an array of counterBufferCount VkBuffer handles", NULL naming no counter buffer.
+NULLABLE = frozenset({
+    ('vkCmdBeginTransformFeedbackEXT', 'pCounterBuffers'),
+    ('vkCmdEndTransformFeedbackEXT', 'pCounterBuffers'),
+})
+
+
 def _for_us(element):
     api = element.get('api')
     return api is None or API in api.split(',')
@@ -398,7 +407,10 @@ class _Reader:
             self.registry.commands[name] = Command(
                 name,
                 result.base,
-                [self.member(child) for child in element.findall('param') if _for_us(child)],
+                [
+                    dataclasses.replace(member, optional=('true',)) if (name, member.name) in NULLABLE else member
+                    for member in (self.member(child) for child in element.findall('param') if _for_us(child))
+                ],
                 tuple(filter(None, (element.get('successcodes') or '').split(','))),
                 tuple(filter(None, (element.get('errorcodes') or '').split(','))),
             )
@@ -522,7 +534,9 @@ def _core_constants(root, reader):
         text = _text(element)
         name = element.findtext('name') or element.get('name')
         if name == 'VK_HEADER_VERSION':
-            registry.header_version = int(re.search(r'VK_HEADER_VERSION\s+(\d+)', text).group(1))
+            header = re.search(r'VK_HEADER_VERSION\s+(\d+)', text)
+            if header:
+                registry.header_version = int(header.group(1))
         version = re.match(r'VK_API_VERSION_(\d+)_(\d+)$', name or '')
         if version:
             registry.constants[name] = int(version.group(1)) << 22 | int(version.group(2)) << 12

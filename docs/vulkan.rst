@@ -65,6 +65,10 @@ names; keyword arguments work.  On top of that:
   ``ctypes.c_uint32``) makes the single C call and returns its ``VkResult``.
 * ``pAllocator`` may be left out where only outputs follow it:
   ``vkDestroyBuffer(device, buffer)``.
+* The members of ``VkAllocationCallbacks`` are ``vk.PFN_vk*`` objects around
+  Python functions.  An allocation or reallocation function returns the block's
+  address as an ``int``; for any other value ctypes reports a ``TypeError`` and
+  the driver receives an undefined pointer.
 * A ``VkResult`` error raises :py:exc:`OpenGL.vk.VkError`, or the subclass for
   the code: ``vk.VkErrorOutOfDateKHR``, ``vk.VkErrorDeviceLost``.  Success
   codes are returned.  A command whose success codes qualify its outputs
@@ -74,7 +78,14 @@ names; keyword arguments work.  On top of that:
   ``bytes``.  An array shorter than the count passed with it is refused with a
   ``ValueError``; ``OpenGL.ARRAY_SIZE_CHECKING = False`` turns that off.
 * ``None`` for a pointer the specification requires is refused, as is a handle
-  or structure of the wrong type.
+  or structure of the wrong type.  A pointer the specification allows to be null
+  that the registry does not mark optional is accepted: ``pCounterBuffers`` of
+  ``vkCmdBeginTransformFeedbackEXT`` and ``vkCmdEndTransformFeedbackEXT``
+  (``NULLABLE`` in ``src/vkdispatch/registry.py`` lists them).
+* A handle where an array or memory is expected raises ``TypeError``:
+  ``vkResetFences(device, 1, [fence])`` takes a list.  Passing an output of your
+  own, pass the memory the call writes, such as ``ctypes.byref(value)``; a null
+  pointer there raises ``ValueError``.
 * A command of an extension the instance or device was not created with raises
   ``OpenGL.error.NullFunctionError``.  ``vkCmdTraceRaysKHR.available(device)``
   asks first.
@@ -177,12 +188,55 @@ Commands release the GIL while the driver runs, except the ``vkCmd...``
 recording commands.  Vulkan's own rules on external synchronisation apply across
 threads.
 
+Windows
+-------
+
+``OpenGL.vk`` creates surfaces from the platform's own handles
+(``vkCreateXlibSurfaceKHR``, ``vkCreateWaylandSurfaceKHR``,
+``vkCreateWin32SurfaceKHR``); a toolkit supplies the window.
+``OpenGL.Tk.VulkanFrame`` is a Tk frame that makes the surface on its own
+native window; see :doc:`tk-widget`.
+
+Type checking
+-------------
+
+``OpenGL.vk``, ``OpenGL.raw.vk._types``, ``OpenGL.raw.vk._errors`` and every
+version and extension module ship ``.pyi`` stubs, written from the same tables
+the commands run from.  A checker sees:
+
+* each command with the parameter names of its C declaration, the arguments a
+  caller may leave out as optional, and what it returns: ``vkCreateBuffer(device,
+  info)`` is a ``VkBuffer``, ``vkEnumeratePhysicalDevices(instance)`` is a
+  ``list[VkPhysicalDevice]``, and a command that reports ``VK_SUBOPTIMAL_KHR`` or
+  ``VK_NOT_READY`` returns a tuple of the result and its outputs;
+* each command as an object that can be called, with ``available(handle)`` and
+  ``address(handle)`` and the ``alias``, ``argNames`` and ``extension`` it has at
+  run time;
+* each structure and union with its members, constructed by keyword or
+  positionally in member order, so a misspelt member is an error;
+* each handle as its own class, accepted wherever a plain ``int`` is, as it is at
+  run time;
+* each integer constant as ``VkConstant``, and each ``VK_..._NAME`` string as
+  ``str``;
+* each error result as an exception class: ``VkErrorDeviceLost`` is a
+  ``VkError``.
+
+``OpenGL._vk.namespace.Namespace`` is a stub-only class with the same names as
+attributes, for code that passes the namespace of one implementation around as an
+object; ``tests/vk`` types its ``Api`` with it.
+
+``from OpenGL.vk.KHR.swapchain import vkCreateSwapchainKHR`` resolves to the
+same declaration as ``vk.vkCreateSwapchainKHR``.  ``py.typed`` ships with the
+package.
+
 Limits
 ------
 
-* There are no ``.pyi`` stubs for ``OpenGL.vk``; a type checker sees its names
-  as ``Any`` from ``OpenGL.vk``, and reports names imported from an extension
-  module as unknown.
+* A scalar type name such as ``VkFormat`` or ``VkImageUsageFlags`` is ``int``
+  to a type checker, so passing the wrong enumeration where another is wanted
+  is not reported.
+* A pointer member of a structure reads back as ``Any``, since the value is a
+  ctypes pointer whatever was assigned.
 * Where a command that creates several objects fails
   (``vkCreateGraphicsPipelines``), the exception does not carry the handles of
   the objects that were created.
@@ -194,8 +248,10 @@ Generating
 
 ``python src/regenerate_vk.py`` clones KhronosGroup/Vulkan-Headers
 (Apache-2.0 OR MIT) into ``src/vulkanapi`` and writes
-``OpenGL/raw/vk/_data/vk.dat``, the ``OpenGL/vk`` modules and
+``OpenGL/raw/vk/_data/vk.dat``, the ``OpenGL/vk`` modules and their stubs, and
 ``accelerate/src/c/vk/generated``.  The commit used is recorded in
 ``src/vkdispatch/registry_lock.json``; ``--update-registry`` moves to a newer
 one.  ``tests/vk`` holds the output to the headers: every command and structure
-present, and every structure laid out as the C compiler lays it out.
+present, and every structure laid out as the C compiler lays it out;
+``tests/vk/test_vk_stubs.py`` holds the stubs to the tables and runs a type
+checker over a program written against them and over calls it must refuse.

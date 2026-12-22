@@ -44,7 +44,8 @@ from OpenGL.Tk.togl import (
     TOGL_NORMAL, TOGL_OVERLAY, Opengl, RawOpengl, Togl, glDistFromLine,
     glRotateScene, glTranslateScene, loadTogl,
 )
-from OpenGL.Tk.widget import GLFrame
+from OpenGL.Tk.vulkan import VulkanFrame, surface_extensions
+from OpenGL.Tk.widget import GLFrame, NativeFrame
 
 import tkinter as _tkinter
 
@@ -54,6 +55,7 @@ import tkinter as _tkinter
 __all__ = list(getattr(_tkinter, '__all__', ())) + [
     'ContextAttributes',
     'GLFrame',
+    'NativeFrame',
     'Opengl',
     'PROFILES',
     'RawOpengl',
@@ -61,10 +63,12 @@ __all__ = list(getattr(_tkinter, '__all__', ())) + [
     'TOGL_OVERLAY',
     'TkContextError',
     'Togl',
+    'VulkanFrame',
     'createContext',
     'glDistFromLine',
     'glRotateScene',
     'glTranslateScene',
     'loadTogl',
+    'surface_extensions',
     'windowingSystem',
 ]

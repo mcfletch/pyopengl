@@ -1,0 +1,16 @@
+"""The names VK_KHR_present_wait2 declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_KHR_PRESENT_WAIT_2_EXTENSION_NAME as VK_KHR_PRESENT_WAIT_2_EXTENSION_NAME,
+    VK_KHR_PRESENT_WAIT_2_SPEC_VERSION as VK_KHR_PRESENT_WAIT_2_SPEC_VERSION,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR,
+    VK_STRUCTURE_TYPE_PRESENT_WAIT_2_INFO_KHR as VK_STRUCTURE_TYPE_PRESENT_WAIT_2_INFO_KHR,
+    VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR as VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR,
+    VK_SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR as VK_SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR,
+    VkPhysicalDevicePresentWait2FeaturesKHR as VkPhysicalDevicePresentWait2FeaturesKHR,
+    VkPresentWait2InfoKHR as VkPresentWait2InfoKHR,
+    VkSurfaceCapabilitiesPresentWait2KHR as VkSurfaceCapabilitiesPresentWait2KHR,
+    vkWaitForPresent2KHR as vkWaitForPresent2KHR,
+)
+
+def vkInitPresentWait2KHR(physicalDevice: int | None = None) -> bool: ...

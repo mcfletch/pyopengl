@@ -1,0 +1,29 @@
+"""The names VK_ARM_shader_instrumentation declares -- generated; regenerate with src/regenerate_vk.py."""
+
+from OpenGL.vk import (
+    VK_ARM_SHADER_INSTRUMENTATION_EXTENSION_NAME as VK_ARM_SHADER_INSTRUMENTATION_EXTENSION_NAME,
+    VK_ARM_SHADER_INSTRUMENTATION_SPEC_VERSION as VK_ARM_SHADER_INSTRUMENTATION_SPEC_VERSION,
+    VK_OBJECT_TYPE_SHADER_INSTRUMENTATION_ARM as VK_OBJECT_TYPE_SHADER_INSTRUMENTATION_ARM,
+    VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM as VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM,
+    VK_SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM as VK_SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM as VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM,
+    VK_STRUCTURE_TYPE_SHADER_INSTRUMENTATION_CREATE_INFO_ARM as VK_STRUCTURE_TYPE_SHADER_INSTRUMENTATION_CREATE_INFO_ARM,
+    VK_STRUCTURE_TYPE_SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM as VK_STRUCTURE_TYPE_SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM,
+    VkPhysicalDeviceShaderInstrumentationFeaturesARM as VkPhysicalDeviceShaderInstrumentationFeaturesARM,
+    VkPhysicalDeviceShaderInstrumentationPropertiesARM as VkPhysicalDeviceShaderInstrumentationPropertiesARM,
+    VkShaderInstrumentationARM as VkShaderInstrumentationARM,
+    VkShaderInstrumentationCreateInfoARM as VkShaderInstrumentationCreateInfoARM,
+    VkShaderInstrumentationMetricDataHeaderARM as VkShaderInstrumentationMetricDataHeaderARM,
+    VkShaderInstrumentationMetricDescriptionARM as VkShaderInstrumentationMetricDescriptionARM,
+    VkShaderInstrumentationValuesFlagsARM as VkShaderInstrumentationValuesFlagsARM,
+    vkClearShaderInstrumentationMetricsARM as vkClearShaderInstrumentationMetricsARM,
+    vkCmdBeginShaderInstrumentationARM as vkCmdBeginShaderInstrumentationARM,
+    vkCmdEndShaderInstrumentationARM as vkCmdEndShaderInstrumentationARM,
+    vkCreateShaderInstrumentationARM as vkCreateShaderInstrumentationARM,
+    vkDestroyShaderInstrumentationARM as vkDestroyShaderInstrumentationARM,
+    vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM as vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM,
+    vkGetShaderInstrumentationValuesARM as vkGetShaderInstrumentationValuesARM,
+)
+
+def vkInitShaderInstrumentationARM(physicalDevice: int | None = None) -> bool: ...
