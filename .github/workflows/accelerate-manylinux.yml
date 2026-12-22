@@ -65,18 +65,17 @@ jobs:
       matrix:
         # One row per architecture: cibuildwheel builds natively for whichever
         # machine it is on, so a platform with no row here is a platform with
-        # no wheel.  `macOS-latest` is Apple silicon and builds arm64 alone;
-        # an Intel Mac cannot run an arm64 wheel, so it needs one built on
-        # x86_64, by `macos-15-intel`.  `macos-13`, the Intel label it
+        # no wheel.  Apple silicon has a job of its own below, and an Intel Mac
+        # cannot run an arm64 wheel, so it needs one built here on x86_64, by
+        # `macos-15-intel`.  `macos-13`, the Intel label it
         # replaces, is retired -- a job asking for one waits out GitHub's
         # twenty-four-hour queue limit and is cancelled.
         os:
           - ubuntu-latest
           - ubuntu-24.04-arm
           - windows-latest
-          - macOS-latest
           - macos-15-intel
-    steps:
+    steps: &wheel-steps
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Install Python
@@ -126,6 +125,18 @@ jobs:
         with:
           name: accel-binary-${{ matrix.os }}
           path: accelerate/dist/*.whl
+
+  # Apple silicon, apart from the matrix so that publishing does not wait for
+  # it: GitHub can leave a `macOS-latest` job without a runner for hours.  Its
+  # wheels are uploaded by `pypi-publish-accel-macos-arm64`.  Where the job got
+  # no runner, "Re-run failed jobs" on the run adds them to the release.
+  wheels-macos-arm64:
+    name: Build architecture-specific wheels on macOS-latest
+    strategy:
+      matrix:
+        os: [macOS-latest]
+    runs-on: ${{ matrix.os }}
+    steps: *wheel-steps
 
   # Whether there is anything to publish. Asked before the publish jobs rather
   # than left to PyPI to reject, so a push to master that does not bump the
@@ -219,6 +230,30 @@ jobs:
           # commit is a no-op rather than a failure.
           skip-existing: true
           # Note: this is apparently different than the package-dir meaning in the cibuildwheel
+          packages-dir: "dist"
+
+  pypi-publish-accel-macos-arm64:
+    name: Upload the Apple silicon wheels to PyPI
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/master'
+                || startsWith(github.ref, 'refs/heads/release/'))
+            && needs.version.outputs.publish == 'true' }}
+    needs:
+      - version
+      - wheels-macos-arm64
+      - pypi-publish-accel
+    steps:
+      - name: Download the wheels
+        uses: actions/download-artifact@v4.1.7
+        with:
+          name: accel-binary-macOS-latest
+          path: dist
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          user: __token__
+          password: ${{ secrets.PYPI_TOKEN }}
+          skip-existing: true
           packages-dir: "dist"
 
   pypi-publish-core:
