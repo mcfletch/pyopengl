@@ -36,12 +36,19 @@ REASON = (
 TYPED_UNDER_RAW = ('_glgets.py',)
 
 
+#: Hand-written modules under ``raw/``: the Vulkan types, exceptions and the
+#: package that installs the finder.  The rest of ``raw/vk`` is generated.
+HANDWRITTEN_UNDER_RAW = tuple(
+    os.path.join('raw', 'vk', name) for name in ('__init__.py', '_errors.py', '_types.py')
+)
+
+
 def generated(path, text):
     """Whether a checker should be told to skip this file.
 
     Being machine-written is not the test on its own; being unreadable is.
     """
-    if os.path.basename(path) in TYPED_UNDER_RAW:
+    if os.path.basename(path) in TYPED_UNDER_RAW or path.endswith(HANDWRITTEN_UNDER_RAW):
         return False
     if os.sep + 'raw' + os.sep in path:
         return True

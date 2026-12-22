@@ -1,0 +1,9 @@
+#version 450
+// values[i] = i * scale + offset, for the descriptor and push-constant tests.
+layout(local_size_x = 64) in;
+layout(std430, set = 0, binding = 0) buffer Data { uint values[]; };
+layout(push_constant) uniform Push { uint offset; uint scale; } push;
+void main() {
+    uint index = gl_GlobalInvocationID.x;
+    values[index] = index * push.scale + push.offset;
+}

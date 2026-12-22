@@ -152,7 +152,39 @@ def dispatch_extension():
     ]
 
 
+def vulkan_extension():
+    """The registry-generated C implementation of the Vulkan commands.
+
+    ``OpenGL.vk`` uses it as ``OpenGL`` uses the GL dispatch extension, under
+    the same conditions and with the same version requirement.  No Vulkan
+    headers or libraries are needed to build it: the loader is opened at run
+    time, from Python.
+    """
+    import glob
+
+    if os.environ.get('PYOPENGL_NO_C_DISPATCH') or sys.implementation.name != 'cpython':
+        return []
+    generated = os.path.join(HERE, 'src', 'c', 'vk', 'generated')
+    sources = sorted(
+        os.path.relpath(path, HERE).replace(os.sep, '/')
+        for path in glob.glob(os.path.join(generated, '*.c'))
+    )
+    if not sources:
+        return []
+    headers = ['src/c/vk/pyvk.h', write_version_header()]
+    return [
+        Extension(
+            'OpenGL_accelerate.vkdispatch',
+            sources=['src/c/vk/pyvk_runtime.c'] + sources,
+            include_dirs=['src/c/vk', 'src/c/generated'],
+            depends=[path for path in headers if os.path.exists(os.path.join(HERE, path))],
+            optional=not os.environ.get('PYOPENGL_REQUIRE_C_DISPATCH'),
+        )
+    ]
+
+
 extensions.extend(dispatch_extension())
+extensions.extend(vulkan_extension())
 
 
 #: Where the toolchain the generated C was written against is recorded.

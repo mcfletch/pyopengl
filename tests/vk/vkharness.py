@@ -1,0 +1,292 @@
+"""What the OpenGL.vk tests share: the implementations to run, a device, and its objects.
+
+A device test runs once under each implementation present, in one process, by
+taking its commands from :class:`Api`.  Where the Khronos validation layer is
+installed the instance enables it, and a test fails on any error it reports.
+Tests are skipped where there is no Vulkan loader or no device.
+"""
+
+import os
+
+import pytest
+
+from OpenGL import _vk, vk
+from OpenGL._vk import tables
+from OpenGL.vk import debug
+
+__all__ = ['IMPLEMENTATIONS', 'Api', 'Device', 'shader', 'require_device']
+
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'vk')
+
+
+def _implementations():
+    found = ['ctypes']
+    try:
+        _vk.load('c')
+    except ImportError:
+        if os.environ.get('PYOPENGL_DISPATCH', '').strip().lower() == 'c':
+            raise
+    else:
+        found.insert(0, 'c')
+    return tuple(found)
+
+
+IMPLEMENTATIONS = _implementations()
+
+
+class Api:
+    """``OpenGL.vk`` with the commands of one implementation."""
+
+    def __init__(self, name):
+        self.implementation_name = name
+        self.module = _vk.load(name)
+        self._commands = tables.data()['commands']
+
+    def __getattr__(self, name):
+        if name in self._commands:
+            return self.module.command(name)
+        return getattr(vk, name)
+
+
+def require_device():
+    """Skip the test where no Vulkan device can be had."""
+    if not vk.loader_available():
+        pytest.skip('no Vulkan loader')
+    try:
+        instance = vk.vkCreateInstance(vk.VkInstanceCreateInfo())
+    except vk.VkError as error:
+        pytest.skip('no Vulkan driver: %s' % (error,))
+    try:
+        if not vk.vkEnumeratePhysicalDevices(instance):
+            pytest.skip('no Vulkan device')
+    finally:
+        vk.vkDestroyInstance(instance)
+
+
+def shader(name):
+    """The SPIR-V of ``tests/data/vk/<name>.spv``."""
+    with open(os.path.join(DATA, name + '.spv'), 'rb') as handle:
+        return handle.read()
+
+
+class Device:
+    """An instance, a device with one graphics and compute queue, and the objects made on it.
+
+    :meth:`close` destroys them in the reverse order of their making, then the
+    device and the instance, and raises where the validation layer reported an
+    error.
+    """
+
+    def __init__(self, api, extensions=(), features=None):
+        self.api = api
+        self.owned = []
+        layers = [debug.VALIDATION_LAYER] if debug.validation_available() else []
+        instance_extensions = []
+        offered = [e.extensionName for e in api.vkEnumerateInstanceExtensionProperties(None)]
+        if b'VK_EXT_debug_utils' in offered:
+            instance_extensions.append('VK_EXT_debug_utils')
+        if api.instance_version() < api.VK_API_VERSION_1_3:
+            pytest.skip('the loader provides Vulkan %s' % api.version_string(api.instance_version()))
+        self.instance = api.vkCreateInstance(api.VkInstanceCreateInfo(
+            pApplicationInfo=api.VkApplicationInfo(
+                pApplicationName='PyOpenGL tests', apiVersion=api.VK_API_VERSION_1_3
+            ),
+            ppEnabledLayerNames=layers,
+            ppEnabledExtensionNames=instance_extensions,
+        ))
+        self.messages = []
+        self.messenger = None
+        if instance_extensions:
+            info = api.VkDebugUtilsMessengerCreateInfoEXT(
+                messageSeverity=api.VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
+                messageType=api.VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT,
+                pfnUserCallback=self._message,
+            )
+            self.messenger_info = info
+            self.messenger = api.vkCreateDebugUtilsMessengerEXT(self.instance, info)
+        try:
+            self._create_device(extensions, features)
+        except BaseException:
+            self._destroy_instance()
+            raise
+
+    def _message(self, severity, types, data, _user):
+        record = vk.VkDebugUtilsMessengerCallbackDataEXT.from_address(data)
+        self.messages.append(record.pMessage.decode('utf-8', 'replace'))
+        return 0
+
+    def _create_device(self, extensions, features):
+        api = self.api
+        candidates = api.vkEnumeratePhysicalDevices(self.instance)
+        for physical in candidates:
+            offered = {e.extensionName.decode() for e in api.vkEnumerateDeviceExtensionProperties(physical, None)}
+            properties = api.vkGetPhysicalDeviceProperties(physical)
+            if set(extensions) <= offered and properties.apiVersion >= api.VK_API_VERSION_1_3:
+                break
+        else:
+            pytest.skip('no Vulkan 1.3 device offering %s' % (', '.join(extensions) or 'what is needed'))
+        self.physical = physical
+        self.properties = properties
+        self.memory = api.vkGetPhysicalDeviceMemoryProperties(physical)
+        wanted = api.VK_QUEUE_GRAPHICS_BIT | api.VK_QUEUE_COMPUTE_BIT
+        families = api.vkGetPhysicalDeviceQueueFamilyProperties(physical)
+        self.family = next(i for i, f in enumerate(families) if f.queueFlags & wanted == wanted)
+        vulkan13 = api.VkPhysicalDeviceVulkan13Features(dynamicRendering=True, synchronization2=True)
+        vulkan12 = api.VkPhysicalDeviceVulkan12Features(bufferDeviceAddress=True, pNext=vulkan13)
+        if features is not None:
+            vulkan13.pNext = features
+        self.handle = api.vkCreateDevice(physical, api.VkDeviceCreateInfo(
+            pNext=vulkan12,
+            pQueueCreateInfos=[api.VkDeviceQueueCreateInfo(queueFamilyIndex=self.family, pQueuePriorities=[1.0])],
+            ppEnabledExtensionNames=list(extensions),
+        ))
+        self.queue = api.vkGetDeviceQueue(self.handle, self.family, 0)
+        self.pool = self.own(
+            api.vkDestroyCommandPool,
+            api.vkCreateCommandPool(self.handle, api.VkCommandPoolCreateInfo(
+                queueFamilyIndex=self.family, flags=api.VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
+            )),
+        )
+
+    def own(self, destroy, handle):
+        """Destroy ``handle`` with ``destroy(device, handle)`` at close."""
+        self.owned.append((destroy, handle))
+        return handle
+
+    def memory_type(self, bits, flags):
+        for index in range(self.memory.memoryTypeCount):
+            if bits & (1 << index) and self.memory.memoryTypes[index].propertyFlags & flags == flags:
+                return index
+        raise AssertionError('no memory type with flags 0x%x among 0x%x' % (flags, bits))
+
+    def allocate(self, requirements, flags, device_address=False):
+        api = self.api
+        info = api.VkMemoryAllocateInfo(
+            allocationSize=requirements.size,
+            memoryTypeIndex=self.memory_type(requirements.memoryTypeBits, flags),
+        )
+        if device_address:
+            info.pNext = api.VkMemoryAllocateFlagsInfo(flags=api.VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT)
+        return self.own(api.vkFreeMemory, api.vkAllocateMemory(self.handle, info))
+
+    def buffer(self, size, usage, data=None, device_address=False):
+        """A host-visible, coherent buffer and its memory; ``data`` is written into it."""
+        api = self.api
+        if device_address:
+            usage |= api.VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT
+        info = api.VkBufferCreateInfo(size=size, usage=usage)
+        handle = api.vkCreateBuffer(self.handle, info)
+        requirements = api.vkGetBufferMemoryRequirements(self.handle, handle)
+        flags = api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | api.VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+        memory = self.allocate(requirements, flags, device_address)
+        # Owned after the memory, so that it is destroyed before the memory is freed.
+        self.own(api.vkDestroyBuffer, handle)
+        api.vkBindBufferMemory(self.handle, handle, memory, 0)
+        if data is not None:
+            self.write(memory, data)
+        return handle, memory
+
+    def write(self, memory, data, offset=0):
+        data = bytes(memoryview(data).cast('B'))
+        address = self.api.vkMapMemory(self.handle, memory, offset, len(data), 0)
+        self.api.memory_view(address, len(data))[:] = data
+        self.api.vkUnmapMemory(self.handle, memory)
+
+    def read(self, memory, size, offset=0):
+        address = self.api.vkMapMemory(self.handle, memory, offset, size, 0)
+        data = bytes(self.api.memory_view(address, size))
+        self.api.vkUnmapMemory(self.handle, memory)
+        return data
+
+    def address(self, buffer):
+        return self.api.vkGetBufferDeviceAddress(self.handle, self.api.VkBufferDeviceAddressInfo(buffer=buffer))
+
+    def image(self, width, height, usage, format=None):
+        """A device-local 2D image and a view of it."""
+        api = self.api
+        format = format or api.VK_FORMAT_R8G8B8A8_UNORM
+        handle = api.vkCreateImage(self.handle, api.VkImageCreateInfo(
+            imageType=api.VK_IMAGE_TYPE_2D, format=format,
+            extent=api.VkExtent3D(width, height, 1), mipLevels=1, arrayLayers=1,
+            samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_OPTIMAL, usage=usage,
+        ))
+        requirements = api.vkGetImageMemoryRequirements(self.handle, handle)
+        memory = self.allocate(requirements, api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
+        self.own(api.vkDestroyImage, handle)
+        api.vkBindImageMemory(self.handle, handle, memory, 0)
+        view = self.own(api.vkDestroyImageView, api.vkCreateImageView(self.handle, api.VkImageViewCreateInfo(
+            image=handle, viewType=api.VK_IMAGE_VIEW_TYPE_2D, format=format,
+            subresourceRange=self.color_range(),
+        )))
+        return handle, view
+
+    def color_range(self):
+        return self.api.VkImageSubresourceRange(
+            aspectMask=self.api.VK_IMAGE_ASPECT_COLOR_BIT, levelCount=1, layerCount=1
+        )
+
+    def transition(self, command_buffer, image, old, new):
+        """Move ``image`` from layout ``old`` to ``new``, with every earlier write visible."""
+        api = self.api
+        barrier = api.VkImageMemoryBarrier(
+            srcAccessMask=api.VK_ACCESS_MEMORY_WRITE_BIT,
+            dstAccessMask=api.VK_ACCESS_MEMORY_READ_BIT | api.VK_ACCESS_MEMORY_WRITE_BIT,
+            oldLayout=old, newLayout=new,
+            srcQueueFamilyIndex=api.VK_QUEUE_FAMILY_IGNORED, dstQueueFamilyIndex=api.VK_QUEUE_FAMILY_IGNORED,
+            image=image, subresourceRange=self.color_range(),
+        )
+        api.vkCmdPipelineBarrier(
+            command_buffer, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, api.VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+            0, 0, None, 0, None, 1, [barrier],
+        )
+
+    def copy_to_buffer(self, command_buffer, image, width, height, buffer):
+        api = self.api
+        region = api.VkBufferImageCopy(
+            imageSubresource=api.VkImageSubresourceLayers(aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, layerCount=1),
+            imageExtent=api.VkExtent3D(width, height, 1),
+        )
+        api.vkCmdCopyImageToBuffer(
+            command_buffer, image, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1, [region]
+        )
+
+    def run(self, record):
+        """Record with ``record(command_buffer)``, submit, and wait for the queue to finish."""
+        api = self.api
+        [command_buffer] = api.vkAllocateCommandBuffers(self.handle, api.VkCommandBufferAllocateInfo(
+            commandPool=self.pool, level=api.VK_COMMAND_BUFFER_LEVEL_PRIMARY, commandBufferCount=1,
+        ))
+        api.vkBeginCommandBuffer(command_buffer, api.VkCommandBufferBeginInfo(
+            flags=api.VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
+        ))
+        record(command_buffer)
+        api.vkEndCommandBuffer(command_buffer)
+        fence = api.vkCreateFence(self.handle, api.VkFenceCreateInfo())
+        api.vkQueueSubmit(self.queue, 1, [api.VkSubmitInfo(pCommandBuffers=[command_buffer])], fence)
+        assert api.vkWaitForFences(self.handle, 1, [fence], True, 10 ** 10) == api.VK_SUCCESS
+        api.vkDestroyFence(self.handle, fence)
+        api.vkFreeCommandBuffers(self.handle, self.pool, 1, [command_buffer])
+
+    def module(self, name):
+        api = self.api
+        return self.own(api.vkDestroyShaderModule, api.vkCreateShaderModule(
+            self.handle, api.VkShaderModuleCreateInfo(pCode=shader(name))
+        ))
+
+    def stage(self, name, bit):
+        return self.api.VkPipelineShaderStageCreateInfo(stage=bit, module=self.module(name), pName='main')
+
+    def _destroy_instance(self):
+        if self.messenger is not None:
+            self.api.vkDestroyDebugUtilsMessengerEXT(self.instance, self.messenger)
+        self.api.vkDestroyInstance(self.instance)
+
+    def close(self):
+        api = self.api
+        api.vkDeviceWaitIdle(self.handle)
+        while self.owned:
+            destroy, handle = self.owned.pop()
+            destroy(self.handle, handle)
+        api.vkDestroyDevice(self.handle)
+        self._destroy_instance()
+        assert not self.messages, 'the validation layer reported:\n%s' % '\n'.join(self.messages)
