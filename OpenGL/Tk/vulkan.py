@@ -210,7 +210,8 @@ class VulkanFrame(NativeFrame):
         """This widget's surface, made if it does not exist yet
 
         Raises :class:`~OpenGL.Tk.errors.TkContextError` for a windowing system
-        with no Vulkan surface here, and ``VkError`` where the instance lacks the
+        with no Vulkan surface here, and
+        :class:`~OpenGL.error.NullFunctionError` where the instance lacks the
         extensions.  The widget still works as an ordinary frame, so a program
         can catch the error and fall back to something else.
         """

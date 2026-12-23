@@ -166,13 +166,14 @@ class TestInstance:
 
     def test_an_instance_without_the_extensions_is_a_stored_error(self, root, vulkan):
         """The error is raised by ``waitForMap`` and not from the ``<Map>`` binding."""
+        from OpenGL.error import NullFunctionError
         from OpenGL.Tk import VulkanFrame
 
         bare = vulkan.vkCreateInstance(vulkan.VkInstanceCreateInfo())
         try:
             frame = VulkanFrame(root, instance=bare, width=50, height=50)
             frame.pack()
-            with pytest.raises(vulkan.VkError) as caught:
+            with pytest.raises(NullFunctionError) as caught:
                 frame.waitForMap()
             assert frame.surfaceError is caught.value
             assert frame.surface is None
