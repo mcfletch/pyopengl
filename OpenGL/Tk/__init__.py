@@ -29,8 +29,13 @@ Three window systems are supported.  X11 uses GLX, Windows uses WGL, and macOS
 :mod:`OpenGL.Tk.togl` provides widgets built on the Togl Tcl extension, for
 installations that have Togl.  See ``plans/TK-WIDGET.md``.
 
-Importing this module opens no window, needs no display and loads no Tcl
-package.  It also re-exports the tkinter names, so ``from OpenGL.Tk import *``
+Importing this module opens no window, needs no display, loads no Tcl package
+and does not import ``OpenGL.GL``, so an OpenGL ES or Vulkan program can use
+its widgets.  The Togl names (``Togl``, ``Opengl``, ``RawOpengl`` and the
+functions beside them) import :mod:`OpenGL.Tk.togl`, and with it ``OpenGL.GL``,
+when one of them is first read; ``from OpenGL.Tk import *`` reads them all.
+
+The module also re-exports the tkinter names, so ``from OpenGL.Tk import *``
 gives ``Tk``, ``Frame`` and the rest.
 """
 
@@ -40,14 +45,37 @@ from tkinter import _default_root                     # type: ignore[attr-define
 from OpenGL.Tk.attributes import PROFILES, ContextAttributes
 from OpenGL.Tk.context import createContext, windowingSystem
 from OpenGL.Tk.errors import TkContextError
-from OpenGL.Tk.togl import (
-    TOGL_NORMAL, TOGL_OVERLAY, Opengl, RawOpengl, Togl, glDistFromLine,
-    glRotateScene, glTranslateScene, loadTogl,
-)
 from OpenGL.Tk.vulkan import VulkanFrame, surface_extensions
 from OpenGL.Tk.widget import GLFrame, NativeFrame
 
 import tkinter as _tkinter
+from typing import TYPE_CHECKING as _TYPE_CHECKING
+
+if _TYPE_CHECKING:
+    from OpenGL.Tk.togl import (
+        TOGL_NORMAL, TOGL_OVERLAY, Opengl, RawOpengl, Togl, glDistFromLine,
+        glRotateScene, glTranslateScene, loadTogl,
+    )
+
+#: The names :mod:`OpenGL.Tk.togl` provides, which is imported when one is read.
+_TOGL_NAMES = frozenset((
+    'TOGL_NORMAL', 'TOGL_OVERLAY', 'Opengl', 'RawOpengl', 'Togl', 'glDistFromLine',
+    'glRotateScene', 'glTranslateScene', 'loadTogl',
+))
+
+
+def __getattr__(name: str) -> object:
+    """A Togl name, or the ``togl`` module itself, imported on first use"""
+    if name != 'togl' and name not in _TOGL_NAMES:
+        raise AttributeError('module %r has no attribute %r' % (__name__, name))
+    import OpenGL.Tk.togl as module
+    value = module if name == 'togl' else getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> 'list[str]':
+    return sorted(set(globals()) | _TOGL_NAMES)
 
 #: This module's own names plus tkinter's.  Scripts that use ``from OpenGL.Tk
 #: import *`` call ``Tk()`` and ``Frame()`` without importing tkinter, so the
