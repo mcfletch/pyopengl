@@ -862,7 +862,12 @@ static int pyvk_readable(PyVkCall *call, const char *name, PyObject *object, uns
     Py_buffer *view;
     int address;
     if (PyLong_Check(object)) {
-        return pyvk_int_address(call->command, name, object, out);
+        void *found;
+        if (pyvk_int_address(call->command, name, object, &found) < 0) {
+            return -1;
+        }
+        *out = found;
+        return 0;
     }
     address = pyvk_is_address(object);
     if (address < 0) {

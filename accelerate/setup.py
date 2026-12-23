@@ -89,6 +89,19 @@ def write_version_header():
     return VERSION_HEADER
 
 
+def c_dispatch_flags():
+    """The compiler flags for the dispatch extensions' own C.
+
+    Where the extensions are required, a pointer of the wrong type is an error
+    under every gcc and clang: gcc 14 refuses one by default and older releases
+    only warn, so the build that requires the extension is the one that would
+    otherwise pass here and fail on the next compiler.
+    """
+    if sys.platform == 'win32' or not os.environ.get('PYOPENGL_REQUIRE_C_DISPATCH'):
+        return []
+    return ['-Werror=incompatible-pointer-types']
+
+
 def dispatch_extension():
     """The registry-generated C implementation of the OpenGL entry points.
 
@@ -140,6 +153,7 @@ def dispatch_extension():
             'OpenGL_accelerate.dispatch',
             sources=sources,
             include_dirs=['src/c', 'src/c/generated'],
+            extra_compile_args=c_dispatch_flags(),
             depends=[
                 path for path in headers if os.path.exists(os.path.join(HERE, path))
             ],
@@ -177,6 +191,7 @@ def vulkan_extension():
             'OpenGL_accelerate.vkdispatch',
             sources=['src/c/vk/pyvk_runtime.c'] + sources,
             include_dirs=['src/c/vk', 'src/c/generated'],
+            extra_compile_args=c_dispatch_flags(),
             depends=[path for path in headers if os.path.exists(os.path.join(HERE, path))],
             optional=not os.environ.get('PYOPENGL_REQUIRE_C_DISPATCH'),
         )
