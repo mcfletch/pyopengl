@@ -615,13 +615,23 @@ class TestTheAnimation:
         assert scene.drawn > before
 
     def test_stopping_it_stops_the_rendering(self, scene):
+        steps = []
+        step = scene._animationStep
+
+        def counted():
+            steps.append(None)
+            step()
+
+        scene._animationStep = counted
         scene.startAnimation(1)
-        self._pump(scene, 2)
-        scene.stopAnimation()
-        self._pump(scene, 2)
-        settled = scene.drawn
         self._pump(scene)
-        assert scene.drawn == settled
+        assert steps
+        scene.stopAnimation()
+        stopped = len(steps)
+        # A repaint the window asks for draws too, and is not the animation
+        scene.event_generate('<Expose>')
+        self._pump(scene)
+        assert len(steps) == stopped
 
 
 @needs_display
