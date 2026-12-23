@@ -6,6 +6,7 @@ import ctypes
 import struct
 
 import pytest
+from vkdraw import DISPATCH_BASE_GENERATOR
 from vkharness import Device, silent
 
 
@@ -26,7 +27,8 @@ def compute(device, api, count):
     # The pipeline is made with DISPATCH_BASE, which is what lets a dispatch name base groups.
     [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
         flags=api.VK_PIPELINE_CREATE_DISPATCH_BASE,
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
+        # Bytes of its own, so that NVIDIA's shader cache compiles it for DISPATCH_BASE (tests/README.md).
+        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT, DISPATCH_BASE_GENERATOR), layout=layout)])
     device.own(api.vkDestroyPipeline, pipeline)
     pool = device.own(api.vkDestroyDescriptorPool, api.vkCreateDescriptorPool(
         device.handle, api.VkDescriptorPoolCreateInfo(maxSets=1, pPoolSizes=[
