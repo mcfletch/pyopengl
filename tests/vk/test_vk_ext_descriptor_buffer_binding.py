@@ -129,9 +129,12 @@ def run_through(made: Device, api, pipeline, layout, bindings, indices, offsets)
 
 class TestCmdBindDescriptorBuffersEXT:
     def test_the_dispatch_writes_through_the_descriptor_of_the_buffer_it_names(self, api):
-        """Two descriptor buffers, each holding the descriptor of one storage buffer. Binding
-        them and naming the first writes the first buffer and leaves the second as it was;
-        naming the second does the reverse."""
+        """Two descriptor buffers, each holding the descriptor of one storage buffer. A dispatch
+        through the first writes the first buffer and leaves the second as it was; a dispatch
+        through the second does the reverse. A device that binds two resource descriptor
+        buffers at once has both bound and the index names one; a device that binds one
+        (maxResourceDescriptorBufferBindings, whose required minimum is 1) has each bound in
+        its turn."""
         made = descriptor_device(api)
         try:
             pipeline, layout = storage_pipeline(made, api)
@@ -145,12 +148,19 @@ class TestCmdBindDescriptorBuffersEXT:
             first_descriptor = descriptor_buffer_of(made, api, made.address(first), words * 4)
             second_descriptor = descriptor_buffer_of(made, api, made.address(second), words * 4)
 
-            run_through(made, api, pipeline, layout, [first_descriptor, second_descriptor], [0], [0])
+            both = descriptor_buffer_properties(made, api).maxResourceDescriptorBufferBindings >= 2
+
+            def through(index):
+                buffers = [first_descriptor, second_descriptor]
+                bindings, chosen = (buffers, index) if both else ([buffers[index]], 0)
+                run_through(made, api, pipeline, layout, bindings, [chosen], [0])
+
+            through(0)
             assert made.read(first_memory, words * 4) == filled
             assert made.read(second_memory, words * 4) == pattern
 
             made.write(first_memory, pattern)
-            run_through(made, api, pipeline, layout, [first_descriptor, second_descriptor], [1], [0])
+            through(1)
             assert made.read(first_memory, words * 4) == pattern
             assert made.read(second_memory, words * 4) == filled
         finally:
@@ -260,15 +270,17 @@ class TestGetAccelerationStructureOpaqueCaptureDescriptorDataEXT:
         try:
             size = (descriptor_buffer_properties(made, api)
                     .accelerationStructureCaptureReplayDescriptorDataSize)
-            assert size > 0, 'the device offers the extension but no capture descriptor data'
+            # The size is a maximum with no required minimum: a device with nothing to
+            # record reports 0 and writes nothing.
+            extent = max(size, 1)
             flags = api.VK_ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
             first = acceleration_structure(made, api, flags)
             second = acceleration_structure(made, api, flags)
-            _, memory = made.buffer(size, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
-                                    data=bytes([0xAA]) * size)
+            _, memory = made.buffer(extent, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                    data=bytes([0xAA]) * extent)
 
             def captured(structure):
-                address = api.vkMapMemory(made.handle, memory, 0, size, 0)
+                address = api.vkMapMemory(made.handle, memory, 0, extent, 0)
                 try:
                     result = api.vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(
                         made.handle,
@@ -277,7 +289,7 @@ class TestGetAccelerationStructureOpaqueCaptureDescriptorDataEXT:
                 finally:
                     api.vkUnmapMemory(made.handle, memory)
                 assert result == api.VK_SUCCESS
-                return made.read(memory, size)
+                return made.read(memory, extent)
 
             from_the_first = captured(first)
             from_the_second = captured(second)
@@ -288,6 +300,8 @@ class TestGetAccelerationStructureOpaqueCaptureDescriptorDataEXT:
                 assert from_the_first != from_the_second
                 assert from_the_first != bytes([0xAA]) * size
                 assert from_the_second != bytes([0xAA]) * size
+            if not size:
+                assert from_the_first == from_the_second == bytes([0xAA])
         finally:
             made.close()
 
@@ -300,26 +314,31 @@ class TestGetBufferOpaqueCaptureDescriptorDataEXT:
         made = capture_device(api)
         try:
             size = descriptor_buffer_properties(made, api).bufferCaptureReplayDescriptorDataSize
-            assert size > 0, 'the device offers the extension but no capture descriptor data'
+            # The size is a maximum with no required minimum: a device with nothing to
+            # record reports 0 and writes nothing.
+            extent = max(size, 1)
             first, _ = capture_replay_buffer(made, api, 256)
             second, _ = capture_replay_buffer(made, api, 256)
-            _, memory = capture_replay_buffer(made, api, size, data=bytes([0xAA]) * size)
+            _, memory = capture_replay_buffer(made, api, extent, data=bytes([0xAA]) * extent)
 
             def captured(buffer):
-                address = api.vkMapMemory(made.handle, memory, 0, size, 0)
+                address = api.vkMapMemory(made.handle, memory, 0, extent, 0)
                 try:
                     result = api.vkGetBufferOpaqueCaptureDescriptorDataEXT(
                         made.handle, api.VkBufferCaptureDescriptorDataInfoEXT(buffer=buffer), address)
                 finally:
                     api.vkUnmapMemory(made.handle, memory)
                 assert result == api.VK_SUCCESS
-                return made.read(memory, size)
+                return made.read(memory, extent)
 
             from_the_first = captured(first)
             from_the_second = captured(second)
             assert captured(first) == from_the_first
             # The blob is not the pattern the memory was filled with: the command wrote to it.
-            assert from_the_first != bytes([0xAA]) * size
-            assert from_the_second != bytes([0xAA]) * size
+            if size:
+                assert from_the_first != bytes([0xAA]) * size
+                assert from_the_second != bytes([0xAA]) * size
+            else:
+                assert from_the_first == from_the_second == bytes([0xAA])
         finally:
             made.close()

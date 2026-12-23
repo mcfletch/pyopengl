@@ -280,14 +280,22 @@ class TestCmdSetSampleLocationsEXT:
 
 
 class TestGetPhysicalDeviceMultisamplePropertiesEXT:
-    def test_the_reported_grid_holds_the_sample_count_it_is_asked_for(self, sample_locations: Device, api):
-        """The properties of 4 samples name a grid large enough for 4 samples, and the
-        properties of 1 sample a grid of at least one; a command that returned the wrong
-        thing, or nothing, would leave the grid empty."""
-        for samples, count in [(api.VK_SAMPLE_COUNT_1_BIT, 1), (api.VK_SAMPLE_COUNT_4_BIT, 4)]:
-            properties = api.vkGetPhysicalDeviceMultisamplePropertiesEXT(
-                sample_locations.physical, samples)
-            grid = properties.maxSampleLocationGridSize
-            assert grid.width >= 1 and grid.height >= 1
-            assert grid.width * grid.height >= count
+    def test_the_reported_grid_follows_the_sample_location_sample_counts(
+            self, sample_locations: Device, api):
+        """A sample count in ``sampleLocationSampleCounts`` has a grid at least as large as
+        ``maxSampleLocationGridSize``; a count outside it has a grid of 0x0. 4 samples is
+        in every device's set."""
+        limits = api.VkPhysicalDeviceSampleLocationsPropertiesEXT()
+        api.vkGetPhysicalDeviceProperties2(
+            sample_locations.physical, api.VkPhysicalDeviceProperties2(pNext=limits))
+        common = limits.maxSampleLocationGridSize
+        assert limits.sampleLocationSampleCounts & api.VK_SAMPLE_COUNT_4_BIT
+        assert common.width >= 1 and common.height >= 1
+        for samples in (api.VK_SAMPLE_COUNT_1_BIT, api.VK_SAMPLE_COUNT_4_BIT):
+            grid = api.vkGetPhysicalDeviceMultisamplePropertiesEXT(
+                sample_locations.physical, samples).maxSampleLocationGridSize
+            if limits.sampleLocationSampleCounts & samples:
+                assert grid.width >= common.width and grid.height >= common.height
+            else:
+                assert (grid.width, grid.height) == (0, 0)
         silent(sample_locations)

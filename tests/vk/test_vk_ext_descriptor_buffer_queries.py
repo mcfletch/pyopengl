@@ -141,21 +141,23 @@ class TestGetImageOpaqueCaptureDescriptorDataEXT:
         made = capture_device(api)
         try:
             size = descriptor_buffer_properties(made, api).imageCaptureReplayDescriptorDataSize
-            assert size > 0, 'the device offers the extension but no capture descriptor data'
+            # The size is a maximum with no required minimum: a device with nothing to
+            # record reports 0 and writes nothing.
+            extent = max(size, 1)
             first = capture_replay_image(made, api)
             second = capture_replay_image(made, api)
-            _, memory = made.buffer(size, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
-                                    data=bytes([0xAA]) * size)
+            _, memory = made.buffer(extent, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                    data=bytes([0xAA]) * extent)
 
             def captured(image):
-                address = api.vkMapMemory(made.handle, memory, 0, size, 0)
+                address = api.vkMapMemory(made.handle, memory, 0, extent, 0)
                 try:
                     result = api.vkGetImageOpaqueCaptureDescriptorDataEXT(
                         made.handle, api.VkImageCaptureDescriptorDataInfoEXT(image=image), address)
                 finally:
                     api.vkUnmapMemory(made.handle, memory)
                 assert result == api.VK_SUCCESS
-                return made.read(memory, size)
+                return made.read(memory, extent)
 
             from_the_first = captured(first)
             from_the_second = captured(second)
@@ -167,6 +169,8 @@ class TestGetImageOpaqueCaptureDescriptorDataEXT:
                 # as the caller left it.
                 assert from_the_first != bytes([0xAA]) * size
                 assert from_the_second != bytes([0xAA]) * size
+            if not size:
+                assert from_the_first == from_the_second == bytes([0xAA])
         finally:
             made.close()
 
@@ -179,21 +183,23 @@ class TestGetImageViewOpaqueCaptureDescriptorDataEXT:
         made = capture_device(api)
         try:
             size = descriptor_buffer_properties(made, api).imageViewCaptureReplayDescriptorDataSize
-            assert size > 0, 'the device offers the extension but no capture descriptor data'
+            # The size is a maximum with no required minimum: a device with nothing to
+            # record reports 0 and writes nothing.
+            extent = max(size, 1)
             first = capture_replay_view(made, api, capture_replay_image(made, api))
             second = capture_replay_view(made, api, capture_replay_image(made, api))
-            _, memory = made.buffer(size, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
-                                    data=bytes([0xAA]) * size)
+            _, memory = made.buffer(extent, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                    data=bytes([0xAA]) * extent)
 
             def captured(view):
-                address = api.vkMapMemory(made.handle, memory, 0, size, 0)
+                address = api.vkMapMemory(made.handle, memory, 0, extent, 0)
                 try:
                     result = api.vkGetImageViewOpaqueCaptureDescriptorDataEXT(
                         made.handle, api.VkImageViewCaptureDescriptorDataInfoEXT(imageView=view), address)
                 finally:
                     api.vkUnmapMemory(made.handle, memory)
                 assert result == api.VK_SUCCESS
-                return made.read(memory, size)
+                return made.read(memory, extent)
 
             from_the_first = captured(first)
             from_the_second = captured(second)
@@ -205,6 +211,8 @@ class TestGetImageViewOpaqueCaptureDescriptorDataEXT:
                 # as the caller left it.
                 assert from_the_first != bytes([0xAA]) * size
                 assert from_the_second != bytes([0xAA]) * size
+            if not size:
+                assert from_the_first == from_the_second == bytes([0xAA])
         finally:
             made.close()
 
@@ -217,21 +225,23 @@ class TestGetSamplerOpaqueCaptureDescriptorDataEXT:
         made = capture_device(api)
         try:
             size = descriptor_buffer_properties(made, api).samplerCaptureReplayDescriptorDataSize
-            assert size > 0, 'the device offers the extension but no capture descriptor data'
+            # The size is a maximum with no required minimum: a device with nothing to
+            # record reports 0 and writes nothing.
+            extent = max(size, 1)
             first = capture_replay_sampler(made, api)
             second = capture_replay_sampler(made, api)
-            _, memory = made.buffer(size, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
-                                    data=bytes([0xAA]) * size)
+            _, memory = made.buffer(extent, api.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                                    data=bytes([0xAA]) * extent)
 
             def captured(sampler):
-                address = api.vkMapMemory(made.handle, memory, 0, size, 0)
+                address = api.vkMapMemory(made.handle, memory, 0, extent, 0)
                 try:
                     result = api.vkGetSamplerOpaqueCaptureDescriptorDataEXT(
                         made.handle, api.VkSamplerCaptureDescriptorDataInfoEXT(sampler=sampler), address)
                 finally:
                     api.vkUnmapMemory(made.handle, memory)
                 assert result == api.VK_SUCCESS
-                return made.read(memory, size)
+                return made.read(memory, extent)
 
             from_the_first = captured(first)
             from_the_second = captured(second)
@@ -243,5 +253,7 @@ class TestGetSamplerOpaqueCaptureDescriptorDataEXT:
                 # as the caller left it.
                 assert from_the_first != bytes([0xAA]) * size
                 assert from_the_second != bytes([0xAA]) * size
+            if not size:
+                assert from_the_first == from_the_second == bytes([0xAA])
         finally:
             made.close()

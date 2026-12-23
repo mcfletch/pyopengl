@@ -226,8 +226,11 @@ class TestDiscardRectangles:
 class TestMemoryHostPointerProperties:
     def test_the_host_allocation_is_described_and_then_imported_as_device_memory(self, api):
         """A page-aligned host allocation is described by the memory types it can be
-        imported as, every one of them host visible; memory imported from it under one of
-        those types takes the bytes a transfer writes, and they appear in the host allocation."""
+        imported as, and memory imported from it under one of those types takes the bytes a
+        transfer writes. A host-visible type is preferred, and the bytes appear in the host
+        allocation. A device may name only types that are not host visible (they "should"
+        be, not "must"); the host does not touch an allocation imported as one of those, so
+        the bytes are read back by a second transfer."""
         made = Device(api, extensions=(HOST,))
         try:
             properties = api.VkPhysicalDeviceExternalMemoryHostPropertiesEXT()
@@ -240,28 +243,37 @@ class TestMemoryHostPointerProperties:
             kind = api.VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT
             bits = api.vkGetMemoryHostPointerPropertiesEXT(made.handle, kind, address).memoryTypeBits
             assert bits != 0
-            for type_index in range(made.memory.memoryTypeCount):
-                if bits >> type_index & 1:
-                    assert made.memory.memoryTypes[type_index].propertyFlags \
-                        & api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT, (
-                            'memory type %d named by the host pointer is not host visible' % type_index)
+            target = api.vkCreateBuffer(made.handle, api.VkBufferCreateInfo(
+                pNext=api.VkExternalMemoryBufferCreateInfo(handleTypes=kind), size=size,
+                usage=api.VK_BUFFER_USAGE_TRANSFER_DST_BIT | api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT))
+            made.own(api.vkDestroyBuffer, target)
+            usable = api.vkGetBufferMemoryRequirements(made.handle, target).memoryTypeBits & bits
+            named = [index for index in range(made.memory.memoryTypeCount) if usable >> index & 1]
+            assert named, 'no memory type the host pointer names holds the buffer'
+            visible = [index for index in named if made.memory.memoryTypes[index].propertyFlags
+                       & api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT]
             imported = made.own(api.vkFreeMemory, api.vkAllocateMemory(made.handle, api.VkMemoryAllocateInfo(
                 pNext=api.VkImportMemoryHostPointerInfoEXT(handleType=kind, pHostPointer=address),
-                allocationSize=size, memoryTypeIndex=(bits & -bits).bit_length() - 1)))
+                allocationSize=size, memoryTypeIndex=(visible or named)[0])))
             source, source_memory = made.buffer(
                 16, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=struct.pack('<4I', 1, 2, 3, 4))
-            target = api.vkCreateBuffer(made.handle, api.VkBufferCreateInfo(
-                pNext=api.VkExternalMemoryBufferCreateInfo(handleTypes=kind),
-                size=size, usage=api.VK_BUFFER_USAGE_TRANSFER_DST_BIT))
-            made.own(api.vkDestroyBuffer, target)
-            assert api.vkGetBufferMemoryRequirements(made.handle, target).memoryTypeBits & bits
             api.vkBindBufferMemory(made.handle, target, imported, 0)
 
             def record(command_buffer):
                 api.vkCmdCopyBuffer(command_buffer, source, target, 1, [api.VkBufferCopy(size=16)])
 
             made.run(record)
-            assert ctypes.string_at(address, 16) == struct.pack('<4I', 1, 2, 3, 4)
+            written = struct.pack('<4I', 1, 2, 3, 4)
+            if visible:
+                assert ctypes.string_at(address, 16) == written
+            else:
+                back, back_memory = made.buffer(16, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
+
+                def read_back(command_buffer):
+                    api.vkCmdCopyBuffer(command_buffer, target, back, 1, [api.VkBufferCopy(size=16)])
+
+                made.run(read_back)
+                assert made.read(back_memory, 16) == written
             silent(made)
         finally:
             made.close()

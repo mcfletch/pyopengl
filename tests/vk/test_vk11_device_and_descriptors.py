@@ -218,7 +218,7 @@ class TestBindImageMemory2:
             usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT | api.VK_IMAGE_USAGE_TRANSFER_DST_BIT)))
             for _ in range(2)]
         requirements = api.vkGetImageMemoryRequirements(device.handle, images[0])
-        stride = requirements.size
+        stride = -(-requirements.size // requirements.alignment) * requirements.alignment
         memory = device.own(api.vkFreeMemory, api.vkAllocateMemory(device.handle, api.VkMemoryAllocateInfo(
             allocationSize=stride * 2,
             memoryTypeIndex=device.memory_type(
