@@ -173,6 +173,20 @@ class TestTheHookDeclaresWhatIsReachedByName:
             assert module in declared, (
                 '%s is imported by name and would not be frozen' % (module,))
 
+    def test_the_vulkan_table_is_carried(self):
+        """``OpenGL.vk`` is built from its table as it is imported, as each GL binding is."""
+        pytest.importorskip('PyInstaller')
+        completed = subprocess.run(
+            [sys.executable, '-c',
+             'import runpy, os;'
+             'declared = runpy.run_path(os.path.join('
+             '%r, "OpenGL", "__pyinstaller", "hook-OpenGL.py"));'
+             'print([os.path.basename(source) for source, _ in declared["datas"]])' % (ROOT,)],
+            capture_output=True, text=True, timeout=600, cwd=ROOT, env=_environment(),
+        )
+        assert completed.returncode == 0, completed.stderr
+        assert 'vk.dat' in completed.stdout.splitlines()[-1]
+
     def test_the_platform_modules_are_still_carried(self):
         """The registries this has always reported; named so that adding the
         above cannot quietly replace them."""

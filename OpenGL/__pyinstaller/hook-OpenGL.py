@@ -2,7 +2,8 @@
 
 A tool that follows import statements misses three kinds of file:
 
-* the declaration tables under ``OpenGL/raw/_declarations``.  Every module in
+* the declaration tables under ``OpenGL/raw/_declarations``, and Vulkan's under
+  ``OpenGL/raw/vk/_data``.  Every module in
   :mod:`OpenGL.raw` is built from them at import time and is not shipped as a
   file, so the import graph does not reach the tables.
 * modules imported by name from a string.  The plug-in registries
@@ -103,7 +104,8 @@ hiddenimports = _plugin_modules() + _error_modules() + _tk_context_modules()
 # reads them to learn which module names exist.  An application frozen
 # without them fails on the first `from OpenGL.raw... import`, with a
 # traceback several frames away from the missing data.
-datas = collect_data_files('OpenGL', includes=['raw/_declarations/*.dat'])
+datas = collect_data_files(
+    'OpenGL', includes=['raw/_declarations/*.dat', 'raw/vk/_data/*.dat'])
 
 if is_win:
     # `ctypesloader` opens these by path from the package that provides them,
