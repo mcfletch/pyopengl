@@ -295,11 +295,12 @@ class TestEncodeVideo:
             api.vkCmdEndVideoCodingKHR(command_buffer, api.VkVideoEndCodingInfoKHR())
 
         made.run(encoded, family=encoder.family)
-        results = (ctypes.c_uint64 * 3)()
+        # 32-bit results: with VK_QUERY_RESULT_64_BIT NVIDIA's driver still writes the offset and
+        # size as 32-bit words (tests/README.md).
+        results = (ctypes.c_uint32 * 3)()
         assert api.vkGetQueryPoolResults(
             made.handle, pool, 0, 1, ctypes.sizeof(results), results, ctypes.sizeof(results),
-            api.VK_QUERY_RESULT_64_BIT | api.VK_QUERY_RESULT_WAIT_BIT
-            | api.VK_QUERY_RESULT_WITH_STATUS_BIT_KHR) == api.VK_SUCCESS
+            api.VK_QUERY_RESULT_WAIT_BIT | api.VK_QUERY_RESULT_WITH_STATUS_BIT_KHR) == api.VK_SUCCESS
         offset, written, status = results
         assert status == api.VK_QUERY_RESULT_STATUS_COMPLETE_KHR
         assert 0 < written <= size

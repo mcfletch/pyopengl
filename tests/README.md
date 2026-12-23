@@ -562,6 +562,10 @@ call that does not involve PyOpenGL unless it says otherwise:
   then starts at group 0 (shown with `OpenGL.vk`: with an empty cache and no
   other pipeline it starts where asked).  `vkdraw.compute_setup` changes the
   generator number of the SPIR-V header for such a pipeline;
+- NVIDIA's driver writes the offset and size of a video encode feedback query as
+  32-bit words under `VK_QUERY_RESULT_64_BIT` (shown by the raw words
+  `vkGetQueryPoolResults` leaves in the caller's array), so the encode test reads
+  32-bit results;
 - `vkReleaseSwapchainImagesEXT` on a headless swapchain dumps core in Mesa on
   both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
   on RADV (llvmpipe offers no present wait), so the tests check that they
