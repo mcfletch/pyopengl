@@ -1,6 +1,8 @@
 """The KHR aliases of the commands the core files test under their core names:
 the device group family and the sampler Y'CBCR conversion family."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from OpenGL import vk
+from OpenGL import _configflags, vk
 from OpenGL._vk import modules, tables
 from OpenGL.raw.vk import _errors, _types
 
@@ -104,6 +104,9 @@ class TestStructures:
         assert info.queueCount == 2
         assert info.pQueuePriorities[1] == 0.5
 
+    @pytest.mark.skipif(
+        not _configflags.ARRAY_SIZE_CHECKING, reason='PYOPENGL_ARRAY_SIZE_CHECKING is off'
+    )
     def test_a_larger_count_than_the_array_is_refused(self):
         with pytest.raises(ValueError, match='queueCount is 3'):
             vk.VkDeviceQueueCreateInfo(queueCount=3, pQueuePriorities=[1.0])

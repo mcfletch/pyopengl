@@ -1,5 +1,7 @@
 """The buffer-marker, colour-write-enable, feedback-loop and conditional-rendering commands."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

@@ -2,6 +2,8 @@
 the physical device features query, the two bind memory commands and the
 descriptor update template family."""
 
+from __future__ import annotations
+
 import array
 import struct
 from collections.abc import Iterator

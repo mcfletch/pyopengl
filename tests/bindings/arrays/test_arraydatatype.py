@@ -8,6 +8,8 @@ The cases that pass the results of that conversion to an entry point are in
 ``gl/test_array_acceptance.py``, which does.
 """
 
+from __future__ import annotations
+
 import ctypes
 import re
 import struct

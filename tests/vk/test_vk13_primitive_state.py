@@ -1,5 +1,7 @@
 """The commands Vulkan 1.3 added to set state inside a command buffer, read back from what they do."""
 
+from __future__ import annotations
+
 import array
 import struct
 

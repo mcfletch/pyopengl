@@ -1,4 +1,6 @@
 # requires: glut
+from __future__ import annotations
+
 import OpenGL
 
 OpenGL.ERROR_CHECKING = False

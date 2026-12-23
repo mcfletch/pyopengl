@@ -1,6 +1,7 @@
 # requires: glut
 """Test simple functions (i.e. no pointers involved)"""
 
+from __future__ import annotations
 from __future__ import print_function
 import sys
 from OpenGL.GL import *

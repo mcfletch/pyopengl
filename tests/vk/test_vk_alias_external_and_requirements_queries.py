@@ -4,6 +4,8 @@ cross-checks the KHR command against the core command it aliases, so a call
 that passed the wrong structure, or read back the wrong fields, fails on a
 value rather than on a handle."""
 
+from __future__ import annotations
+
 import ctypes
 from typing import Any, Callable, NamedTuple
 

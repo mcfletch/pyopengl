@@ -7,6 +7,8 @@ in the framebuffer; the host pointer properties from the memory type bits they n
 HDR metadata from the swapchain that keeps answering after it is set.
 """
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

@@ -1,5 +1,7 @@
 """The queries of Vulkan 1.0, each answered on a device and read back."""
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

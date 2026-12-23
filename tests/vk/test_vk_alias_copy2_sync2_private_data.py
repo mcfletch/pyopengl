@@ -1,6 +1,8 @@
 """The extension aliases of the copy_commands2, synchronization2 and private_data commands,
 each read back from what it does."""
 
+from __future__ import annotations
+
 import struct
 
 import pytest

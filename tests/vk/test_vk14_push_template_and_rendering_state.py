@@ -1,5 +1,7 @@
 """The Vulkan 1.4 command-buffer state and structured-record commands."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

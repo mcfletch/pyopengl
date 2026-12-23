@@ -1,6 +1,8 @@
 """The commands of VK_EXT_descriptor_buffer: descriptor buffers bound by address, and the
 opaque descriptor data the device can hand out."""
 
+from __future__ import annotations
+
 import array
 import struct
 

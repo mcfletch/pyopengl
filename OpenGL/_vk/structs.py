@@ -15,6 +15,8 @@ of ctypes:
 ``OpenGL.ARRAY_SIZE_CHECKING = False`` turns the count check off.
 """
 
+from __future__ import annotations
+
 import ctypes
 import sys
 import threading

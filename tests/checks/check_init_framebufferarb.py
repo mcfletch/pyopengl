@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import suitepath  # the suite's modules, by bare name
 import checkutils
 

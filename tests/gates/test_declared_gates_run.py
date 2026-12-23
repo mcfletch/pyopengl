@@ -26,6 +26,8 @@ thing wanted from it is that field, and adding a YAML library to the ``test``
 extra would put it in all thirty matrix environments to read one line.
 """
 
+from __future__ import annotations
+
 import itertools
 import os
 import re

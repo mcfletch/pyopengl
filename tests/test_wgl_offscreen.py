@@ -16,6 +16,8 @@ driver refuse the whole context.  Neither is visible in a passing run on a
 machine that has no WGL.
 """
 
+from __future__ import annotations
+
 import ctypes
 import os
 import sys

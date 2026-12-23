@@ -1,5 +1,7 @@
 """The Vulkan 1.4 copies between host memory and images, and the subresource layout queries."""
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

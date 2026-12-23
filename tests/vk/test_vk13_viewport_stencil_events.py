@@ -1,6 +1,8 @@
 """The commands that set viewport, scissor, stencil and event waiting state inside a command
 buffer, each read back from what the draw left behind."""
 
+from __future__ import annotations
+
 import struct
 
 import pytest

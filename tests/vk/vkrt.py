@@ -1,6 +1,8 @@
 """Ray tracing building blocks shared by the ray tracing tests: acceleration structures over a
 triangle, the ray tracing pipeline that traces it and its shader binding table."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

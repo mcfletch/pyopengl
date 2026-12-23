@@ -1,6 +1,8 @@
 #! /usr/bin/env python3
 """GL 4.5 (compatibility): direct state access, robustness queries, clip control."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import nbytes, np, object_names, one

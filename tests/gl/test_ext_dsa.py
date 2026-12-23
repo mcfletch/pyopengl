@@ -5,6 +5,8 @@ Mesa implements the whole extension.  Every entry point is actually called so
 the PyOpenGL wrapper's argument marshalling runs; calls that the driver rejects
 for state reasons still exercise the wrapper and are tolerated by exercise()."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import nbytes, np, one  # numpy, or a ctypes fallback when numpy is absent

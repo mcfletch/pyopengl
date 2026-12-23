@@ -1,5 +1,7 @@
 """The Vulkan 1.1 commands of the first part of their numbering."""
 
+from __future__ import annotations
+
 import array
 import struct
 

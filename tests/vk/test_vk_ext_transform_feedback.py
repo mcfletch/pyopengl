@@ -1,6 +1,8 @@
 """The commands of VK_EXT_transform_feedback: vertices captured into a buffer, the primitives the
 capture counted through an indexed query, and a draw whose vertex count is the captured byte count."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

@@ -2,6 +2,8 @@
 """Buffer / object extensions: storage, mapping, VAO, program binary,
 sampler objects, framebuffer discard and external memory objects."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import copy_safe, np, object_names, one

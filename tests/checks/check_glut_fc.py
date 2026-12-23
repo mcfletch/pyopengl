@@ -1,6 +1,7 @@
 # requires: glut
 """Test GLUT forward-compatible mode..."""
 
+from __future__ import annotations
 from __future__ import print_function
 import suitepath  # the suite's modules, by bare name
 import OpenGL

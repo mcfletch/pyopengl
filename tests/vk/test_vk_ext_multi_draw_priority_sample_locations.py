@@ -1,6 +1,8 @@
 """The commands of VK_EXT_multi_draw, VK_EXT_pageable_device_local_memory and
 VK_EXT_sample_locations: multi draws, a memory priority and sample locations."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

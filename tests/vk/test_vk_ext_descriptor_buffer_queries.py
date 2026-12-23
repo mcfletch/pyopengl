@@ -1,6 +1,8 @@
 """The commands of VK_EXT_descriptor_buffer that query a descriptor set layout, and the
 opaque capture descriptor data the device hands out for images, image views and samplers."""
 
+from __future__ import annotations
+
 import pytest
 from vkharness import Device, silent
 

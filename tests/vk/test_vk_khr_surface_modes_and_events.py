@@ -2,6 +2,8 @@
 queue support of a headless surface, events waited for inside a command buffer, and the
 commitment of lazily allocated memory."""
 
+from __future__ import annotations
+
 import struct
 
 import pytest

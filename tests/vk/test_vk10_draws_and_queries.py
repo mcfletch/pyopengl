@@ -1,5 +1,7 @@
 """The recording commands of Vulkan 1.0: draws, indirection, queries, events and resolve."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

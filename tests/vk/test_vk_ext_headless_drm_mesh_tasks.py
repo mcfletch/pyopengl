@@ -8,6 +8,8 @@ by the image staying intact.  The mesh draws by the pixels their task groups ras
 by a storage buffer the mesh shader counts its invocations in.
 """
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

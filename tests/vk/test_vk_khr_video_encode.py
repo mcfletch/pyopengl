@@ -6,6 +6,8 @@ the video encode queue and decode the bytes it produced on the video decode queu
 without a video encode queue skips them.
 """
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

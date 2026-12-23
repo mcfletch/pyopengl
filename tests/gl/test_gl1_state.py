@@ -1,6 +1,8 @@
 #! /usr/bin/env python3
 """GL 1.0 (compatibility): fixed-function state, clears, buffers, queries."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import np, one

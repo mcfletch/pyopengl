@@ -1,5 +1,7 @@
 """The extension commands of VK_KHR_timeline_semaphore and VK_KHR_copy_commands2."""
 
+from __future__ import annotations
+
 import pytest
 from vkharness import Device, silent
 

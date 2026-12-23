@@ -12,6 +12,8 @@ So this asks the small question that would have caught it: does setting the
 variable reach ``_configflags``, which is what the wrappers are built from.
 """
 
+from __future__ import annotations
+
 import json
 
 import pytest

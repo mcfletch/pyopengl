@@ -13,6 +13,7 @@ run ES tests on this backend at all; this module just creates whatever SDL
 gives us.
 """
 
+from __future__ import annotations
 from __future__ import print_function
 
 import pygame

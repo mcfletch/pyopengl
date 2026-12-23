@@ -1,6 +1,8 @@
 """File descriptor sharing of VK_KHR_external_fence_fd, VK_KHR_external_semaphore_fd and
 VK_KHR_external_memory_fd: a payload exported as a descriptor and imported again in another object."""
 
+from __future__ import annotations
+
 import os
 
 import pytest

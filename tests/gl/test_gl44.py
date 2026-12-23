@@ -1,6 +1,8 @@
 #! /usr/bin/env python3
 """GL 4.4 (core): immutable buffer storage, texture clears, multi-bind."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import np, one  # numpy, or a ctypes fallback when numpy is absent

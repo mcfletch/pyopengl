@@ -1,5 +1,7 @@
 """The Vulkan 1.3 commands: timestamp 2, private data slots, device memory requirements."""
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

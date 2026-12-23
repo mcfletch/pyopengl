@@ -1,5 +1,7 @@
 """The passes of Vulkan 1.0: render passes, framebuffers, resets and cache merging."""
 
+from __future__ import annotations
+
 import array
 import struct
 

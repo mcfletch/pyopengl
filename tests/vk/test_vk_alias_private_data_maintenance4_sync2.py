@@ -1,6 +1,8 @@
 """The extension aliases of the private-data, maintenance4 and synchronization2 commands,
 each read back from what it does."""
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

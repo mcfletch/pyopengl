@@ -5,6 +5,8 @@ out of an image, a buffer or a counter, so a struct PyOpenGL filled with the wro
 field fails on a value rather than on a handle.
 """
 
+from __future__ import annotations
+
 import pytest
 from vkdraw import colour_pixels, draw_triangle, flat_pipeline, framebuffer_for, triangle
 from vkharness import Api, Device, require_device, silent, timeline_semaphore

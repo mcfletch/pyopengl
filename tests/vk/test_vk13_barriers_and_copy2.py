@@ -1,5 +1,7 @@
 """The Vulkan 1.3 commands of the transfer, dependency and dynamic-state family."""
 
+from __future__ import annotations
+
 from vkdraw import colour_layers, colour_pixels, copy_usage
 from vkharness import Api, Device, silent
 

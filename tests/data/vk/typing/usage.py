@@ -4,6 +4,8 @@
 errors.  It is never run: ``assert_type`` states what the checker infers.
 """
 
+from __future__ import annotations
+
 import ctypes
 from typing_extensions import assert_type
 

@@ -2,6 +2,8 @@
 a sampler fixed in a descriptor set layout is bound without a descriptor buffer of its own, and a
 dispatch samples a texture through it."""
 
+from __future__ import annotations
+
 import struct
 
 import pytest

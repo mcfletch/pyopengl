@@ -6,6 +6,8 @@ Each test executes one of the commands through ``api.vkName(...)`` and reads a
 value back that would differ if PyOpenGL passed or returned the wrong thing.
 """
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

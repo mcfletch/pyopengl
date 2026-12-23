@@ -1,6 +1,8 @@
 """What the video tests share: an H.264 decode device, its session and parameters, the
 images a decode writes and keeps, and a decode of one intra frame read back as bytes."""
 
+from __future__ import annotations
+
 import ctypes
 
 import pytest

@@ -4,6 +4,8 @@ set is given its pipelines and its shaders, and the memory its generated command
 asked for.
 """
 
+from __future__ import annotations
+
 import ctypes
 
 from vkharness import (

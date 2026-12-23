@@ -1,5 +1,7 @@
 """The commands of Vulkan 1.0 left over, each run on a device and read back."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

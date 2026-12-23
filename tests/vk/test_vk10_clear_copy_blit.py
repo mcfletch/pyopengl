@@ -1,5 +1,7 @@
 """The commands of Vulkan 1.0 recorded into a command buffer while it is filled."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 

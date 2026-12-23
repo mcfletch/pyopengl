@@ -1,6 +1,8 @@
 """The KHR and EXT aliases of the input-attachment-index, line-stipple,
 push-descriptor-template and host-image-copy commands."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

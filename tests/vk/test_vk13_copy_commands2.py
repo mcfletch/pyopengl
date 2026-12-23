@@ -1,5 +1,7 @@
 """The Vulkan 1.3 commands of the copy_commands2 and vertex input family."""
 
+from __future__ import annotations
+
 import array
 import struct
 

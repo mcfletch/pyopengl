@@ -1,6 +1,8 @@
 """The extension commands of the buffer device address, calibrated timestamp,
 swapchain maintenance and memory requirements families."""
 
+from __future__ import annotations
+
 import time
 
 from vkharness import Device, silent

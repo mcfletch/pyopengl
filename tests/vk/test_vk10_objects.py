@@ -1,5 +1,7 @@
 """The objects of Vulkan 1.0, each made, used and destroyed on a device."""
 
+from __future__ import annotations
+
 import ctypes
 
 from vkharness import Api, Device, silent

@@ -1,6 +1,8 @@
 """Surface and presentation commands on a headless surface: vkDestroySurfaceKHR,
 vkGetPhysicalDeviceSurfaceCapabilitiesKHR, vkWaitForPresentKHR and vkWaitForPresent2KHR."""
 
+from __future__ import annotations
+
 from vkharness import Device, silent
 
 HEADLESS = 'VK_EXT_headless_surface'

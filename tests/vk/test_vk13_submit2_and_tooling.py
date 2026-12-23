@@ -1,6 +1,8 @@
 """The Vulkan 1.3 commands: sparse image memory requirements, tool properties,
 private data set and get, and queue submit 2."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

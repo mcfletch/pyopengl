@@ -1,3 +1,4 @@
+from __future__ import annotations
 from __future__ import print_function
 import pytest, os, sys, unittest
 import logging

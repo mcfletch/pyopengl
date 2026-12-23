@@ -1,6 +1,8 @@
 """The extension aliases of the tooling-info, maintenance4, maintenance5, maintenance6 and
 synchronization2 commands, each read back from what it does."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

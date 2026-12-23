@@ -13,6 +13,8 @@ here, because the two APIs bind them from different libraries:
 separate objects, and a name alone does not say which.
 """
 
+from __future__ import annotations
+
 from arraycompat import np, one, ravel
 
 

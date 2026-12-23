@@ -14,6 +14,8 @@ call did rather than about whether it raised, and it needs no framebuffer to
 read back.
 """
 
+from __future__ import annotations
+
 import ctypes
 import unittest
 

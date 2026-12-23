@@ -1,5 +1,8 @@
 #! /usr/bin/env python3
 """Raw xlib based test setup"""
+
+from __future__ import annotations
+
 import checkutils
 
 # python-xlib reaches for fcntl, so it is importable only on a Unix host; the

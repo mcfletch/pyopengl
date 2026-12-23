@@ -1,5 +1,7 @@
 """Real work on a Vulkan device, under each implementation of the commands."""
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

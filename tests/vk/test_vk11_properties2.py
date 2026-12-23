@@ -5,6 +5,8 @@ caller-made struct, so a struct PyOpenGL passed as zeros, or filled with the
 wrong fields, fails on a value rather than on a handle.
 """
 
+from __future__ import annotations
+
 import pytest
 from vkharness import Api, Device
 

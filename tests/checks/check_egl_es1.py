@@ -1,5 +1,7 @@
 #! /usr/bin/env python
 # requires: xlib numpy
+from __future__ import annotations
+
 import xlibegltest as egltest
 import numpy
 from OpenGL import GLES1 as GL

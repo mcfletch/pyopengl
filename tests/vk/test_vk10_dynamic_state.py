@@ -1,5 +1,7 @@
 """The state-setting commands of Vulkan 1.0, read back from what they draw."""
 
+from __future__ import annotations
+
 import array
 import struct
 

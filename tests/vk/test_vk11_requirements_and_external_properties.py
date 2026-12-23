@@ -1,5 +1,7 @@
 """The Vulkan 1.1 and 1.2 commands of the first part of their second half."""
 
+from __future__ import annotations
+
 import ctypes
 
 from vkharness import Api, Device

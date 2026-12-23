@@ -12,6 +12,8 @@ one square image: the render pass, the pipeline, the framebuffer, the vertices a
 the buffer the image is copied back into.
 """
 
+from __future__ import annotations
+
 import array
 import struct
 from typing import Any

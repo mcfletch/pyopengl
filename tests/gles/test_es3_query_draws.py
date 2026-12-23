@@ -1,6 +1,8 @@
 #! /usr/bin/env python3
 """GLES3.0: occlusion queries, instanced/ranged drawing, buffer copy/query."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import np, object_names, one

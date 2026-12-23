@@ -25,6 +25,7 @@ backend mixin supplies ``_create_context`` / ``_swap`` / ``_destroy_context``;
 the API base supplies ``self.gl`` and any API-specific helpers.
 """
 
+from __future__ import annotations
 from __future__ import print_function
 
 import os

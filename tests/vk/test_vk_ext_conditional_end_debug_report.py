@@ -1,5 +1,7 @@
 """vkCmdEndConditionalRenderingEXT and the VK_EXT_debug_report / label commands."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

@@ -14,6 +14,8 @@
 The instance must enable ``VK_EXT_debug_utils``.
 """
 
+from __future__ import annotations
+
 import collections
 import logging
 

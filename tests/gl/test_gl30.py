@@ -2,6 +2,8 @@
 """GL 3.0 (core): FBO/renderbuffer/VAO, transform feedback, integer attribs,
 unsigned uniforms, per-buffer clears and conditional render."""
 
+from __future__ import annotations
+
 import unittest
 import ctypes
 from arraycompat import np, object_names, one

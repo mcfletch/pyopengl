@@ -6,6 +6,8 @@ or the status it returns, so a struct PyOpenGL filled with the wrong field fails
 value rather than on a handle.
 """
 
+from __future__ import annotations
+
 import array
 import ctypes
 import struct

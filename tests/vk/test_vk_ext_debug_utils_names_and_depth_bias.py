@@ -6,6 +6,8 @@ submitted message is observed through the messenger callback it reaches. The two
 extension commands change what a draw writes, read back from a buffer or an image.
 """
 
+from __future__ import annotations
+
 import array
 import ctypes
 

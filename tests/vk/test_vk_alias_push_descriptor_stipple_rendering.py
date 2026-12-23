@@ -1,5 +1,7 @@
 """The KHR and EXT aliases of the push-descriptor, line-stipple and dynamic-rendering commands."""
 
+from __future__ import annotations
+
 import ctypes
 import struct
 

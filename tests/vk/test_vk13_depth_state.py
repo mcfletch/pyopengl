@@ -1,5 +1,7 @@
 """The dynamic state commands Vulkan 1.3 added, read back from what they draw."""
 
+from __future__ import annotations
+
 import array
 import struct
 

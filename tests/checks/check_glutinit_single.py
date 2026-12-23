@@ -1,4 +1,6 @@
 # requires: glut
+from __future__ import annotations
+
 from OpenGL.GL import *
 from OpenGL.GLU import *
 from OpenGL.GLUT import *

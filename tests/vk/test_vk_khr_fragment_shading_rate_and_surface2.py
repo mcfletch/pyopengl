@@ -1,6 +1,8 @@
 """VK_KHR_fragment_shading_rate and VK_KHR_get_surface_capabilities2: the shading rates a device
 offers and a draw made at one of them, and the surface queries that take a surface info structure."""
 
+from __future__ import annotations
+
 import struct
 
 import pytest

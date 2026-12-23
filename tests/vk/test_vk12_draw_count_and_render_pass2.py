@@ -5,6 +5,8 @@ effect out of an image or a buffer, so a struct PyOpenGL filled with the wrong
 fields fails on a value rather than on a handle.
 """
 
+from __future__ import annotations
+
 import array
 import struct
 
