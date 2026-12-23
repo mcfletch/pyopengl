@@ -21,7 +21,16 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = paths.ROOT
 
+#: How long a child run of ``tests/gl`` gets, in seconds.  It takes four minutes
+#: on a slow machine and more on a debug interpreter, and the bound is generous
+#: rather than tight.  What it is for is the case where the child does not finish
+#: at all: a GL call that blocks takes this process with it, and a suite that
+#: hangs after its last line of output says nothing about what went wrong.
+CHILD_TIMEOUT = 900
 
+
+# Past the child's own bound, so that bound is what reports a child that hangs.
+@pytest.mark.timeout(CHILD_TIMEOUT + 60)
 class TestItRunsWhereThereIsNoWindow:
     """The point of the unification: a headless runner is what CI has.
 
@@ -35,13 +44,6 @@ class TestItRunsWhereThereIsNoWindow:
     #: The headless backend of the machine running this, or None where it has
     #: none.  A platform with no headless backend cannot answer the question.
     HEADLESS = backends.headless_for()
-
-    #: How long the child gets.  It runs the whole of ``tests/gl`` -- four
-    #: minutes on a slow machine -- and the bound is generous rather than
-    #: tight.  What it is for is the case where the child does not finish at
-    #: all: a GL call that blocks takes this process with it, and a suite that
-    #: hangs after its last line of output says nothing about what went wrong.
-    CHILD_TIMEOUT = 900
 
     def _run(self, windowing, *options):
         environment = dict(os.environ)
@@ -62,12 +64,12 @@ class TestItRunsWhereThereIsNoWindow:
                  '-m', 'not performance and not resources', *options,
                  os.path.join('tests', 'gl')],
                 cwd=ROOT, env=environment, capture_output=True, text=True,
-                check=False, timeout=self.CHILD_TIMEOUT)
+                check=False, timeout=CHILD_TIMEOUT)
         except subprocess.TimeoutExpired as expired:
             pytest.fail(
                 'the child running tests/gl under %s did not finish within '
                 '%d seconds; its output so far:\n%s'
-                % (windowing, self.CHILD_TIMEOUT,
+                % (windowing, CHILD_TIMEOUT,
                    (expired.stdout or b'')[-2000:]))
 
     @staticmethod
