@@ -29,9 +29,7 @@ class TestGetDeviceQueue2:
         """The queue vkGetDeviceQueue2 names by family index and queue index is a queue the
         device submits through: the bytes copied with it are the bytes read back from the
         destination, and the handle it returns is the one it writes into a queue it is given."""
-        families = api.vkGetPhysicalDeviceQueueFamilyProperties(device.physical)
-        # The second queue of the family where the device has one, the first otherwise.
-        queue_index = 1 if families[device.family].queueCount > 1 else 0
+        queue_index = 0  # the one queue the device was made with
         made = api.vkGetDeviceQueue2(device.handle, api.VkDeviceQueueInfo2(
             queueFamilyIndex=device.family, queueIndex=queue_index))
         assert made != 0

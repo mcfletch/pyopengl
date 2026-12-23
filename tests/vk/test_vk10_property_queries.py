@@ -178,13 +178,14 @@ class TestDeviceLayerProperties:
         assert api.vkEnumerateDeviceLayerProperties(device.physical, count, caller) == api.VK_SUCCESS
         assert count.value == len(names)
         assert sorted(each.layerName for each in caller[:count.value]) == sorted(names)
-        # A caller that offers no room is told the call is incomplete, and how much was needed.
-        small = ctypes.c_uint32(1)
-        one = (api.VkLayerProperties * 1)()
+        # A caller that offers too little room is told the call is incomplete.
         if names:
-            assert api.vkEnumerateDeviceLayerProperties(device.physical, small, one) == api.VK_INCOMPLETE
-            assert small.value == 1
-            assert [one[0].layerName] == names[:1]
+            room = len(names) - 1
+            short = ctypes.c_uint32(room)
+            few = (api.VkLayerProperties * len(names))()
+            assert api.vkEnumerateDeviceLayerProperties(device.physical, short, few) == api.VK_INCOMPLETE
+            assert short.value == room
+            assert [each.layerName for each in few[:room]] == names[:room]
 
 
 class TestInstanceProcAddr:
@@ -268,8 +269,13 @@ class TestImageSparseMemoryRequirements:
 class TestImageSubresourceLayout:
     def test_a_linear_image_lays_out_its_rows_and_layers(self, device: Device, api: Api):
         """A linear image's row pitch is the row's bytes and its array pitch a page of
-        rows; the offsets the call names are where the layers sit in memory."""
-        image = linear_image(device, api, 16, 16, 2)
+        rows; the offsets the call names are where the layers sit in memory.  A device
+        need not offer linear images more than one layer or level."""
+        limits = api.vkGetPhysicalDeviceImageFormatProperties(
+            device.physical, api.VK_FORMAT_R8G8B8A8_UNORM, api.VK_IMAGE_TYPE_2D,
+            api.VK_IMAGE_TILING_LINEAR, api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT, 0)
+        layers, levels = min(2, limits.maxArrayLayers), min(2, limits.maxMipLevels)
+        image = linear_image(device, api, 16, 16, layers, levels)
         first = api.vkGetImageSubresourceLayout(
             device.handle, image, api.VkImageSubresource(
                 aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, arrayLayer=0))
@@ -278,31 +284,33 @@ class TestImageSubresourceLayout:
         assert first.size >= first.rowPitch * 15 + 16 * 4
         second = api.vkGetImageSubresourceLayout(
             device.handle, image, api.VkImageSubresource(
-                aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, arrayLayer=1))
-        assert second.arrayPitch >= first.rowPitch * 16
-        # The second array layer sits one array pitch past the first.
-        assert second.offset - first.offset == second.arrayPitch
+                aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, arrayLayer=layers - 1))
+        # The last array layer sits one array pitch past the first, where there are two.
+        if layers > 1:
+            assert second.arrayPitch >= first.rowPitch * 16
+            assert second.offset - first.offset == second.arrayPitch
         # The layout the caller supplies is the layout the call returns.
         into = api.VkSubresourceLayout()
         assert api.vkGetImageSubresourceLayout(
             device.handle, image, api.VkImageSubresource(
-                aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, arrayLayer=1), into) is into
+                aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=0, arrayLayer=layers - 1), into) is into
         assert (into.offset, into.size, into.rowPitch, into.arrayPitch) == (
             second.offset, second.size, second.rowPitch, second.arrayPitch)
-        # A level half the width of the one above it holds a quarter of its pixels.
-        mip = api.vkGetImageSubresourceLayout(
-            device.handle, image, api.VkImageSubresource(
-                aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=1, arrayLayer=0))
-        assert mip.size >= mip.rowPitch * 7 + 8 * 4
-        # A driver chooses the order of the levels; each has a place of its own.
-        assert mip.offset != first.offset
+        if levels > 1:
+            # A level half the width of the one above it holds a quarter of its pixels.
+            mip = api.vkGetImageSubresourceLayout(
+                device.handle, image, api.VkImageSubresource(
+                    aspectMask=api.VK_IMAGE_ASPECT_COLOR_BIT, mipLevel=1, arrayLayer=0))
+            assert mip.size >= mip.rowPitch * 7 + 8 * 4
+            # A driver chooses the order of the levels; each has a place of its own.
+            assert mip.offset != first.offset
 
 
-def linear_image(device: Device, api: Api, width, height, layers):
+def linear_image(device: Device, api: Api, width, height, layers, levels):
     """A linear-tiled image of ``layers`` array layers, bound to host-visible memory."""
     image = api.vkCreateImage(device.handle, api.VkImageCreateInfo(
         imageType=api.VK_IMAGE_TYPE_2D, format=api.VK_FORMAT_R8G8B8A8_UNORM,
-        extent=api.VkExtent3D(width, height, 1), mipLevels=2, arrayLayers=layers,
+        extent=api.VkExtent3D(width, height, 1), mipLevels=levels, arrayLayers=layers,
         samples=api.VK_SAMPLE_COUNT_1_BIT, tiling=api.VK_IMAGE_TILING_LINEAR,
         usage=api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT,
     ))

@@ -202,9 +202,9 @@ class TestBlendConstants:
              state=lambda command_buffer: api.vkCmdSetBlendConstants(command_buffer, (0.25, 0.5, 0.75, 1.0)),
              readback=color_readback(device, image, SIZE, readback))
         # src (1, 1, 1, 1) times the constants, over the cleared (1, 1, 1, 1).
-        expected = bytes(round(c * 255) for c in (0.25, 0.5, 0.75, 1.0))
-        covered = read_pixels(device, memory, SIZE)
-        assert set(covered) == {expected, b'\xff\xff\xff\xff'}
+        # 0.5 lies halfway between two 8-bit values, and a driver writes either.
+        covered = set(read_pixels(device, memory, SIZE)) - {b'\xff\xff\xff\xff'}
+        assert len(covered) == 1 and covered <= {bytes([64, green, 191, 255]) for green in (127, 128)}, covered
 
 
 class TestDepthBias:
@@ -244,13 +244,13 @@ class TestDepthBias:
             return set(array.array('H', device.read(memory, SIZE * SIZE * 2)))
 
         # The triangle lies at depth 0 and the clear leaves 0.5 around it. A bias
-        # unit of a 16-bit depth buffer is about 1/65536.
+        # unit of a 16-bit depth buffer is between 1 and 2 in 65536ths of the range.
         half = {32767, 32768}
         for constant, expected in ((0.0, 0), (1.0e6, 65535), (-1.0e6, 0)):
             values = written(constant)
             assert expected in values and values - {expected} <= half, (constant, values)
-        [quarter] = written(16384.0) - half
-        assert 8000 < quarter < 33000
+        [biased] = written(8192.0) - half
+        assert 8191 <= biased <= 16385
 
 
 class TestDepthBounds:

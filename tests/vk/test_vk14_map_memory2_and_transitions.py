@@ -18,7 +18,6 @@ SIZE = 16
 PIXELS = SIZE * SIZE * 4
 
 #: The colour the host transition test clears the image to, one pixel of it per texel.
-CLEARED = [64, 128, 191, 255]
 
 
 @pytest.fixture
@@ -93,7 +92,9 @@ class TestTransitionImageLayout:
             host_device.copy_to_buffer(command_buffer, image, SIZE, SIZE, buffer)
 
         host_device.run(copy_out)
-        assert host_device.read(memory, PIXELS) == bytes(CLEARED * SIZE * SIZE)
+        # 0.5 lies halfway between two 8-bit values, and a driver writes either.
+        assert host_device.read(memory, PIXELS) in [
+            bytes([64, green, 191, 255] * SIZE * SIZE) for green in (127, 128)]
         silent(host_device)
 
 

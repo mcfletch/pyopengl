@@ -30,8 +30,10 @@ class TestPipelineExecutableInternalRepresentationsKHR:
             assert executables
             for index in range(len(executables)):
                 info = api.VkPipelineExecutableInfoKHR(pipeline=pipeline, executableIndex=index)
+                # A driver may keep no representation of an executable, and then lists none.
                 sizes = api.vkGetPipelineExecutableInternalRepresentationsKHR(made.handle, info)
-                assert sizes
+                if not sizes:
+                    continue
                 assert all(each.dataSize > 0 for each in sizes)
                 buffers = [ctypes.create_string_buffer(each.dataSize) for each in sizes]
                 for each, buffer in zip(sizes, buffers):

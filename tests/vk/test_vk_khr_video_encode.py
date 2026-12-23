@@ -14,7 +14,8 @@ from vkvideo import Decoder, decode_frame
 
 EXTENSIONS = ('VK_KHR_video_queue', 'VK_KHR_video_encode_queue', 'VK_KHR_video_encode_h264')
 #: The encode input picture is a multiple of the macroblock size the device asks for.
-SIZE = 128
+#: A multiple of the macroblock that reaches the smallest width NVIDIA encodes, 160.
+SIZE = 160
 #: The Y, Cb and Cr samples of the frame: a dark red.
 YCBCR = (85, 104, 198)
 

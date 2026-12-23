@@ -115,8 +115,7 @@ class TestGetDeviceImageMemoryRequirementsKHR:
             api.vkDestroyImage(maintenance4.handle, image)
         # Memory allocated from the reported requirements binds to an image and carries data.
         memory = maintenance4.allocate(requirements.memoryRequirements,
-                                       api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
-                                       api.VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)
+                                       api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
         bound = api.vkCreateImage(maintenance4.handle, create_info)
         try:
             assert api.vkBindImageMemory(maintenance4.handle, bound, memory, 0) == api.VK_SUCCESS

@@ -479,14 +479,20 @@ class Device:
         api.vkDestroyFence(self.handle, fence)
         api.vkFreeCommandBuffers(self.handle, pool, 1, [command_buffer])
 
-    def module(self, name: str) -> int:
+    def module(self, name: str, generator: int | None = None) -> int:
+        """The shader module of ``name``; ``generator`` replaces the generator number of the
+        SPIR-V header, which changes the module's bytes and nothing it computes."""
         api = self.api
+        code = shader(name)
+        if generator is not None:
+            code = code[:8] + generator.to_bytes(4, 'little') + code[12:]
         return self.own(api.vkDestroyShaderModule, api.vkCreateShaderModule(
-            self.handle, api.VkShaderModuleCreateInfo(pCode=shader(name))
+            self.handle, api.VkShaderModuleCreateInfo(pCode=code)
         ))
 
-    def stage(self, name: str, bit: int) -> Any:
-        return self.api.VkPipelineShaderStageCreateInfo(stage=bit, module=self.module(name), pName='main')
+    def stage(self, name: str, bit: int, generator: int | None = None) -> Any:
+        return self.api.VkPipelineShaderStageCreateInfo(
+            stage=bit, module=self.module(name, generator), pName='main')
 
     def _destroy_instance(self) -> None:
         if self.messenger is not None:

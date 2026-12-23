@@ -188,7 +188,8 @@ class TestOpaqueCaptureAddresses:
         buffers = [replayable(replay, api, size)[0] for size in (16, 32, 64)]
         infos = [api.VkBufferDeviceAddressInfo(buffer=buffer) for buffer in buffers]
         addresses = [api.vkGetBufferOpaqueCaptureAddress(replay.handle, info) for info in infos]
-        assert all(addresses) and len(set(addresses)) == 3, addresses
+        # A driver that needs no address of a buffer's own answers zero for every one.
+        assert not any(addresses) or len(set(addresses)) == 3, addresses
         assert api.vkGetBufferOpaqueCaptureAddress(replay.handle, infos[1]) == addresses[1]
 
     def test_each_memory_answers_with_an_address_of_its_own(self, replay: Device, api: Api):

@@ -62,6 +62,10 @@ def drawn_pixels(device: Device, memory, size):
     return colour_pixels(device, memory, size, b'\xff\xff\xff\xff')
 
 
+#: The SPIR-V generator number of a shader compiled into a DISPATCH_BASE pipeline.
+DISPATCH_BASE_GENERATOR = 0x42415345
+
+
 def compute_setup(device: Device, set_count=1, push=False, flags=0):
     """The compute pipeline of fill.comp, the pipeline layout it is made with, and the
     set layout of that layout: fill.comp writes ``values[i] = i * scale + offset``, from
@@ -82,7 +86,11 @@ def compute_setup(device: Device, set_count=1, push=False, flags=0):
                 stageFlags=api.VK_SHADER_STAGE_COMPUTE_BIT, size=8)])))
     [pipeline] = api.vkCreateComputePipelines(device.handle, 0, 1, [api.VkComputePipelineCreateInfo(
         flags=flags,
-        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT), layout=layout)])
+        # NVIDIA's shader cache answers a DISPATCH_BASE pipeline with the compile of one made
+        # without the flag from the same bytes (tests/README.md), so the two differ.
+        stage=device.stage('fill.comp', api.VK_SHADER_STAGE_COMPUTE_BIT,
+                           DISPATCH_BASE_GENERATOR if flags & api.VK_PIPELINE_CREATE_DISPATCH_BASE else None),
+        layout=layout)])
     device.own(api.vkDestroyPipeline, pipeline)
     return set_layout, layout, pipeline
 

@@ -292,9 +292,9 @@ class TestGetAccelerationStructureOpaqueCaptureDescriptorDataEXT:
 
 class TestGetBufferOpaqueCaptureDescriptorDataEXT:
     def test_the_data_it_writes_describes_the_buffer_it_is_given(self, api):
-        """The command writes the capture descriptor data of one buffer into the variable the
-        caller names: two buffers give two different blobs, the same buffer gives the same blob
-        twice, and neither is the pattern the caller left in the memory."""
+        """The command writes the capture descriptor data of a buffer into the memory the
+        caller names: the same buffer gives the same blob twice, and it is not the pattern the
+        caller left there.  The data is opaque, and two buffers may have the same."""
         made = capture_device(api)
         try:
             size = descriptor_buffer_properties(made, api).bufferCaptureReplayDescriptorDataSize
@@ -315,7 +315,6 @@ class TestGetBufferOpaqueCaptureDescriptorDataEXT:
 
             from_the_first = captured(first)
             from_the_second = captured(second)
-            assert from_the_first != from_the_second
             assert captured(first) == from_the_first
             # The blob is not the pattern the memory was filled with: the command wrote to it.
             assert from_the_first != bytes([0xAA]) * size

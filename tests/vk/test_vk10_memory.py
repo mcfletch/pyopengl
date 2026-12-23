@@ -83,7 +83,8 @@ class TestDeviceMemoryCommitment:
 
 class TestQueueBindSparse:
     def test_binding_a_sparse_buffer_puts_its_bytes_where_the_bind_said(self, device: Device, api: Api):
-        """A queue binds host memory into a sparse buffer; the buffer then reads back those bytes."""
+        """A queue binds memory into a sparse buffer; bytes put in that memory through another
+        buffer bound to it are the bytes the sparse buffer reads back."""
         families = api.vkGetPhysicalDeviceQueueFamilyProperties(device.physical)
         if not (api.vkGetPhysicalDeviceFeatures(device.physical).sparseBinding
                 and families[device.family].queueFlags & api.VK_QUEUE_SPARSE_BINDING_BIT):
@@ -97,17 +98,24 @@ class TestQueueBindSparse:
             sparse.own(api.vkDestroyBuffer, buffer)
             requirements = api.vkGetBufferMemoryRequirements2(
                 sparse.handle, api.VkBufferMemoryRequirementsInfo2(buffer=buffer))
+            # A sparse buffer need not take host memory, so the bytes arrive through ``alias``.
             memory = sparse.allocate(requirements.memoryRequirements,
-                                     api.VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT
-                                     | api.VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)
+                                     api.VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT)
+            alias = api.vkCreateBuffer(sparse.handle, api.VkBufferCreateInfo(
+                size=4096, usage=api.VK_BUFFER_USAGE_TRANSFER_DST_BIT))
+            sparse.own(api.vkDestroyBuffer, alias)
+            api.vkBindBufferMemory(sparse.handle, alias, memory, 0)
             pattern = bytes(range(256)) * 16
-            sparse.write(memory, pattern)
+            source, _ = sparse.buffer(4096, api.VK_BUFFER_USAGE_TRANSFER_SRC_BIT, data=pattern)
+            sparse.run(lambda command_buffer: api.vkCmdCopyBuffer(
+                command_buffer, source, alias, 1, [api.VkBufferCopy(size=4096)]))
             fence = api.vkCreateFence(sparse.handle, api.VkFenceCreateInfo())
             try:
                 assert api.vkQueueBindSparse(sparse.queue, 1, [api.VkBindSparseInfo(
                     bufferBindCount=1, pBufferBinds=[api.VkSparseBufferMemoryBindInfo(
                         buffer=buffer, bindCount=1, pBinds=[api.VkSparseMemoryBind(
-                            resourceOffset=0, size=4096, memory=memory, memoryOffset=0)])])],
+                            resourceOffset=0, size=requirements.memoryRequirements.size,
+                            memory=memory, memoryOffset=0)])])],
                     fence) == api.VK_SUCCESS
                 assert api.vkWaitForFences(sparse.handle, 1, [fence], True, 10 ** 10) == api.VK_SUCCESS
             finally:

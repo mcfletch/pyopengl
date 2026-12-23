@@ -62,15 +62,22 @@ class TestCreateIndirectCommandsLayoutEXT:
 
 class TestGetDeviceFaultInfoEXT:
     def test_the_fault_of_a_device_that_has_not_faulted(self, api):
-        """A device with the fault feature reports no fault: no addresses, no vendor info, no binary."""
+        """A device with the fault feature reports no fault: no addresses, no vendor info, no binary.
+
+        VUID-vkGetDeviceFaultInfoEXT-device-07336 asks for a lost device, so a driver may refuse
+        the query of this one, which the binding raises as the error the driver returned."""
         made = Device(api, extensions=(FAULT,),
                       features=api.VkPhysicalDeviceFaultFeaturesEXT(deviceFault=True))
         try:
-            counts, info = api.vkGetDeviceFaultInfoEXT(made.handle, api.VkDeviceFaultCountsEXT(),
-                                                       api.VkDeviceFaultInfoEXT())
-            assert (counts.addressInfoCount, counts.vendorInfoCount, counts.vendorBinarySize) == (0, 0, 0)
-            assert not bytes(info.description)
-            assert not info.pAddressInfos and not info.pVendorInfos and not info.pVendorBinaryData
+            try:
+                counts, info = api.vkGetDeviceFaultInfoEXT(made.handle, api.VkDeviceFaultCountsEXT(),
+                                                           api.VkDeviceFaultInfoEXT())
+            except api.VkErrorUnknown as refused:
+                assert refused.result == api.VK_ERROR_UNKNOWN
+            else:
+                assert (counts.addressInfoCount, counts.vendorInfoCount, counts.vendorBinarySize) == (0, 0, 0)
+                assert not bytes(info.description)
+                assert not info.pAddressInfos and not info.pVendorInfos and not info.pVendorBinaryData
             silent(made)
         finally:
             made.close()

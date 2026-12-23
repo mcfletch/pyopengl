@@ -556,6 +556,12 @@ call that does not involve PyOpenGL unless it says otherwise:
   device (shown with `OpenGL.vk`: with only `nvidia_icd.json` the extension is not
   listed).  `vkharness.Device` leaves NVIDIA devices out where a test asks for a
   headless surface;
+- NVIDIA's shader cache gives a pipeline made with
+  `VK_PIPELINE_CREATE_DISPATCH_BASE` the compile of one made without it from the
+  same SPIR-V, in one process or from the disk cache, and `vkCmdDispatchBase`
+  then starts at group 0 (shown with `OpenGL.vk`: with an empty cache and no
+  other pipeline it starts where asked).  `vkdraw.compute_setup` changes the
+  generator number of the SPIR-V header for such a pipeline;
 - `vkReleaseSwapchainImagesEXT` on a headless swapchain dumps core in Mesa on
   both llvmpipe and RADV, and `vkWaitForPresentKHR` and `vkWaitForPresent2KHR`
   on RADV (llvmpipe offers no present wait), so the tests check that they

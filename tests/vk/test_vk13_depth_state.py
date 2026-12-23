@@ -205,10 +205,11 @@ class TestCmdSetDepthBiasEnable:
     def test_the_enable_lets_the_constant_bias_move_the_depth(self, device: Device, api: Api):
         """The constant bias is added to the fragment's depth only where the enable is set: with
         it clear the covered texels hold the fragment's depth of 0, and with it set they hold the
-        bias, a quarter of the range in a 16 bit attachment."""
+        bias, an eighth to a quarter of the range in a 16 bit attachment."""
         size = 16
-        # In a D16_UNORM attachment the constant factor is in units of one 65536th of the range.
-        constant = 16384.0
+        # In a D16_UNORM attachment a driver's unit of the constant factor is between 1 and 2
+        # in 65536ths of the range.
+        constant = 8192.0
         image, view = depth_image(
             device, api, size, api.VK_FORMAT_D16_UNORM,
             api.VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | api.VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
@@ -236,8 +237,7 @@ class TestCmdSetDepthBiasEnable:
         assert min(written(0)) == 0
         assert max(written(0)) in (cleared - 1, cleared)
         biased = written(1)
-        assert min(biased) != 0
-        assert abs(min(biased) - 16384) <= 1
+        assert 8191 <= min(biased) <= 16385
         silent(device)
 
 

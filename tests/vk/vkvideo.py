@@ -140,10 +140,19 @@ def decode_frame(decoder, sps, pps, slice_unit, size=SIZE):
     made.own(api.vkDestroyBuffer, bitstream)
     api.vkBindBufferMemory(made.handle, bitstream, bitstream_memory, 0)
     made.write(bitstream_memory, padded)
-    # The picture the decode writes, shared with the graphics queue that reads it back, and
-    # the picture it is held in as a reference.
-    output, output_view = video_image(decoder, output_usage(api), (made.family, decoder.family), size)
-    held, held_view = video_image(decoder, api.VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR, size=size)
+    # The picture the decode writes is shared with the graphics queue that reads it back.  A
+    # device that lacks DPB_AND_OUTPUT_DISTINCT holds its reference picture in that same image.
+    shared = (made.family, decoder.family)
+    reference_usage = api.VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR
+    distinct = decoder.decode_capabilities.flags & api.VK_VIDEO_DECODE_CAPABILITY_DPB_AND_OUTPUT_DISTINCT_BIT_KHR
+    if distinct:
+        output, output_view = video_image(decoder, output_usage(api), shared, size)
+        held, held_view = video_image(decoder, reference_usage, size=size)
+        output_layout = api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR
+    else:
+        output, output_view = held, held_view = video_image(
+            decoder, output_usage(api) | reference_usage, shared, size)
+        output_layout = api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR
 
     def resource(view):
         return api.VkVideoPictureResourceInfoKHR(
@@ -165,10 +174,10 @@ def decode_frame(decoder, sps, pps, slice_unit, size=SIZE):
         dstPictureResource=written, pSetupReferenceSlot=setup)
 
     def decoded(command_buffer):
-        to_layout(api, command_buffer, output, api.VK_IMAGE_LAYOUT_UNDEFINED,
-                  api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR)
-        to_layout(api, command_buffer, held, api.VK_IMAGE_LAYOUT_UNDEFINED,
-                  api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR)
+        to_layout(api, command_buffer, output, api.VK_IMAGE_LAYOUT_UNDEFINED, output_layout)
+        if distinct:
+            to_layout(api, command_buffer, held, api.VK_IMAGE_LAYOUT_UNDEFINED,
+                      api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR)
         api.vkCmdBeginVideoCodingKHR(command_buffer, api.VkVideoBeginCodingInfoKHR(
             videoSession=session, videoSessionParameters=parameters,
             referenceSlotCount=1, pReferenceSlots=[activating]))
@@ -181,7 +190,7 @@ def decode_frame(decoder, sps, pps, slice_unit, size=SIZE):
     readback, readback_memory = made.buffer(size * size * 3 // 2, api.VK_BUFFER_USAGE_TRANSFER_DST_BIT)
 
     def copied(command_buffer):
-        to_layout(api, command_buffer, output, api.VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR,
+        to_layout(api, command_buffer, output, output_layout,
                   api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                   (api.VK_ACCESS_MEMORY_WRITE_BIT, api.VK_ACCESS_TRANSFER_READ_BIT))
         api.vkCmdCopyImageToBuffer(command_buffer, output, api.VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, readback, 2, [
