@@ -183,8 +183,14 @@ class TestTheTreeCoversTheRegistry:
             'python src/generate_egl.py' % (len(missing),)
         )
 
-    def test_every_extension_that_requires_something_has_a_module(self, registry):
-        assert eglgen.missing_modules(registry, PACKAGE) == []
+    def test_every_extension_has_a_module(self, registry):
+        """An extension that adds only behaviour is still asked about by name."""
+        absent = [
+            name
+            for name in registry.requires
+            if not os.path.exists(eglgen._friendly_path(PACKAGE, name))
+        ]
+        assert absent == []
 
     def test_a_command_the_tree_lacks_would_be_reported(self, registry):
         """The guard has to be able to fail, so check it against a tree that
