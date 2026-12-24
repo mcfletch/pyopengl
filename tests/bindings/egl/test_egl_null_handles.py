@@ -24,4 +24,8 @@ for returned, sentinel in (
 
 
 def test_with_nothing_current_each_query_returns_its_sentinel():
-    run_in_child(NOTHING_CURRENT, PYOPENGL_PLATFORM='egl')
+    completed = run_in_child(NOTHING_CURRENT, check=False, PYOPENGL_PLATFORM='egl')
+    # The child forces the EGL platform, so the parent's own platform cannot say whether it loads.
+    if 'found no EGL library' in completed.stderr:
+        pytest.skip('this machine has no EGL library')
+    assert completed.returncode == 0, completed.stderr[-3000:]
