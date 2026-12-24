@@ -287,12 +287,11 @@ def missing_constants(registry, package_root):
 
 
 def missing_modules(registry, package_root):
-    """Extensions that require something and have no friendly module."""
+    """Extensions with no friendly module, one that requires nothing included."""
     return sorted(
         extension
-        for extension, required in registry.requires.items()
-        if required
-        and not os.path.exists(_friendly_path(package_root, extension))
+        for extension in registry.requires
+        if not os.path.exists(_friendly_path(package_root, extension))
     )
 
 
