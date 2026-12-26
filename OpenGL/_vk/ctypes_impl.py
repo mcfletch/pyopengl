@@ -502,7 +502,7 @@ class _Parameter:
             self.kind = _INPUT
         #: For a number or handle most calls give as it is: ``(type, low, high)``, the type of such a value
         #: besides ``int`` and the range it may be in, so that the call can take it without conversion.
-        self.plain = None
+        self.plain: 'tuple[type, float, float] | None' = None
         if self.kind == _INPUT and not stars:
             if op == 'value':
                 width, low, high = _numeric(base)
