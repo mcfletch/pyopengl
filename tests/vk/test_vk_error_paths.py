@@ -34,7 +34,10 @@ def test_a_c_implementation_that_will_not_load_leaves_ctypes(monkeypatch):
 
 def test_an_iterable_that_is_no_buffer_is_listed(monkeypatch):
     """A range is neither a sequence type ctypes takes nor a buffer."""
-    call = ctypes_impl._Call.__new__(ctypes_impl._Call)
+    class Call(ctypes_impl._Call):
+        """A call whose methods can be replaced: the class itself has slots."""
+
+    call = Call.__new__(Call)
     seen = []
     monkeypatch.setattr(call, 'length', lambda parameter: None)
     monkeypatch.setattr(call, 'number', lambda name, base, item: item)
