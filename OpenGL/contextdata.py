@@ -1,17 +1,13 @@
-"""Storage of per-context values of various types
+"""Per-context storage of values.
 
-Because OpenGL needs persistent references to the
-objects we're constructing to shadow Python objects,
-we have to store references to the objects somewhere
+OpenGL needs persistent references to the objects that shadow Python
+objects, so this module stores them.
 
-For any given Python GUI library, we can use a weakref
-to the library's representation of the GL context to 
-call the cleanup function.  That means some per-GUI 
-library code in OpenGL (or the library), but it gives 
-us very natural operations within OpenGL.
+For a Python GUI library, a weakref to the library's representation of the
+GL context can call the cleanup function. That needs some per-GUI library
+code in OpenGL or in the library.
 
-Note: you can entirely disable use of this module by 
-setting:
+To disable this module entirely, set:
 
     OpenGL.ERROR_ON_COPY = True 
     OpenGL.STORE_POINTERS = False 
@@ -29,7 +25,7 @@ storedWeakPointers = {
 STORAGES = [ storedPointers, storedWeakPointers ]
 
 def getContext( context = None ):
-    """Get the context (if passed, just return)
+    """Return ``context``, or the current context if it is None.
     
     context - the context ID, if None, the current context
     """
@@ -42,16 +38,16 @@ def getContext( context = None ):
             )
     return context
 def setValue( constant, value, context=None, weak=False ):
-    """Set a stored value for the given context
+    """Store a value for the given context and return the previous value.
     
-    constant - Normally a GL constant value, but can be any hashable value 
-    value - the value to be stored.  If weak is true must be 
-        weak-reference-able.  If None, then the value will be deleted from 
+    constant - normally a GL constant value, but can be any hashable value
+    value - the value to be stored.  If weak is true it must be
+        weak-reference-able.  If None, the value is deleted from
         the storage 
-    context - the context identifier for which we're storing the value
-    weak - if true, value will be stored with a weakref
-        Note: you should always pass the same value for "weak" for a given 
-        constant, otherwise you will create two storages for the constant.
+    context - the context identifier for which the value is stored
+    weak - if true, value is stored with a weakref.
+        Pass the same "weak" for a given constant every time. A different
+        value creates a second storage for the constant.
     """
     if getattr( value, '_no_cache_', False ):
         return 
@@ -77,10 +73,10 @@ def setValue( constant, value, context=None, weak=False ):
         current[ constant ] = value 
     return previous
 def delValue( constant, context=None ):
-    """Delete the specified value for the given context
+    """Delete the stored value for the given context. Return True if found.
     
-    constant - Normally a GL constant value, but can be any hashable value 
-    context - the context identifier for which we're storing the value
+    constant - normally a GL constant value, but can be any hashable value
+    context - the context identifier the value is stored for
     """
     context = getContext( context )
     found = False
@@ -95,7 +91,7 @@ def delValue( constant, context=None ):
     return found
 
 def getValue( constant, context = None ):
-    """Get a stored value for the given constant
+    """Return the stored value for the given constant, or None.
     
     constant - unique ID for the type of data being retrieved
     context - the context ID, if None, the current context
@@ -110,15 +106,14 @@ def getValue( constant, context = None ):
     return None
 
 def cleanupContext( context=None ):
-    """Cleanup all held pointer objects for the given context
+    """Release all held pointer objects for the given context.
     
-    Warning: this is dangerous, as if you call it before a context 
-    is destroyed you may release memory held by the context and cause
-    a protection fault when the GL goes to render the scene!
+    Warning: calling this before the context is destroyed releases memory
+    the context still uses, and the GL faults when it renders the scene.
     
-    Normally you will want to get the context ID explicitly and then 
-    register cleanupContext as a weakref callback to your GUI library 
-    Context object with the (now invalid) context ID as parameter.
+    Get the context ID explicitly, then register cleanupContext as a weakref
+    callback on your GUI library's Context object, with the (now invalid)
+    context ID as parameter.
     """
     if context is None:
         context = platform.GetCurrentContext()

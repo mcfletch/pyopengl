@@ -1,41 +1,36 @@
-"""Image/texture implementation code
+"""Image and texture support.
 
-This module provides the Pan-OpenGL operations required to support OpenGL
-image handling.  Most of this code is simply boilerplate code that sets 
-OpenGL parameters such that normal Pythonic assumptions about data-ordering
-are met to allow easier interaction with other projects (such as PIL or 
-Numpy).
+This module provides the Pan-OpenGL operations OpenGL image handling needs.
+Most of the code sets OpenGL parameters so that Python's usual assumptions
+about data ordering hold, which eases interaction with projects such as PIL
+or Numpy.
 
-Generally speaking, there are 3 pieces of information which control how 
-an image is processed in the system:
+Three pieces of information control how the system processes an image:
 
     format - this is the pixel format, such as GL_RGB/GL_RED/GL_ABGR_EXT
-    dims - tuple of dimensions for the image, (width,height,depth) order 
-    type - the storage data-type for the image, normally GL_UNSIGNED_BYTE 
-        when working in Python, but all of the standard OpenGL types for 
-        images can be used if you happen to have your data in some exotic
-        format.
+    dims - tuple of dimensions for the image, (width,height,depth) order
+    type - the storage data-type for the image, normally GL_UNSIGNED_BYTE
+        when working in Python. Any standard OpenGL image type can be used
+        for data in another format.
     
     OpenGL.UNSIGNED_BYTE_IMAGES_AS_STRING - if this global value is set,
-        then read of unsigned byte images using glReadPixels and 
-        glGetTexImage produces a string instead of the default array format.
+        glReadPixels and glGetTexImage return unsigned byte images as a
+        string instead of the default array format.
 
-Attributes of Note:
+Attributes:
 
-    COMPONENT_COUNTS - used to lookup how many units of a 
-        given storage type are required to store a unit in a given format
+    COMPONENT_COUNTS - how many units of a storage type one unit of a
+        given format needs
     
     TYPE_TO_ARRAYTYPE - maps Image storage types to their array data-type
-        constants, i.e. maps GL_UNSIGNED_SHORT_4_4_4_4 to GL_UNSIGNED_SHORT
-        so that we can use the standard array types for manipulating 
-        image arrays.
+        constants, e.g. GL_UNSIGNED_SHORT_4_4_4_4 to GL_UNSIGNED_SHORT, so
+        the standard array types can manipulate image arrays.
     
-    RANK_PACKINGS - commands required to set up default array-transfer 
-        operations for an array of the specified rank.
+    RANK_PACKINGS - commands that set up default array-transfer
+        operations for an array of the given rank.
 
-New image formats and types will need to be registered here to be supported,
-this means that extension modules which add image types/formats need to alter 
-the tables described above!
+New image formats and types must be registered in these tables. Extension
+modules that add image types or formats alter the tables above.
 
     XXX Should be an API to handle that instead of direct modification.
 
@@ -47,10 +42,10 @@ from OpenGL import _configflags
 import ctypes
 
 def SetupPixelRead( format, dims, type):
-    """Setup transfer mode for a read into a numpy array return the array
+    """Return a target array for a pixel read, after setting the transfer mode.
     
-    Calls setupDefaultTransferMode, sets rankPacking and then 
-    returns a createTargetArray for the parameters.
+    Calls setupDefaultTransferMode and rankPacking, then returns
+    createTargetArray for the parameters.
     """
     setupDefaultTransferMode()
     # XXX this is wrong? dims may grow or it may not, depends on whether
@@ -60,12 +55,11 @@ def SetupPixelRead( format, dims, type):
     return createTargetArray( format, dims, type )
 
 def setupDefaultTransferMode( ):
-    """Set pixel transfer mode to assumed internal structure of arrays
+    """Set the pixel transfer mode to the structure PyOpenGL assumes for arrays.
     
-    Basically OpenGL-ctypes (and PyOpenGL) assume that your image data is in 
-    non-byte-swapped order, with big-endian ordering of bytes (though that 
-    seldom matters in image data).  These assumptions are normally correct 
-    when dealing with Python libraries which expose byte-arrays.
+    OpenGL-ctypes and PyOpenGL assume image data is in non-byte-swapped
+    order, with big-endian ordering of bytes (which seldom matters in image
+    data).  That holds for Python libraries which expose byte arrays.
 
     The state is desktop OpenGL's, so the desktop entry points are imported
     here, and a program that uses only OpenGL ES never loads them.
@@ -79,9 +73,9 @@ def setupDefaultTransferMode( ):
         pass
         
 def rankPacking( rank ):
-    """Set the pixel-transfer modes for a given image "rank" (# of dims)
+    """Set the pixel-transfer modes for an image "rank" (number of dims).
     
-    Uses RANK_PACKINGS table to issue calls to glPixelStorei
+    Issues the glPixelStorei calls listed in RANK_PACKINGS for the rank.
     """
     for func,which,arg in RANK_PACKINGS[rank]:
         try:
@@ -90,22 +84,18 @@ def rankPacking( rank ):
             pass
 
 def createTargetArray( format, dims, type ):
-    """Create storage array for given parameters
+    """Return a zeroed storage array for the given parameters.
     
-    If storage type requires > 1 unit per format pixel, then dims will be
-    extended by 1, so in the common case of RGB and GL_UNSIGNED_BYTE you 
-    will wind up with an array of dims + (3,) dimensions.  See
-    COMPONENT_COUNTS for table which controls which formats produce
-    larger dimensions.  The secondary table TIGHT_PACK_FORMATS overrides 
-    this case, so that image formats registered as TIGHT_PACK_FORMATS
-    only ever return a dims-shaped value.  TIGHT_PACK_FORMATS will raise 
-    ValueErrors if they are used with a format that does not have the same 
-    number of components as they define.
+    If the storage type needs more than one unit per format pixel, dims is
+    extended by 1. RGB with GL_UNSIGNED_BYTE gives an array of dims + (3,)
+    dimensions.  COMPONENT_COUNTS controls which formats produce larger
+    dimensions.  The secondary table TIGHT_PACK_FORMATS overrides this, so
+    types registered there return a dims-shaped value.  They raise
+    ValueError for a format whose component count exceeds the one they define.
     
-    Note that the base storage type must provide a zeros method.  The zeros
-    method relies on there being a registered default array-implementation for
-    the storage type.  The default installation of OpenGL-ctypes will use 
-    Numpy arrays for returning the result.
+    The base storage type must provide a zeros method, which needs a
+    registered default array implementation for the storage type.  The default
+    installation of OpenGL-ctypes returns Numpy arrays.
     """
     # calculate the number of storage elements required to store 
     # a single pixel of format, that's the dimension of the resulting array
@@ -128,17 +118,17 @@ def createTargetArray( format, dims, type ):
     return arrayType.zeros( dims )
 
 def formatToComponentCount( format ):
-    """Given an OpenGL image format specification, get components/pixel"""
+    """Return the number of components per pixel for an OpenGL image format."""
     size = COMPONENT_COUNTS.get( format )
     if size is None:
         raise ValueError( """Unrecognised image format: %r"""%(format,))
     return size
 
 def returnFormat( data, type ):
-    """Perform compatibility conversion for PyOpenGL 2.x image-as string results
+    """Return ``data``, converted to a string for PyOpenGL 2.x compatibility.
     
-    Uses OpenGL.UNSIGNED_BYTE_IMAGES_AS_STRING to control whether to perform the 
-    conversions.
+    OpenGL.UNSIGNED_BYTE_IMAGES_AS_STRING controls whether the conversion
+    happens.
     """
     if _configflags.UNSIGNED_BYTE_IMAGES_AS_STRING:
         if type == _arrayconstants.GL_UNSIGNED_BYTE:

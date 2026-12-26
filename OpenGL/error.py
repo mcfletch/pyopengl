@@ -28,25 +28,23 @@ class NoContext( Error ):
     error instead.
     """
 class CopyError( Error ):
-    """Raised to indicate that operation requires data-copying
+    """Raised when an operation requires copying the data.
     
-    if you set:
+    If you set:
         OpenGL.ERROR_ON_COPY = True 
     
-    before importing OpenGL.GL, this error will be raised when 
-    a passed argument would require a copy to be made.
+    before importing OpenGL.GL, PyOpenGL raises this error when
+    a passed argument would need a copy.
     """
 
 class NullFunctionError( Error ):
-    """Error raised when an undefined function is called"""
+    """Raised when an undefined function is called."""
 
 class GLError( Error ):
-    """OpenGL core error implementation class
+    """OpenGL core error.
     
-    Primary purpose of this error class is to allow for 
-    annotating an error with more details about the calling 
-    environment so that it's easier to debug errors in the
-    wrapping process.
+    The class carries details of the calling environment, which
+    makes errors in the wrapping process easier to debug.
     
     Attributes:
     
@@ -81,7 +79,7 @@ class GLError( Error ):
         cArgs=None,
         description=None,
     ):
-        """Initialise the GLError, storing metadata for later display"""
+        """Store the error metadata for later display."""
         (
             self.err, self.result, self.cArguments, 
             self.baseOperation, self.pyArgs, self.cArgs,
@@ -101,7 +99,7 @@ class GLError( Error ):
         'result', 
     )
     def __str__( self ):
-        """Create a fully formatted representation of the error"""
+        """Return the fully formatted error text."""
         args = []
         for property in self.DISPLAY_ORDER:
             value = getattr( self, property, None )
@@ -118,7 +116,7 @@ class GLError( Error ):
             [x for x in args if x]
         ))
     def __repr__( self ):
-        """Produce a much shorter version of the error as a string"""
+        """Return a short one-line form of the error."""
         return '%s( %s )'%(
             self.__class__.__name__,
             ", ".join([x for x in [
@@ -145,7 +143,7 @@ class GLError( Error ):
             self.shortRepr( value ),
         )
     def shortRepr( self, value, firstLevel=True ):
-        """Retrieve short representation of the given value"""
+        """Return a short repr of ``value``."""
         if isinstance( value, (list,tuple) ) and value and len(repr(value))>=40:
             if isinstance( value, list ):
                 template = '[\n\t\t%s\n\t]'
@@ -162,19 +160,19 @@ class GLError( Error ):
         else:
             return r[:117] + '...'
     def format_baseOperation( self, property, value ):
-        """Format a baseOperation reference for display"""
+        """Return the baseOperation line for display."""
         if hasattr( value, '__name__' ):
             return '%s = %s'%( property, value.__name__ )
         else:
             return '%s = %r'%( property, value )
 
 class GLUError( Error ):
-    """GLU error implementation class"""
+    """GLU error."""
 
 class GLUTError( Error ):
-    """GLUT error implementation class"""
+    """GLUT error."""
 class EGLError( GLError ):
-    """EGL error implementation class"""
+    """EGL error."""
 
 
 def inside_begin_block( ):
@@ -238,9 +236,8 @@ def end_abandoned_block( ):
     if checker is None:
         return False
     if not getattr( checker, 'suspended', False ):
-        # No block to close.  ``onEnd`` is still what the context changes have
-        # always called here, and outside a block it only puts the registered
-        # checker back where it already is.
+        # No block to close. Outside a block, ``onEnd`` only puts the
+        # registered checker back where it already is.
         checker.onEnd( )
         return False
     _close_block_in_gl( )
@@ -286,7 +283,7 @@ def _resume_compiled_checking( ):
 
 
 #: Set when PyOpenGL's own entry-point lookup ran inside a glBegin block and
-#: the platform records an error for it.  Read and cleared by glEnd.
+#: the platform recorded an error for it.  glEnd reads and clears it.
 _lookup_dirtied_block = False
 
 
@@ -344,7 +341,7 @@ if _configflags.ERROR_CHECKING:
             #: than from a glGetError round trip.  OpenGL.dispatch switches it.
             readsDebugOutput = False
             def __init__( self, platform, baseOperation=None, noErrorResult=0, errorClass=GLError, needs_context=True ):
-                """Initialize from a platform module/reference
+                """Initialize from a platform module/reference.
 
                 needs_context - whether this API's calls are made with a GL
                     context current.  EGL, GLX and WGL calls manage the
@@ -380,7 +377,7 @@ if _configflags.ERROR_CHECKING:
                 """Call the driver's own glGetError, whichever error reader is installed."""
                 return self._baseGetErrors()
             def setErrorReader( self, reader=None ):
-                """Read error codes from `reader`, or from glGetError again.
+                """Read error codes from `reader`, or from glGetError if it is None.
 
                 A GL_KHR_debug callback records the error during the call, so
                 the check afterwards is a flag read instead of a round trip.
@@ -408,7 +405,7 @@ if _configflags.ERROR_CHECKING:
                     return self._getErrors()
                 return self._noErrorResult 
             def nullGetError( self ):
-                """Used as error-checker when no error checking should be done"""
+                """Return _noErrorResult, for use when error checking is off."""
                 return self._noErrorResult
             def glCheckError( 
                 self,
@@ -417,12 +414,11 @@ if _configflags.ERROR_CHECKING:
                 cArguments=None,
                 *args
             ):
-                """Base GL Error checker compatible with new ctypes errcheck protocol
+                """Raise a GLError for a GL error code, as a ctypes errcheck hook.
                 
-                This function will raise a GLError with just the calling information
-                available at the C-calling level, i.e. the error code, cArguments,
-                baseOperation and result.  Higher-level code is responsible for any 
-                extra annotations.
+                The error carries only the information available at the
+                C-calling level: the error code, cArguments, baseOperation and
+                result.  Higher-level code adds any other annotations.
                 
                 Note:
                     glCheckError relies on glBegin/glEnd interactions to 
@@ -440,11 +436,11 @@ if _configflags.ERROR_CHECKING:
                     )
                 return result
             def onBegin( self ):
-                """Called by glBegin to record the fact that glGetError won't work"""
+                """Record that glGetError is unusable. glBegin calls this."""
                 self._currentChecker = self.nullGetError
                 self.suspended = True
             def onEnd( self ):
-                """Called by glEnd to record the fact that glGetError will work"""
+                """Record that glGetError is usable again. glEnd calls this."""
                 self._currentChecker = self._registeredChecker
                 self.suspended = False
         _ErrorChecker = _PythonErrorChecker

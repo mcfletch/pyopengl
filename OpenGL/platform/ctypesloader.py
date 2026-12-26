@@ -120,7 +120,7 @@ FRAMEWORK_DIRECTORIES = (
 )
 
 def loadLibrary( dllType, name, mode = ctypes.RTLD_GLOBAL ):
-    """Load a given library by name with the given mode
+    """Return the ctypes library ``name``, loaded with ``mode``
     
     dllType - the standard ctypes pointer to a dll type, such as
         ctypes.cdll or ctypes.windll or the underlying ctypes.CDLL or
@@ -142,13 +142,13 @@ def loadLibrary( dllType, name, mode = ctypes.RTLD_GLOBAL ):
 
 
 def _loadLibraryPosix(dllType, name, mode):
-    """Load a given library for posix systems
+    """Return the library ``name`` loaded for posix systems
 
-    The problem with util.find_library is that it does not respect linker runtime variables like
-    LD_LIBRARY_PATH.
+    ``util.find_library`` ignores linker runtime variables such as
+    ``LD_LIBRARY_PATH``, so the names are passed to ctypes directly.
 
-    Also we cannot rely on libGLU.so to be available, for example. Most of Linux distributions will
-    ship only libGLU.so.1 by default. Files ending with .so are normally used when compiling and are
+    libGLU.so can be absent. Most Linux distributions ship only libGLU.so.1 by
+    default. Files ending with .so are normally used when compiling and are
     provided by dev packages.
 
     returns the ctypes C-module object
@@ -175,7 +175,7 @@ def _loadLibraryPosix(dllType, name, mode):
     _log.info('''Failed to load library ( %r ): %s''', filename, err or 'No filenames available to guess?')
 
 def _loadLibraryWindows(dllType, name, mode):
-    """Load a given library for the systems that are not posix
+    """Return the library ``name`` loaded for systems that are not posix
 
     Windows and macOS both use this function, and each needs different
     handling around ``ctypes.util.find_library``.  See
@@ -200,7 +200,7 @@ def _loadLibraryWindows(dllType, name, mode):
             fullName = util.find_library( name )
         except Exception as err:  # noqa: BLE001 find_library runs the platform's own tools, whose failures are not a documented set
             _log.info( '''Failed on util.find_library( %r ): %s''', name, err )
-            # Should the call fail, we just try to load the base filename...
+            # On failure, the base filename is tried.
         if fullName is not None:
             candidates = [fullName]
         else:
@@ -226,5 +226,5 @@ def _loadLibraryWindows(dllType, name, mode):
     raise err
 
 def buildFunction( functionType, name, dll ):
-    """Abstract away the ctypes function-creation operation"""
+    """Return the ctypes function ``name`` from ``dll``, of type ``functionType``"""
     return functionType( (name, dll), )

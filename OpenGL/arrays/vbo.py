@@ -1,4 +1,4 @@
-"""VertexBufferObject helper class
+"""Helper class for OpenGL vertex buffer objects (VBOs)
 
 Basic usage:
 
@@ -22,13 +22,12 @@ Basic usage:
         ...
         glNormalPointer( my_vbo + 12, ... )        
 
-See the OpenGLContext shader tutorials for a gentle introduction on the 
-usage of VBO objects:
+The OpenGLContext shader tutorials introduce VBO usage:
 
     http://pyopengl.sourceforge.net/context/tutorials/shader_intro.xhtml
 
-This implementation will choose either the ARB or Core (OpenGL 1.5) 
-implementation of the VBO functions.
+The module uses either the ARB or the core (OpenGL 1.5) implementation of the
+VBO functions.
 """
 
 from OpenGL.arrays.arraydatatype import ArrayDatatype
@@ -49,7 +48,7 @@ __all__ = ('VBO', 'VBOHandler', 'mapVBO')
 
 
 class Implementation(object):
-    """Abstraction point for the various implementations that can be used"""
+    """Base class for the per-API VBO function sets (GL, ARB, GLES2, GLES3)"""
 
     IMPLEMENTATION_CLASSES: ClassVar[list] = []
     CHOSEN = None
@@ -131,14 +130,13 @@ class Implementation(object):
     __bool__ = __nonzero__
 
     def deleter(self, buffers, key, owner):
-        """Produce a deleter callback to delete the given buffers
+        """Return a callback that deletes the given buffers
 
         owner - the :func:`OpenGL.dispatch.context_identity` of the context
             the buffers were made in; they are deleted only while that same
             context is current
         """
-        # these values are stored here to avoid them being cleaned up
-        # to non during module deletion and causing errors to be raised
+        # Bound locally so module teardown cannot set them to None and raise.
         nfe = error.NullFunctionError
         gluint = _types.GLuint
         current_identity = dispatch.context_identity
@@ -171,8 +169,7 @@ class Implementation(object):
                     if not deletable:
                         continue
                     try:
-                        # Note that to avoid ERROR_ON_COPY issues
-                        # we have to pass an array-compatible type here...
+                        # An array-compatible type avoids ERROR_ON_COPY errors.
                         buf = gluint(buffer)
                         self.glDeleteBuffers(1, buf)
                     except (AttributeError, nfe, TypeError) as err:
@@ -193,7 +190,7 @@ from OpenGL import acceleratesupport
 
 
 def _accelerated():
-    """OpenGL_accelerate's ``vbo`` module, or None where it is not available"""
+    """Return OpenGL_accelerate's ``vbo`` module, or None if it is unavailable"""
     if not acceleratesupport.ACCELERATE_AVAILABLE:
         return None
     try:
@@ -210,9 +207,9 @@ _ACCELERATED = _accelerated()
 if TYPE_CHECKING or _ACCELERATED is None:
 
     class VBO(object):
-        """Instances can be passed into array-handling routines
+        """Buffer object that array-handling routines accept as an argument
 
-        You can check for whether VBOs are supported by accessing the implementation:
+        Test whether VBOs are supported through the implementation:
 
             if bool(vbo.get_implementation()):
                 # vbo version of code
@@ -230,7 +227,7 @@ if TYPE_CHECKING or _ACCELERATED is None:
             target='GL_ARRAY_BUFFER',
             size=None,
         ):
-            """Initialize the VBO object
+            """Create a VBO holding ``data``
 
             data - PyOpenGL-compatible array-data structure, numpy arrays, ctypes arrays, etc.
             usage - OpenGL usage constant describing expected data-flow patterns (this is a hint
@@ -263,9 +260,8 @@ if TYPE_CHECKING or _ACCELERATED is None:
                 GL_TEXTURE_BUFFER - used to pass large arrays of data as a pseudo-texture
                 GL_TRANSFORM_FEEDBACK_BUFFER - used to receive transformed vertices for processing
 
-            size - if not provided, will use arrayByteCount to determine the size of the data-array,
-                thus this value (number of bytes) is required when using opaque data-structures,
-                (such as ctypes pointers) as the array data-source.
+            size - number of bytes. If omitted, ``arrayByteCount`` determines it.
+                It is required for opaque data sources such as ctypes pointers.
             """
             self.usage = usage
             self.set_array(data, size)
@@ -279,18 +275,17 @@ if TYPE_CHECKING or _ACCELERATED is None:
         )
 
         def resolve(self, value):
-            """Resolve string constant to constant"""
+            """Return the GL constant named by ``value``; other values pass through"""
             if isinstance(value, (bytes, unicode)):
                 return getattr(self.implementation, self.implementation.basename(value))
             return value
 
         def set_array(self, data, size=None):
-            """Update our entire array with new data
+            """Replace the whole data array with ``data``
 
             data - PyOpenGL-compatible array-data structure, numpy arrays, ctypes arrays, etc.
-            size - if not provided, will use arrayByteCount to determine the size of the data-array,
-                thus this value (number of bytes) is required when using opaque data-structures,
-                (such as ctypes pointers) as the array data-source.
+            size - number of bytes. If omitted, ``arrayByteCount`` determines it.
+                It is required for opaque data sources such as ctypes pointers.
             """
             self.data = data
             self.copied = False
@@ -300,19 +295,16 @@ if TYPE_CHECKING or _ACCELERATED is None:
                 self.size = ArrayDatatype.arrayByteCount(self.data)
 
         def __setitem__(self, slice, array):
-            """Set slice of data on the array and vbo (if copied already)
+            """Set a slice of the array and, if already copied, of the VBO
 
-            slice - the Python slice object determining how the data should
-                be copied into the vbo/array
-            array - something array-compatible that will be used as the
-                source of the data, note that the data-format will have to
-                be the same as the internal data-array to work properly, if
-                not, the amount of data copied will be wrong.
+            slice - the Python slice object selecting where the data is
+                copied into the vbo/array
+            array - array-compatible source of the data. Its format must
+                match the internal data array, otherwise the amount of data
+                copied is wrong.
 
-            This is a reasonably complex operation, it has to have all sorts
-            of state-aware changes to correctly map the source into the low-level
-            OpenGL view of the buffer (which is just bytes as far as the GL
-            is concerned).
+            The GL sees the buffer as bytes, so the slice is converted to a
+            byte range before it is copied.
             """
             if slice.step and not slice.step == 1:
                 raise NotImplementedError(
@@ -335,27 +327,26 @@ if TYPE_CHECKING or _ACCELERATED is None:
                     # re-copy the whole data-set
                     self.copied = False
                 elif len(data):
-                    # now the fun part, we need to make the array match the
-                    # structure of the array we're going to copy into and make
-                    # the "size" parameter match the value we're going to copy in,
-                    # note that a 2D array (rather than a 1D array) may require
-                    # multiple mappings to copy into the memory area...
+                    # The array must match the structure of the array being
+                    # copied into, and "size" must match the amount copied in.
+                    # A 2D array may need several mappings to copy into the
+                    # memory area.
 
-                    # find the step size from the dimensions and base size...
+                    # step size from the dimensions and base size
                     size = ArrayDatatype.arrayByteCount(self.data[0])
                     # baseSize = ArrayDatatype.unitSize( data )
-                    # now create the start and distance values...
+                    # byte offsets
                     start *= size
                     stop *= size
-                    # wait until the last moment (bind) to copy the data...
+                    # the copy is deferred until bind
                     self._copy_segments.append((start, (stop - start), data))
 
         def __len__(self):
-            """Delegate length/truth checks to our data-array"""
+            """Return the length of the data array"""
             return len(self.data)
 
         def __getattr__(self, key):
-            """Delegate failing attribute lookups to our data-array"""
+            """Delegate failing attribute lookups to the data array"""
             if key not in (
                 'data',
                 'usage',
@@ -389,12 +380,10 @@ if TYPE_CHECKING or _ACCELERATED is None:
             return self.buffers
 
         def copy_data(self):
-            """Copy our data into the buffer on the GL side (if required)
+            """Copy the data into the GL buffer if the GL copy is out of date
 
-            Ensures that the GL's version of the data in the VBO matches our
-            internal view of the data, either by copying the entire data-set
-            over with glBufferData or by updating the already-transferred
-            data with glBufferSubData.
+            The whole data set goes over with glBufferData. Segments changed
+            after the first copy go over with glBufferSubData.
             """
             assert self.buffers, """Should do create_buffers before copy_data"""
             if self.copied:
@@ -431,7 +420,7 @@ if TYPE_CHECKING or _ACCELERATED is None:
                         pass
 
         def __int__(self):
-            """Get our VBO id"""
+            """Return the buffer name, creating the buffer if needed"""
             if not self.buffers:
                 self.create_buffers()
             return self.buffers[0]
@@ -439,8 +428,8 @@ if TYPE_CHECKING or _ACCELERATED is None:
         def bind(self):
             """Bind this buffer for use in vertex calls
 
-            If we have not yet created our implementation-level VBO, then we
-            will create it before binding.  Once bound, calls self.copy_data()
+            The buffer is created first if it does not exist. After binding,
+            ``copy_data`` runs.
             """
             if not self.buffers:
                 self.create_buffers()
@@ -452,7 +441,7 @@ if TYPE_CHECKING or _ACCELERATED is None:
             self.implementation.glBindBuffer(self.target, 0)
 
         def __add__(self, other):
-            """Add an integer to this VBO (create a VBOOffset)"""
+            """Return a VBOOffset of this VBO plus an integer"""
             if hasattr(other, 'offset'):
                 other = other.offset
             assert isinstance(
@@ -463,104 +452,95 @@ if TYPE_CHECKING or _ACCELERATED is None:
         __enter__ = bind
 
         def __exit__(self, exc_type=None, exc_val=None, exc_tb=None):
-            """Context manager exit"""
+            """Unbind the buffer on leaving the ``with`` block"""
             self.unbind()
-            return False  # do not supress exceptions...
+            return False  # exceptions propagate
 
     class VBOOffset(object):
         """Offset into a VBO instance
 
-        This class is normally instantiated by doing a my_vbo + int operation,
-        it can be passed to VBO requiring operations and will generate the
-        appropriate integer offset value to be passed in.
+        ``my_vbo + int`` creates it. Operations that take a VBO accept it and
+        pass the integer offset to the GL.
         """
 
         def __init__(self, vbo, offset):
-            """Initialize the offset with vbo and offset (unsigned integer)"""
+            """Store the vbo and its offset (unsigned integer)"""
             self.vbo = vbo
             self.offset = offset
 
         def __getattr__(self, key):
-            """Delegate any undefined attribute save vbo to our vbo"""
+            """Delegate undefined attributes, except ``vbo``, to the VBO"""
             if key != 'vbo':
                 return getattr(self.vbo, key)
             raise AttributeError('No %r key in VBOOffset' % (key,))
 
         def __add__(self, other):
-            """Allow adding integers or other VBOOffset instances
+            """Return a VBOOffset of the same VBO, offset by ``other``
 
-            returns a VBOOffset to the this VBO with other.offset + self.offset
-            or, if other has no offset, returns VBOOffset with self.offset + other
+            The new offset is ``self.offset + other.offset`` if ``other`` has an
+            offset, otherwise ``self.offset + other``.
             """
             if hasattr(other, 'offset'):
                 other = other.offset
             return VBOOffset(self.vbo, self.offset + other)
 
     class VBOHandler(FormatHandler):
-        """Handles VBO instances passed in as array data
+        """Format handler for VBO instances passed as array data
 
-        This FormatHandler is registered with PyOpenGL on import of this module
-        to provide handling of VBO objects as array data-sources
+        It is registered with PyOpenGL when this module is imported.
         """
 
         vp0 = ctypes.c_void_p(0)
 
         def dataPointer(self, instance):
-            """Retrieve data-pointer from the instance's data
-
-            Is always NULL, to indicate use of the bound pointer
-            """
+            """Return 0, a NULL pointer, so the GL uses the bound buffer"""
             return 0
 
         def from_param(self, instance, typeCode=None):
-            """Always returns c_void_p(0)"""
+            """Return ``c_void_p(0)``"""
             return self.vp0
 
         def zeros(self, dims, typeCode):
-            """Not implemented"""
+            """Raise NotImplementedError; VBO output is unsupported"""
             raise NotImplementedError("""Don't have VBO output support yet""")
 
         ones = zeros
 
         def asArray(self, value, typeCode=None):
-            """Given a value, convert to array representation"""
+            """Return ``value`` unchanged"""
             return value
 
         def arrayToGLType(self, value):
-            """Given a value, guess OpenGL type of the corresponding pointer"""
+            """Return the GL type of the VBO's data array"""
             return ArrayDatatype.arrayToGLType(value.data)
 
         def arrayByteCount(self, value):
             return ArrayDatatype.arrayByteCount(value.data)
 
         def arraySize(self, value, typeCode=None):
-            """Given a data-value, calculate dimensions for the array"""
+            """Return the size of the VBO's data array"""
             return ArrayDatatype.arraySize(value.data)
 
         def unitSize(self, value, typeCode=None):
-            """Determine unit size of an array (if possible)"""
+            """Return the unit size of the data array, if it can be determined"""
             return ArrayDatatype.unitSize(value.data)
 
         def dimensions(self, value, typeCode=None):
-            """Determine dimensions of the passed array value (if possible)"""
+            """Return the dimensions of the data array, if they can be determined"""
             return ArrayDatatype.dimensions(value.data)
 
     class VBOOffsetHandler(VBOHandler):
-        """Handles VBOOffset instances passed in as array data
+        """Format handler for VBOOffset instances passed as array data
 
-        Registered on module import to provide support for VBOOffset instances
-        as sources for array data.
+        It is registered when this module is imported.
         """
 
         def dataPointer(self, instance):
-            """Retrieve data-pointer from the instance's data
-
-            returns instance' offset
-            """
+            """Return the offset of the instance"""
             return instance.offset
 
         def from_param(self, instance, typeCode=None):
-            """Returns a c_void_p( instance.offset )"""
+            """Return ``c_void_p(instance.offset)``"""
             return ctypes.c_void_p(instance.offset)
 
 else:
@@ -574,7 +554,7 @@ _cleaners = {}
 
 
 def _cleaner(vbo):
-    """Construct a mapped-array cleaner function to unmap vbo.target"""
+    """Return a callback that unmaps ``vbo.target`` when the mapped array is collected"""
 
     def clean(ref):
         try:
@@ -588,24 +568,21 @@ def _cleaner(vbo):
 
 
 def mapVBO(vbo, access=0x88BA):  # GL_READ_WRITE
-    """Map the given buffer into a numpy array...
+    """Return a numpy array mapped onto the given buffer
 
     Method taken from:
      http://www.mail-archive.com/numpy-discussion@lists.sourceforge.net/msg01161.html
 
-    This should be considered an *experimental* API,
-    it is not guaranteed to be available in future revisions
-    of this library!
+    This API is experimental and may be removed in a future release.
 
-    Simplification to use ctypes cast from comment by 'sashimi' on my blog...
+    The ctypes cast comes from a comment by 'sashimi' on the author's blog.
     """
     from numpy import frombuffer
 
     vp = vbo.implementation.glMapBuffer(vbo.target, access)
-    # TODO: obviously this is not the right way to do this should allow each format
-    # handler to convert the pointer in their own way...
+    # TODO: each format handler should convert the pointer itself.
     vp_array = ctypes.cast(vp, ctypes.POINTER(ctypes.c_byte * vbo.size))
-    # Note: we could have returned the raw ctypes.c_byte array instead...
+    # The raw ctypes.c_byte array could be returned instead.
     array = frombuffer(vp_array, 'B')
     _cleaners[vbo] = weakref.ref(array, _cleaner(vbo))
     return array

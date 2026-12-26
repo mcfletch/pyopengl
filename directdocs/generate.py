@@ -174,7 +174,7 @@ APIS = [
         'OpenGL.GLU',
         ('gl2.1',),
         'The OpenGL utility library: quadrics, tessellation, NURBS and '
-        'mipmap building.',
+        'mipmap building. (Deprecated on macOS, not recommended for new development)',
     ),
     Api(
         'glut',
@@ -189,7 +189,7 @@ APIS = [
         'GLE',
         'OpenGL.GLE',
         (),
-        'The extrusion library: tubing, lathing and swept surfaces.',
+        'The extrusion library: tubing, lathing and swept surfaces. Not particularly compatible with core-only contexts.',
     ),
     Api(
         'egl',

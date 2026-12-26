@@ -497,8 +497,8 @@ implementation.
 
 .. _offscreen-osmesa:
 
-OSMesa, wherever Mesa is
-------------------------
+OSMesa (Multiple Platforms)
+---------------------------
 
 OSMesa is Mesa's off-screen interface.  It is a separate API, not a driver
 reached through GLX or EGL.  The caller allocates the framebuffer and OSMesa

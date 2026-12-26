@@ -205,7 +205,7 @@
   },
   {
     "url": "_static/screenshots/context/alternateatlas.jpg",
-    "description": "OpenGLContext texture-atlas rendering"
+    "description": "VRML97 scene rendered by OpenGLContext"
   },
   {
     "url": "_static/screenshots/context/smooth_shading.jpg",
