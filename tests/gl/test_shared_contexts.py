@@ -161,6 +161,8 @@ class TestAPairThatShares:
                 gc.collect()
             except BaseException as err:  # noqa: BLE001 re-raised on the main thread below
                 failures.append(err)
+            finally:
+                second.let_go()
 
         worker = threading.Thread(target=collect)
         worker.start()

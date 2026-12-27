@@ -225,6 +225,16 @@ class Context(object):
         self._case._make_current()
         return self
 
+    def let_go(self):
+        """Leave the calling thread with no context current.
+
+        A worker that made this context current calls it before it ends.  A
+        context is current on one thread at a time, and GLX answers another
+        thread that takes it with ``BadAccess``, for which Xlib ends the
+        process.
+        """
+        self._case._let_go()
+
     def release(self, forget=True):
         """Destroy the context and tell the dispatch layer it is gone.
 
@@ -439,6 +449,14 @@ class ContextTestCase(unittest.TestCase):
         Every backend can, and a case that holds more than one context at a
         time -- or hands one to a worker thread -- has no other way to say
         which context it means.
+        """
+        raise NotImplementedError
+
+    def _let_go(self):
+        """Leave the calling thread with no context current.
+
+        Provided by each backend whose contexts can share objects, which are
+        the ones a case makes current on a worker thread.
         """
         raise NotImplementedError
 

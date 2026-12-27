@@ -133,6 +133,9 @@ class GLFWBackend(object):
             raise RuntimeError('this backend has no window to make current')
         glfw.make_context_current(self._window)
 
+    def _let_go(self):
+        glfw.make_context_current(None)
+
     def _destroy_context(self):
         if self._window is not None:
             glfw.destroy_window(self._window)
