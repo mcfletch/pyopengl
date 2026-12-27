@@ -290,6 +290,10 @@ class EGLDeviceBackend(object):
         ):
             raise RuntimeError('eglMakeCurrent failed for this context')
 
+    def _let_go(self):
+        eglMakeCurrent(
+            _ensure_display(), EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT)
+
     def _destroy_context(self):
         display = _display
         if display is None:
