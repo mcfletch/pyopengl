@@ -342,6 +342,7 @@ def forget_context(handle):
         # destroyed holding its last callback.  The current context comes from
         # the driver instead of the record: nothing has been made current
         # since this context was destroyed, so the record still names it.
+        _discard_errors()
         use_debug_output(False)
     _offered.discard(handle)
     _context_apis.pop(handle, None)
@@ -799,6 +800,26 @@ class _DebugCalls(NamedTuple):
     callback: Callable
     control: Callable
     get_pointer: Callable
+
+
+#: How many errors :func:`_discard_errors` reads at most.  A context keeps one
+#: for each kind of error, and a lost context reports one at every read.
+_MOST_ERRORS = 16
+
+
+def _discard_errors():
+    """Read the current context's errors until none is left, and drop them.
+
+    The error of a call made without checking stays in the context.  The next
+    checked call would raise it as its own.
+    """
+    if context_api() == 'GL':
+        from OpenGL.GL import glGetError
+    else:
+        from OpenGL.GLES2 import glGetError
+    for _ in range(_MOST_ERRORS):
+        if not glGetError():
+            break
 
 
 def _desktop_debug_calls():
