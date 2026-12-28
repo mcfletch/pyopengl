@@ -221,7 +221,12 @@ class TestWhatACallDoesNotRepeat:
         ctypes_impl._handles[int(device.handle)].callables.pop(command, None)  # noqa: SLF001 the table, to start the command's function object afresh
         made = []
         real = command._function_type  # noqa: SLF001 the prototype, to count what is made from it
-        command._function_type = lambda: (lambda address: made.append(address) or real()(address))  # noqa: SLF001 counted in place of the prototype
+
+        def counted(address):
+            made.append(address)
+            return real()(address)
+
+        command._function_type = lambda: counted  # noqa: SLF001 counted in place of the prototype
         try:
             device.run(lambda commands: [api.vkCmdSetLineWidth(commands, 1.0) for _ in range(5)])
         finally:
