@@ -248,6 +248,9 @@ jobs:
       - version
       - wheels-macos-arm64
       - pypi-publish-accel
+    permissions:
+      # IMPORTANT: this permission is mandatory for trusted publishing
+      id-token: write
     steps:
       - name: Download the wheels
         uses: actions/download-artifact@v4.1.7
