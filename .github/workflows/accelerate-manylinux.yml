@@ -102,6 +102,12 @@ jobs:
           # without the thing it is for.  CIBW_ENVIRONMENT rather than the job
           # environment, which does not reach the Linux container.
           CIBW_ENVIRONMENT: "PYOPENGL_REQUIRE_C_DISPATCH=1"
+          # The 32-bit wheels build against NumPy 2.5, the last series with
+          # win32 wheels.  pip would otherwise take the newest NumPy and compile
+          # it, which fails.  A requirement cannot say this: its markers read
+          # the same for a 32-bit and a 64-bit Python on 64-bit Windows.  This
+          # value replaces CIBW_ENVIRONMENT on Windows, so it repeats it.
+          CIBW_ENVIRONMENT_WINDOWS: "PYOPENGL_REQUIRE_C_DISPATCH=1 PIP_ONLY_BINARY=numpy"
           # Load the wheel that was just built.  Compiling is not the whole of
           # working: a missing symbol or a table the extension disagrees with
           # is a load-time failure, and without this the wheel would be
