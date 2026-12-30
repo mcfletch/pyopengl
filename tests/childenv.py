@@ -67,10 +67,11 @@ def child_environment(**overrides):
 
 
 #: How many seconds a child gets before it is killed and the case fails.  Most
-#: finish in under a second.  It is shorter than the ``timeout`` in
+#: finish in under a second; collecting the whole suite on a debug interpreter
+#: takes over two minutes.  It is shorter than the ``timeout`` in
 #: ``pyproject.toml``: on Windows pytest-timeout ends the whole run, and the
 #: child's output is lost with it.
-CHILD_TIMEOUT = 120
+CHILD_TIMEOUT = 240
 
 #: Prints every Python stack of a child that is about to run out of time.  A
 #: child stuck after the interpreter has shut down prints no stack.
