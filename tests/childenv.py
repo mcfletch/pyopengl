@@ -66,10 +66,23 @@ def child_environment(**overrides):
     return environment
 
 
-#: How long a child gets before it is killed and the case fails.  Generous,
-#: because the point is to bound a hang rather than to time anything: these
-#: import PyOpenGL and sometimes open a context, which is under a second.
-CHILD_TIMEOUT = 300
+#: How many seconds a child gets before it is killed and the case fails.  Most
+#: finish in under a second.  It is shorter than the ``timeout`` in
+#: ``pyproject.toml``: on Windows pytest-timeout ends the whole run, and the
+#: child's output is lost with it.
+CHILD_TIMEOUT = 120
+
+#: Prints every Python stack of a child that is about to run out of time.  A
+#: child stuck after the interpreter has shut down prints no stack.
+_REPORT_A_HANG = (
+    'import faulthandler; faulthandler.dump_traceback_later(%r)\n')
+
+
+def _text(output):
+    """What a killed child printed, as a str: POSIX gives bytes or None."""
+    if isinstance(output, bytes):
+        return output.decode('utf-8', 'replace')
+    return output or ''
 
 
 def run_in_child(source, check=True, timeout=CHILD_TIMEOUT, **environment):
@@ -84,15 +97,27 @@ def run_in_child(source, check=True, timeout=CHILD_TIMEOUT, **environment):
     which is what a test wants nine times in ten: a child that died reports as
     a failure naming what it printed rather than as a JSONDecodeError.  Pass
     ``check=False`` where a non-zero exit is the thing being asked about.
+
+    A child still running after ``timeout`` seconds is killed and fails the
+    case whatever ``check`` says, with its output and its Python stacks.
     """
-    completed = subprocess.run(
-        [sys.executable, '-c', source],
-        capture_output=True,
-        text=True,
-        cwd=paths.ROOT,
-        env=child_environment(**environment),
-        timeout=timeout,
-    )
+    report_after = max(timeout - 10, timeout / 2)
+    try:
+        completed = subprocess.run(
+            [sys.executable, '-c', _REPORT_A_HANG % report_after + source],
+            capture_output=True,
+            text=True,
+            cwd=paths.ROOT,
+            env=child_environment(**environment),
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired as expired:
+        raise AssertionError(
+            'the child did not finish within %s seconds'
+            '\n--- stderr ---\n%s\n--- stdout ---\n%s'
+            % (timeout, _text(expired.stderr)[-4000:],
+               _text(expired.stdout)[-2000:])
+        ) from None
     if check:
         assert completed.returncode == 0, (
             'the child exited %s\n--- stderr ---\n%s\n--- stdout ---\n%s'
