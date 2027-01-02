@@ -3,6 +3,7 @@ include ./*.rst ./*.md
 exclude src/*.h src/*.xml src/*.zip src/*.pdf src/*.zip src/*.txt
 include src/*.py
 include tests/*.py tests/*.png
+include tox.ini numpy-requirements.txt
 include examples/*.py
 include metadata.py
 # No OpenGL/DLLS: the prebuilt Windows freeglut and GLE builds are
